@@ -23,6 +23,7 @@ Usage:   python3 fetch_sources.py          (uses cache where present)
 from __future__ import annotations
 import json
 import os
+import signal
 import ssl
 import sys
 import time
@@ -46,42 +47,65 @@ _SSL = ssl.create_default_context(cafile=_CA) if os.path.exists(_CA) else ssl.cr
 # --------------------------------------------------------------------------
 # HTTP (GET + POST) with retries, 429/503 backoff, per-host polite delay
 # --------------------------------------------------------------------------
-def _request(url, host, data=None, headers=None):
+# A HARD wall-clock deadline per request. urllib's own timeout is PER socket
+# read, so a server that trickles one byte at a time keeps resetting it and the
+# call hangs forever (we hit exactly that on slow Crossref/Europe PMC responses).
+# SIGALRM fires regardless of socket activity, guaranteeing we give up and retry.
+class _HardTimeout(Exception):
+    pass
+
+
+def _on_alarm(signum, frame):  # noqa: ARG001
+    raise _HardTimeout()
+
+
+signal.signal(signal.SIGALRM, _on_alarm)
+
+
+def _request(url, host, data=None, headers=None, tries=None, hard=45, sock=30):
     hdrs = {"User-Agent": C.USER_AGENT}
     if headers:
         hdrs.update(headers)
+    tries = tries if tries is not None else C.FETCH["max_retries"]
     last = None
-    for attempt in range(C.FETCH["max_retries"]):
+    for attempt in range(tries):
         try:
             req = urllib.request.Request(url, data=data, headers=hdrs,
                                          method="POST" if data else "GET")
-            with urllib.request.urlopen(req, timeout=70, context=_SSL) as r:
-                body = r.read().decode("utf-8", "replace")
+            signal.alarm(int(hard))  # hard deadline for the whole urlopen+read
+            try:
+                with urllib.request.urlopen(req, timeout=sock, context=_SSL) as r:
+                    body = r.read().decode("utf-8", "replace")
+            finally:
+                signal.alarm(0)       # always clear the alarm
             time.sleep(C.FETCH["delay"].get(host, 0.4))
             return json.loads(body)
         except urllib.error.HTTPError as e:  # noqa: PERF203
             last = e
+            if e.code in (401, 403):
+                raise  # auth problem — surface immediately (e.g. missing key)
             if e.code in (429, 503, 502, 500):
                 time.sleep(3.0 * (attempt + 1))  # ride out throttling / blips
-            elif e.code in (401, 403):
-                raise  # auth problem — surface immediately (e.g. missing key)
             else:
                 time.sleep(1.5 * (attempt + 1))
+        except _HardTimeout as e:
+            last = f"hard timeout after {hard}s"
+            # no extra sleep — we already waited the full deadline
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(2.0 * (attempt + 1))
     raise RuntimeError(f"request failed after retries: {url}\n  last: {last}")
 
 
-def _get(url, params, host):
-    return _request(f"{url}?{urllib.parse.urlencode(params)}", host)
+def _get(url, params, host, **kw):
+    return _request(f"{url}?{urllib.parse.urlencode(params)}", host, **kw)
 
 
-def _post(url, body, host, headers=None):
+def _post(url, body, host, headers=None, **kw):
     hdrs = {"Content-Type": "application/json"}
     if headers:
         hdrs.update(headers)
-    return _request(url, host, data=json.dumps(body).encode("utf-8"), headers=hdrs)
+    return _request(url, host, data=json.dumps(body).encode("utf-8"), headers=hdrs, **kw)
 
 
 def _load(name):
@@ -108,8 +132,11 @@ def _epmc_affiliation_by_doi(doi):
     if doi in _DOI_AFF:
         return _DOI_AFF[doi]
     try:
+        # best-effort attribution: few tries, short hard deadline — never block
+        # the whole pipeline on one slow DOI lookup.
         page = _get(EPMC, {"query": f'DOI:"{doi}"', "format": "json",
-                           "resultType": "core", "pageSize": 1}, "europepmc")
+                           "resultType": "core", "pageSize": 1}, "europepmc",
+                    tries=2, hard=18, sock=15)
         r = (page.get("resultList") or {}).get("result") or [{}]
         aff = r[0].get("affiliation")
     except Exception:  # noqa: BLE001
@@ -421,7 +448,7 @@ def fetch_patents():
 # ==========================================================================
 def _ror_match(aff):
     try:
-        resp = _get(ROR, {"affiliation": aff}, "ror")
+        resp = _get(ROR, {"affiliation": aff}, "ror", tries=3, hard=25, sock=20)
     except Exception as e:  # noqa: BLE001
         print(f"      ! ROR error for {aff[:40]!r}: {e}")
         return None
@@ -464,7 +491,8 @@ def geocode(all_triggers):
 # ENRICH — publication volume, BioRender usage (EPMC) + NIH funding $
 # ==========================================================================
 def _hitcount(query):
-    page = _get(EPMC, {"query": query, "format": "json", "pageSize": 1}, "europepmc")
+    page = _get(EPMC, {"query": query, "format": "json", "pageSize": 1}, "europepmc",
+                tries=3, hard=25, sock=20)
     return int(page.get("hitCount") or 0)
 
 
@@ -472,7 +500,8 @@ def _nih_funding(name):
     try:
         resp = _post(NIH, {"criteria": {"org_names_exact_match": [name.upper()],
                                         "fiscal_years": C.NIH_FISCAL_YEARS},
-                           "include_fields": ["AwardAmount"], "limit": 500}, "nih")
+                           "include_fields": ["AwardAmount"], "limit": 500}, "nih",
+                     tries=3, hard=25, sock=20)
     except Exception:  # noqa: BLE001
         return 0
     return int(sum((r.get("award_amount") or 0) for r in resp.get("results", [])))

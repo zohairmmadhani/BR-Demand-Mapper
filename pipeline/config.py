@@ -291,7 +291,9 @@ FETCH = {
     "corrections_target": 1600,
     "retractions_target": 1000,
     "inpress_target": 1200,
-    "attribution_lookup_cap": 300,   # max DOI->affiliation lookups per layer
+    "attribution_lookup_cap": 120,   # max DOI->affiliation lookups per layer
+                                     # (EPMC core lookups are ~5-8s each; retractions
+                                     #  are a low-weight layer, so we bound this)
     # USPTO: sorted by most-recent filing, we page deep through each biotech art
     # unit and detect drawing objections client-side. 44 pages x 25 = ~1,100
     # recent apps/unit x 34 units ~= 37k apps scanned. Throttled + resumable, so

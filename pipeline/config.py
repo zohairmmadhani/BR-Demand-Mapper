@@ -1,13 +1,23 @@
 """
-config.py — THE SINGLE CONTROL PANEL for the BioRender Demand Mapper pipeline.
+config.py — THE SINGLE CONTROL PANEL for the BioRender Demand Mapper pipeline
+("Visual Bottleneck Radar").
 
 Everything the tool "believes" lives here so you change a number in ONE place
 and re-run. Nothing downstream invents numbers: it either comes from a real,
 dated public dataset (see SOURCES) or from an editable assumption written down
-here in the open (ECONOMICS / THRESHOLDS / WEIGHTS). That is the "no black box"
+here in the open (ECONOMICS / WEIGHTS / thresholds). That is the "no black box"
 rule, inherited from the Toronto "Open Practice" tool this is modelled on.
 
 Run order:  fetch_sources.py  ->  build.py  ->  build_web.py
+
+THE RADAR LAYERS (each a public "visual bottleneck" trigger):
+  1. figure_corrections  Europe PMC    a published figure/visual correction
+  2. retractions         Crossref      a retraction (Retraction Watch via Crossref)
+  3. in_press            Crossref      a just-accepted paper (7-14 day visual window)
+  4. patent_drawings     USPTO ODP     corrected/replacement drawings at the USPTO
+                                       (a 37 CFR 1.84-style drawing objection)
+plus enrichment: NIH funding $ (ability to pay), publication volume (deal size),
+existing BioRender usage (net-new vs. upsell).
 """
 
 from __future__ import annotations
@@ -19,101 +29,87 @@ import os
 # --------------------------------------------------------------------------
 PIPELINE_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR = os.path.dirname(PIPELINE_DIR)
-CACHE_DIR = os.path.join(PIPELINE_DIR, "cache")       # raw API responses live here
+CACHE_DIR = os.path.join(PIPELINE_DIR, "cache")
 WEB_DIR = os.path.join(REPO_DIR, "web")
-DATA_DIR = os.path.join(WEB_DIR, "data")              # the "plated meal" the web page reads
+DATA_DIR = os.path.join(WEB_DIR, "data")
 
 # --------------------------------------------------------------------------
-# The question the tool answers
+# Time window — how far back a trigger counts as "recent / warm"
 # --------------------------------------------------------------------------
-#   BUYER  = a BioRender go-to-market / sales rep (Full-Serve "depiction" team)
-#   LEAD   = a research institution that recently had a PUBLIC figure/visual
-#            stumble (a correction / erratum), i.e. a warm, timely reason to
-#            reach out and offer BioRender's figure-creation service.
-#
-# The tool ranks institutions worldwide by how good a Full-Serve opportunity
-# they are, and writes a plain-English outreach pitch + an editable ROI model
-# for each — every number tracing to a public record or an editable assumption.
-
-# --------------------------------------------------------------------------
-# Time window — how far back a "recent" correction counts as a trigger event
-# --------------------------------------------------------------------------
-WINDOW_MONTHS = 18
+# Pull a broad history so the full universe of candidate organisations surfaces,
+# but rank with a RECENCY DECAY (below) so the freshest pain floats to the top —
+# those buyers have the highest intent and willingness to pay.
+WINDOW_MONTHS = 36
 TODAY = _dt.date.today()
 WINDOW_START = (TODAY - _dt.timedelta(days=int(WINDOW_MONTHS * 30.4))).isoformat()
 WINDOW_END = TODAY.isoformat()
 
+# Recency half-life: a trigger this many days old counts half as much as a brand
+# new one in the layer signals (exponential decay). ~9 months = strong recency
+# bias while still crediting older history.
+HALF_LIFE_DAYS = 270
+
+# Which layers to fetch/score. Turn one off here to skip it entirely.
+LAYERS_ENABLED = {
+    "figure_corrections": True,
+    "retractions": True,
+    "in_press": True,
+    "patent_drawings": True,
+}
+
 # --------------------------------------------------------------------------
-# SOURCES — every real dataset, with a human label, the organisation, the
-# vintage, and the URL. These labels are what the UI shows on "where did this
-# number come from?" hovers. Keep them honest and dated.
+# SOURCES — every real dataset, labelled + dated. These show in the UI's
+# "where did this number come from?" panel.
 # --------------------------------------------------------------------------
 SOURCES = [
-    {
-        "key": "europepmc_corrections",
-        "label": "Published corrections & errata (figure/visual triggers)",
-        "org": "Europe PMC (EMBL-EBI)",
-        "vintage": f"{WINDOW_START} to {WINDOW_END}",
-        "url": "https://europepmc.org/RestfulWebService",
-        "note": "REST search for PUB_TYPE 'Published Erratum' / correction notices. "
-                "Open, no key required. This is the primary TRIGGER layer.",
-    },
-    {
-        "key": "europepmc_figurecorrections",
-        "label": "Corrections whose text mentions a figure/schematic/diagram",
-        "org": "Europe PMC (EMBL-EBI)",
-        "vintage": f"{WINDOW_START} to {WINDOW_END}",
-        "url": "https://europepmc.org/RestfulWebService",
-        "note": "Same as above, intersected with figure/visual terms — the "
-                "MEASURED 'this was about a picture' subset.",
-    },
-    {
-        "key": "europepmc_pubvolume",
-        "label": "Publication volume per institution",
-        "org": "Europe PMC (EMBL-EBI)",
-        "vintage": f"{WINDOW_START} to {WINDOW_END}",
-        "url": "https://europepmc.org/RestfulWebService",
-        "note": "hitCount of AFF:\"<institution>\" in the window — a proxy for how "
-                "many figures/yr they produce (= ability to use Full-Serve a lot).",
-    },
-    {
-        "key": "europepmc_biorender",
-        "label": "Existing BioRender usage (acknowledgement mentions)",
-        "org": "Europe PMC (EMBL-EBI)",
-        "vintage": f"{WINDOW_START} to {WINDOW_END}",
-        "url": "https://europepmc.org/RestfulWebService",
-        "note": "hitCount of 'BioRender' AND AFF:\"<institution>\" — the "
-                "'already served' / self-serve-user signal (upsell vs. net-new).",
-    },
-    {
-        "key": "ror",
-        "label": "Institution identity & geolocation",
-        "org": "Research Organization Registry (ROR)",
-        "vintage": "ROR v2 API (live)",
-        "url": "https://ror.org",
-        "note": "Turns a messy affiliation string into a canonical institution "
-                "with a country, city and lat/long for the map.",
-    },
-    {
-        # Documented here as the intended enrichment even though v1 uses the
-        # correction's own grant metadata rather than live RePORTER calls.
-        "key": "nih_reporter",
-        "label": "Grant funding size (intended enrichment)",
-        "org": "NIH RePORTER",
-        "vintage": "not yet wired in v1",
-        "url": "https://reporter.nih.gov/",
-        "note": "v1 uses grant AGENCIES listed on the correction metadata as the "
-                "funding signal. RePORTER $ amounts are the planned upgrade.",
-    },
-    {
-        "key": "retraction_watch",
-        "label": "Retraction Watch database (intended enrichment)",
-        "org": "Retraction Watch / Crossref",
-        "vintage": "not yet wired in v1",
-        "url": "http://retractiondatabase.org/",
-        "note": "Retractions (stronger trigger than corrections) with reasons that "
-                "often cite image concerns. Planned addition to the trigger layer.",
-    },
+    {"key": "europepmc_corrections",
+     "label": "Published corrections & errata (figure/visual triggers)",
+     "org": "Europe PMC (EMBL-EBI)", "vintage": f"{WINDOW_START} to {WINDOW_END}",
+     "url": "https://europepmc.org/RestfulWebService",
+     "note": "REST search for correction/erratum notices, with the figure-term "
+             "subset flagged. The primary TRIGGER layer."},
+    {"key": "crossref_retractions",
+     "label": "Retractions (Retraction Watch via Crossref)",
+     "org": "Crossref / Retraction Watch", "vintage": f"{WINDOW_START} to {WINDOW_END}",
+     "url": "https://api.crossref.org",
+     "note": "Works with update-type:retraction. A stronger trigger than a "
+             "correction; attributed to the original paper's institution."},
+    {"key": "crossref_inpress",
+     "label": "Just-accepted / in-press papers (visual-delivery window)",
+     "org": "Crossref", "vintage": f"{WINDOW_START} to {WINDOW_END}",
+     "url": "https://api.crossref.org",
+     "note": "Works filtered by from-accepted-date — labs with a 7-14 day window "
+             "to deliver a high-impact figure or graphical abstract."},
+    {"key": "uspto_drawings",
+     "label": "USPTO drawing objections (37 CFR 1.84)",
+     "org": "USPTO Open Data Portal", "vintage": f"{WINDOW_START} to {WINDOW_END}",
+     "url": "https://data.uspto.gov/",
+     "note": "Biotech applications (TC 1600) whose file wrapper shows corrected / "
+             "replacement drawings — a statutory window to deliver formal figures. "
+             "Requires a free USPTO ODP API key."},
+    {"key": "nih_reporter",
+     "label": "Grant funding ($, ability to pay)",
+     "org": "NIH RePORTER", "vintage": "recent fiscal years",
+     "url": "https://api.reporter.nih.gov/",
+     "note": "Summed recent NIH award dollars for the institution — the "
+             "'can they afford Full-Serve?' signal."},
+    {"key": "europepmc_pubvolume",
+     "label": "Publication volume per institution (deal size)",
+     "org": "Europe PMC (EMBL-EBI)", "vintage": f"{WINDOW_START} to {WINDOW_END}",
+     "url": "https://europepmc.org/RestfulWebService",
+     "note": "hitCount of AFF:\"<institution>\" in the window — how many figures "
+             "they produce."},
+    {"key": "europepmc_biorender",
+     "label": "Existing BioRender usage (net-new vs. upsell)",
+     "org": "Europe PMC (EMBL-EBI)", "vintage": f"{WINDOW_START} to {WINDOW_END}",
+     "url": "https://europepmc.org/RestfulWebService",
+     "note": "hitCount of 'BioRender' AND AFF:\"<institution>\"."},
+    {"key": "ror",
+     "label": "Institution identity & geolocation",
+     "org": "Research Organization Registry (ROR)", "vintage": "ROR v2 API (live)",
+     "url": "https://ror.org",
+     "note": "Turns a messy affiliation / applicant string into a canonical "
+             "institution with a country, city and lat/long for the map."},
 ]
 
 # --------------------------------------------------------------------------
@@ -125,105 +121,109 @@ FIGURE_TERMS = [
 ]
 
 # --------------------------------------------------------------------------
-# Institution "segment" — plain-language buckets derived from ROR org types.
-# Used by the frontend's "who are you selling to?" filter.
+# USPTO — biotech art units (TC 1600) and the drawing-objection event codes we
+# detected in the real file-wrapper data.
+# --------------------------------------------------------------------------
+# TC 1600 = Biotechnology & Organic Chemistry. These art units cover drugs,
+# molecular biology, immunology/antibodies, and microbiology/fermentation —
+# the biotech/pharma applicants most likely to need publication-grade figures.
+USPTO_ART_UNITS = [
+    "1611", "1612", "1613", "1614", "1615", "1616", "1617", "1618", "1619",
+    "1631", "1632", "1633", "1634", "1635", "1636", "1637", "1638",
+    "1641", "1642", "1643", "1644", "1645", "1646", "1647", "1648", "1649",
+    "1651", "1652", "1653", "1654", "1655", "1656", "1657", "1658",
+]
+# Event codes/phrases that mean the applicant had to fix their DRAWINGS.
+USPTO_DRAWING_EVENT_CODES = {"CORRDRW", "RPLDRWG", "DRAWING", "DRWG", "N271"}
+USPTO_DRAWING_PHRASES = ["drawing", "corrected application papers", "informal"]
+# Broader prosecution-friction (office actions) — a weaker, supporting signal.
+USPTO_OA_CODES = {"CTNF", "MCTNF", "CTFR", "MCTFR"}
+
+# --------------------------------------------------------------------------
+# Institution "segment" — plain-language buckets from ROR org types.
 # --------------------------------------------------------------------------
 ORG_TYPE_SEGMENT = {
-    "education": "University",
-    "healthcare": "Hospital / medical",
-    "facility": "Research institute",
-    "nonprofit": "Research institute",
-    "government": "Government lab",
-    "company": "Company (biotech / pharma)",
-    "archive": "Other",
-    "funder": "Other",
-    "other": "Other",
+    "education": "University", "healthcare": "Hospital / medical",
+    "facility": "Research institute", "nonprofit": "Research institute",
+    "government": "Government lab", "company": "Company (biotech / pharma)",
 }
 SEGMENTS = ["University", "Hospital / medical", "Research institute",
             "Government lab", "Company (biotech / pharma)", "Other"]
 
 # --------------------------------------------------------------------------
 # SCORING WEIGHTS — how much each transparent signal counts toward the final
-# opportunity score. Must sum to 1.0. Change these to re-prioritise.
-#
-#   trigger_recency   : how fresh their most recent correction is (warm = now)
-#   correction_volume : how many recent corrections (more friction = more need)
-#   figure_relevance  : share of their corrections that were about a figure
-#   funding           : funded work present (= budget to pay for Full-Serve)
-#   publication_volume: how many papers/figures they produce (= deal size)
-#   not_served        : they do NOT already lean on BioRender (net-new upside)
+# "visual bottleneck" opportunity score. Must sum to 1.0.
 # --------------------------------------------------------------------------
 WEIGHTS = {
-    "trigger_recency":    0.22,
-    "correction_volume":  0.24,
-    "figure_relevance":   0.20,
-    "funding":            0.12,
-    "publication_volume": 0.12,
-    "not_served":         0.10,
+    "figure_corrections": 0.17,   # figure/visual corrections (figure-weighted, recency-decayed)
+    "retractions":        0.10,   # retractions (stronger trigger, recency-decayed)
+    "in_press":           0.14,   # just-accepted papers (timely visual window)
+    "patent_drawings":    0.15,   # USPTO drawing objections (legal fix window)
+    "trigger_recency":    0.16,   # how fresh their freshest trigger is (recency bias)
+    "funding":            0.12,   # NIH $ (ability to pay)
+    "publication_volume": 0.06,   # output (deal size)
+    "not_served":         0.10,   # little/no existing BioRender use (net-new)
 }
 assert abs(sum(WEIGHTS.values()) - 1.0) < 1e-9, "WEIGHTS must sum to 1.0"
 
 # Tier cut-offs on the 0-100 opportunity percentile.
 TIERS = [
-    {"name": "Hot",  "min": 75, "blurb": "Act now — fresh, figure-relevant, fundable."},
-    {"name": "Warm", "min": 45, "blurb": "Solid lead — a real reason to reach out."},
+    {"name": "Hot",  "min": 75, "blurb": "Act now — multiple fresh visual triggers, fundable."},
+    {"name": "Warm", "min": 45, "blurb": "Solid lead — a real, recent reason to reach out."},
     {"name": "Cold", "min": 0,  "blurb": "Low priority for Full-Serve right now."},
 ]
 
-# Only institutions with at least this many recent corrections get the
-# (slower) per-institution enrichment calls, and only the top N by correction
-# count, to keep the first build fast and polite to the APIs.
-MIN_CORRECTIONS_FOR_ENRICH = 1
-MAX_INSTITUTIONS_TO_ENRICH = 120
+MIN_TRIGGERS_FOR_ENRICH = 1
+MAX_INSTITUTIONS_TO_ENRICH = 160
 
 # --------------------------------------------------------------------------
-# ECONOMICS — the editable assumptions behind the ROI calculator.
-# Every one carries a plain-English "basis" so the user knows it is an
-# assumption they can change, not a fact. These are STARTING POINTS; the
-# web calculator lets the rep edit every field live.
+# ECONOMICS — editable assumptions behind the ROI calculator. Each carries a
+# plain-English "basis" so the user knows it is an assumption, not a fact.
 # --------------------------------------------------------------------------
 ECONOMICS = {
-    "figures_per_paper": {
-        "value": 6,
-        "basis": "Rough average of main + supplementary display items in a life-"
-                 "sciences paper. Editable.",
-    },
-    "fullserve_fee_per_figure_usd": {
-        "value": 850,
-        "basis": "ESTIMATE of a professional scientific-illustration / Full-Serve "
-                 "per-figure fee. Placeholder — replace with BioRender's real rate card.",
-    },
-    "inhouse_redraw_hours_per_figure": {
-        "value": 9,
-        "basis": "Hours a scientist/postdoc spends making & revising one publication-"
-                 "grade figure in general tools. Editable.",
-    },
-    "loaded_hourly_cost_usd": {
-        "value": 55,
-        "basis": "Loaded hourly cost of a postdoc/scientist's time (salary + overhead). "
-                 "Editable.",
-    },
-    "correction_soft_cost_usd": {
-        "value": 7500,
-        "basis": "ESTIMATE of the hidden cost of a published figure correction: staff "
-                 "time to fix + resubmit + reputational drag. Soft number, editable.",
-    },
-    "fullserve_annual_subscription_usd": {
-        "value": 12000,
-        "basis": "ESTIMATE of an annual lab/department BioRender + Full-Serve retainer. "
-                 "Placeholder — replace with the real plan price.",
-    },
+    "figures_per_paper": {"value": 6,
+        "basis": "Rough average of main + supplementary display items in a life-sciences paper. Editable."},
+    "fullserve_fee_per_figure_usd": {"value": 850,
+        "basis": "ESTIMATE of a BioRender Full-Serve / Custom Assets per-figure fee (the done-for-you line "
+                 "— ~6-10% of ARR, custom-priced). Placeholder — replace with the real rate card."},
+    "inhouse_redraw_hours_per_figure": {"value": 9,
+        "basis": "Hours a scientist spends making & revising one publication-grade figure in general tools. Editable."},
+    "loaded_hourly_cost_usd": {"value": 55,
+        "basis": "Loaded hourly cost of a postdoc/scientist's time (salary + overhead). Editable."},
+    "correction_soft_cost_usd": {"value": 7500,
+        "basis": "ESTIMATE of the hidden cost of a published figure correction/retraction: staff time + reputational drag. Editable."},
+    # Real BioRender subscription pricing (from the published tiers) — used to
+    # estimate the seat-expansion opportunity alongside the Full-Serve line.
+    "academic_seat_usd_mo": {"value": 35,
+        "basis": "BioRender Academic Individual list price ($35/mo)."},
+    "industry_seat_usd_mo": {"value": 95,
+        "basis": "BioRender Industry Individual list price ($95/mo)."},
+    "team_seat_usd_mo": {"value": 95,
+        "basis": "BioRender Industry Team per-seat (~$475/mo for 5 seats). Used for company/industry accounts."},
+    "estimated_seats": {"value": 5,
+        "basis": "Assumed BioRender seats per account for the subscription-expansion estimate. Editable per lead."},
 }
 
 # --------------------------------------------------------------------------
-# Fetch limits (bound the first build; raise for a fuller dataset)
+# Fetch limits + per-host politeness (bound the build; raise for more data)
 # --------------------------------------------------------------------------
 FETCH = {
-    "corrections_target": 1200,   # how many recent corrections to pull (all)
-    "page_size": 200,             # Europe PMC page size (max 1000)
-    "polite_delay_s": 0.4,        # pause between API calls (be a good citizen)
+    "corrections_target": 1600,
+    "retractions_target": 1000,
+    "inpress_target": 1200,
+    "attribution_lookup_cap": 300,   # max DOI->affiliation lookups per layer
+    # USPTO: sorted by most-recent filing, we page deep through each biotech art
+    # unit and detect drawing objections client-side. 44 pages x 25 = ~1,100
+    # recent apps/unit x 34 units ~= 37k apps scanned. Throttled + resumable, so
+    # it batches over ~30-45 min and only runs once (cached).
+    "uspto_pages_per_unit": 44,
+    "uspto_page_size": 25,           # ODP caps pagination.limit
+    "page_size": 200,
+    "ror_score_min": 0.80,
     "max_retries": 6,
-    "ror_score_min": 0.80,        # minimum ROR match confidence to accept
+    # polite delay between calls, per host
+    "delay": {"europepmc": 0.4, "crossref": 0.35, "ror": 0.4, "uspto": 1.6, "nih": 0.6},
 }
+NIH_FISCAL_YEARS = [TODAY.year, TODAY.year - 1, TODAY.year - 2]
 
-USER_AGENT = "BR-Demand-Mapper/0.1 (BioRender GTM prototype; mailto:gtm@example.com)"
+USER_AGENT = "BR-Demand-Mapper/0.2 (BioRender GTM prototype; mailto:gtm@example.com)"

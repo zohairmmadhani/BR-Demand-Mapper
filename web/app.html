@@ -152,6 +152,14 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
   display:flex;justify-content:space-between;align-items:center}
 .calc .net .lbl{font-size:12px;color:var(--ink-soft)}
 .calc .net .val{font-family:"Space Grotesk";font-size:22px;font-weight:700}
+.oppbox{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 2px;
+  padding:13px 15px;border-radius:14px;background:linear-gradient(135deg,rgba(8,145,178,.14),rgba(14,116,144,.07));
+  border:1px solid var(--border)}
+.oppbox .k{font-size:11px;color:var(--ink-soft)}
+.oppv{font-family:"Space Grotesk";font-size:27px;font-weight:700;color:var(--accent-2);margin-top:2px}
+.oppyr{font-size:13px;color:var(--ink-faint);font-weight:500}
+.oppsplit{display:flex;gap:14px;text-align:right;font-size:10.5px;color:var(--ink-faint);line-height:1.5}
+.oppsplit .num{font-size:14px;font-weight:700;color:var(--ink)}
 .srcnote{font-size:10.5px;color:var(--ink-faint);margin-top:8px;line-height:1.5}
 .dl{cursor:pointer;color:var(--ink-faint);font-size:11px;text-decoration:none;margin-left:5px}
 .dl:hover{color:var(--accent)}
@@ -190,7 +198,7 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
   <div class="logo">◆</div>
   <h1>Demand Mapper <span class="tag">· Visual Bottleneck Radar</span></h1>
   <div class="spacer"></div>
-  <div class="count">Showing <b id="shownCount">0</b> institutions</div>
+  <div class="count">Showing <b id="shownCount">0</b> orgs · opportunity <b id="oppTotal">—</b></div>
   <button class="iconbtn" id="exportBtn" title="Export the ranked lead list as CSV">↓ CSV</button>
   <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ Sources</button>
   <button class="iconbtn" id="themeBtn" title="Toggle dark / light">◐</button>
@@ -200,7 +208,7 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 <div id="legend" class="card">
   <h3>Outreach fit</h3>
   <div class="lg-row"><span>cool</span><div class="lg-ramp"></div><span>hot</span></div>
-  <div class="lg-row" style="margin-top:6px">Marker size = recent corrections</div>
+  <div class="lg-row" style="margin-top:6px">Marker size = total triggers</div>
   <div class="rule" style="margin:8px 0"></div>
   <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot leads</label>
   <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm leads</label>
@@ -285,12 +293,21 @@ const markers = new Map();           // ror_id -> circleMarker
 let ranked = [];                     // current live ranking
 
 const TRIGGERS = [
-  {key:"any",     label:"Any signal",             emph:null,                 hint:"Balanced blend of every signal — our default ranking."},
-  {key:"figure",  label:"Figure corrections",     emph:"figure_relevance",   hint:"Tilt toward institutions whose corrections were confirmed to be about a figure/schematic — the clearest Full-Serve story."},
-  {key:"volume",  label:"Heavy correction activity",emph:"correction_volume",hint:"Tilt toward repeat offenders — many recent visual corrections = recurring pain."},
-  {key:"funded",  label:"Well-funded labs",       emph:"funding",            hint:"Tilt toward funded work — they have budget to spend on done-for-you figures."},
-  {key:"netnew",  label:"Not yet on BioRender",   emph:"not_served",         hint:"Tilt toward institutions with little/no BioRender footprint — net-new territory."}
+  {key:"any",     label:"Any signal",           emph:null,                 hint:"Balanced blend of every radar signal — our default ranking."},
+  {key:"figure",  label:"Figure corrections",   emph:"figure_corrections", hint:"Tilt toward published figure/visual corrections — the clearest 'we'd have caught this' story."},
+  {key:"retract", label:"Retractions",          emph:"retractions",        hint:"Tilt toward recent retractions (Retraction Watch via Crossref) — a strong, sensitive trigger."},
+  {key:"inpress", label:"In-press papers",      emph:"in_press",           hint:"Tilt toward just-accepted papers — a live 7-14 day window to deliver a graphical abstract or cover art."},
+  {key:"patent",  label:"Patent drawings",      emph:"patent_drawings",    hint:"Tilt toward USPTO applications that filed corrected/replacement drawings — a 37 CFR 1.84 fix window."},
+  {key:"funded",  label:"Well-funded",          emph:"funding",            hint:"Tilt toward NIH-funded institutions — they have budget for done-for-you figures."},
+  {key:"netnew",  label:"Not yet on BioRender", emph:"not_served",         hint:"Tilt toward institutions with little/no BioRender footprint — net-new territory."}
 ];
+// icon + colour per radar layer (used in the drawer breakdown + trigger list)
+const LAYER_META = {
+  correction:   {label:"Correction", short:"corr", color:"#0891b2"},
+  retraction:   {label:"Retraction", short:"retract", color:"#dc2626"},
+  in_press:     {label:"In-press",   short:"in-press", color:"#7c3aed"},
+  patent_drawing:{label:"Patent drawing", short:"patent", color:"#ca8a04"}
+};
 
 /* color ramp: live score 0..100 -> cold->warm->hot */
 function lerp(a,b,t){return a+(b-a)*t}
@@ -377,7 +394,7 @@ function renderList(){
     el.innerHTML=`<div class="rk num">${i.rank}</div>
       <div class="dot" style="background:${rampColor(i._fit)}"></div>
       <div class="meta"><div class="nm">${esc(i.name)}</div>
-        <div class="sm">${esc(i.segment)} · ${esc(i.city||i.country||"")} · ${i.n_corrections} corr.</div></div>
+        <div class="sm">${esc(i.city||i.country||"")} · ${i.total_triggers} trigger${i.total_triggers!==1?'s':''} · ${esc(i.recency_human)} ago · ~$${shortUSD(i.opportunity_size_usd)}</div></div>
       <div class="fit num" style="color:${rampColor(i._fit)}">${i._fit}</div>`;
     el.onclick=()=>select(i.ror_id,true);
     list.appendChild(el);
@@ -386,18 +403,20 @@ function renderList(){
   document.getElementById("moreBtn").textContent = shownN>=vis.length?"":`Show more (${vis.length-shownN})`;
   document.getElementById("listSub").textContent = `${vis.length} match`;
   document.getElementById("shownCount").textContent = vis.length;
+  const oppSum = vis.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
+  document.getElementById("oppTotal").textContent = "$"+shortUSD(oppSum)+"/yr";
 }
 
 function renderMarkers(){
   markerLayer.clearLayers();
   markers.clear();
   ranked.filter(i=>tierOn(i._tier)).forEach(i=>{
-    const r = 5 + Math.min(16, Math.sqrt(i.n_corrections)*3);
+    const r = 5 + Math.min(16, Math.sqrt(i.total_triggers)*3);
     const m = L.circleMarker([i.lat,i.lng],{
       renderer:canvasRenderer, radius:r, weight:1.2,
       color:"rgba(255,255,255,.75)", fillColor:rampColor(i._fit), fillOpacity:.82
     });
-    m.bindTooltip(`<b>${esc(i.name)}</b><br>fit ${i._fit} · ${i.n_corrections} corrections · ${i._tier}`,{direction:"top"});
+    m.bindTooltip(`<b>${esc(i.name)}</b><br>fit ${i._fit} · ${i.total_triggers} triggers · ${i._tier}`,{direction:"top"});
     m.on("click",()=>select(i.ror_id,false));
     m.addTo(markerLayer);
     markers.set(i.ror_id,m);
@@ -438,22 +457,40 @@ function drawDrawer(i){
     else if(i.signals[k]<=38) downs.push(sl[k]);
   });
   // watch-outs
-  const watch=["A correction is <b>not</b> fraud — open with “recently corrected a figure,” never an accusation. Link the public record as evidence."];
+  const watch=["A correction/retraction is <b>not</b> fraud — open with “recently corrected a figure,” never an accusation. Link the public record as evidence."];
+  if(i.layers.retractions) watch.push("This includes a <b>retraction</b> — the most sensitive trigger. Lead with the service, not the stumble.");
   if(i.served_ratio>=0.03&&i.biorender_mentions>=5) watch.push("They already use BioRender — frame Full-Serve as an <b>upgrade</b>, not an intro.");
-  if(i.n_figure===0) watch.push("Figure-relevance here is unconfirmed (metadata only) — verify the correction is visual before citing it.");
-  if(!i.funded) watch.push("No grant metadata found — confirm there is budget before a full ABM push.");
+  if(i.n_corrections&&i.n_figure===0) watch.push("Figure-relevance here is unconfirmed (metadata only) — verify the correction is visual before citing it.");
+  if(!i.funded&&i.country&&i.country!=='United States') watch.push("NIH funding covers US orgs only — confirm budget for this non-US account before a full push.");
 
   const ann = Math.round((i.pub_volume||0)*12/SUM.window.months);
-  const corrHtml = i.corrections.map(c=>`
-    <div class="corr">
-      <div class="ct">${esc(c.title||"(correction notice)")}</div>
+  // mixed, recency-sorted trigger list (corrections / retractions / in-press / patents)
+  const trigHtml = (i.triggers||[]).map(c=>{
+    const m = LAYER_META[c.type] || {label:c.type, color:"#64748b"};
+    let link="";
+    if(c.ref && c.ref_kind==="doi") link=`<a class="dl" href="https://doi.org/${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">DOI ↗</a>`;
+    else if(c.ref && c.ref_kind==="appnum") link=`<a class="dl" href="https://patents.google.com/?q=${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">App ${esc(c.ref)} ↗</a>`;
+    const ev=(c.extra&&c.extra.event_desc)?` · ${esc(c.extra.event_desc)}`:"";
+    return `<div class="corr" style="border-left-color:${m.color}">
+      <div class="ct">${esc(c.title||m.label)}</div>
       <div class="cm">
-        <span>${esc(c.journal||"—")}</span><span>${esc((c.date||"").slice(0,10))}</span>
-        ${c.figure_measured?'<span class="flag fig">FIGURE</span>':''}
-        ${c.open_access?'<span class="flag oa">OPEN</span>':''}
-        ${c.doi?`<a class="dl" href="https://doi.org/${encodeURIComponent(c.doi)}" target="_blank" rel="noopener">DOI ↗</a>`:''}
+        <span style="color:${m.color};font-weight:600">${m.label}</span>
+        <span>${esc(c.venue||"—")}</span><span>${esc((c.date||"").slice(0,10))}</span>
+        ${c.figure_measured?'<span class="flag fig">FIGURE</span>':''}${ev?`<span style="color:var(--ink-faint)">${ev}</span>`:''}
+        ${link}
       </div>
-    </div>`).join("");
+    </div>`;}).join("");
+  // radar-layer breakdown badges
+  const L=i.layers;
+  const layerBadge=(key,count,lbl)=>count?`<span class="drv" style="background:${LAYER_META[key].color}22;color:${LAYER_META[key].color}">${count} ${lbl}</span>`:"";
+  const layerRow=[
+    layerBadge("correction",L.corrections,L.corrections===1?"correction":"corrections"),
+    L.figure?`<span class="drv" style="background:var(--chip);color:var(--ink-soft)">${L.figure} figure-confirmed</span>`:"",
+    layerBadge("retraction",L.retractions,L.retractions===1?"retraction":"retractions"),
+    layerBadge("in_press",L.in_press,"in-press"),
+    layerBadge("patent_drawing",L.patents,L.patents===1?"patent drawing":"patent drawings"),
+  ].join("");
+  const money=i.roi||{};
 
   const d = document.getElementById("drawerInner");
   d.innerHTML=`
@@ -469,26 +506,39 @@ function drawDrawer(i){
       </div>
     </div>
 
-    <div class="drivers">
+    <div class="oppbox">
+      <div><div class="k">Opportunity size <span style="font-weight:400;color:var(--ink-faint)">· est. annual</span></div>
+        <div class="oppv num">$${(i.opportunity_size_usd||0).toLocaleString()}<span class="oppyr">/yr</span></div></div>
+      <div class="oppsplit">
+        <div><span class="num">$${(money.fullserve_opportunity_usd||0).toLocaleString()}</span><br>Full-Serve</div>
+        <div><span class="num">$${(money.subscription_opportunity_usd||0).toLocaleString()}</span><br>${(money.estimated_seats||i.roi.assumptions.estimated_seats)} seats</div>
+      </div>
+    </div>
+
+    <div class="sec"><h4>Radar layers that fired</h4>
+      <div class="drivers">${layerRow || '<span class="drv" style="background:var(--chip);color:var(--ink-faint)">no layers</span>'}</div>
+    </div>
+
+    <div class="drivers" style="margin-top:12px">
       ${ups.map(u=>`<span class="drv up">▲ ${esc(u)}</span>`).join("")}
       ${downs.map(u=>`<span class="drv down">▼ ${esc(u)}</span>`).join("")}
     </div>
 
-    <div class="sec"><h4>The trigger — recent visual corrections</h4>
+    <div class="sec"><h4>The triggers — ${i.total_triggers} visual-bottleneck signal${i.total_triggers!==1?'s':''}</h4>
       <div class="tiles">
-        <div class="tile"><div class="k">Recent corrections</div><div class="v">${i.n_corrections}</div><div class="cmp">${i.n_figure} confirmed about a figure</div></div>
-        <div class="tile"><div class="k">Most recent</div><div class="v" style="font-size:15px">${esc(i.recency_human)} ago</div><div class="cmp">${esc(i.latest_journal||"")}</div></div>
+        <div class="tile"><div class="k">Freshest trigger</div><div class="v" style="font-size:15px">${esc(i.recency_human)} ago</div><div class="cmp">${esc((LAYER_META[i.latest_trigger_type]||{}).label||'')} · ${esc(i.latest_venue||"")}</div></div>
+        <div class="tile"><div class="k">Across layers</div><div class="v">${[i.layers.corrections,i.layers.retractions,i.layers.in_press,i.layers.patents].filter(x=>x).length}/4</div><div class="cmp">${i.n_figure} figure-confirmed</div></div>
       </div>
-      ${corrHtml}
+      ${trigHtml}
     </div>
 
     <div class="sec"><h4>Who they are</h4>
       <div class="tiles">
         <div class="tile"><div class="k">Papers / yr (approx)</div><div class="v">${ann?ann.toLocaleString():"—"}</div><div class="cmp">${i.pub_volume?'Europe PMC':'not enriched'}</div></div>
-        <div class="tile"><div class="k">Already on BioRender</div><div class="v">${i.biorender_mentions||0}</div><div class="cmp">${i.biorender_mentions?'upsell candidate':'likely net-new'}</div></div>
+        <div class="tile"><div class="k">NIH funding (recent)</div><div class="v" style="font-size:${i.nih_funding_usd?'17px':'20px'}">${i.nih_funding_usd?'$'+i.nih_funding_usd.toLocaleString():'—'}</div><div class="cmp">${i.nih_funding_usd?'RePORTER':'no NIH $ found'}</div></div>
       </div>
       <div class="tiles" style="margin-top:9px">
-        <div class="tile" style="grid-column:1/3"><div class="k">Funding signal</div><div class="v" style="font-size:14px">${i.funded?esc(i.grant_agencies.slice(0,4).join(", ")):"No grant metadata found"}</div></div>
+        <div class="tile" style="grid-column:1/3"><div class="k">Already on BioRender</div><div class="v" style="font-size:16px">${i.biorender_mentions||0} acknowledgements</div><div class="cmp">${i.biorender_mentions?'upsell candidate':'likely net-new'}</div></div>
       </div>
     </div>
 
@@ -516,36 +566,44 @@ function drawDrawer(i){
 /* ------- editable ROI calculator ------- */
 function buildCalc(i){
   const roi=i.roi, a=roi.assumptions;
+  const seatMo = i.segment.indexOf("Company")===0 ? a.industry_seat_usd_mo : a.academic_seat_usd_mo;
   const fields=[
     ["annual_papers","Papers / year", roi.annual_papers],
     ["figures_per_paper","Figures per paper", a.figures_per_paper],
+    ["patent_figs","Patent figure-sets / yr", Math.round(i.layers.patents*12/SUM.window.months)],
     ["fullserve_fee_per_figure_usd","Full-Serve fee / figure ($)", a.fullserve_fee_per_figure_usd],
     ["inhouse_redraw_hours_per_figure","In-house hours / figure", a.inhouse_redraw_hours_per_figure],
     ["loaded_hourly_cost_usd","Loaded hourly cost ($)", a.loaded_hourly_cost_usd],
-    ["annual_corrections","Corrections / year", Math.round(i.n_corrections*12/SUM.window.months*10)/10],
+    ["annual_corrections","Corrections+retractions / yr", roi.annual_corrections],
     ["correction_soft_cost_usd","Cost per correction ($)", a.correction_soft_cost_usd],
+    ["estimated_seats","BioRender seats", a.estimated_seats],
+    ["seat_price_mo","Seat price / mo ($)", seatMo],
   ];
   const calc=document.getElementById("calc");
   calc.innerHTML = fields.map(f=>`<div class="fld"><label>${f[1]}</label>
       <input type="number" step="any" id="f_${f[0]}" value="${f[2]}"></div>`).join("")+
-    `<div class="out"><span>Figures / year</span><b id="o_fig">—</b></div>
+    `<div class="out"><span>Figures / year (papers + patents)</span><b id="o_fig">—</b></div>
      <div class="out"><span>In-house cost of those figures</span><b id="o_in">—</b></div>
-     <div class="out"><span>BioRender Full-Serve cost</span><b id="o_fs">—</b></div>
-     <div class="out"><span>Correction cost at current rate</span><b id="o_corr">—</b></div>
-     <div class="net"><div class="lbl">Value BioRender unlocks / year<br><span style="font-size:10px">(in-house time + correction risk − Full-Serve fee)</span></div>
+     <div class="out"><span>Full-Serve opportunity (BioRender revenue)</span><b id="o_fs">—</b></div>
+     <div class="out"><span>Subscription opportunity (seats)</span><b id="o_sub">—</b></div>
+     <div class="out"><span>Correction/retraction cost avoided</span><b id="o_corr">—</b></div>
+     <div class="net"><div class="lbl">Total opportunity size / year<br><span style="font-size:10px">(Full-Serve + subscription seats)</span></div>
+        <div class="val" id="o_opp">—</div></div>
+     <div class="net" style="margin-top:6px"><div class="lbl">Value BioRender unlocks for them / year<br><span style="font-size:10px">(in-house time saved + correction risk − Full-Serve fee)</span></div>
         <div class="val" id="o_net">—</div></div>`;
   const get=id=>parseFloat(document.getElementById("f_"+id).value)||0;
   function run(){
-    const figs=get("annual_papers")*get("figures_per_paper");
+    const figs=get("annual_papers")*get("figures_per_paper") + get("patent_figs")*get("figures_per_paper");
     const inhouse=figs*get("inhouse_redraw_hours_per_figure")*get("loaded_hourly_cost_usd");
     const fs=figs*get("fullserve_fee_per_figure_usd");
+    const sub=get("estimated_seats")*get("seat_price_mo")*12;
     const corr=get("annual_corrections")*get("correction_soft_cost_usd");
-    const net=inhouse+corr-fs;
-    const $=id=>document.getElementById(id);
+    const opp=fs+sub, net=inhouse+corr-fs;
+    const $=id=>document.getElementById(id), m=v=>"$"+Math.round(v).toLocaleString();
     $("o_fig").textContent=Math.round(figs).toLocaleString();
-    $("o_in").textContent="$"+Math.round(inhouse).toLocaleString();
-    $("o_fs").textContent="$"+Math.round(fs).toLocaleString();
-    $("o_corr").textContent="$"+Math.round(corr).toLocaleString();
+    $("o_in").textContent=m(inhouse); $("o_fs").textContent=m(fs);
+    $("o_sub").textContent=m(sub); $("o_corr").textContent=m(corr);
+    $("o_opp").textContent=m(opp); $("o_opp").style.color="var(--accent-2)";
     $("o_net").textContent=(net<0?"-$":"$")+Math.abs(Math.round(net)).toLocaleString();
     $("o_net").style.color = net>=0?"var(--good)":"var(--bad)";
   }
@@ -557,13 +615,14 @@ function buildCalc(i){
    CSV export (works in standalone too — built from data in memory)
 =================================================================== */
 function exportCSV(){
-  const cols=["rank","institution","city","country","segment","fit","tier","corrections",
-    "figure_corrections","recency_days","pub_volume","biorender_mentions","play","latest_journal","ror_id"];
+  const cols=["rank","institution","city","country","segment","fit","tier","opportunity_size_usd",
+    "total_triggers","corrections","figure_corrections","retractions","in_press","patent_drawings",
+    "recency_days","pub_volume","biorender_mentions","nih_funding_usd","play","ror_id"];
   const rows=[cols.join(",")];
-  ranked.forEach(i=>{
+  ranked.forEach(i=>{const L=i.layers;
     rows.push([i.rank,q(i.name),q(i.city),q(i.country),q(i.segment),i._fit,i._tier,
-      i.n_corrections,i.n_figure,i.recency_days,i.pub_volume,i.biorender_mentions,
-      q(i.play),q(i.latest_journal),i.ror_id].join(","));
+      i.opportunity_size_usd,i.total_triggers,L.corrections,L.figure,L.retractions,L.in_press,L.patents,
+      i.recency_days,i.pub_volume,i.biorender_mentions,i.nih_funding_usd,q(i.play),i.ror_id].join(","));
   });
   const blob=new Blob([rows.join("\n")],{type:"text/csv"});
   const u=URL.createObjectURL(blob),link=document.createElement("a");
@@ -571,6 +630,7 @@ function exportCSV(){
 }
 function q(s){s=(s==null?"":""+s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 function esc(s){return (s==null?"":""+s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function shortUSD(n){n=n||0;if(n>=1e9)return (n/1e9).toFixed(1)+"B";if(n>=1e6)return (n/1e6).toFixed(1)+"M";if(n>=1e3)return Math.round(n/1e3)+"K";return ""+Math.round(n);}
 
 /* ===================================================================
    Sources modal
@@ -590,16 +650,16 @@ function fillModal(){
    Map + base layers + theme + persistence
 =================================================================== */
 const TILES = {
-  light:"https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-  dark:"https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+  light:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  dark:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
 };
 let tileLayer;
 function setTiles(){
   if(tileLayer) MAP.removeLayer(tileLayer);
   const dark=document.documentElement.getAttribute("data-theme")==="dark";
   tileLayer=L.tileLayer(dark?TILES.dark:TILES.light,{
-    subdomains:"abcd",maxZoom:18,
-    attribution:'&copy; OpenStreetMap, &copy; CARTO · corrections: Europe PMC · geo: ROR'
+    maxZoom:16,
+    attribution:'Tiles &copy; Esri · corrections: Europe PMC · retractions: Crossref · patents: USPTO · geo: ROR'
   }).addTo(MAP);
 }
 function applyTheme(t){
@@ -669,8 +729,9 @@ function initResizer(id,panel,side){
   initMap(); setTiles();
   fillModal();
   document.getElementById("genNote").innerHTML =
-    `Data as of ${esc(SUM.generated_at.slice(0,10))} · ${SUM.totals.institutions} institutions · `+
-    `${SUM.totals.corrections_attributed} corrections mapped · ${SUM.totals.countries} countries. `+
+    `Data as of ${esc(SUM.generated_at.slice(0,10))} · ${SUM.totals.institutions} orgs · `+
+    `${SUM.totals.attributed} triggers mapped · ${SUM.totals.countries} countries · `+
+    `$${shortUSD(SUM.totals.opportunity_size_usd)} total opportunity. `+
     `<a href="#" id="srcLink" style="color:var(--accent)">Methodology ↗</a>`;
   document.getElementById("srcLink").onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
 

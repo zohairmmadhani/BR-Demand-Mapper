@@ -1,20 +1,23 @@
 """
-fetch_sources.py — THE DOWNLOADER.
+fetch_sources.py — THE DOWNLOADER (multi-layer "Visual Bottleneck Radar").
 
 Pulls every real public dataset into pipeline/cache/ so builds are reproducible
 and offline after the first run. All network access lives in this file; build.py
 is pure offline logic on top of these caches.
 
-Stages (each cached; re-running only fetches what's missing):
-  1. corrections  — recent correction/erratum notices from Europe PMC
-                     (two queries: all corrections + the figure-term subset).
-  2. geocode      — each distinct affiliation string -> a canonical institution
-                     (name, country, city, lat/long, org type) via ROR v2.
-  3. enrich       — for the busiest institutions, publication volume and existing
-                     BioRender-usage counts from Europe PMC.
+Layers (each cached independently; a failure in one never loses the others):
+  corrections.json  Europe PMC    figure/visual corrections & errata
+  retractions.json  Crossref      retractions (Retraction Watch via Crossref)
+  inpress.json      Crossref      just-accepted / in-press papers
+  patents.json      USPTO ODP     biotech applications with drawing objections
+  geocode.json      ROR           affiliation/applicant string -> institution
+  enrich.json       EPMC + NIH    publication volume, BioRender usage, NIH $
 
-Usage:   python3 fetch_sources.py            (uses cache where present)
-         FORCE=1 python3 fetch_sources.py    (ignore cache, refetch everything)
+Each trigger record has a uniform shape:
+  {type, org_key, date, title, venue, ref, ref_kind, figure_measured, extra}
+
+Usage:   python3 fetch_sources.py          (uses cache where present)
+         FORCE=1 python3 fetch_sources.py  (ignore cache, refetch everything)
 """
 
 from __future__ import annotations
@@ -25,78 +28,113 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from collections import Counter, defaultdict
+from collections import Counter
 
 import config as C
 
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 ROR = "https://api.ror.org/v2/organizations"
+CROSSREF = "https://api.crossref.org/works"
+USPTO = "https://api.uspto.gov/api/v1/patent/applications/search"
+NIH = "https://api.reporter.nih.gov/v2/projects/search"
 
 FORCE = os.environ.get("FORCE") == "1"
-
-# TLS: trust the agent proxy's CA bundle when present.
 _CA = "/root/.ccr/ca-bundle.crt"
 _SSL = ssl.create_default_context(cafile=_CA) if os.path.exists(_CA) else ssl.create_default_context()
 
 
 # --------------------------------------------------------------------------
-# Low-level HTTP with retries + polite delay
+# HTTP (GET + POST) with retries, 429/503 backoff, per-host polite delay
 # --------------------------------------------------------------------------
-def _get(url: str, params: dict) -> dict:
-    qs = urllib.parse.urlencode(params)
-    full = f"{url}?{qs}"
+def _request(url, host, data=None, headers=None):
+    hdrs = {"User-Agent": C.USER_AGENT}
+    if headers:
+        hdrs.update(headers)
     last = None
     for attempt in range(C.FETCH["max_retries"]):
         try:
-            req = urllib.request.Request(full, headers={"User-Agent": C.USER_AGENT})
-            with urllib.request.urlopen(req, timeout=60, context=_SSL) as r:
-                data = r.read().decode("utf-8", "replace")
-            time.sleep(C.FETCH["polite_delay_s"])
-            return json.loads(data)
-        except Exception as e:  # noqa: BLE001 — public endpoints are flaky; retry
+            req = urllib.request.Request(url, data=data, headers=hdrs,
+                                         method="POST" if data else "GET")
+            with urllib.request.urlopen(req, timeout=70, context=_SSL) as r:
+                body = r.read().decode("utf-8", "replace")
+            time.sleep(C.FETCH["delay"].get(host, 0.4))
+            return json.loads(body)
+        except urllib.error.HTTPError as e:  # noqa: PERF203
             last = e
-            time.sleep(2.5 * (attempt + 1))  # 2.5,5,7.5,… ride out 503 bursts
-    raise RuntimeError(f"GET failed after retries: {full}\n  last error: {last}")
+            if e.code in (429, 503, 502, 500):
+                time.sleep(3.0 * (attempt + 1))  # ride out throttling / blips
+            elif e.code in (401, 403):
+                raise  # auth problem — surface immediately (e.g. missing key)
+            else:
+                time.sleep(1.5 * (attempt + 1))
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2.0 * (attempt + 1))
+    raise RuntimeError(f"request failed after retries: {url}\n  last: {last}")
 
 
-def _load_cache(name: str):
+def _get(url, params, host):
+    return _request(f"{url}?{urllib.parse.urlencode(params)}", host)
+
+
+def _post(url, body, host, headers=None):
+    hdrs = {"Content-Type": "application/json"}
+    if headers:
+        hdrs.update(headers)
+    return _request(url, host, data=json.dumps(body).encode("utf-8"), headers=hdrs)
+
+
+def _load(name):
     path = os.path.join(C.CACHE_DIR, name)
     if os.path.exists(path) and not FORCE:
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)
     return None
 
 
-def _save_cache(name: str, obj) -> None:
+def _save(name, obj):
     os.makedirs(C.CACHE_DIR, exist_ok=True)
-    path = os.path.join(C.CACHE_DIR, name)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(os.path.join(C.CACHE_DIR, name), "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False)
 
 
-# --------------------------------------------------------------------------
-# Stage 1 — corrections
-# --------------------------------------------------------------------------
-def _epmc_pages(query: str, result_type: str, target: int):
-    """Yield Europe PMC result records for a query, paging by cursorMark.
+# DOI -> affiliation lookups (for attributing Crossref triggers), cached
+_DOI_AFF = _load("doi_affiliation.json") or {}
 
-    Resilient: a page that keeps failing (e.g. a 503 under load) ends the
-    pagination gracefully with whatever we already have, rather than crashing.
-    """
-    cursor = "*"
-    got = 0
-    seen_cursor = set()
+
+def _epmc_affiliation_by_doi(doi):
+    if not doi:
+        return None
+    if doi in _DOI_AFF:
+        return _DOI_AFF[doi]
+    try:
+        page = _get(EPMC, {"query": f'DOI:"{doi}"', "format": "json",
+                           "resultType": "core", "pageSize": 1}, "europepmc")
+        r = (page.get("resultList") or {}).get("result") or [{}]
+        aff = r[0].get("affiliation")
+    except Exception:  # noqa: BLE001
+        aff = None
+    _DOI_AFF[doi] = aff
+    return aff
+
+
+def _figure_terms_hit(text):
+    t = (text or "").lower()
+    return any(term in t for term in C.FIGURE_TERMS)
+
+
+# ==========================================================================
+# LAYER 1 — figure corrections / errata (Europe PMC)
+# ==========================================================================
+def _epmc_pages(query, result_type, target):
+    cursor, got, seen = "*", 0, set()
     while got < target:
         try:
-            page = _get(EPMC, {
-                "query": query,
-                "format": "json",
-                "pageSize": C.FETCH["page_size"],
-                "resultType": result_type,
-                "cursorMark": cursor,
-            })
+            page = _get(EPMC, {"query": query, "format": "json",
+                               "pageSize": C.FETCH["page_size"],
+                               "resultType": result_type, "cursorMark": cursor}, "europepmc")
         except Exception as e:  # noqa: BLE001
-            print(f"      ! page fetch failed ({e}); stopping with {got} records so far")
+            print(f"      ! page failed ({e}); stopping with {got}")
             break
         results = (page.get("resultList") or {}).get("result") or []
         if not results:
@@ -107,12 +145,12 @@ def _epmc_pages(query: str, result_type: str, target: int):
             if got >= target:
                 break
         cursor = page.get("nextCursorMark")
-        if not cursor or cursor in seen_cursor:
+        if not cursor or cursor in seen:
             break
-        seen_cursor.add(cursor)
+        seen.add(cursor)
 
 
-def _corr_query(figure_only: bool) -> str:
+def _corr_query(figure_only):
     base = (f'(PUB_TYPE:"Published Erratum" OR TITLE:"Correction" OR TITLE:"Corrigendum" '
             f'OR TITLE:"Author Correction" OR TITLE:"Publisher Correction") '
             f'AND FIRST_PDATE:[{C.WINDOW_START} TO {C.WINDOW_END}]')
@@ -122,70 +160,253 @@ def _corr_query(figure_only: bool) -> str:
     return base
 
 
-def fetch_corrections() -> list:
-    cached = _load_cache("corrections.json")
+def fetch_corrections():
+    cached = _load("corrections.json")
     if cached is not None:
-        print(f"  [cache] corrections: {len(cached)} records")
+        print(f"  [cache] corrections: {len(cached)}")
         return cached
-
-    # Figure-term IDs are cached on their own so a later failure never loses them.
-    fid_cache = _load_cache("figure_ids.json")
-    if fid_cache is not None:
-        figure_ids = {tuple(x) for x in fid_cache}
-        print(f"  [cache] figure-term correction IDs: {len(figure_ids)}")
+    fid = _load("figure_ids.json")
+    if fid is not None:
+        figure_ids = {tuple(x) for x in fid}
     else:
-        print("  fetching figure-term correction IDs (the MEASURED 'about a picture' subset)...")
+        print("  corrections: fetching figure-term IDs...")
         figure_ids = set()
         for rec in _epmc_pages(_corr_query(True), "idlist", C.FETCH["corrections_target"]):
             figure_ids.add((rec.get("source"), rec.get("id")))
-        _save_cache("figure_ids.json", [list(x) for x in figure_ids])
-        print(f"    -> {len(figure_ids)} figure-flagged corrections")
-
-    print("  fetching all recent corrections (with affiliations + grants)...")
+        _save("figure_ids.json", [list(x) for x in figure_ids])
+    print("  corrections: fetching records...")
     out = []
     for rec in _epmc_pages(_corr_query(False), "core", C.FETCH["corrections_target"]):
         key = (rec.get("source"), rec.get("id"))
-        aff = rec.get("affiliation")
-        # author-level affiliations as a fallback list
-        authors = (rec.get("authorList") or {}).get("author") or []
-        author_affs = [a.get("affiliation") for a in authors if a.get("affiliation")]
-        grants = (rec.get("grantsList") or {}).get("grant") or []
-        agencies = sorted({g.get("agency") for g in grants if g.get("agency")})
+        aff = rec.get("affiliation") or ((rec.get("authorList") or {}).get("author") or [{}])[0].get("affiliation")
         title = rec.get("title") or ""
-        text_figure = any(t in title.lower() for t in C.FIGURE_TERMS)
         out.append({
-            "id": rec.get("id"),
-            "source": rec.get("source"),
-            "doi": rec.get("doi"),
-            "title": title,
-            "journal": ((rec.get("journalInfo") or {}).get("journal") or {}).get("title"),
+            "type": "correction", "org_key": aff,
             "date": rec.get("firstPublicationDate") or rec.get("electronicPublicationDate"),
-            "affiliation": aff,
-            "author_affiliations": author_affs,
-            "grant_agencies": agencies,
-            "figure_measured": (key in figure_ids) or text_figure,
-            "is_open_access": rec.get("isOpenAccess") == "Y",
+            "title": title,
+            "venue": ((rec.get("journalInfo") or {}).get("journal") or {}).get("title"),
+            "ref": rec.get("doi"), "ref_kind": "doi",
+            "figure_measured": (key in figure_ids) or _figure_terms_hit(title),
+            "extra": {"open_access": rec.get("isOpenAccess") == "Y"},
         })
         if len(out) % 400 == 0:
-            _save_cache("corrections.json", out)  # checkpoint against flaky endpoints
-
-    _save_cache("corrections.json", out)
-    print(f"    -> saved {len(out)} corrections")
+            _save("corrections.json", out)
+    _save("corrections.json", out)
+    print(f"    -> {len(out)} corrections")
     return out
 
 
-# --------------------------------------------------------------------------
-# Stage 2 — geocode distinct affiliation strings via ROR
-# --------------------------------------------------------------------------
-def _ror_match(aff: str):
+# ==========================================================================
+# LAYER 2 — retractions (Crossref / Retraction Watch)
+# ==========================================================================
+def fetch_retractions():
+    cached = _load("retractions.json")
+    if cached is not None:
+        print(f"  [cache] retractions: {len(cached)}")
+        return cached
+    print("  retractions: fetching from Crossref...")
+    out, lookups = [], 0
     try:
-        resp = _get(ROR, {"affiliation": aff})
+        resp = _get(CROSSREF, {
+            "filter": f"update-type:retraction,from-update-date:{C.WINDOW_START}",
+            "rows": C.FETCH["retractions_target"],
+            "select": "DOI,title,update-to,container-title,author,published",
+        }, "crossref")
+    except Exception as e:  # noqa: BLE001
+        print(f"    ! retractions fetch failed: {e}")
+        _save("retractions.json", [])
+        return []
+    for it in resp.get("message", {}).get("items", []):
+        authors = it.get("author") or []
+        aff = None
+        for a in authors:
+            if a.get("affiliation"):
+                aff = a["affiliation"][0].get("name")
+                break
+        # fall back: look up the ORIGINAL paper's affiliation via update-to DOI
+        if not aff and lookups < C.FETCH["attribution_lookup_cap"]:
+            orig = (it.get("update-to") or [{}])[0].get("DOI")  # Retraction-Watch link to original
+            aff = _epmc_affiliation_by_doi(orig)
+            lookups += 1
+        dp = (it.get("published") or {}).get("date-parts") or [[None]]
+        date = "-".join(f"{p:02d}" if i else str(p) for i, p in enumerate(dp[0]) if p)
+        title = (it.get("title") or ["Retraction"])[0]
+        out.append({
+            "type": "retraction", "org_key": aff, "date": date or C.WINDOW_START,
+            "title": title, "venue": (it.get("container-title") or [None])[0],
+            "ref": it.get("DOI"), "ref_kind": "doi",
+            "figure_measured": _figure_terms_hit(title), "extra": {},
+        })
+        if len(out) % 200 == 0:
+            _save("retractions.json", out)
+            _save("doi_affiliation.json", _DOI_AFF)
+    _save("doi_affiliation.json", _DOI_AFF)
+    _save("retractions.json", out)
+    print(f"    -> {len(out)} retractions ({sum(1 for r in out if r['org_key'])} attributed)")
+    return out
+
+
+# ==========================================================================
+# LAYER 3 — in-press / just-accepted papers (Crossref)
+# ==========================================================================
+def fetch_inpress():
+    cached = _load("inpress.json")
+    if cached is not None:
+        print(f"  [cache] in-press: {len(cached)}")
+        return cached
+    print("  in-press: fetching just-accepted papers from Crossref...")
+    out = []
+    try:
+        resp = _get(CROSSREF, {
+            "filter": (f"from-accepted-date:{C.WINDOW_START},until-accepted-date:{C.WINDOW_END},"
+                       f"type:journal-article"),
+            "rows": C.FETCH["inpress_target"],
+            "select": "DOI,title,author,container-title,accepted,funder",
+        }, "crossref")
+    except Exception as e:  # noqa: BLE001
+        print(f"    ! in-press fetch failed: {e}")
+        _save("inpress.json", [])
+        return []
+    for it in resp.get("message", {}).get("items", []):
+        aff = None
+        for a in (it.get("author") or []):
+            if a.get("affiliation"):
+                aff = a["affiliation"][0].get("name")
+                break
+        if not aff:
+            continue
+        dp = (it.get("accepted") or {}).get("date-parts") or [[None]]
+        date = "-".join(f"{p:02d}" if i else str(p) for i, p in enumerate(dp[0]) if p)
+        out.append({
+            "type": "in_press", "org_key": aff, "date": date,
+            "title": (it.get("title") or ["Accepted article"])[0],
+            "venue": (it.get("container-title") or [None])[0],
+            "ref": it.get("DOI"), "ref_kind": "doi", "figure_measured": False,
+            "extra": {"funded": bool(it.get("funder"))},
+        })
+    _save("inpress.json", out)
+    print(f"    -> {len(out)} in-press papers (with affiliation)")
+    return out
+
+
+# ==========================================================================
+# LAYER 4 — USPTO drawing objections (ODP; needs free API key)
+# ==========================================================================
+def _within_window(date_str):
+    return bool(date_str) and (C.WINDOW_START <= date_str[:10] <= C.WINDOW_END)
+
+
+def fetch_patents():
+    cached = _load("patents.json")
+    done = set(_load("patents_progress.json") or [])
+    # Fully done already? (every planned page scanned, and we have a cache)
+    planned = {f"{u}:{p}" for u in C.USPTO_ART_UNITS for p in range(C.FETCH["uspto_pages_per_unit"])}
+    if cached is not None and planned <= done:
+        print(f"  [cache] patents: {len(cached)} (all {len(planned)} pages scanned)")
+        return cached
+    out = cached or []
+    seen_refs = {r.get("ref") for r in out}
+    print(f"  patents: scanning USPTO biotech apps (TC 1600), resumable "
+          f"[{len(done)}/{len(planned)} pages already done]...")
+    key_missing = False
+    pages_this_run = 0
+    for unit in C.USPTO_ART_UNITS:
+        if key_missing:
+            break
+        for pg in range(C.FETCH["uspto_pages_per_unit"]):
+            tag = f"{unit}:{pg}"
+            if tag in done:
+                continue
+            body = {"q": f"applicationMetaData.groupArtUnitNumber:{unit}",
+                    "sort": [{"field": "applicationMetaData.filingDate", "order": "desc"}],
+                    "pagination": {"offset": pg * C.FETCH["uspto_page_size"],
+                                   "limit": C.FETCH["uspto_page_size"]}}
+            try:
+                resp = _post(USPTO, body, "uspto")
+            except urllib.error.HTTPError as e:
+                if e.code in (401, 403):
+                    print("    ! USPTO auth error — no/invalid ODP API key. Skipping patent layer.")
+                    key_missing = True
+                    break
+                print(f"    ! USPTO page error ({e}); skipping unit {unit} page {pg}")
+                continue
+            except Exception as e:  # noqa: BLE001
+                print(f"    ! USPTO error ({e}); skipping unit {unit} page {pg}")
+                continue
+            recs = resp.get("patentFileWrapperDataBag") or []
+            done.add(tag)
+            pages_this_run += 1
+            if not recs:
+                # no more apps in this unit — mark the rest of its pages done
+                for rest in range(pg, C.FETCH["uspto_pages_per_unit"]):
+                    done.add(f"{unit}:{rest}")
+                break
+            for w in recs:
+                md = w.get("applicationMetaData") or {}
+                apps = md.get("applicantBag") or []
+                if not apps:
+                    continue
+                ap = apps[0]
+                addr = (ap.get("correspondenceAddressBag") or [{}])[0]
+                # find a drawing-objection event within the window
+                draw_ev = None
+                oa_count = 0
+                for e in (w.get("eventDataBag") or []):
+                    code = e.get("eventCode") or ""
+                    desc = (e.get("eventDescriptionText") or "")
+                    dl = desc.lower()
+                    if code in C.USPTO_OA_CODES:
+                        oa_count += 1
+                    is_draw = (code in C.USPTO_DRAWING_EVENT_CODES
+                               or ("drawing" in dl and any(p in dl for p in ("correct", "replace", "object", "informal")))
+                               or "corrected application papers" in dl)
+                    if is_draw and _within_window(e.get("eventDate")):
+                        if draw_ev is None or (e.get("eventDate") or "") > (draw_ev.get("eventDate") or ""):
+                            draw_ev = e
+                if not draw_ev:
+                    continue  # only keep applications with a real drawing objection
+                ref = w.get("applicationNumberText")
+                if ref in seen_refs:
+                    continue
+                seen_refs.add(ref)
+                out.append({
+                    "type": "patent_drawing",
+                    "org_key": ap.get("applicantNameText"),
+                    "date": draw_ev.get("eventDate"),
+                    "title": md.get("inventionTitle"),
+                    "venue": f"USPTO art unit {unit}",
+                    "ref": w.get("applicationNumberText"), "ref_kind": "appnum",
+                    "figure_measured": True,  # by definition this trigger is about drawings
+                    "extra": {
+                        "event_code": draw_ev.get("eventCode"),
+                        "event_desc": draw_ev.get("eventDescriptionText"),
+                        "art_unit": unit, "office_actions": oa_count,
+                        "country": addr.get("countryName"), "country_code": addr.get("countryCode"),
+                        "city": addr.get("cityName"),
+                    },
+                })
+            if pages_this_run % 10 == 0:          # checkpoint periodically
+                _save("patents.json", out)
+                _save("patents_progress.json", sorted(done))
+    _save("patents.json", out)
+    _save("patents_progress.json", sorted(done))
+    print(f"    -> {len(out)} applications with drawing objections "
+          f"({pages_this_run} pages scanned this run)")
+    return out
+
+
+# ==========================================================================
+# GEOCODE — every distinct org string -> a canonical institution (ROR v2)
+# ==========================================================================
+def _ror_match(aff):
+    try:
+        resp = _get(ROR, {"affiliation": aff}, "ror")
     except Exception as e:  # noqa: BLE001
         print(f"      ! ROR error for {aff[:40]!r}: {e}")
         return None
     best = None
     for item in resp.get("items", []):
-        if item.get("chosen") or (item.get("score", 0) >= C.FETCH["ror_score_min"]):
+        if item.get("chosen") or item.get("score", 0) >= C.FETCH["ror_score_min"]:
             if best is None or item.get("score", 0) > best.get("score", 0):
                 best = item
     if not best:
@@ -193,97 +414,98 @@ def _ror_match(aff: str):
     org = best["organization"]
     names = ([n["value"] for n in org.get("names", []) if "ror_display" in n.get("types", [])]
              or [n["value"] for n in org.get("names", [])])
-    locs = org.get("locations") or [{}]
-    geo = (locs[0].get("geonames_details") or {})
-    types = org.get("types") or ["other"]
-    return {
-        "ror_id": org.get("id"),
-        "name": names[0] if names else aff[:60],
-        "types": types,
-        "lat": geo.get("lat"),
-        "lng": geo.get("lng"),
-        "country": geo.get("country_name"),
-        "country_code": geo.get("country_code"),
-        "city": geo.get("name"),
-        "score": round(best.get("score", 0), 3),
-    }
+    geo = ((org.get("locations") or [{}])[0].get("geonames_details") or {})
+    return {"ror_id": org.get("id"), "name": names[0] if names else aff[:60],
+            "types": org.get("types") or ["other"], "lat": geo.get("lat"), "lng": geo.get("lng"),
+            "country": geo.get("country_name"), "country_code": geo.get("country_code"),
+            "city": geo.get("name"), "score": round(best.get("score", 0), 3)}
 
 
-def geocode(corrections: list) -> dict:
-    cache = _load_cache("geocode.json") or {}
-    affs = []
-    for c in corrections:
-        if c.get("affiliation"):
-            affs.append(c["affiliation"])
-        elif c.get("author_affiliations"):
-            affs.append(c["author_affiliations"][0])
-    distinct = [a for a in dict.fromkeys(affs)]  # preserve order, dedup
-    todo = [a for a in distinct if a not in cache]
-    print(f"  geocoding {len(todo)} new affiliation strings via ROR "
+def geocode(all_triggers):
+    cache = _load("geocode.json") or {}
+    keys = [t["org_key"] for t in all_triggers if t.get("org_key")]
+    distinct = list(dict.fromkeys(keys))
+    todo = [k for k in distinct if k not in cache]
+    print(f"  geocoding {len(todo)} new org strings via ROR "
           f"({len(distinct) - len(todo)} cached, {len(distinct)} distinct)...")
     for i, aff in enumerate(todo, 1):
         cache[aff] = _ror_match(aff)
         if i % 25 == 0:
             print(f"    ...{i}/{len(todo)}")
-            _save_cache("geocode.json", cache)
-    _save_cache("geocode.json", cache)
+            _save("geocode.json", cache)
+    _save("geocode.json", cache)
     matched = sum(1 for v in cache.values() if v)
-    print(f"    -> {matched}/{len(cache)} affiliation strings matched to an institution")
+    print(f"    -> {matched}/{len(cache)} org strings matched")
     return cache
 
 
-# --------------------------------------------------------------------------
-# Stage 3 — enrich busiest institutions (publication volume + BioRender usage)
-# --------------------------------------------------------------------------
-def _hitcount(query: str) -> int:
-    page = _get(EPMC, {"query": query, "format": "json", "pageSize": 1})
+# ==========================================================================
+# ENRICH — publication volume, BioRender usage (EPMC) + NIH funding $
+# ==========================================================================
+def _hitcount(query):
+    page = _get(EPMC, {"query": query, "format": "json", "pageSize": 1}, "europepmc")
     return int(page.get("hitCount") or 0)
 
 
-def enrich(corrections: list, geo: dict) -> dict:
-    cache = _load_cache("enrich.json") or {}
+def _nih_funding(name):
+    try:
+        resp = _post(NIH, {"criteria": {"org_names_exact_match": [name.upper()],
+                                        "fiscal_years": C.NIH_FISCAL_YEARS},
+                           "include_fields": ["AwardAmount"], "limit": 500}, "nih")
+    except Exception:  # noqa: BLE001
+        return 0
+    return int(sum((r.get("award_amount") or 0) for r in resp.get("results", [])))
 
-    # count corrections per institution to choose whom to enrich
-    counts = Counter()
-    name_of = {}
-    for c in corrections:
-        aff = c.get("affiliation") or (c.get("author_affiliations") or [None])[0]
-        inst = geo.get(aff) if aff else None
+
+def enrich(all_triggers, geo):
+    cache = _load("enrich.json") or {}
+    counts, name_of = Counter(), {}
+    for t in all_triggers:
+        inst = geo.get(t.get("org_key")) if t.get("org_key") else None
         if inst and inst.get("ror_id"):
             counts[inst["ror_id"]] += 1
             name_of[inst["ror_id"]] = inst["name"]
-
-    ranked = [r for r, n in counts.most_common()
-              if n >= C.MIN_CORRECTIONS_FOR_ENRICH][:C.MAX_INSTITUTIONS_TO_ENRICH]
-    todo = [r for r in ranked if r not in cache]
-    print(f"  enriching {len(todo)} institutions (publication volume + BioRender usage), "
-          f"{len(ranked) - len(todo)} cached...")
+    ranked = [r for r, n in counts.most_common() if n >= C.MIN_TRIGGERS_FOR_ENRICH][:C.MAX_INSTITUTIONS_TO_ENRICH]
     win = f'FIRST_PDATE:[{C.WINDOW_START} TO {C.WINDOW_END}]'
+    todo = [r for r in ranked if r not in cache or "nih_funding_usd" not in (cache.get(r) or {})]
+    print(f"  enriching {len(todo)} institutions (pub volume + BioRender + NIH $)...")
     for i, ror_id in enumerate(todo, 1):
         name = name_of[ror_id].replace('"', "")
+        rec = cache.get(ror_id) or {}
         try:
-            pub = _hitcount(f'AFF:"{name}" AND {win}')
-            br = _hitcount(f'"BioRender" AND AFF:"{name}"')
+            if "pub_volume" not in rec:
+                rec["pub_volume"] = _hitcount(f'AFF:"{name}" AND {win}')
+            if "biorender_mentions" not in rec:
+                rec["biorender_mentions"] = _hitcount(f'"BioRender" AND AFF:"{name}"')
+            rec["nih_funding_usd"] = _nih_funding(name)
         except Exception as e:  # noqa: BLE001
             print(f"      ! enrich error for {name[:40]!r}: {e}")
-            continue
-        cache[ror_id] = {"pub_volume": pub, "biorender_mentions": br}
+        cache[ror_id] = rec
         if i % 20 == 0:
             print(f"    ...{i}/{len(todo)}")
-            _save_cache("enrich.json", cache)
-    _save_cache("enrich.json", cache)
+            _save("enrich.json", cache)
+    _save("enrich.json", cache)
     print(f"    -> enriched {len(cache)} institutions")
     return cache
 
 
-# --------------------------------------------------------------------------
+# ==========================================================================
 def main():
     os.makedirs(C.CACHE_DIR, exist_ok=True)
-    print("== BioRender Demand Mapper :: fetch_sources ==")
+    print("== BioRender Demand Mapper :: fetch_sources (Visual Bottleneck Radar) ==")
     print(f"   window: {C.WINDOW_START} .. {C.WINDOW_END}")
-    corrections = fetch_corrections()
-    geo = geocode(corrections)
-    enrich(corrections, geo)
+    triggers = []
+    if C.LAYERS_ENABLED["figure_corrections"]:
+        triggers += fetch_corrections()
+    if C.LAYERS_ENABLED["retractions"]:
+        triggers += fetch_retractions()
+    if C.LAYERS_ENABLED["in_press"]:
+        triggers += fetch_inpress()
+    if C.LAYERS_ENABLED["patent_drawings"]:
+        triggers += fetch_patents()
+    print(f"  total trigger events: {len(triggers)}")
+    geo = geocode(triggers)
+    enrich(triggers, geo)
     print("Done. Next: python3 build.py")
 
 

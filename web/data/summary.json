@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T13:26:44",
+  "generated_at": "2026-12-04T18:28:41",
   "window": {
     "start": "2023-12-06",
     "end": "2026-12-04",
@@ -18,7 +18,7 @@
       "in_press": 944,
       "patents": 1112
     },
-    "opportunity_size_usd": 2080975200
+    "opportunity_size_usd": 2268033380
   },
   "tiers": [
     {
@@ -26,21 +26,21 @@
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
       "count": 399,
-      "opportunity_size_usd": 1968995400
+      "opportunity_size_usd": 2149611140
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
       "count": 471,
-      "opportunity_size_usd": 9759600
+      "opportunity_size_usd": 10298700
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
       "count": 713,
-      "opportunity_size_usd": 102220200
+      "opportunity_size_usd": 108123540
     }
   ],
   "weights": {
@@ -69,8 +69,12 @@
       "basis": "Rough average of main + supplementary display items in a life-sciences paper. Editable."
     },
     "fullserve_fee_per_figure_usd": {
-      "value": 850,
-      "basis": "ESTIMATE of a BioRender Full-Serve / Custom Assets per-figure fee (the done-for-you line — ~6-10% of ARR, custom-priced). Placeholder — replace with the real rate card."
+      "value": 900,
+      "basis": "BioRender's Full-Serve per-figure price is NOT public (sales-gated; the Custom tier runs ~6-10% of ARR). So this is anchored to professional done-for-you COMPS: detailed colour figures $300-800, complex/3D/multi-panel $800-1,500+ (Vox Illustration); institutional rate ~$109/hr x 11-25 hrs = $1,200-2,725 (Ohio State HSL). $900 is the scarcity-adjusted midpoint — qualified medical illustrators are a constrained supply (~50-95 graduate/yr vs a $347B modality pipeline), so pricing power sits high. Editable; replace with the real rate card."
+    },
+    "fullserve_complex_premium_mult": {
+      "value": 1.6,
+      "basis": "Figures tied to high-complexity modalities (bispecifics, ADCs, CRISPR, CAR-T, PROTACs) can't reuse stock assets and need bespoke architecture, so they command the TOP of the comp range. Applied to the modality-linked share of an org's figure work. Editable."
     },
     "inhouse_redraw_hours_per_figure": {
       "value": 9,

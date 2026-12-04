@@ -650,7 +650,7 @@ function buildCalc(i){
     ["annual_papers","Papers / year", roi.annual_papers],
     ["figures_per_paper","Figures per paper", a.figures_per_paper],
     ["patent_figs","Patent figure-sets / yr", Math.round(i.layers.patents*12/SUM.window.months)],
-    ["fullserve_fee_per_figure_usd","Full-Serve fee / figure ($)", a.fullserve_fee_per_figure_usd],
+    ["fullserve_fee_per_figure_usd","Full-Serve fee / figure ($)", roi.effective_fee_per_figure_usd||a.fullserve_fee_per_figure_usd],
     ["inhouse_redraw_hours_per_figure","In-house hours / figure", a.inhouse_redraw_hours_per_figure],
     ["loaded_hourly_cost_usd","Loaded hourly cost ($)", a.loaded_hourly_cost_usd],
     ["annual_corrections","Corrections+retractions / yr", roi.annual_corrections],

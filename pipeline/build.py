@@ -29,6 +29,7 @@ import config as C
 LAYER_FILES = {
     "corrections.json": "figure_corrections",
     "retractions.json": "retractions",
+    "preprints.json": "preprints",
     "inpress.json": "in_press",
     "patents.json": "patent_drawings",
 }
@@ -107,7 +108,7 @@ def modality_breakdown(trs, ct_mods):
 
     def row(f):
         return agg.setdefault(f, {"field": f, "figure_corrections": 0,
-                                  "corrections": 0, "retractions": 0,
+                                  "corrections": 0, "retractions": 0, "preprints": 0,
                                   "in_press": 0, "patents": 0, "trials": 0})
     for t in trs:
         for f in (t.get("_modalities") or []):
@@ -119,6 +120,8 @@ def modality_breakdown(trs, ct_mods):
                     r["figure_corrections"] += 1
             elif ty == "retraction":
                 r["retractions"] += 1
+            elif ty == "preprint":
+                r["preprints"] += 1
             elif ty == "in_press":
                 r["in_press"] += 1
             elif ty == "patent_drawing":
@@ -128,11 +131,11 @@ def modality_breakdown(trs, ct_mods):
     out = list(agg.values())
     for r in out:
         r["signals"] = (r["corrections"] + r["retractions"]
-                        + r["in_press"] + r["patents"])
+                        + r["preprints"] + r["in_press"] + r["patents"])
         r["_score"] = (r["figure_corrections"] * 4
                        + (r["corrections"] - r["figure_corrections"]) * 2
                        + r["retractions"] * 2 + r["patents"] + r["in_press"]
-                       + r["trials"])
+                       + r["preprints"] + r["trials"])
     out.sort(key=lambda r: -r["_score"])
     for r in out:
         r.pop("_score", None)
@@ -169,6 +172,7 @@ def decay_weight(days):
 
 
 _MOMENTUM_TYPE = {"correction": "figure_corrections", "retraction": "retractions",
+                  "preprint": "preprints",
                   "in_press": "in_press", "patent_drawing": "patent_drawings"}
 
 
@@ -318,6 +322,10 @@ def recommend_play(i):
     if L["in_press"] >= 3:
         return ("In-press rapid-visual play",
                 "Several papers just accepted — a live 7-14 day window for a graphical abstract / cover art.")
+    if L.get("preprints", 0) >= 3:
+        return ("Preprint early-visual play",
+                "Several fresh bioRxiv/medRxiv preprints — the earliest demand: reach them before journal "
+                "submission, when a figure / graphical abstract is still being built.")
     if L["retractions"]:
         return ("Reputation-repair angle",
                 "A recent retraction — position Full-Serve as pre-submission insurance (handle with care).")
@@ -343,13 +351,16 @@ def write_pitch(i):
     if L["corrections"]:
         fig = f" ({i['n_figure']} confirmed about a figure)" if i["n_figure"] else ""
         parts.append(f"{L['corrections']} figure correction{'s' if L['corrections'] != 1 else ''}{fig}")
+    if L.get("preprints"):
+        parts.append(f"{L['preprints']} fresh preprint{'s' if L['preprints'] != 1 else ''} (bioRxiv/medRxiv — a figure is coming within weeks)")
     if L["retractions"]:
         parts.append(f"{L['retractions']} retraction{'s' if L['retractions'] != 1 else ''}")
     if L["in_press"]:
         parts.append(f"{L['in_press']} just-accepted paper{'s' if L['in_press'] != 1 else ''} (a live visual-delivery window)")
     if L["patents"]:
         parts.append(f"{L['patents']} USPTO application{'s' if L['patents'] != 1 else ''} that filed corrected/replacement drawings")
-    layers_hit = sum(1 for v in L.values() if v)
+    layers_hit = sum(1 for k in ("corrections", "preprints", "retractions", "in_press", "patents")
+                     if L.get(k))
     bits = [f"{i['name']}{f' ({where})' if where else ''} lights up on "
             f"{layers_hit} of the radar's visual-bottleneck signal{'s' if layers_hit != 1 else ''}: "
             + "; ".join(parts) + "."]
@@ -495,7 +506,8 @@ def main():
         meta = items[0][0]
         trs = [t for _, t in items]
         trs.sort(key=lambda t: (t.get("date") or ""), reverse=True)
-        counts = {"corrections": 0, "figure": 0, "retractions": 0, "in_press": 0, "patents": 0}
+        counts = {"corrections": 0, "figure": 0, "retractions": 0,
+                  "preprints": 0, "in_press": 0, "patents": 0}
         for t in trs:
             if t["type"] == "correction":
                 counts["corrections"] += 1
@@ -503,6 +515,8 @@ def main():
                     counts["figure"] += 1
             elif t["type"] == "retraction":
                 counts["retractions"] += 1
+            elif t["type"] == "preprint":
+                counts["preprints"] += 1
             elif t["type"] == "in_press":
                 counts["in_press"] += 1
             elif t["type"] == "patent_drawing":
@@ -510,7 +524,7 @@ def main():
         recency = min(days_since(t.get("date")) for t in trs)
         latest = trs[0]
         # recency-decayed per-layer signal strength (fresh triggers dominate)
-        decayed = {"figure_corrections": 0.0, "retractions": 0.0,
+        decayed = {"figure_corrections": 0.0, "retractions": 0.0, "preprints": 0.0,
                    "in_press": 0.0, "patent_drawings": 0.0}
         modality_strength = 0.0          # recency-decayed weight of modality-touching triggers
         modality_counts = defaultdict(int)  # field -> how many triggers touched it
@@ -520,6 +534,8 @@ def main():
                 decayed["figure_corrections"] += dw * (1.0 if t.get("figure_measured") else 0.3)
             elif t["type"] == "retraction":
                 decayed["retractions"] += dw
+            elif t["type"] == "preprint":
+                decayed["preprints"] += dw
             elif t["type"] == "in_press":
                 decayed["in_press"] += dw
             elif t["type"] == "patent_drawing":
@@ -693,6 +709,7 @@ def main():
         # layer signals use the RECENCY-DECAYED strength, not a flat count
         "figure_corrections": [i["decayed"]["figure_corrections"] for i in institutions],
         "retractions": [i["decayed"]["retractions"] for i in institutions],
+        "preprints": [i["decayed"]["preprints"] for i in institutions],
         "in_press": [i["decayed"]["in_press"] for i in institutions],
         "patent_drawings": [i["decayed"]["patent_drawings"] for i in institutions],
         "trigger_recency": [decay_weight(i["recency_days"]) for i in institutions],
@@ -799,6 +816,7 @@ def main():
         "signal_labels": {
             "figure_corrections": "Figure/visual corrections (figure-weighted)",
             "retractions": "Retractions (stronger trigger)",
+            "preprints": "Preprints (bioRxiv/medRxiv) — earliest demand",
             "in_press": "Just-accepted papers (visual-delivery window)",
             "patent_drawings": "USPTO drawing objections (37 CFR 1.84)",
             "trigger_recency": "How fresh their freshest trigger is",
@@ -811,7 +829,8 @@ def main():
         },
         "layer_labels": {
             "figure_corrections": "Figure corrections", "retractions": "Retractions",
-            "in_press": "In-press papers", "patent_drawings": "Patent drawings",
+            "preprints": "Preprints", "in_press": "In-press papers",
+            "patent_drawings": "Patent drawings",
         },
         "methodology": (
             "Each institution's signals are converted to a percentile rank across all "
@@ -833,6 +852,10 @@ def main():
             "USPTO 'drawing objection' is inferred from file-wrapper events (corrected/replacement "
             "drawings), not the full 37 CFR 1.84 office-action text.",
             "In-press papers are attributed only where Crossref carries a first-author affiliation.",
+            "Preprints (bioRxiv/medRxiv) are attributed by matching the corresponding-author institution "
+            "the API prints to an org already on the map (exact/normalised name), so preprints from orgs "
+            "not otherwise mapped, under acronyms, or in non-English names are missed — an undercount, not "
+            "a mis-attribution. A preprint is an early demand signal (a figure is coming), not a visual error.",
             f"'Accelerating' compares the last {C.MOMENTUM_RECENT_MONTHS} months' per-month trigger "
             f"rate with the prior period's; it flags a speed-up (>= {C.MOMENTUM_ACCEL_RATIO}x) or a "
             "brand-new signal, and is a display flag — it does not change the score.",
@@ -862,7 +885,7 @@ def main():
         w = csv.writer(f)
         w.writerow(["rank", "institution", "city", "country", "region", "segment", "fields", "fit", "tier",
                     "opportunity_size_usd", "total_triggers", "corrections", "figure_corrections",
-                    "retractions", "in_press", "patent_drawings", "recency_days", "pub_volume",
+                    "retractions", "preprints", "in_press", "patent_drawings", "recency_days", "pub_volume",
                     "biorender_mentions", "br_usage", "top_upsell_modality", "nih_funding_usd", "n_ct_trials", "accelerating",
                     "sec_ticker", "sec_rd_usd", "sec_raised_usd", "recently_raised",
                     "cordis_eu_funding_usd", "cordis_projects", "play",
@@ -875,7 +898,7 @@ def main():
                         "; ".join(f["field"] for f in (i.get("fields") or [])),
                         i["fit"], i["tier"], i["opportunity_size_usd"],
                         i["total_triggers"], L["corrections"], L["figure"], L["retractions"],
-                        L["in_press"], L["patents"], i["recency_days"], i["pub_volume"],
+                        L.get("preprints", 0), L["in_press"], L["patents"], i["recency_days"], i["pub_volume"],
                         i["biorender_mentions"], (i.get("br_usage") or {}).get("tag", ""),
                         (lambda md: f'{md[0]["field"].split(" (")[0]} (fig_corr:{md[0]["figure_corrections"]}, trials:{md[0]["trials"]})' if md else "")(i.get("modality_demand") or []),
                         i["nih_funding_usd"], i.get("n_ct_trials", 0),

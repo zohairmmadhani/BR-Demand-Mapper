@@ -20,6 +20,7 @@ Ported from the Toronto "Open Practice" tool's architecture, with the same rule:
 | Layer | What it means | Source |
 |---|---|---|
 | **Figure corrections** | A published figure/visual correction or erratum | Europe PMC |
+| **Preprints** | A just-posted bioRxiv/medRxiv preprint → the **earliest** demand signal: a figure / graphical abstract is needed within weeks, before any journal, correction or patent. Attributed to the corresponding-author institution the API prints on every record. | bioRxiv / medRxiv API |
 | **Retractions** | A retraction (stronger, more sensitive trigger) | Crossref / Retraction Watch |
 | **In-press papers** | A just-accepted paper → a live 7–14 day window to deliver a graphical abstract / cover art | Crossref (`from-accepted-date`) |
 | **Patent drawings** | A biotech (TC 1600) application that filed corrected/replacement drawings — a **37 CFR 1.84** fix window | USPTO Open Data Portal |

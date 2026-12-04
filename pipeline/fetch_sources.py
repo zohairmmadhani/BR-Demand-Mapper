@@ -414,6 +414,97 @@ def fetch_inpress():
 
 
 # ==========================================================================
+# LAYER — preprints (bioRxiv / medRxiv): the earliest public demand signal.
+# A just-posted preprint needs figures / a graphical abstract within weeks.
+# The API prints a corresponding-author institution on every record, which we
+# attribute (exact / normalised name) to an org already on the map — reusing
+# the ROR geocoding the other layers already did (no extra ROR calls).
+# ==========================================================================
+def _preprint_org_index(geo):
+    """normalized org name -> a representative org_key that already resolves."""
+    idx = {}
+    for k, v in geo.items():
+        if not (v and v.get("ror_id") and v.get("lat") is not None and v.get("name")):
+            continue
+        n = C.normalize_company_name(v["name"])
+        if len(n.split()) >= 2 and n not in idx:
+            idx[n] = k
+    return idx
+
+
+def _attribute_preprint(inst, idx, known):
+    if not inst:
+        return None
+    for seg in inst.split(","):                       # exact match on a segment
+        n = C.normalize_company_name(seg)
+        if n in idx:
+            return idx[n]
+    whole = " " + C.normalize_company_name(inst) + " "  # known org name as substring
+    for k in known:                                   # longest (most specific) first
+        if " " + k + " " in whole:
+            return idx[k]
+    return None
+
+
+def fetch_preprints():
+    cached = _load("preprints.json")
+    if cached is not None:
+        print(f"  [cache] preprints: {len(cached)}")
+        return cached
+    geo = _load("geocode.json") or {}
+    if not geo:
+        print("  preprints: geocode.json not built yet — skipping this run")
+        return []
+    idx = _preprint_org_index(geo)
+    known = sorted(idx.keys(), key=len, reverse=True)
+    print(f"  preprints: bioRxiv/medRxiv {C.PREPRINT_START}..{C.PREPRINT_END}, "
+          f"attributing to {len(idx)} mapped orgs...", flush=True)
+    seen = {}                                          # doi -> record (latest version)
+    scanned = 0
+    for server in C.PREPRINT_SERVERS:
+        page = 0
+        while page < C.PREPRINT_MAX_PAGES:
+            url = f"{C.PREPRINT_API}/{server}/{C.PREPRINT_START}/{C.PREPRINT_END}/{page * 30}"
+            try:
+                d = _request(url, "biorxiv", tries=3, hard=40, sock=30)
+            except Exception as e:  # noqa: BLE001
+                print(f"    ! {server} page {page}: {e}")
+                break
+            coll = d.get("collection", [])
+            if not coll:
+                break
+            for c in coll:
+                scanned += 1
+                inst = (c.get("author_corresponding_institution") or "").strip()
+                ok = _attribute_preprint(inst, idx, known)
+                if not ok:
+                    continue
+                doi = (c.get("doi") or "").strip()
+                date = (c.get("date") or "")[:10]
+                key = doi or ((c.get("title") or "") + date)
+                prev = seen.get(key)
+                if prev and date <= prev["date"]:
+                    continue
+                seen[key] = {
+                    "type": "preprint", "org_key": ok, "date": date,
+                    "title": c.get("title") or "Preprint",
+                    "venue": "bioRxiv" if server == "biorxiv" else "medRxiv",
+                    "ref": doi or None, "ref_kind": "doi", "figure_measured": False,
+                    "extra": {"category": c.get("category"),
+                              "corresponding_institution": inst},
+                }
+            page += 1
+            if page % 50 == 0:
+                _save("preprints.json", list(seen.values()))
+                print(f"    ...{server} {page} pages, {len(seen)} kept / {scanned} scanned", flush=True)
+        print(f"    {server}: {page} pages scanned", flush=True)
+    out = list(seen.values())
+    _save("preprints.json", out)
+    print(f"    -> {len(out)} attributed preprints (deduped) from {scanned} scanned", flush=True)
+    return out
+
+
+# ==========================================================================
 # LAYER 4 — USPTO drawing objections (ODP; needs free API key)
 # ==========================================================================
 def _within_window(date_str):
@@ -909,6 +1000,10 @@ def main():
         ct_trials = fetch_ct_trials()
     # geocode both trigger affiliations AND clinical-trial sponsors in one ROR pass
     geo = geocode(triggers + ct_trials)
+    # preprints attribute to orgs already geocoded above (no extra ROR calls),
+    # so they run AFTER geocode and are NOT part of the geocode pass.
+    if C.LAYERS_ENABLED.get("preprints", True):
+        fetch_preprints()
     enrich(triggers, geo)
     if C.SEC_ENABLED:
         fetch_sec()

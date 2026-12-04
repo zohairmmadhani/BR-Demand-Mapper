@@ -196,6 +196,34 @@ def fetch_corrections():
     return out
 
 
+# --------------------------------------------------------------------------
+# Crossref deep paging via cursor — many SMALL requests instead of one huge,
+# slow one (a single rows=1000 call can hang on a trickled response). Each page
+# is ~100 rows, so it completes fast; we print progress and stop at the target.
+# --------------------------------------------------------------------------
+def _crossref_cursor(filter_str, select, target, label, rows=100):
+    items = []
+    cursor = "*"
+    max_pages = (target // rows) + 2
+    for page in range(max_pages):
+        try:
+            resp = _get(CROSSREF, {
+                "filter": filter_str, "rows": rows, "cursor": cursor,
+                "select": select,
+            }, "crossref")
+        except Exception as e:  # noqa: BLE001
+            print(f"    ! {label}: page {page} failed ({e}); keeping {len(items)} so far", flush=True)
+            break
+        msg = resp.get("message", {})
+        batch = msg.get("items", []) or []
+        items.extend(batch)
+        cursor = msg.get("next-cursor")
+        print(f"    {label}: {len(items)} fetched...", flush=True)
+        if not batch or not cursor or len(items) >= target:
+            break
+    return items[:target]
+
+
 # ==========================================================================
 # LAYER 2 — retractions (Crossref / Retraction Watch)
 # ==========================================================================
@@ -204,19 +232,16 @@ def fetch_retractions():
     if cached is not None:
         print(f"  [cache] retractions: {len(cached)}")
         return cached
-    print("  retractions: fetching from Crossref...")
+    print("  retractions: fetching from Crossref (cursor-paged)...", flush=True)
     out, lookups = [], 0
-    try:
-        resp = _get(CROSSREF, {
-            "filter": f"update-type:retraction,from-update-date:{C.WINDOW_START}",
-            "rows": C.FETCH["retractions_target"],
-            "select": "DOI,title,update-to,container-title,author,published",
-        }, "crossref")
-    except Exception as e:  # noqa: BLE001
-        print(f"    ! retractions fetch failed: {e}")
+    items = _crossref_cursor(
+        filter_str=f"update-type:retraction,from-update-date:{C.WINDOW_START}",
+        select="DOI,title,update-to,container-title,author,published",
+        target=C.FETCH["retractions_target"], label="retractions")
+    if not items:
         _save("retractions.json", [])
         return []
-    for it in resp.get("message", {}).get("items", []):
+    for it in items:
         authors = it.get("author") or []
         aff = None
         for a in authors:
@@ -254,20 +279,14 @@ def fetch_inpress():
     if cached is not None:
         print(f"  [cache] in-press: {len(cached)}")
         return cached
-    print("  in-press: fetching just-accepted papers from Crossref...")
+    print("  in-press: fetching just-accepted papers from Crossref (cursor-paged)...", flush=True)
     out = []
-    try:
-        resp = _get(CROSSREF, {
-            "filter": (f"from-accepted-date:{C.WINDOW_START},until-accepted-date:{C.WINDOW_END},"
-                       f"type:journal-article"),
-            "rows": C.FETCH["inpress_target"],
-            "select": "DOI,title,author,container-title,accepted,funder",
-        }, "crossref")
-    except Exception as e:  # noqa: BLE001
-        print(f"    ! in-press fetch failed: {e}")
-        _save("inpress.json", [])
-        return []
-    for it in resp.get("message", {}).get("items", []):
+    items = _crossref_cursor(
+        filter_str=(f"from-accepted-date:{C.WINDOW_START},until-accepted-date:{C.WINDOW_END},"
+                    f"type:journal-article"),
+        select="DOI,title,author,container-title,accepted,funder",
+        target=C.FETCH["inpress_target"], label="in-press")
+    for n, it in enumerate(items, 1):
         aff = None
         for a in (it.get("author") or []):
             if a.get("affiliation"):
@@ -284,8 +303,10 @@ def fetch_inpress():
             "ref": it.get("DOI"), "ref_kind": "doi", "figure_measured": False,
             "extra": {"funded": bool(it.get("funder"))},
         })
+        if n % 500 == 0:
+            _save("inpress.json", out)
     _save("inpress.json", out)
-    print(f"    -> {len(out)} in-press papers (with affiliation)")
+    print(f"    -> {len(out)} in-press papers (with affiliation)", flush=True)
     return out
 
 

@@ -363,7 +363,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="count" title="Organizations flagged by at least one live, public demand signal (figure corrections, preprints, retractions, in-press, patents, or a complex-modality clinical pipeline), that pass your current filters."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> demand</div>
   <button class="iconbtn" id="exportBtn" title="Export the ranked lead list as CSV">↓ CSV</button>
   <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ Sources</button>
-  <button class="iconbtn" id="themeBtn" title="Toggle dark / light">◐</button>
 </header>
 
 <!-- LEGEND / layer toggles (draggable) -->
@@ -1398,9 +1397,8 @@ function initResizer(id,panel,side){
    Boot
 =================================================================== */
 (async function(){
-  // theme first (prefers-color-scheme fallback)
-  const savedTheme=LS.get("theme", matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-  document.documentElement.setAttribute("data-theme",savedTheme);
+  // light mode is the only theme (toggle removed)
+  document.documentElement.setAttribute("data-theme","light");
 
   DATA=await loadData(); INST=DATA.institutions; SUM=DATA.summary;
   computeMedians();
@@ -1433,7 +1431,6 @@ function initResizer(id,panel,side){
   if(ranked.length && !LS.get("seen",false)){ select(ranked[0].ror_id,true); LS.set("seen",true); }
 
   // wiring
-  document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
   document.getElementById("srcBtn").onclick=()=>document.getElementById("modal").classList.add("open");
   document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
   document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};

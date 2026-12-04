@@ -63,34 +63,70 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .card{background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--border);
   border-radius:16px;box-shadow:var(--shadow)}
 
-/* left rail */
-#rail{position:fixed;top:64px;left:14px;bottom:14px;width:360px;max-width:92vw;z-index:420;
+/* left rail — a CRM lead queue, not a graphics tool */
+#rail{position:fixed;top:64px;left:14px;bottom:14px;width:384px;max-width:92vw;z-index:420;
   display:flex;flex-direction:column;overflow:hidden}
-#rail .inner{padding:16px;overflow-y:auto}
-.step{font-size:11px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);font-weight:700;margin:2px 0 10px}
-.q{font-size:13px;font-weight:600;margin:16px 0 8px}
+#rail .inner{padding:15px 15px 16px;overflow-y:auto}
+.step{font-size:11px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);font-weight:700;margin:2px 0 3px}
+.steplead{font-size:11.5px;color:var(--ink-faint);margin:0 0 12px;line-height:1.5}
+.q{font-size:12px;font-weight:700;margin:14px 0 7px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)}
 .q:first-of-type{margin-top:0}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{border:1px solid var(--border);background:var(--chip);border-radius:999px;padding:7px 12px;font-size:12.5px;
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--chip);border-radius:999px;padding:6px 11px;font-size:12px;
   cursor:pointer;color:var(--ink-soft);font-weight:500;transition:.12s;user-select:none}
 .chip:hover{border-color:var(--accent);color:var(--ink)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 12px rgba(8,145,178,.45)}
-.hint{font-size:11.5px;color:var(--ink-faint);margin-top:7px;line-height:1.5}
-.rule{height:1px;background:var(--border);margin:16px 0}
-.listhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
-.listhead h2{font-size:13px;margin:0;font-weight:700}
+.hint{font-size:11px;color:var(--ink-faint);margin-top:7px;line-height:1.5}
+.rule{height:1px;background:var(--border);margin:14px 0}
+
+/* filter row (region / entity dropdowns) */
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filt label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-faint);font-weight:700;margin-bottom:4px}
+.sel{width:100%;appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--panel-solid);
+  color:var(--ink);border-radius:9px;padding:8px 26px 8px 10px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink-faint) 50%),linear-gradient(135deg,var(--ink-faint) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 51%,calc(100% - 10px) 51%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.sel:focus{outline:none;border-color:var(--accent)}
+
+/* queue header */
+.listhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+.listhead h2{font-size:12px;margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)}
 .listhead .sub{font-size:11px;color:var(--ink-faint)}
-.lead{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+
+/* region batch */
+.batch{margin-top:10px}
+.batchhead{display:flex;align-items:center;gap:8px;padding:5px 2px 6px;position:sticky;top:-1px;background:var(--panel);z-index:2;
+  border-bottom:1px solid var(--border);margin-bottom:3px}
+.batchhead .rg{font-size:12px;font-weight:800;letter-spacing:.3px}
+.batchhead .ct{font-size:10.5px;color:var(--ink-faint);font-weight:600}
+.batchhead .op{margin-left:auto;font-size:10.5px;color:var(--ink-faint);font-family:"Space Grotesk";font-weight:600}
+
+/* CRM lead row */
+.lead{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;padding:8px 9px;border-radius:11px;
+  cursor:pointer;border:1px solid transparent}
 .lead:hover{background:var(--chip);border-color:var(--border)}
 .lead.active{background:var(--chip);border-color:var(--accent)}
-.lead .rk{font-family:"Space Grotesk";font-size:12px;color:var(--ink-faint);width:20px;text-align:right;font-weight:600}
-.lead .dot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--panel-solid)}
-.lead .meta{flex:1;min-width:0}
-.lead .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lead .sm{font-size:11px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lead .fit{font-family:"Space Grotesk";font-weight:700;font-size:15px}
-.morebtn{width:100%;margin-top:8px;border:1px dashed var(--border);background:none;color:var(--ink-soft);
-  padding:8px;border-radius:10px;font-size:12px;cursor:pointer}
+.lead .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--panel-solid);align-self:start;margin-top:5px}
+.lead .meta{min-width:0}
+.lead .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+.lead .sm{font-size:10.5px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.lead .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.ftag{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--chip);color:var(--ink-soft);white-space:nowrap}
+.ftag.ent{background:rgba(8,145,178,.12);color:var(--accent-2)}
+.ftag.net{background:rgba(13,148,136,.14);color:#0f766e}
+.ftag.up{background:rgba(29,78,216,.13);color:#1d4ed8}
+html[data-theme="dark"] .ftag.up{color:#93b4ff}
+.lead .right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+/* intensity scale (how many of the active signal) */
+.pips{display:flex;gap:2px;align-items:center}
+.pip{width:5px;height:12px;border-radius:2px;background:var(--border)}
+.pip.on{background:var(--accent)}
+.lead .pc{font-size:10px;color:var(--ink-faint);font-family:"Space Grotesk";font-weight:700;margin-top:1px;white-space:nowrap}
+.lead .sc{font-size:10px;color:var(--ink-faint);font-family:"Space Grotesk";font-weight:600}
+.acc-i{color:var(--accent);font-weight:800;font-size:10px}
+.acc-r{color:#7c3aed;font-weight:800;font-size:10px}
+.morebtn{width:100%;margin-top:7px;border:1px dashed var(--border);background:none;color:var(--ink-soft);
+  padding:7px;border-radius:10px;font-size:11.5px;cursor:pointer}
 .morebtn:hover{border-color:var(--accent);color:var(--ink)}
 
 /* legend */
@@ -118,6 +154,74 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .fitbig{font-family:"Space Grotesk";font-size:46px;font-weight:700;line-height:1}
 .verdict{font-size:13px;font-weight:600}
 .verdict .tierbadge{display:inline-block;padding:2px 9px;border-radius:999px;color:#fff;font-size:11px;margin-left:4px;vertical-align:middle}
+/* demoted score: a small chip in the header, not a hero number */
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.scorechip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff}
+.scorechip .n{font-family:"Space Grotesk";opacity:.85;font-weight:600}
+.flagchip{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.3px;padding:3px 9px;border-radius:999px}
+
+/* "why now" — the demand signal, quantitative, the hero of the sheet */
+.signalbox{margin:15px 0 4px;padding:14px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(8,145,178,.13),rgba(14,116,144,.05))}
+.signalbox .lede{font-size:12px;color:var(--ink-soft);line-height:1.5}
+.sigrow{display:flex;flex-wrap:wrap;gap:16px;margin-top:11px}
+.sig{min-width:66px}
+.sig .n{font-family:"Space Grotesk";font-size:23px;font-weight:700;line-height:1}
+.sig .l{font-size:10px;color:var(--ink-faint);margin-top:3px;text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.sig.hot .n{color:var(--accent-2)}
+.freshline{font-size:11.5px;color:var(--ink-soft);margin-top:11px;border-top:1px solid var(--border);padding-top:9px}
+
+/* fields of interest — abstraction over raw headlines */
+.fieldwrap{display:flex;flex-wrap:wrap;gap:6px}
+.fieldchip{display:inline-flex;align-items:baseline;gap:6px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;
+  background:var(--chip);border:1px solid var(--border);color:var(--ink)}
+.fieldchip .c{font-family:"Space Grotesk";font-size:11px;color:var(--ink-faint);font-weight:700}
+.fieldchip.lead-field{background:var(--accent);border-color:var(--accent);color:#fff}
+.fieldchip.lead-field .c{color:rgba(255,255,255,.8)}
+
+/* the gap — demand vs supply, quantitative + by modality */
+.gaprow{display:flex;align-items:stretch;gap:10px;margin-top:4px}
+.gapcell{flex:1;background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:11px}
+.gapcell .n{font-family:"Space Grotesk";font-size:19px;font-weight:700}
+.gapcell .l{font-size:10.5px;color:var(--ink-faint);margin-top:3px;line-height:1.35}
+.modgap{margin-top:10px}
+.modgap .mg{display:flex;align-items:center;gap:9px;margin:7px 0;font-size:12px}
+.modgap .mg .mgname{flex:none;width:118px;font-weight:600;font-size:11.5px;line-height:1.25}
+.modgap .mg .mgbar{flex:1;height:8px;border-radius:5px;background:var(--border);overflow:hidden}
+.modgap .mg .mgbar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.modgap .mg .mgval{flex:none;font-family:"Space Grotesk";font-size:11px;font-weight:700;color:var(--ink-soft);width:74px;text-align:right}
+.mg.me .mgbar span{background:linear-gradient(90deg,#f97316,#dc2626)}
+
+/* per-modality upsell table — "where they slipped / where they invest" */
+.utable{margin-top:9px;display:flex;flex-direction:column}
+.urow{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--border)}
+.urow:first-child{border-top:none}
+.uname{grid-column:1;font-size:12.5px;font-weight:700;line-height:1.25}
+.ubits{grid-column:1;display:flex;flex-wrap:wrap;gap:5px}
+.udem{grid-column:2;grid-row:1 / span 2;align-self:center;font-family:"Space Grotesk";font-size:10.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap;text-align:right;line-height:1.3}
+.udem small{display:block;font-size:8.5px;color:var(--ink-faint);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.udot{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px}
+.udot.err{background:rgba(220,38,38,.15);color:var(--bad)}
+.udot.err.soft{background:rgba(234,88,12,.13);color:#c2410c}
+html[data-theme="dark"] .udot.err.soft{color:#fdba74}
+.udot.inv{background:rgba(8,145,178,.13);color:var(--accent-2)}
+.udot.none{background:var(--chip);color:var(--ink-faint);font-weight:600}
+
+/* proof points — real BioRender case studies / media */
+.proofcard{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:11px 12px;margin:8px 0}
+.proofcard .pstat{display:flex;align-items:baseline;gap:9px}
+.proofcard .pstat b{font-family:"Space Grotesk";font-size:21px;font-weight:700;color:var(--accent-2);line-height:1}
+.proofcard .pstat .pc{font-size:12px;color:var(--ink);line-height:1.4}
+.proofcard .psrc{font-size:10.5px;margin-top:6px}
+.proofcard .psrc a{color:var(--ink-faint)}
+.proofcard .psrc a:hover{color:var(--accent)}
+.helprow{display:grid;grid-template-columns:1fr;gap:7px;margin:4px 0 2px}
+.help{display:flex;gap:9px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+.help .hk{flex:none;width:74px;font-weight:700;color:var(--accent-2);font-size:11px;text-transform:uppercase;letter-spacing:.3px;padding-top:1px}
+.collapse summary{cursor:pointer;font-size:11.5px;color:var(--ink-faint);font-weight:600;list-style:none;padding:6px 0}
+.collapse summary::-webkit-details-marker{display:none}
+.collapse summary:hover{color:var(--accent)}
+.collapse[open] summary{color:var(--ink-soft)}
 .sec{margin-top:18px}
 .sec h4{font-size:12px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin:0 0 9px}
 .pitch{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:13px;font-size:13px;line-height:1.6}
@@ -212,9 +316,9 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 
 <!-- LEGEND / layer toggles (draggable) -->
 <div id="legend" class="card">
-  <h3>Outreach fit</h3>
+  <h3>Demand signal strength</h3>
   <div class="lg-row"><span>cool</span><div class="lg-ramp"></div><span>hot</span></div>
-  <div class="lg-row" style="margin-top:6px">Marker size = total triggers</div>
+  <div class="lg-row" style="margin-top:6px">Marker size = total signals fired</div>
   <div class="rule" style="margin:8px 0"></div>
   <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot leads</label>
   <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm leads</label>
@@ -224,19 +328,26 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 <!-- LEFT RAIL -->
 <div id="rail" class="card">
   <div class="inner">
-    <div class="step">① Target your outreach</div>
+    <div class="step">Demand queue</div>
+    <div class="steplead">Accounts flagged by a live, public <b>visual-bottleneck</b> signal — ranked, batched by region, ready to work.</div>
 
-    <div class="q">Which trigger are you acting on?</div>
+    <div class="q">Signal to act on</div>
     <div class="chips" id="triggerChips"></div>
-    <div class="hint" id="triggerHint">The "hard" factors (freshness, funding, net-new upside) are always baked in — this just tilts the map toward what you care about most.</div>
+    <div class="hint" id="triggerHint">Row bars below scale to this signal's volume. Freshness, funding and net-new upside stay baked into the ranking.</div>
 
-    <div class="q">Who are you selling to?</div>
-    <div class="chips" id="segChips"></div>
+    <div class="rule"></div>
+
+    <div class="filters">
+      <div class="filt"><label>Region</label>
+        <select class="sel" id="regionSel"></select></div>
+      <div class="filt"><label>Entity type</label>
+        <select class="sel" id="entitySel"></select></div>
+    </div>
 
     <div class="rule"></div>
 
     <div class="listhead">
-      <h2>Top opportunities</h2>
+      <h2>Flagged accounts</h2>
       <span class="sub" id="listSub"></span>
     </div>
     <div id="leadList"></div>
@@ -296,9 +407,30 @@ const LS = {
    State
 =================================================================== */
 let DATA, INST, SUM, MAP, markerLayer, canvasRenderer, MEDIANS={};
-let activeTrigger = "any", activeSeg = "any", shownN = 5, selected = null;
+let activeTrigger = "any", activeSeg = "any", activeRegion = "any", shownN = 6, selected = null;
 const markers = new Map();           // ror_id -> circleMarker
 let ranked = [];                     // current live ranking
+
+// fixed display order for the region batches (CRM-style grouping)
+const REGION_ORDER = ["United States","Canada","Europe","Asia-Pacific","Middle East & Africa","Latin America","Other"];
+// how many of the *active signal* an org has — drives the per-row intensity pips
+function signalCount(i, key){
+  const L=i.layers||{};
+  switch(key){
+    case "figure":  return L.figure||0;
+    case "retract": return L.retractions||0;
+    case "inpress": return L.in_press||0;
+    case "patent":  return L.patents||0;
+    case "clinical":return i.n_ct_trials||0;
+    case "modality":return i.n_modality_triggers||0;
+    default:        return i.total_triggers||0;   // "any" and non-layer tilts
+  }
+}
+function signalNoun(key){
+  return {figure:"figure corrections",retract:"retractions",inpress:"in-press papers",
+          patent:"patent-drawing fixes",clinical:"complex-modality trials",
+          modality:"complex-modality signals"}[key] || "total signals";
+}
 
 const TRIGGERS = [
   {key:"any",     label:"Any signal",           emph:null,                 hint:"Balanced blend of every radar signal — our default ranking."},
@@ -365,9 +497,13 @@ function recompute(){
     i._fit = Math.round(1000*((lo+hi)/2)/n)/10;
     i._tier = tierOf(i._fit);
   });
-  ranked = INST.filter(passSeg).sort((a,b)=>b._fit-a._fit);
+  ranked = INST.filter(passFilters).sort((a,b)=>b._fit-a._fit);
 }
-function passSeg(i){ return activeSeg==="any" || i.segment===activeSeg; }
+function passFilters(i){
+  if(activeSeg!=="any"   && i.segment!==activeSeg) return false;
+  if(activeRegion!=="any"&& (i.region||"Other")!==activeRegion) return false;
+  return true;
+}
 function tierOn(t){ return document.getElementById("tg"+t).checked; }
 
 /* ===================================================================
@@ -384,37 +520,77 @@ function renderChips(){
       LS.set("trigger",t.key);refresh();};
     tc.appendChild(el);
   });
-  const sc=document.getElementById("segChips");
-  sc.innerHTML="";
-  ["any",...SUM.segments].forEach(s=>{
-    const el=document.createElement("div");
-    el.className="chip"+(s===activeSeg?" on":"");
-    el.textContent = s==="any"?"Everyone":s;
-    el.onclick=()=>{activeSeg=s;LS.set("seg",s);refresh();};
-    sc.appendChild(el);
-  });
+  // region + entity dropdowns (CRM-style filters)
+  const counts = region=>INST.filter(i=>(activeSeg==="any"||i.segment===activeSeg) &&
+                 (region==="any"||(i.region||"Other")===region)).length;
+  const rs=document.getElementById("regionSel");
+  const regionsPresent = REGION_ORDER.filter(r=>INST.some(i=>(i.region||"Other")===r));
+  rs.innerHTML = [`<option value="any">All regions (${counts("any")})</option>`]
+    .concat(regionsPresent.map(r=>`<option value="${esc(r)}">${esc(r)} (${INST.filter(i=>(i.region||"Other")===r).length})</option>`)).join("");
+  rs.value=activeRegion;
+  const es=document.getElementById("entitySel");
+  es.innerHTML = [`<option value="any">All entity types</option>`]
+    .concat(SUM.segments.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`)).join("");
+  es.value=activeSeg;
 }
+
+// one CRM row
+function leadRow(i, maxSig){
+  const cnt=signalCount(i,activeTrigger);
+  const pipN=maxSig>0?Math.max(1,Math.round(6*cnt/maxSig)):0;
+  const pips=Array.from({length:6},(_,k)=>`<span class="pip${k<pipN?' on':''}"></span>`).join("");
+  const accel=i.accelerating?`<span class="acc-i" title="This signal's rate is accelerating">▲</span>`:"";
+  const rising=i.rising_demand?`<span class="acc-r" title="Rising demand — live clinical pipeline, no visual trigger yet">◆</span>`:"";
+  const bu=i.br_usage||{};
+  const motion = bu.tag==="net-new"?`<span class="ftag net">NET-NEW</span>`
+               : bu.tag==="upsell"?`<span class="ftag up">UPSELL</span>`:"";
+  const topField=(i.fields&&i.fields[0])?`<span class="ftag">${esc(i.fields[0].field.split(" & ")[0].split(" (")[0])}</span>`:"";
+  const el=document.createElement("div");
+  el.className="lead"+(selected===i.ror_id?" active":"");
+  el.innerHTML=`<div class="dot" style="background:${rampColor(i._fit)}"></div>
+    <div class="meta">
+      <div class="nm">${esc(i.name)} ${accel}${rising}</div>
+      <div class="sm">${esc(i.city||i.country||"")} · ${esc(i.recency_human)} ago · ~$${shortUSD(i.opportunity_size_usd)}/yr</div>
+      <div class="tags"><span class="ftag ent">${esc(shortSeg(i.segment))}</span>${topField}${motion}</div>
+    </div>
+    <div class="right">
+      <div class="pips" title="${cnt} ${signalNoun(activeTrigger)}">${pips}</div>
+      <div class="pc">${cnt} ${shortNoun(activeTrigger)}</div>
+      <div class="sc" title="Demand-signal strength (0–100 percentile)">fit ${i._fit}</div>
+    </div>`;
+  el.onclick=()=>select(i.ror_id,true);
+  return el;
+}
+function shortSeg(s){return (s||"").replace("Company (biotech / pharma)","Company").replace("Hospital / medical","Hospital").replace("Research institute","Institute").replace("Government lab","Gov lab");}
+function shortNoun(key){return {figure:"fig. corr.",retract:"retract.",inpress:"in-press",patent:"patents",clinical:"trials",modality:"complex"}[key]||"signals";}
 
 function renderList(){
   const list=document.getElementById("leadList");
   list.innerHTML="";
   const vis = ranked.filter(i=>tierOn(i._tier));
-  vis.slice(0,shownN).forEach(i=>{
-    const el=document.createElement("div");
-    el.className="lead"+(selected===i.ror_id?" active":"");
-    const accel=i.accelerating?`<span class="accel" title="Trigger rate is accelerating">▲</span>`:"";
-    const rising=i.rising_demand?`<span class="accel" style="color:#7c3aed" title="Rising demand — live clinical pipeline, no visual trigger yet">◆</span>`:"";
-    el.innerHTML=`<div class="rk num">${i.rank}</div>
-      <div class="dot" style="background:${rampColor(i._fit)}"></div>
-      <div class="meta"><div class="nm">${esc(i.name)}${accel}${rising}</div>
-        <div class="sm">${esc(i.city||i.country||"")} · ${i.total_triggers} trigger${i.total_triggers!==1?'s':''} · ${esc(i.recency_human)} ago · ~$${shortUSD(i.opportunity_size_usd)}</div></div>
-      <div class="fit num" style="color:${rampColor(i._fit)}">${i._fit}</div>`;
-    el.onclick=()=>select(i.ror_id,true);
-    list.appendChild(el);
+  const maxSig = vis.reduce((m,i)=>Math.max(m,signalCount(i,activeTrigger)),0);
+
+  // group into region batches (unless a single region is already selected)
+  const groups = activeRegion==="any"
+    ? REGION_ORDER.map(r=>[r, vis.filter(i=>(i.region||"Other")===r)]).filter(g=>g[1].length)
+    : [[activeRegion, vis]];
+  // order batches by size when showing all regions
+  if(activeRegion==="any") groups.sort((a,b)=>b[1].length-a[1].length);
+
+  groups.forEach(([region,orgs])=>{
+    const opp=orgs.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
+    const batch=document.createElement("div"); batch.className="batch";
+    const head=document.createElement("div"); head.className="batchhead";
+    head.innerHTML=`<span class="rg">${esc(region)}</span><span class="ct">${orgs.length} account${orgs.length!==1?'s':''}</span><span class="op">$${shortUSD(opp)}/yr</span>`;
+    batch.appendChild(head);
+    orgs.slice(0,shownN).forEach(i=>batch.appendChild(leadRow(i,maxSig)));
+    list.appendChild(batch);
   });
-  document.getElementById("moreBtn").style.display = vis.length>shownN?"block":"none";
-  document.getElementById("moreBtn").textContent = shownN>=vis.length?"":`Show more (${vis.length-shownN})`;
-  document.getElementById("listSub").textContent = `${vis.length} match`;
+
+  const over = groups.some(g=>g[1].length>shownN);
+  document.getElementById("moreBtn").style.display = over?"block":"none";
+  document.getElementById("moreBtn").textContent = over?`Show more per region`:"";
+  document.getElementById("listSub").textContent = `${vis.length} flagged`;
   document.getElementById("shownCount").textContent = vis.length;
   const oppSum = vis.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
   document.getElementById("oppTotal").textContent = "$"+shortUSD(oppSum)+"/yr";
@@ -632,84 +808,168 @@ function drawDrawer(i){
   const bb=i.budget_basis||{};
   const budgetScore=(i.signals&&i.signals.budget!=null)?Math.round(i.signals.budget):null;
 
+  /* ---- AE pitch-sheet assembly (demoted score, quantitative, demand-first) ---- */
+  const nf=n=>Math.round(n||0).toLocaleString();
+
+  // demoted score: a small header chip + flag chips (not a hero number)
+  const scoreChip=`<span class="scorechip" style="background:${tierColor(i._tier)}">${i._tier} <span class="n">fit ${i._fit}</span></span>`;
+  const flagChips=[
+    i.accelerating?`<span class="flagchip" style="background:rgba(13,148,136,.15);color:var(--accent-2)">▲ ACCELERATING</span>`:"",
+    i.rising_demand?`<span class="flagchip" style="background:rgba(124,58,237,.16);color:#7c3aed">◆ RISING DEMAND</span>`:"",
+    i.recently_raised?`<span class="flagchip" style="background:rgba(180,83,9,.16);color:#b45309">$ RAISED CAPITAL</span>`:"",
+    (bu.tag==="net-new")?`<span class="flagchip ftag net">◇ NET-NEW</span>`
+      :(bu.tag==="upsell"?`<span class="flagchip ftag up">◆ UPSELL${bu.intensity==="established"?" · ESTABLISHED":""}</span>`:"")
+  ].join("");
+
+  // "why now" — the flagged demand signal, quantitative
+  const firedSigs=[
+    {n:i.layers.corrections,l:"corrections",k:"figure"},
+    {n:i.layers.retractions,l:"retractions",k:"retract"},
+    {n:i.layers.in_press,l:"in-press",k:"inpress"},
+    {n:i.layers.patents,l:"patent fixes",k:"patent"},
+    {n:i.n_ct_trials||0,l:"cx trials",k:"clinical"},
+  ].filter(s=>s.n>0);
+  const sigCells=firedSigs.map(s=>`<div class="sig${s.k===activeTrigger?' hot':''}"><div class="n">${s.n}</div><div class="l">${s.l}</div></div>`).join("");
+  const accNote=i.accelerating?` · <span style="color:var(--accent-2);font-weight:700">rate accelerating ▲</span>`:"";
+  const freshline=`Freshest signal <b>${esc(i.recency_human)} ago</b> — ${esc((LAYER_META[i.latest_trigger_type]||{}).label||'signal')}${i.latest_venue?` in <i>${esc(i.latest_venue)}</i>`:''}.${i.n_figure?` ${i.n_figure} figure-confirmed.`:''}${accNote}`;
+  const sigLede=i.rising_demand
+    ? `No published correction yet — this account is flagged by a <b>live complex-modality clinical pipeline</b>. The figure workload is coming; get in early.`
+    : `Public records show a recent visual bottleneck. Each count below is a signal we flagged — a concrete reason their figure workload is real and current.`;
+  const signalHtml=`<div class="signalbox">
+    <div class="lede">${sigLede}</div>
+    ${sigCells?`<div class="sigrow">${sigCells}</div>`:""}
+    <div class="freshline">${freshline}</div>
+  </div>`;
+
+  // fields of interest — abstraction over the raw headlines
+  const fh=(i.fields||[]).slice(0,6).map((f,ix)=>`<span class="fieldchip${ix===0?' lead-field':''}">${esc(f.field)} <span class="c">${f.count}</span></span>`).join("");
+  const fieldsHtml=fh?`<div class="sec"><h4>Fields of interest</h4>
+    <div class="modnote">What their flagged work is actually about — abstracted from the source records so you lead with their science, not a wall of headlines.</div>
+    <div class="fieldwrap" style="margin-top:9px">${fh}</div></div>`:"";
+
+  // market-wide figure demand per modality (join target for the upsell table)
+  const bm=(SUM.supply_demand&&SUM.supply_demand.by_modality)||[];
+  const marketDem={}; bm.forEach(m=>{marketDem[m.field]=m.demand_figures_per_year;});
+  const bu2=i.br_usage||{};
+  const isEstablished=(bu2.intensity==="established")||(bu2.tag==="upsell");
+
+  // per-modality upsell table — where they already slipped + where they invest
+  const md=(i.modality_demand||[]).filter(m=>m.signals>0||m.trials>0).slice(0,5);
+  const upsellRows=md.map(m=>{
+    const name=esc(m.field.split(" (")[0]);
+    const err=[];
+    if(m.figure_corrections) err.push(`<span class="udot err">${m.figure_corrections} figure correction${m.figure_corrections!==1?'s':''}</span>`);
+    const otherCorr=m.corrections-m.figure_corrections;
+    if(otherCorr>0) err.push(`<span class="udot err soft">${otherCorr} correction${otherCorr!==1?'s':''}</span>`);
+    if(m.retractions) err.push(`<span class="udot err">${m.retractions} retraction${m.retractions!==1?'s':''}</span>`);
+    const inv=[];
+    if(m.trials) inv.push(`<span class="udot inv">${m.trials} trial${m.trials!==1?'s':''}</span>`);
+    if(m.patents) inv.push(`<span class="udot inv">${m.patents} patent fix${m.patents!==1?'es':''}</span>`);
+    if(m.in_press) inv.push(`<span class="udot inv">${m.in_press} in-press</span>`);
+    const dem=marketDem[m.field];
+    return `<div class="urow">
+      <div class="uname">${name}</div>
+      <div class="ubits">${err.join("")||'<span class="udot none">no published error yet</span>'}${inv.join("")}</div>
+      ${dem?`<div class="udem" title="Map-wide figure demand in this modality. These are complex visuals with no usable off-the-shelf icons — so ~100% is bespoke, i.e. Full-Serve territory.">${shortUSD(dem)}<small>figs/yr demand</small></div>`:""}
+    </div>`;
+  }).join("");
+  const upsellHtml=md.length?`<div class="sec"><h4>${isEstablished?"Full-Serve upsell — their most complex visuals":"Complex-modality fit — where Full-Serve wins"}</h4>
+    <div class="modnote">${isEstablished
+      ? `They already use BioRender${bu2.intensity==="established"?" heavily":""} — so the play isn't net-new, it's <b>Full-Serve on their hardest figures</b>. Per modality: where they've already had a published visual error, and where they're investing (trials, patents) — the complex visuals stock icons can't cover.`
+      : `Per complex modality: where they've already had a published visual error, and where they're investing. Off-the-shelf icons fail here, so bespoke Full-Serve figures are exactly what's needed.`}</div>
+    <div class="utable">${upsellRows}</div>
+  </div>`:"";
+
+  // the gap — org-level demand vs the flat specialist supply
+  const figsYr=Math.round((i.roi&&i.roi.figures_per_year)||0);
+  const illYrs=(i.roi&&i.roi.illustrator_years_required)||0;
+  const gapHtml=`<div class="sec"><h4>The gap — demand vs. supply</h4>
+    <div class="modnote">BioRender's structural case as a number: figure demand keeps climbing while the trained medical-illustrator workforce is tiny and flat. Where <b>${esc(i.name)}</b> sits:</div>
+    <div class="gaprow" style="margin-top:9px">
+      <div class="gapcell"><div class="n">${nf(figsYr)}</div><div class="l">figures/yr their output implies</div></div>
+      <div class="gapcell"><div class="n">${illYrs}</div><div class="l">illustrator-years to draw by hand — the reason to outsource</div></div>
+    </div>
+  </div>`;
+
+  // why BioRender — the AE case + real proof points
+  const isCo=(i.segment||"").indexOf("Company")===0;
+  const pp=SUM.proof_points||{};
+  const proofs=((isCo?pp.industry:pp.academic)||[]).slice(0,2).concat((pp.shared||[]).slice(0,1));
+  const proofCards=proofs.map(p=>`<div class="proofcard"><div class="pstat"><b>${esc(p.stat)}</b><div class="pc">${esc(p.claim)}</div></div>
+    ${p.source?`<div class="psrc"><a href="${esc(p.source)}" target="_blank" rel="noopener">source ↗</a></div>`:""}</div>`).join("");
+  const topFieldNames=(i.fields||[]).slice(0,2).map(f=>f.field.split(" & ")[0].split(" (")[0]);
+  const modNames=md.map(m=>m.field.split(" (")[0]);
+  const whyNow=i.rising_demand
+    ? `A live complex-modality pipeline (${i.n_ct_trials} trial${i.n_ct_trials!==1?'s':''}) — bespoke-figure demand is coming before they feel it.`
+    : `${i.total_triggers} public visual-bottleneck signal${i.total_triggers!==1?'s':''}, freshest ${esc(i.recency_human)} ago${i.accelerating?' — and the rate is accelerating':''}.`;
+  const whatWeDo=isEstablished
+    ? `They're already on BioRender — Full-Serve adds done-for-you figures for their hardest modalities (above) plus team-seat expansion. Their ~${nf(figsYr)} figures/yr = ${illYrs} illustrator-years in-house.`
+    : `Done-for-you Full-Serve figures + a team BioRender plan. Their ~${nf(figsYr)} figures/yr would take ${illYrs} illustrator-years in-house.`;
+  const whereNow=(modNames.length?`High-complexity modalities (${modNames.slice(0,3).join(", ")}) where stock icons fail`
+    :(topFieldNames.length?`Their core fields: ${topFieldNames.join(", ")}`:`Across their published + patent output`))+".";
+  const helpHtml=`<div class="sec"><h4>Why BioRender — the AE case</h4>
+    <div class="helprow">
+      <div class="help"><div class="hk">Why now</div><div>${whyNow}</div></div>
+      <div class="help"><div class="hk">What we do</div><div>${whatWeDo}</div></div>
+      <div class="help"><div class="hk">Where</div><div>${whereNow}</div></div>
+    </div>
+    ${proofCards?`<div style="font-size:11px;color:var(--ink-faint);margin:11px 0 3px">Proof — real BioRender outcomes (${isCo?'industry':'academic'}):</div>${proofCards}`:""}
+  </div>`;
+
+  // opportunity — Full-Serve, quantitative (no TAM inflation)
+  const capPct=Math.round(((money.capture_rate!=null?money.capture_rate:0))*100);
+  const capturedFigs=money.captured_figures_per_year!=null?money.captured_figures_per_year:figsYr*(money.capture_rate||0);
+  const oppHtml=`<div class="oppbox">
+    <div><div class="k">Full-Serve opportunity <span style="font-weight:400;color:var(--ink-faint)">· est. annual</span></div>
+      <div class="oppv num">$${nf(i.opportunity_size_usd)}<span class="oppyr">/yr</span></div></div>
+    <div class="oppsplit">
+      <div><span class="num">$${nf(money.fullserve_opportunity_usd)}</span><br>Full-Serve figures</div>
+      <div><span class="num">$${nf(money.subscription_opportunity_usd)}</span><br>${money.estimated_seats||i.roi.assumptions.estimated_seats} seats</div>
+    </div></div>
+    <div style="font-size:11px;color:var(--ink-faint);margin-top:7px">≈ ${nf(capturedFigs)} figures/yr captured at a ${capPct}% capture rate (editable below). Deal = captured figures × per-figure fee + team seats — a credible annual number, not a TAM ceiling.</div>`;
+
+  // ability to pay — concrete dollars (no score abstraction)
+  const budgetHtml=`<div class="sec"><h4>Ability to pay — the hard numbers</h4>
+    <div class="tiles">
+      <div class="tile"><div class="k">Papers / yr (approx)</div><div class="v">${ann?nf(ann):"—"}</div>${ann?cmpBadge(ann,"ann_papers"):'<div class="cmp">not enriched</div>'}<div class="statdl" data-col="annual_papers">↓ all orgs</div></div>
+      <div class="tile"><div class="k">NIH funding (recent)</div><div class="v" style="font-size:${i.nih_funding_usd?'17px':'20px'}">${i.nih_funding_usd?'$'+shortUSD(i.nih_funding_usd):'—'}</div>${i.nih_funding_usd?cmpBadge(i.nih_funding_usd,"nih"):'<div class="cmp">no NIH $</div>'}<div class="statdl" data-col="nih_funding_usd">↓ all orgs</div></div>
+    </div>
+    <div class="tiles" style="margin-top:9px">
+      ${i.cordis_usd?`<div class="tile"><div class="k">EU funding — Horizon/ERC</div><div class="v" style="font-size:17px">$${shortUSD(i.cordis_usd)}</div><div class="cmp">€${shortUSD(i.cordis_eur)} · ${i.cordis_projects||0} project${i.cordis_projects===1?'':'s'}</div></div>`:''}
+      ${i.sec_rd_usd?`<div class="tile"><div class="k">R&amp;D / yr (SEC 10-K)</div><div class="v" style="font-size:17px">$${shortUSD(i.sec_rd_usd)}</div><div class="cmp">${i.sec_ticker?esc(i.sec_ticker)+' · ':''}reported</div></div>`:''}
+      <div class="tile"><div class="k">On BioRender already?</div><div class="v" style="font-size:15px">${i.biorender_mentions?nf(i.biorender_mentions)+' papers':'none found'}</div><div class="cmp">${(i.br_usage||{}).tag==='upsell'?'upsell candidate':'likely net-new'}</div></div>
+    </div></div>`;
+
   const d = document.getElementById("drawerInner");
   d.innerHTML=`
-    <div class="dw-seg">${esc(i.segment)} · rank #${i.rank}</div>
+    <div class="dw-seg">${esc(i.segment)} · ${esc(i.region||i.country||"")} · rank #${i.rank}</div>
     <div class="dw-name">${esc(i.name)}</div>
     <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
+    <div class="badges">${scoreChip}${flagChips}</div>
 
-    <div class="fitrow">
-      <div class="fitbig" style="color:${rampColor(i._fit)}">${i._fit}</div>
-      <div><div class="verdict">${verdictText(i._fit)}
-        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span>${accelBadge}${risingBadge}${raisedBadge}${brBadge}</div>
-        <div style="font-size:11.5px;color:var(--ink-faint);margin-top:4px">outreach fit (0–100 percentile) · tilted by “${TRIGGERS.find(t=>t.key===activeTrigger).label}”</div>
-      </div>
+    ${signalHtml}
+
+    ${fieldsHtml}
+
+    ${upsellHtml}
+
+    ${i.rising_demand?clinicalHtml:""}
+
+    ${gapHtml}
+
+    ${helpHtml}
+
+    <div class="sec"><h4>Opportunity — Full-Serve</h4>
+      ${oppHtml}
     </div>
 
-    <div class="oppbox">
-      <div><div class="k">Opportunity size <span style="font-weight:400;color:var(--ink-faint)">· est. annual</span></div>
-        <div class="oppv num">$${(i.opportunity_size_usd||0).toLocaleString()}<span class="oppyr">/yr</span></div></div>
-      <div class="oppsplit">
-        <div><span class="num">$${(money.fullserve_opportunity_usd||0).toLocaleString()}</span><br>Full-Serve</div>
-        <div><span class="num">$${(money.subscription_opportunity_usd||0).toLocaleString()}</span><br>${(money.estimated_seats||i.roi.assumptions.estimated_seats)} seats</div>
-      </div>
-      ${i.roi.illustrator_years_required?`<div style="font-size:11px;color:var(--ink-faint);margin-top:8px;border-top:1px solid var(--border);padding-top:7px">⚖︎ Their ~${Math.round(i.roi.figures_per_year).toLocaleString()} figures/yr = <b>${i.roi.illustrator_years_required} illustrator-years</b> of scarce specialist time — the reason to self-serve or outsource.</div>`:""}
-    </div>
-
-    <div class="sec"><h4>Radar layers that fired</h4>
-      <div class="drivers">${layerRow || '<span class="drv" style="background:var(--chip);color:var(--ink-faint)">no layers</span>'}</div>
-    </div>
-
-    ${brUsageHtml}
-
-    ${momentumHtml}
-
-    ${clinicalHtml}
+    ${budgetHtml}
 
     ${secHtml}
 
-    ${modHtml}
-
     ${contactHtml}
 
-    <div class="drivers" style="margin-top:12px">
-      ${ups.map(u=>`<span class="drv up">▲ ${esc(u)}</span>`).join("")}
-      ${downs.map(u=>`<span class="drv down">▼ ${esc(u)}</span>`).join("")}
-    </div>
-
-    <div class="sec"><h4>The triggers — ${i.total_triggers} visual-bottleneck signal${i.total_triggers!==1?'s':''}</h4>
-      <div class="tiles">
-        <div class="tile"><div class="k">Freshest trigger</div><div class="v" style="font-size:15px">${esc(i.recency_human)} ago</div><div class="cmp">${esc((LAYER_META[i.latest_trigger_type]||{}).label||'')} · ${esc(i.latest_venue||"")}</div></div>
-        <div class="tile"><div class="k">Total triggers</div><div class="v">${i.total_triggers}</div>${cmpBadge(i.total_triggers,"total_triggers")}<div class="statdl" data-col="total_triggers" title="Download this column for every org">↓ all orgs</div></div>
-      </div>
-      <div class="tiles" style="margin-top:9px">
-        <div class="tile"><div class="k">Across layers</div><div class="v">${[i.layers.corrections,i.layers.retractions,i.layers.in_press,i.layers.patents].filter(x=>x).length}/4</div><div class="cmp">${i.n_figure} figure-confirmed</div></div>
-        <div class="tile"><div class="k">Complex-modality hits</div><div class="v">${i.n_modality_triggers||0}</div>${cmpBadge(i.n_modality_triggers||0,"modality")}<div class="statdl" data-col="n_modality_triggers" title="Download this column for every org">↓ all orgs</div></div>
-      </div>
-      ${trigHtml}
-    </div>
-
-    <div class="sec"><h4>Who they are</h4>
-      <div class="tiles">
-        <div class="tile"><div class="k">Papers / yr (approx)</div><div class="v">${ann?ann.toLocaleString():"—"}</div>${ann?cmpBadge(ann,"ann_papers"):'<div class="cmp">not enriched</div>'}<div class="statdl" data-col="annual_papers" title="Download this column for every org">↓ all orgs</div></div>
-        <div class="tile"><div class="k">NIH funding (recent)</div><div class="v" style="font-size:${i.nih_funding_usd?'17px':'20px'}">${i.nih_funding_usd?'$'+shortUSD(i.nih_funding_usd):'—'}</div>${i.nih_funding_usd?cmpBadge(i.nih_funding_usd,"nih"):'<div class="cmp">no NIH $ found</div>'}<div class="statdl" data-col="nih_funding_usd" title="Download this column for every org">↓ all orgs</div></div>
-      </div>
-      <div class="tiles" style="margin-top:9px">
-        <div class="tile"><div class="k">Budget / ability to pay ${budgetScore!=null?`<span style="color:var(--accent);font-weight:700">· ${budgetScore}/100</span>`:''}</div>
-          <div class="v" style="font-size:13px;line-height:1.5">
-            <span title="NIH grant dollars, normalised">NIH ${Math.round((bb.nih_component||0)*100)}%</span> ·
-            <span title="Publication scale (org size proxy)">output ${Math.round((bb.pub_component||0)*100)}%</span> ·
-            <span title="Patent activity (R&D-spend proxy)">patents ${Math.round((bb.patent_component||0)*100)}%</span>
-            ${bb.ct_component?` · <span title="Clinical-trial count (R&D-budget proxy)">trials ${Math.round(bb.ct_component*100)}%</span>`:''}
-            ${bb.sec_rd_component?` · <span title="SEC-reported R&D $ (direct evidence)">SEC R&D ${Math.round(bb.sec_rd_component*100)}%</span>`:''}
-            ${bb.cordis_component?` · <span title="EU Horizon Europe / ERC funding (direct evidence)">EU ${Math.round(bb.cordis_component*100)}%</span>`:''}
-          </div>
-          <div class="cmp">${i.nih_funding_usd?'grant-funded':(i.cordis_usd?'EU-funded (Horizon/ERC)':(i.segment.startsWith('Company')?'company — scale-based budget proxy':'scale-based budget proxy'))}</div></div>
-        ${i.cordis_usd?`<div class="tile"><div class="k">EU funding — Horizon/ERC</div><div class="v" style="font-size:17px">$${shortUSD(i.cordis_usd)}</div><div class="cmp">€${shortUSD(i.cordis_eur)} EC contribution · ${i.cordis_projects||0} project${i.cordis_projects===1?'':'s'}</div></div>`:`<div class="tile"><div class="k">Already on BioRender</div><div class="v" style="font-size:16px">${i.biorender_mentions||0}</div><div class="cmp">${i.biorender_mentions?'upsell candidate':'likely net-new'}</div></div>`}
-      </div>
-    </div>
-
-    <div class="sec"><h4>Auto-written outreach pitch</h4>
+    <div class="sec"><h4>Outreach pitch (auto-written)</h4>
       <div class="pitch" id="pitchText">${esc(i.pitch)}</div>
       <button class="iconbtn copybtn" id="copyPitch">⧉ Copy pitch</button>
     </div>
@@ -718,10 +978,14 @@ function drawDrawer(i){
       <ul class="watch">${watch.map(w=>`<li>${w}</li>`).join("")}</ul>
     </div>
 
-    <div class="sec"><h4>The money — Full-Serve ROI (editable)</h4>
+    <div class="sec"><h4>Full-Serve ROI — editable</h4>
       <div class="calc" id="calc"></div>
-      <div class="srcnote">Every field is an editable assumption from <code>pipeline/config.py</code>, seeded from this institution's own numbers. Change any number and the maths updates live.</div>
-    </div>`;
+      <div class="srcnote">Every field is an editable assumption from <code>pipeline/config.py</code>, seeded from this account's own numbers. No black box — change any value and the maths updates live.</div>
+    </div>
+
+    <details class="collapse"><summary>▸ Show the ${i.total_triggers} underlying source record${i.total_triggers!==1?'s':''} (DOIs, patents, dates)</summary>
+      <div style="margin-top:4px">${trigHtml||'<div class="modnote">No published records — this is a clinical-pipeline (rising-demand) lead.</div>'}</div>
+    </details>`;
 
   document.getElementById("copyPitch").onclick=()=>{
     navigator.clipboard?.writeText(i.pitch);
@@ -755,17 +1019,16 @@ function downloadColumn(col){
 function buildCalc(i){
   const roi=i.roi, a=roi.assumptions;
   const seatMo = i.segment.indexOf("Company")===0 ? a.industry_seat_usd_mo : a.academic_seat_usd_mo;
+  // Full-Serve scope only: figures in -> captured at the capture rate -> BioRender
+  // Full-Serve revenue + the team seats that come with it. (The in-house-cost /
+  // correction-avoided "value unlocked" model was removed per the reframe.)
   const fields=[
     ["annual_papers","Papers / year", roi.annual_papers],
     ["figures_per_paper","Figures per paper", a.figures_per_paper],
     ["patent_figs","Patent figure-sets / yr", Math.round(i.layers.patents*12/SUM.window.months)],
+    ["fullserve_capture_rate","Capture rate (share done-for-you, 0–1)", (roi.capture_rate!=null?roi.capture_rate:a.fullserve_capture_rate)],
     ["fullserve_fee_per_figure_usd","Full-Serve fee / figure ($)", roi.effective_fee_per_figure_usd||a.fullserve_fee_per_figure_usd],
-    ["fullserve_capture_rate","Full-Serve capture rate (0–1)", (roi.capture_rate!=null?roi.capture_rate:a.fullserve_capture_rate)],
-    ["inhouse_redraw_hours_per_figure","In-house hours / figure", a.inhouse_redraw_hours_per_figure],
-    ["loaded_hourly_cost_usd","Loaded hourly cost ($)", a.loaded_hourly_cost_usd],
-    ["annual_corrections","Corrections+retractions / yr", roi.annual_corrections],
-    ["correction_soft_cost_usd","Cost per correction ($)", a.correction_soft_cost_usd],
-    ["estimated_seats","BioRender seats", a.estimated_seats],
+    ["estimated_seats","Team seats", a.estimated_seats],
     ["seat_price_mo","Seat price / mo ($)", seatMo],
   ];
   const calc=document.getElementById("calc");
@@ -773,32 +1036,23 @@ function buildCalc(i){
       <input type="number" step="any" id="f_${f[0]}" value="${f[2]}"></div>`).join("")+
     `<div class="out"><span>Figures / year (papers + patents)</span><b id="o_fig">—</b></div>
      <div class="out"><span>Figures captured by Full-Serve (× capture rate)</span><b id="o_cap">—</b></div>
-     <div class="out"><span>In-house cost of those figures</span><b id="o_in">—</b></div>
-     <div class="out"><span>Full-Serve opportunity (BioRender revenue)</span><b id="o_fs">—</b></div>
-     <div class="out"><span>Subscription opportunity (seats)</span><b id="o_sub">—</b></div>
-     <div class="out"><span>Correction/retraction cost avoided</span><b id="o_corr">—</b></div>
-     <div class="net"><div class="lbl">Total opportunity size / year<br><span style="font-size:10px">(Full-Serve + subscription seats)</span></div>
-        <div class="val" id="o_opp">—</div></div>
-     <div class="net" style="margin-top:6px"><div class="lbl">Value BioRender unlocks for them / year<br><span style="font-size:10px">(in-house time saved + correction risk − Full-Serve fee)</span></div>
-        <div class="val" id="o_net">—</div></div>`;
+     <div class="out"><span>Full-Serve figure revenue</span><b id="o_fs">—</b></div>
+     <div class="out"><span>Team-seat subscription</span><b id="o_sub">—</b></div>
+     <div class="net"><div class="lbl">Full-Serve deal size / year<br><span style="font-size:10px">(captured figures × fee + team seats)</span></div>
+        <div class="val" id="o_opp">—</div></div>`;
   const get=id=>parseFloat(document.getElementById("f_"+id).value)||0;
   function run(){
     const figs=get("annual_papers")*get("figures_per_paper") + get("patent_figs")*get("figures_per_paper");
     const cap=get("fullserve_capture_rate");
     const captured=figs*cap;
-    const inhouse=figs*get("inhouse_redraw_hours_per_figure")*get("loaded_hourly_cost_usd");
     const fs=captured*get("fullserve_fee_per_figure_usd");
     const sub=get("estimated_seats")*get("seat_price_mo")*12;
-    const corr=get("annual_corrections")*get("correction_soft_cost_usd");
-    const opp=fs+sub, net=inhouse+corr-fs;
+    const opp=fs+sub;
     const $=id=>document.getElementById(id), m=v=>"$"+Math.round(v).toLocaleString();
     $("o_fig").textContent=Math.round(figs).toLocaleString();
     $("o_cap").textContent=Math.round(captured).toLocaleString()+" ("+Math.round(cap*100)+"%)";
-    $("o_in").textContent=m(inhouse); $("o_fs").textContent=m(fs);
-    $("o_sub").textContent=m(sub); $("o_corr").textContent=m(corr);
+    $("o_fs").textContent=m(fs); $("o_sub").textContent=m(sub);
     $("o_opp").textContent=m(opp); $("o_opp").style.color="var(--accent-2)";
-    $("o_net").textContent=(net<0?"-$":"$")+Math.abs(Math.round(net)).toLocaleString();
-    $("o_net").style.color = net>=0?"var(--good)":"var(--bad)";
   }
   fields.forEach(f=>document.getElementById("f_"+f[0]).addEventListener("input",run));
   run();
@@ -948,7 +1202,7 @@ function initResizer(id,panel,side){
   DATA=await loadData(); INST=DATA.institutions; SUM=DATA.summary;
   computeMedians();
   // restore saved selectors
-  activeTrigger=LS.get("trigger","any"); activeSeg=LS.get("seg","any");
+  activeTrigger=LS.get("trigger","any"); activeSeg=LS.get("seg","any"); activeRegion=LS.get("region","any");
 
   initMap(); setTiles();
   fillModal();
@@ -971,7 +1225,9 @@ function initResizer(id,panel,side){
   document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};
   document.getElementById("exportBtn").onclick=exportCSV;
   document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderList();};
-  document.getElementById("moreBtn").onclick=()=>{shownN+=5;renderList();};
+  document.getElementById("moreBtn").onclick=()=>{shownN+=6;renderList();};
+  document.getElementById("regionSel").onchange=(e)=>{activeRegion=e.target.value;LS.set("region",activeRegion);shownN=6;refresh();};
+  document.getElementById("entitySel").onchange=(e)=>{activeSeg=e.target.value;LS.set("seg",activeSeg);shownN=6;refresh();};
   document.getElementById("burger").onclick=()=>document.getElementById("rail").classList.toggle("open");
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
 

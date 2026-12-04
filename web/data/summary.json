@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T19:27:30",
+  "generated_at": "2026-12-04T21:02:21",
   "window": {
     "start": "2023-12-06",
     "end": "2026-12-04",
@@ -18,29 +18,29 @@
       "in_press": 942,
       "patents": 869
     },
-    "opportunity_size_usd": 2266394216
+    "opportunity_size_usd": 187568591
   },
   "tiers": [
     {
       "name": "Hot",
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
-      "count": 398,
-      "opportunity_size_usd": 2143047896
+      "count": 400,
+      "opportunity_size_usd": 134441728
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 480,
-      "opportunity_size_usd": 15714720
+      "count": 475,
+      "opportunity_size_usd": 35347159
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 710,
-      "opportunity_size_usd": 107631600
+      "count": 713,
+      "opportunity_size_usd": 17779704
     }
   ],
   "weights": {
@@ -104,8 +104,143 @@
     "estimated_seats": {
       "value": 5,
       "basis": "Assumed BioRender seats per account for the subscription-expansion estimate. Editable per lead."
+    },
+    "fullserve_capture_rate": {
+      "value": 0.02,
+      "basis": "The realistic SHARE of an org's annual figures that would actually go to Full-Serve — nobody buys bespoke figures for 100% of their output. This turns the headline from a TAM ceiling (every figure x fee) into a credible annual deal. 0.02 = the top ~2% highest-stakes figures (grant/flagship/complex-modality work). Editable — the single biggest lever on deal size."
     }
   },
+  "supply": {
+    "medical_illustrators_graduating_per_year": {
+      "value": 75,
+      "basis": "North America's CAAHEP-accredited master's programs in medical illustration (currently ~4: Johns Hopkins, Augusta U., U. Illinois Chicago, Rochester IT) graduate only small cohorts — ~50-95 new certified medical illustrators a year combined (Association of Medical Illustrators program data). 75 = midpoint. This is the inflow that has to serve a $300B+ life-science R&D base. Editable."
+    },
+    "active_medical_illustrators": {
+      "value": 2000,
+      "basis": "Working medical/biological illustrators in North America. The Association of Medical Illustrators (AMI) has ~900 members; total active professionals (members + non-members, incl. in-house and freelance) is commonly put around ~2,000. Used as the specialist capacity base. Editable — lower it for a stricter 'board-certified only' view."
+    },
+    "figures_per_illustrator_per_year": {
+      "value": 120,
+      "basis": "Publication-grade figures one full-time medical illustrator can finish in a year. A detailed figure is days, not hours, of work (Vox Illustration / institutional rate cards imply 11-25 billable hrs each), so a ~1,800-hr year lands near ~100-150 finished figures. 120 = midpoint. Editable."
+    }
+  },
+  "supply_demand": {
+    "demand_figures_per_year": 9327876,
+    "captured_demand_figures_per_year": 186555,
+    "supply_figures_per_year": 240000,
+    "illustrator_capacity_per_year": 240000,
+    "delta_figures_per_year": 9087876,
+    "demand_supply_ratio": 38.9,
+    "illustrator_years_of_work_on_map": 77732,
+    "active_illustrators": 2000,
+    "graduates_per_year": 75,
+    "accelerating_orgs": 335,
+    "accelerating_share": 0.211,
+    "by_modality": [
+      {
+        "field": "Cell therapies (CAR-T / TCR-T / in-vivo CAR)",
+        "orgs": 88,
+        "triggers": 259,
+        "trials": 536,
+        "demand_figures_per_year": 1554
+      },
+      {
+        "field": "Multispecific antibodies",
+        "orgs": 69,
+        "triggers": 178,
+        "trials": 361,
+        "demand_figures_per_year": 1068
+      },
+      {
+        "field": "Antibody-drug conjugates (ADCs)",
+        "orgs": 61,
+        "triggers": 132,
+        "trials": 336,
+        "demand_figures_per_year": 792
+      },
+      {
+        "field": "In-vivo gene editing / CRISPR / base editors",
+        "orgs": 46,
+        "triggers": 64,
+        "trials": 92,
+        "demand_figures_per_year": 384
+      },
+      {
+        "field": "Radiopharmaceuticals & protein degraders (PROTACs)",
+        "orgs": 37,
+        "triggers": 60,
+        "trials": 99,
+        "demand_figures_per_year": 360
+      }
+    ],
+    "note": "Demand is the annual figure load of the orgs on THIS map only (a subset — orgs with a visible trigger); the true national gap is larger. Supply assumes every active illustrator works full-time on figures, which overstates real capacity. Both numbers are editable in config.SUPPLY / config.ECONOMICS."
+  },
+  "proof_points": {
+    "academic": [
+      {
+        "stat": "3x",
+        "claim": "NIH funding outcomes for PIs using BioRender (Tulane University, over 3 years)",
+        "source": "https://www.biorender.com/case-study/tulane-university"
+      },
+      {
+        "stat": "6x",
+        "claim": "faster figure creation — hours to minutes (Tulane University)",
+        "source": "https://www.biorender.com/case-study/tulane-university"
+      },
+      {
+        "stat": "1 in 4",
+        "claim": "figures cited in Nature in 2025 were built with BioRender",
+        "source": "https://www.biorender.com/solutions/academia"
+      },
+      {
+        "stat": "500,000+",
+        "claim": "publication citations across leading journals",
+        "source": "https://www.biorender.com/solutions/academia"
+      }
+    ],
+    "industry": [
+      {
+        "stat": "Top 30",
+        "claim": "all top-30 pharma companies use BioRender to communicate science",
+        "source": "https://www.biorender.com/solutions/industry"
+      },
+      {
+        "stat": "minutes",
+        "claim": "publication-ready visuals in minutes, not days",
+        "source": "https://www.biorender.com/lp/industry"
+      },
+      {
+        "stat": "1-click",
+        "claim": "export for IND, NDA, BLA and more in one click",
+        "source": "https://www.biorender.com/solutions/industry"
+      },
+      {
+        "stat": "30 days",
+        "claim": "most teams go live in 30 days (pilot, IT review, setup handled)",
+        "source": "https://www.biorender.com/solutions/industry"
+      },
+      {
+        "quote": "BioRender is essential for turning complex science into clear, compelling stories for leadership and the board.",
+        "by": "Christoph Rösli, Director of Research, CSL Behring",
+        "source": "https://www.biorender.com/solutions/industry"
+      }
+    ],
+    "shared": [
+      {
+        "stat": "4M+",
+        "claim": "scientists use BioRender worldwide",
+        "source": "https://www.biorender.com/solutions/industry"
+      }
+    ]
+  },
+  "regions": [
+    "United States",
+    "Canada",
+    "Europe",
+    "Asia-Pacific",
+    "Middle East & Africa",
+    "Latin America"
+  ],
   "sources": [
     {
       "key": "europepmc_corrections",
@@ -196,6 +331,14 @@
       "note": "For public biotech/pharma companies on the map, their SEC-reported annual R&D spend (DIRECT budget evidence — real 10-K dollars, not a proxy) and recent equity raised (a company that just raised is about to spend, and has budget now). Matched to a company by EXACT normalised name, so a match is high-confidence. Feeds the budget score and a 'recently raised' flag."
     },
     {
+      "key": "cordis_eu_funding",
+      "label": "EU research funding — Horizon Europe / ERC (non-US ability to pay)",
+      "org": "European Commission / CORDIS",
+      "vintage": "Horizon Europe 2021-2027 (dataset dated 2026-11)",
+      "url": "https://cordis.europa.eu/about/services",
+      "note": "NIH only covers US grantees, so European orgs would otherwise score zero on funding. CORDIS publishes an OPEN, dated bulk dataset of EC contributions per participating organisation (Horizon Europe, ERC, Marie Curie, EIC). Summed per org and matched by EXACT normalised name — DIRECT funding evidence, the non-US counterpart to NIH. EUR is converted to USD at an editable fixed rate (config.CORDIS_EUR_USD), not live FX."
+    },
+    {
       "key": "corresponding_author",
       "label": "Corresponding-author contact (public paper metadata)",
       "org": "Europe PMC author records",
@@ -219,7 +362,7 @@
     "patent_drawings": "USPTO drawing objections (37 CFR 1.84)",
     "trigger_recency": "How fresh their freshest trigger is",
     "modality_fit": "Triggers touch high-complexity modalities (demand>supply gap)",
-    "budget": "Budget / ability to pay (NIH $ + company scale)",
+    "budget": "Budget / ability to pay (NIH $ + EU Horizon/ERC $ + company scale)",
     "clinical_demand": "Complex-modality clinical pipeline (CT.gov demand momentum)",
     "funding": "NIH funding $ (ability to pay)",
     "publication_volume": "Publication volume (deal size)",
@@ -242,7 +385,10 @@
     "Clinical-pipeline demand credits trials to their LEAD SPONSOR only (not collaborators); a future/planned start date is treated as current demand, not weighted above a trial already running.",
     "'Rising-demand' orgs have a live complex-modality pipeline (2+ recent trials) but no publishing/patent trigger yet — a forward-looking lead, not a measured visual bottleneck.",
     "SEC R&D $ / capital-raised cover US-listed public companies only, matched by exact name; private and foreign companies show none, and name collisions (e.g. a lab geocoded to a same-named company) are possible — treat the ticker as the check.",
-    "NIH funding covers US institutions; non-US orgs show $0 funding here.",
-    "Publication volume & BioRender usage are enriched only for the busiest institutions."
+    "NIH funding covers US institutions only. Non-US orgs get an EU-funding signal instead, from CORDIS (Horizon Europe/ERC EC contribution, dataset dated 2026-11), matched by exact normalised name — so EU orgs under native-language legal names can be missed (an undercount, never an overcount).",
+    "CORDIS euros are converted to USD at a fixed, editable rate (config.CORDIS_EUR_USD), not live FX; and CORDIS covers EU-programme funding only, not national funders (e.g. DFG, UKRI, CIHR) — those remain future layers.",
+    "BioRender-usage tags (net-new vs upsell) are measured from BioRender acknowledgements in an org's recent papers; an org not yet enriched shows 'usage not measured' rather than a guess.",
+    "The demand>supply figure gap counts only orgs on this map (those with a visible trigger), and assumes every active medical illustrator works full-time on figures — so it UNDERstates demand and OVERstates supply; the real gap is larger.",
+    "Publication volume & BioRender usage are enriched for the top ~1,000 institutions by trigger activity."
   ]
 }

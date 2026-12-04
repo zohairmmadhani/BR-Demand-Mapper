@@ -22,7 +22,7 @@ import csv
 import datetime as _dt
 import json
 import os
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import config as C
 
@@ -63,6 +63,80 @@ def segment_of(types):
         if key in t:
             return C.ORG_TYPE_SEGMENT[key]
     return "Other"
+
+
+_REGION_OF = {cc: region for region, ccs in C.REGIONS.items() for cc in ccs}
+
+
+def region_of(country_code):
+    return _REGION_OF.get((country_code or "").upper(), "Other")
+
+
+_FIELD_TERMS = {field: [kw.lower() for kw in kws] for field, kws in C.FIELDS.items()}
+
+
+def fields_of(triggers):
+    """Abstract an org's triggers up to the research FIELDS they cluster in, by
+    scanning each trigger's title + venue text. Returns [{field, count}] ranked,
+    so the UI can show 'what they work on' instead of every paper headline."""
+    tally = Counter()
+    for t in triggers:
+        text = ((t.get("title") or "") + " " + (t.get("venue") or "")).lower()
+        if not text.strip():
+            continue
+        for field, kws in _FIELD_TERMS.items():
+            if any(kw in text for kw in kws):
+                tally[field] += 1
+    return [{"field": f, "count": n} for f, n in tally.most_common()]
+
+
+def modality_breakdown(trs, ct_mods):
+    """Per-complex-modality demand evidence for ONE org — the Full-Serve upsell
+    story for accounts that already use BioRender. For each high-complexity
+    modality it answers two questions an AE needs:
+      • Where did they already slip?  (figure corrections / retractions whose
+        title touches that modality — a published visual error in exactly the
+        space where stock icons fail)
+      • Where are they investing?     (in-press papers, patent-drawing fixes and
+        complex-modality clinical trials in that modality)
+    Returns [{field, figure_corrections, corrections, retractions, in_press,
+    patents, trials, signals}] ranked so the sharpest upsell sits first. The
+    market-level demand number per modality is joined in the UI from
+    summary.supply_demand.by_modality, so every figure stays traceable."""
+    agg = {}
+
+    def row(f):
+        return agg.setdefault(f, {"field": f, "figure_corrections": 0,
+                                  "corrections": 0, "retractions": 0,
+                                  "in_press": 0, "patents": 0, "trials": 0})
+    for t in trs:
+        for f in (t.get("_modalities") or []):
+            r = row(f)
+            ty = t.get("type")
+            if ty == "correction":
+                r["corrections"] += 1
+                if t.get("figure_measured"):
+                    r["figure_corrections"] += 1
+            elif ty == "retraction":
+                r["retractions"] += 1
+            elif ty == "in_press":
+                r["in_press"] += 1
+            elif ty == "patent_drawing":
+                r["patents"] += 1
+    for cm in (ct_mods or []):
+        row(cm["field"])["trials"] += cm.get("count", 0)
+    out = list(agg.values())
+    for r in out:
+        r["signals"] = (r["corrections"] + r["retractions"]
+                        + r["in_press"] + r["patents"])
+        r["_score"] = (r["figure_corrections"] * 4
+                       + (r["corrections"] - r["figure_corrections"]) * 2
+                       + r["retractions"] * 2 + r["patents"] + r["in_press"]
+                       + r["trials"])
+    out.sort(key=lambda r: -r["_score"])
+    for r in out:
+        r.pop("_score", None)
+    return out
 
 
 def days_since(date_str):
@@ -495,11 +569,13 @@ def main():
             "figure_share": round(counts["figure"] / n_corr, 3) if n_corr else 0.0,
             "recency_days": recency, "recency_human": human_ago(recency),
             "latest_trigger_type": latest.get("type"), "latest_venue": latest.get("venue"),
+            "region": region_of(meta.get("country_code")), "fields": fields_of(trs),
             "pub_volume": pub, "biorender_mentions": br, "nih_funding_usd": nih,
             "funded": nih > 0, "served_ratio": round(br / max(pub, 1), 4),
             "br_usage": br_usage(pub, br, br / max(pub, 1)),
             "modality_strength": round(modality_strength, 3),
             "modalities": modalities,
+            "modality_demand": modality_breakdown(trs, ctm["modalities"]),
             "n_modality_triggers": sum(1 for t in trs if t.get("_modalities")),
             "contact": org_contact,
             "momentum": momentum,
@@ -548,10 +624,12 @@ def main():
             "total_triggers": 0, "n_corrections": 0, "n_figure": 0, "figure_share": 0.0,
             "recency_days": recency, "recency_human": human_ago(recency),
             "latest_trigger_type": "ct_trial", "latest_venue": None,
+            "region": region_of(meta.get("country_code")), "fields": [],
             "pub_volume": pub, "biorender_mentions": br, "nih_funding_usd": nih,
             "funded": nih > 0, "served_ratio": round(br / max(pub, 1), 4),
             "br_usage": br_usage(pub, br, br / max(pub, 1)),
             "modality_strength": ctm["strength"], "modalities": ctm["modalities"],
+            "modality_demand": modality_breakdown([], ctm["modalities"]),
             "n_modality_triggers": ctm["n"], "contact": None,
             "momentum": momentum, "accelerating": ctm["momentum"]["accelerating"],
             "n_ct_trials": ctm["n"], "ct_strength": ctm["strength"],
@@ -662,6 +740,22 @@ def main():
     sup = {k: v["value"] for k, v in C.SUPPLY.items()}
     supply_figs = sup["active_medical_illustrators"] * sup["figures_per_illustrator_per_year"]
     n_accel = sum(1 for i in institutions if i.get("accelerating"))
+    # per-MODALITY demand gap: these are the bespoke-figure fields where stock icons
+    # fail, all drawing on the SAME flat specialist pool — so the biggest-demand
+    # modalities are the widest gaps. Quantitative, not a score.
+    fpp = C.ECONOMICS["figures_per_paper"]["value"]
+    by_mod = {}
+    for i in institutions:
+        for m in (i.get("modalities") or []):
+            d = by_mod.setdefault(m["field"], {"field": m["field"], "orgs": 0, "triggers": 0, "trials": 0})
+            d["orgs"] += 1
+            d["triggers"] += m.get("count", 0)
+        for cm in (i.get("ct_modalities") or []):
+            d = by_mod.setdefault(cm["field"], {"field": cm["field"], "orgs": 0, "triggers": 0, "trials": 0})
+            d["trials"] += cm.get("count", 0)
+    for d in by_mod.values():
+        d["demand_figures_per_year"] = round(d["triggers"] * fpp)
+    by_modality = sorted(by_mod.values(), key=lambda d: d["demand_figures_per_year"], reverse=True)
     supply_demand = {
         "demand_figures_per_year": round(demand_figs),
         "captured_demand_figures_per_year": round(captured_demand),
@@ -674,6 +768,7 @@ def main():
         "graduates_per_year": sup["medical_illustrators_graduating_per_year"],
         "accelerating_orgs": n_accel,
         "accelerating_share": round(n_accel / len(institutions), 3) if institutions else 0.0,
+        "by_modality": by_modality,
         "note": ("Demand is the annual figure load of the orgs on THIS map only (a subset — orgs with a "
                  "visible trigger); the true national gap is larger. Supply assumes every active illustrator "
                  "works full-time on figures, which overstates real capacity. Both numbers are editable in "
@@ -699,6 +794,7 @@ def main():
                                                if i["tier"] == t["name"])} for t in C.TIERS],
         "weights": C.WEIGHTS, "segments": C.SEGMENTS, "economics": C.ECONOMICS,
         "supply": C.SUPPLY, "supply_demand": supply_demand,
+        "proof_points": C.PROOF_POINTS, "regions": list(C.REGIONS.keys()),
         "sources": C.SOURCES,
         "signal_labels": {
             "figure_corrections": "Figure/visual corrections (figure-weighted)",
@@ -764,10 +860,10 @@ def main():
 
     with open(os.path.join(C.DATA_DIR, "leads.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["rank", "institution", "city", "country", "segment", "fit", "tier",
+        w.writerow(["rank", "institution", "city", "country", "region", "segment", "fields", "fit", "tier",
                     "opportunity_size_usd", "total_triggers", "corrections", "figure_corrections",
                     "retractions", "in_press", "patent_drawings", "recency_days", "pub_volume",
-                    "biorender_mentions", "br_usage", "nih_funding_usd", "n_ct_trials", "accelerating",
+                    "biorender_mentions", "br_usage", "top_upsell_modality", "nih_funding_usd", "n_ct_trials", "accelerating",
                     "sec_ticker", "sec_rd_usd", "sec_raised_usd", "recently_raised",
                     "cordis_eu_funding_usd", "cordis_projects", "play",
                     "contact_name", "contact_email", "contact_source_doi", "ror_id"])
@@ -775,10 +871,13 @@ def main():
             L = i["layers"]
             ct = i.get("contact") or {}
             w.writerow([i["rank"], i["name"], i.get("city", ""), i.get("country", ""),
-                        i["segment"], i["fit"], i["tier"], i["opportunity_size_usd"],
+                        i.get("region", ""), i["segment"],
+                        "; ".join(f["field"] for f in (i.get("fields") or [])),
+                        i["fit"], i["tier"], i["opportunity_size_usd"],
                         i["total_triggers"], L["corrections"], L["figure"], L["retractions"],
                         L["in_press"], L["patents"], i["recency_days"], i["pub_volume"],
                         i["biorender_mentions"], (i.get("br_usage") or {}).get("tag", ""),
+                        (lambda md: f'{md[0]["field"].split(" (")[0]} (fig_corr:{md[0]["figure_corrections"]}, trials:{md[0]["trials"]})' if md else "")(i.get("modality_demand") or []),
                         i["nih_funding_usd"], i.get("n_ct_trials", 0),
                         "yes" if i.get("accelerating") else "no",
                         i.get("sec_ticker") or "", i.get("sec_rd_usd") or "",

@@ -401,6 +401,93 @@ SUPPLY = {
 }
 
 # --------------------------------------------------------------------------
+# SALES REGIONS — group each org into a GTM territory for the CRM-style queue.
+# Keyed by ISO alpha-2 country code (from ROR). Anything unmatched -> "Other".
+# Editable; this is only a display/filter grouping, it does not affect scoring.
+# --------------------------------------------------------------------------
+REGIONS = {
+    "United States": ["US"],
+    "Canada": ["CA"],
+    "Europe": ["GB", "IE", "DE", "FR", "CH", "NL", "SE", "DK", "NO", "FI", "IS", "ES", "PT",
+               "IT", "BE", "LU", "AT", "PL", "CZ", "SK", "HU", "GR", "RO", "BG", "HR", "SI",
+               "EE", "LV", "LT", "RS", "UA", "CY", "MT"],
+    "Asia-Pacific": ["CN", "JP", "KR", "IN", "AU", "NZ", "SG", "HK", "TW", "TH", "MY", "ID",
+                     "PH", "VN", "PK", "BD", "LK"],
+    "Middle East & Africa": ["IL", "SA", "AE", "QA", "KW", "TR", "EG", "ZA", "NG", "KE", "MA",
+                             "JO", "LB", "IR", "ET", "GH", "TN", "DZ"],
+    "Latin America": ["BR", "MX", "AR", "CL", "CO", "PE", "UY", "EC", "CR", "VE"],
+}
+
+# --------------------------------------------------------------------------
+# FIELDS OF INTEREST — abstract an org's triggers up from individual paper
+# headlines to the research AREAS they cluster in, so a rep sees "what they work
+# on" at a glance instead of reading every title. Keyword -> field, scanned in
+# each trigger's title/venue (case-insensitive). An org can be in several fields.
+# Editable; display/segmentation only (the complex-modality LIFT still comes from
+# MODALITY_TERMS above — these are the broader therapeutic/biology areas).
+# --------------------------------------------------------------------------
+FIELDS = {
+    "Oncology": ["cancer", "tumor", "tumour", "oncolog", "carcinoma", "leukemia", "leukaemia",
+                 "lymphoma", "melanoma", "glioma", "metasta", "sarcoma", "myeloma"],
+    "Immunology & inflammation": ["immun", "inflammat", "autoimmun", "t cell", "t-cell", "b cell",
+                                  "b-cell", "cytokine", "macrophage", "antibody", "antigen", "vaccine"],
+    "Neuroscience": ["neuro", "brain", "alzheimer", "parkinson", "cognit", "synap", "axon",
+                     "glia", "neurodegener", "cortex", "dopamine"],
+    "Infectious disease": ["virus", "viral", "sars-cov", "covid", "influenza", "hiv", "bacteri",
+                           "pathogen", "infect", "antimicrob", "antibiotic", "malaria", "tuberculosis"],
+    "Genetics & genomics": ["genom", "transcriptom", "sequenc", "gene expression", "epigenet",
+                            "chromatin", "mutation", "single-cell", "single cell", "rna-seq", "gwas"],
+    "Cell & gene therapy": ["gene therapy", "cell therapy", "car-t", "car t", "crispr", "base edit",
+                            "stem cell", "regenerat", "aav", "lentivir", "gene editing"],
+    "Cardiometabolic": ["cardio", "heart", "vascular", "atheroscler", "diabet", "metabol",
+                        "obesity", "insulin", "lipid", "hypertens"],
+    "Structural & molecular biology": ["crystal", "cryo-em", "cryoem", "structural biology",
+                                       "protein structure", "molecular dynamics", "binding site",
+                                       "conformation", "proteom"],
+    "Drug discovery & delivery": ["drug discovery", "small molecule", "inhibitor", "pharmacokinet",
+                                  "nanoparticle", "formulation", "delivery system", "medicinal chem",
+                                  "lead compound", "high-throughput screen"],
+    "Microbiome & microbiology": ["microbiome", "microbiota", "gut bacteria", "microbial",
+                                  "fungal", "yeast", "biofilm"],
+}
+
+# --------------------------------------------------------------------------
+# PROOF POINTS — REAL, public BioRender outcomes/claims a rep can cite, each
+# with its source URL. Grouped by the audience it fits (academic vs industry).
+# Nothing here is invented: every figure is quoted from BioRender's own pages
+# (fetched 2026-12). Logos alone are NOT treated as endorsements. Editable.
+# --------------------------------------------------------------------------
+PROOF_POINTS = {
+    "academic": [
+        {"stat": "3x", "claim": "NIH funding outcomes for PIs using BioRender (Tulane University, over 3 years)",
+         "source": "https://www.biorender.com/case-study/tulane-university"},
+        {"stat": "6x", "claim": "faster figure creation — hours to minutes (Tulane University)",
+         "source": "https://www.biorender.com/case-study/tulane-university"},
+        {"stat": "1 in 4", "claim": "figures cited in Nature in 2025 were built with BioRender",
+         "source": "https://www.biorender.com/solutions/academia"},
+        {"stat": "500,000+", "claim": "publication citations across leading journals",
+         "source": "https://www.biorender.com/solutions/academia"},
+    ],
+    "industry": [
+        {"stat": "Top 30", "claim": "all top-30 pharma companies use BioRender to communicate science",
+         "source": "https://www.biorender.com/solutions/industry"},
+        {"stat": "minutes", "claim": "publication-ready visuals in minutes, not days",
+         "source": "https://www.biorender.com/lp/industry"},
+        {"stat": "1-click", "claim": "export for IND, NDA, BLA and more in one click",
+         "source": "https://www.biorender.com/solutions/industry"},
+        {"stat": "30 days", "claim": "most teams go live in 30 days (pilot, IT review, setup handled)",
+         "source": "https://www.biorender.com/solutions/industry"},
+        {"quote": "BioRender is essential for turning complex science into clear, compelling stories for leadership and the board.",
+         "by": "Christoph Rösli, Director of Research, CSL Behring",
+         "source": "https://www.biorender.com/solutions/industry"},
+    ],
+    "shared": [
+        {"stat": "4M+", "claim": "scientists use BioRender worldwide",
+         "source": "https://www.biorender.com/solutions/industry"},
+    ],
+}
+
+# --------------------------------------------------------------------------
 # BUDGET / ABILITY-TO-PAY MODEL — surfaces high-value targets, companies too.
 # --------------------------------------------------------------------------
 # NIH RePORTER only covers US academic/hospital grantees, so it misses well-

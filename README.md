@@ -37,6 +37,7 @@ Plus scoring factors layered on top of the triggers:
 
 Plus enrichment per organization (top ~1,000 orgs by trigger activity):
 - **Europe PMC** — publication volume (deal size) + existing BioRender usage. Each lead is tagged an explicit **sales motion**: **net-new** (no BioRender acknowledgements in their recent papers), **upsell – light**, or **upsell – established** (BioRender already in ≥3% of their output → Full-Serve + team-seat expansion).
+- **Per-modality upsell breakdown** — for an account that *already* uses BioRender (e.g. a top-pharma or top-university team), net-new is the wrong story; the play is **Full-Serve on their hardest visuals**. So each org also carries a `modality_demand` table: per high-complexity modality (CAR-T, ADCs, bispecifics, CRISPR, PROTACs/radiopharma), **where they already had a published visual error** (figure corrections / retractions whose title touches that modality) and **where they're investing** (in-press papers, patent-drawing fixes, complex-modality clinical trials). Joined in the UI to the **map-wide figure demand** for that modality — complex visuals with no usable off-the-shelf icons, so ~100% is bespoke Full-Serve territory. The CSV carries each lead's `top_upsell_modality`.
 - **Corresponding-author contact** — the name + email the authors printed in each corrected paper, so a rep can reach the actual person behind the trigger (public publication metadata, with the source DOI)
 - **ROR** — canonical institution identity + lat/long for the map
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T22:15:08",
+  "generated_at": "2026-12-04T22:23:41",
   "window": {
     "start": "2023-12-06",
     "end": "2026-12-04",
@@ -175,6 +175,338 @@
       }
     ],
     "note": "Demand is the annual figure load of the orgs on THIS map only (a subset — orgs with a visible trigger); the true national gap is larger. Supply assumes every active illustrator works full-time on figures, which overstates real capacity. Both numbers are editable in config.SUPPLY / config.ECONOMICS."
+  },
+  "grant_intel": {
+    "Multispecific antibodies": [
+      {
+        "org": "Massachusetts General Hospital",
+        "title": "Bioactivity of CAR T cells secreting T cell engager-anitbodies in humans with glioblastoma",
+        "amount": 1762698,
+        "fy": 2026,
+        "program": "R01 · NCI",
+        "project_num": "4R01CA294071-03"
+      },
+      {
+        "org": "University of California, SAN Francisco",
+        "title": "Bispecific T cell engager targeting a highly specific tumor cell surface antigen",
+        "amount": 1637225,
+        "fy": 2026,
+        "program": "R01 · NCI",
+        "project_num": "4R01CA286428-03"
+      },
+      {
+        "org": "Immunebro Therapeutics INC.",
+        "title": "Engager T cell: A Simple Solution for \"Off-the-shelf\" T Cell Therapy for Cancer",
+        "amount": 1351438,
+        "fy": 2026,
+        "program": "SBIR/STTR (R44) · NCI",
+        "project_num": "2R44CA281523-02"
+      },
+      {
+        "org": "Oncotab, INC",
+        "title": "Combination Therapy of T-Cell Engager and Chemotherapy for Pancreatic Cancer Treatment",
+        "amount": 1130587,
+        "fy": 2026,
+        "program": "SBIR/STTR (R44) · NCI",
+        "project_num": "1R44CA306447-01A1"
+      },
+      {
+        "org": "Virtici, LLC",
+        "title": "A Novel Bispecific Antibody for the Treatment of Idiopathic Pulmonary Fibrosis",
+        "amount": 1049994,
+        "fy": 2024,
+        "program": "SBIR/STTR (R44) · NHLBI",
+        "project_num": "4R44HL164202-03"
+      },
+      {
+        "org": "Seattle Children's Hospital",
+        "title": "Bispecific Antibody Therapeutics for Neuroblastoma and Diffuse Midline Glioma",
+        "amount": 851913,
+        "fy": 2025,
+        "program": "U01 · NCI",
+        "project_num": "5U01CA281848-03"
+      },
+      {
+        "org": "Washington University",
+        "title": "Generation of a CCL2-CGRP bispecific neutralizing antibody to treat chronic post-traumatic headache",
+        "amount": 816375,
+        "fy": 2026,
+        "program": "R61 · NINDS",
+        "project_num": "1R61NS146000-01A1"
+      },
+      {
+        "org": "Brigham and Women's Hospital",
+        "title": "HIV-1 dynamics and evolution during trispecific broadly neutralizing antibody therapy",
+        "amount": 791766,
+        "fy": 2024,
+        "program": "R01 · NIAID",
+        "project_num": "5R01AI157854-04"
+      }
+    ],
+    "Antibody-drug conjugates (ADCs)": [
+      {
+        "org": "Twostep Therapeutics, INC.",
+        "title": "Developing a broadly applicable targeted peptide-drug conjugate for the treatment of solid tumors",
+        "amount": 1303289,
+        "fy": 2026,
+        "program": "SBIR/STTR (R44) · NCI",
+        "project_num": "1R44CA306597-01A1"
+      },
+      {
+        "org": "Tezcat Biosciences, INC.",
+        "title": "A novel monobody-drug conjugate to treat mutant KRas pancreatic cancer.",
+        "amount": 1113257,
+        "fy": 2025,
+        "program": "SBIR/STTR (R44) · NCI",
+        "project_num": "2R44CA265512-02A1"
+      },
+      {
+        "org": "FOX Chase Chemical Diversity Center, INC",
+        "title": "Development of a Peptide-Drug Conjugate for Topically Treating the Viral Skin Disease Molluscum Contagiosum",
+        "amount": 1039551,
+        "fy": 2024,
+        "program": "SBIR/STTR (R42) · NIAID",
+        "project_num": "2R42AI162385-03"
+      },
+      {
+        "org": "Mirecule, INC.",
+        "title": "Development of an antibody-oligonucleotide conjugate for treatment of Head and Neck Squamous Cell Carcinoma",
+        "amount": 896878,
+        "fy": 2025,
+        "program": "SBIR/STTR (R44) · NCI",
+        "project_num": "5R44CA291527-02"
+      },
+      {
+        "org": "MAYO Clinic Rochester",
+        "title": "Antibody Drug Conjugate Designs to Enhance the Therapeutic Window for Brain Tumors",
+        "amount": 652751,
+        "fy": 2025,
+        "program": "R01 · NINDS",
+        "project_num": "1R01NS144593-01"
+      },
+      {
+        "org": "University of California LOS Angeles",
+        "title": "Light-Activated SIte-Specific Conjugation (LASIC) to accelerate clinical translation of catheter-directed antibody-drug-conjugate labeled theranostic microbubbles in an Oncopig liver tumor model",
+        "amount": 630000,
+        "fy": 2025,
+        "program": "R21 · NIBIB",
+        "project_num": "1R21EB036670-01"
+      },
+      {
+        "org": "University of TX MD Anderson CAN CTR",
+        "title": "Microbial-inspired immune-stimulating antibody-toxin conjugate (ATC) for cancer immunotherapy",
+        "amount": 616715,
+        "fy": 2026,
+        "program": "R01 · NCI",
+        "project_num": "5R01CA305986-02"
+      },
+      {
+        "org": "WAKE Forest University Health Sciences",
+        "title": "Combinatorial Immunotherapy using a Multivalent Drug Conjugate for GBM Treatment",
+        "amount": 608555,
+        "fy": 2026,
+        "program": "R01 · NCI",
+        "project_num": "5R01CA276233-04"
+      }
+    ],
+    "In-vivo gene editing / CRISPR / base editors": [
+      {
+        "org": "YALE University",
+        "title": "A non-viral CRISPR-mediated genome editing delivery platform as a potential therapy for neurogenetic diseases",
+        "amount": 10834632,
+        "fy": 2024,
+        "program": "UG3 · NCATS",
+        "project_num": "5UG3TR004713-02"
+      },
+      {
+        "org": "Children's HOSP of Philadelphia",
+        "title": "Postnatal and Prenatal Therapeutic Base Editing for Metabolic Diseases",
+        "amount": 9996957,
+        "fy": 2026,
+        "program": "U19 · NINDS",
+        "project_num": "4U19NS132301-04"
+      },
+      {
+        "org": "University of Wisconsin-madison",
+        "title": "The CRISPR Vision Program: Nonviral Genome Editing Platforms to Treat Inherited Retinal Channelopathies",
+        "amount": 9843466,
+        "fy": 2026,
+        "program": "U19 · NINDS",
+        "project_num": "4U19NS132296-04"
+      },
+      {
+        "org": "Temple UNIV of the Commonwealth",
+        "title": "CRISPR for Cure",
+        "amount": 4807696,
+        "fy": 2025,
+        "program": "UM1 · NIAID",
+        "project_num": "5UM1AI164568-05"
+      },
+      {
+        "org": "Massachusetts General Hospital",
+        "title": "Empowering cancer detection and monitoring with CampEx - CRISPR-accelerated molecular profiling of Extracellular vesicles",
+        "amount": 2855619,
+        "fy": 2025,
+        "program": "R01 · NCI",
+        "project_num": "1R01CA304204-01"
+      },
+      {
+        "org": "Stanford University",
+        "title": "Identifying causal gene programs for vascular disease using high throughput CRISPR genomics",
+        "amount": 2442173,
+        "fy": 2025,
+        "program": "P01 · NHLBI",
+        "project_num": "1P01HL180323-01"
+      },
+      {
+        "org": "UNIV of Massachusetts MED SCH Worcester",
+        "title": "Comprehensive characterization of CRISPR-Cas binding for optimal epigenome editing",
+        "amount": 2001691,
+        "fy": 2026,
+        "program": "R01 · NIGMS",
+        "project_num": "1R01GM165764-01"
+      },
+      {
+        "org": "Scripps Research Institute, the",
+        "title": "Developing a CRISPR-free mammalian recombineering system",
+        "amount": 1638033,
+        "fy": 2024,
+        "program": "DP2 · NIGMS",
+        "project_num": "1DP2GM159183-01"
+      }
+    ],
+    "Cell therapies (CAR-T / TCR-T / in-vivo CAR)": [
+      {
+        "org": "PPD Development LP",
+        "title": "PPDs Application for the Transplantation Statistical and Clinical Coordinating Center (T-SCCC) (U01 Clinical Trial Not Allowed)",
+        "amount": 9000121,
+        "fy": 2024,
+        "program": "U01 · NIAID",
+        "project_num": "5U01AI178756-02"
+      },
+      {
+        "org": "Experimental Pathology Laboratories",
+        "title": "MANAGEMENT AND SUPPORT OF AN ARCHIVES AND REPOSITORY CONTRACT FOR THE NATIONAL TOXICOLOGY PROGRAM (NTP) AND THE NATIONAL INSTITUTE OF ENVIRONMENTAL HEALTH SCIENCES (NIEHS) DIVISIONS OF TRANSLATIONAL T",
+        "amount": 6828107,
+        "fy": 2026,
+        "program": null,
+        "project_num": "75N96024C00002-P00007-9999-1"
+      },
+      {
+        "org": "Emory University",
+        "title": "B and T Cell Biology of Protection from and Eradication of SIV/SHIV Infection",
+        "amount": 5678616,
+        "fy": 2025,
+        "program": "UM1 · NIAID",
+        "project_num": "5UM1AI169662-04"
+      },
+      {
+        "org": "Stanford University",
+        "title": "Analysis of Immune Tolerance Mechanisms in T1D patients Receiving Sequential B Cell Depletion and T Cell Costimulatory Blockade",
+        "amount": 5583712,
+        "fy": 2026,
+        "program": "R01 · NIDDK",
+        "project_num": "1R01DK147503-01"
+      },
+      {
+        "org": "Boston Children's Hospital",
+        "title": "Immunization against Multidrug-resistant Pathogens: Activating T Cell Immunity (IMPACT-CETR)",
+        "amount": 5179700,
+        "fy": 2026,
+        "program": "U19 · NIAID",
+        "project_num": "5U19AI189176-02"
+      },
+      {
+        "org": "YALE University",
+        "title": "Microbial Programming of T-cell Migration from Gut to Brain",
+        "amount": 4908988,
+        "fy": 2025,
+        "program": "R01 · NIAID",
+        "project_num": "1R01AI193160-01"
+      },
+      {
+        "org": "University of Pennsylvania",
+        "title": "Autologous chimeric antigen receptor engineered T cell immunotherapy for desensitization in patients awaiting kidney transplantation",
+        "amount": 4316508,
+        "fy": 2026,
+        "program": "U01 · NIAID",
+        "project_num": "5U01AI163087-06"
+      },
+      {
+        "org": "FRED Hutchinson Cancer Center",
+        "title": "Comprehensive Characterization of the T-cell Response to KSHV to Enable Specific Immune Therapy",
+        "amount": 4234248,
+        "fy": 2025,
+        "program": "U01 · NCI",
+        "project_num": "1U01CA295053-01A1"
+      }
+    ],
+    "Radiopharmaceuticals & protein degraders (PROTACs)": [
+      {
+        "org": "Division of Basic Sciences - NCI",
+        "title": "Maintaining cell health by targeted protein degradation",
+        "amount": 2373114,
+        "fy": 2025,
+        "program": "ZIA · BC",
+        "project_num": "1ZIABC011490-13"
+      },
+      {
+        "org": "Research INST Nationwide Children's HOSP",
+        "title": "Optimizing Theranostic Dosimetry and Kidney Biomarkers for Alpha-Emitter Radioligand Therapy in Neuroendocrine Tumors",
+        "amount": 1703256,
+        "fy": 2026,
+        "program": "R01 · NCI",
+        "project_num": "4R01CA291827-03"
+      },
+      {
+        "org": "Lifesensors, INC.",
+        "title": "Novel Approaches for Tau PROTAC Drug Discovery",
+        "amount": 1245086,
+        "fy": 2024,
+        "program": "SBIR/STTR (R44) · NIA",
+        "project_num": "5R44AG066271-03"
+      },
+      {
+        "org": "University of Rochester",
+        "title": "A small molecule PROTAC for macular degeneration",
+        "amount": 744451,
+        "fy": 2026,
+        "program": "UG3 · NINDS",
+        "project_num": "1UG3NS142998-01A1"
+      },
+      {
+        "org": "Sloan-kettering INST CAN Research",
+        "title": "Access and Outcomes of Radioligand Therapy for US Veterans with Prostate Cancer",
+        "amount": 708377,
+        "fy": 2026,
+        "program": "R01 · NCI",
+        "project_num": "1R01CA318433-01"
+      },
+      {
+        "org": "Brandeis University",
+        "title": "Ubiquitin-independent targeted protein degradation",
+        "amount": 691634,
+        "fy": 2024,
+        "program": "R01 · NIGMS",
+        "project_num": "5R01GM142041-05"
+      },
+      {
+        "org": "University of California, SAN Francisco",
+        "title": "Systematic evaluation of toxicity and therapeutic efficacy in CD46 directed radioligand therapy",
+        "amount": 664552,
+        "fy": 2026,
+        "program": "R01 · NCI",
+        "project_num": "5R01CA279203-04"
+      },
+      {
+        "org": "University of Michigan at ANN Arbor",
+        "title": "Enhancing radioligand therapy for prostate cancer with biomarker and dosimetry guided personalization",
+        "amount": 644622,
+        "fy": 2024,
+        "program": "R01 · NCI",
+        "project_num": "1R01CA289631-01"
+      }
+    ]
   },
   "proof_points": {
     "academic": [

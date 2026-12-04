@@ -256,6 +256,17 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .proofcard .psrc{font-size:10.5px;margin-top:6px}
 .proofcard .psrc a{color:var(--ink-faint)}
 .proofcard .psrc a:hover{color:var(--accent)}
+.gwrap{display:flex;flex-direction:column;gap:11px;margin-top:9px}
+.gmodblk{border-left:2px solid var(--accent);padding-left:10px}
+.gmod{font-size:11.5px;font-weight:700;color:var(--accent-2);margin-bottom:5px}
+.grow{background:var(--chip);border:1px solid var(--border);border-radius:9px;padding:7px 9px;margin-bottom:5px}
+.gline{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.gprog{font-family:"Space Grotesk";font-size:10.5px;font-weight:700;color:var(--ink);background:var(--panel-solid);border:1px solid var(--border);border-radius:5px;padding:1px 6px}
+.gamt{font-family:"Space Grotesk";font-size:12.5px;font-weight:700;color:var(--accent-2)}
+.gfy{font-size:10px;color:var(--ink-faint)}
+.gwin{font-size:11.5px;font-weight:600;color:var(--ink);margin-top:3px}
+.gtit{font-size:10.5px;color:var(--ink-faint);line-height:1.35;margin-top:2px}
+.gsize{font-size:10px;color:var(--ink-faint);margin-top:8px}
 .helprow{display:grid;grid-template-columns:1fr;gap:7px;margin:4px 0 2px}
 .help{display:flex;gap:9px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
 .help .hk{flex:none;width:74px;font-weight:700;color:var(--accent-2);font-size:11px;text-transform:uppercase;letter-spacing:.3px;padding-top:1px}
@@ -513,7 +524,7 @@ const SIGNALS = [
    desc:"Composite 0–100 pay-ability index (blends NIH + EU $, company R&D, publishing/patent scale) — not dollars.",
    brackets:[{t:10,label:"≥ 10 / 100 pay-ability"},{t:20,label:"≥ 20 / 100 pay-ability"},{t:40,label:"≥ 40 / 100 pay-ability"}]},
   {key:"funding",            label:"NIH-funded",         layer:null,       dir:"gte",
-   desc:"Recent NIH grant dollars specifically — academic budget for done-for-you figures.",
+   desc:"Recent NIH grant $ — table-stakes budget signal (include it, but the demand signals above are what differentiate a lead).",
    brackets:[{t:1e6,label:"≥ $1M NIH"},{t:1e7,label:"≥ $10M NIH"},{t:1e8,label:"≥ $100M NIH"}]},
   {key:"not_served",         label:"Net-new (not on BioRender)", layer:null, dir:"lte",
    desc:"Small/no existing BioRender footprint — net-new territory. Tighter = fewer of their papers cite BioRender.",
@@ -1034,6 +1045,32 @@ function drawDrawer(i){
     <div class="utable">${upsellRows}</div>
   </div>`:"";
 
+  // cross-customer GRANT INTELLIGENCE — the specific NIH programs peers in this
+  // org's own modalities are winning. Fragmented funding space, so "labs like
+  // yours are landing these exact awards" is a differentiated conversation-opener.
+  const gi=SUM.grant_intel||{};
+  const selfName=(i.name||"").toLowerCase();
+  const giBlocks=md.map(m=>{
+    const list=(gi[m.field]||[]).filter(g=>{
+      const go=(g.org||"").toLowerCase();
+      return go && !(go.includes(selfName)||selfName.includes(go));
+    }).slice(0,2);
+    if(!list.length) return "";
+    const rows=list.map(g=>`<div class="grow">
+      <div class="gline"><span class="gprog">${esc(g.program||"NIH award")}</span>
+        <span class="gamt">$${shortUSD(g.amount)}</span>
+        <span class="gfy">FY${esc(String(g.fy||""))}</span></div>
+      <div class="gwin">${esc(g.org)}</div>
+      <div class="gtit">${esc((g.title||"").slice(0,90))}${(g.title||"").length>90?"…":""}</div>
+    </div>`).join("");
+    return `<div class="gmodblk"><div class="gmod">${esc(m.field.split(" (")[0])}</div>${rows}</div>`;
+  }).join("");
+  const grantHtml=giBlocks?`<div class="sec"><h4>Grants peers are winning — cross-customer intel</h4>
+    <div class="modnote">The funding space is fragmented. These are the biggest recent <b>NIH awards in this account's own modalities</b>, won by <b>other</b> orgs — the specific programs (activity code · institute) to point them toward, and proof their peers are investing where off-the-shelf icons fail.</div>
+    <div class="gwrap">${giBlocks}</div>
+    <div class="gsize">Source: NIH RePORTER · recent fiscal years · top award per winning org.</div>
+  </div>`:"";
+
   // the gap — org-level demand vs the flat specialist supply
   const figsYr=Math.round((i.roi&&i.roi.figures_per_year)||0);
   const illYrs=(i.roi&&i.roi.illustrator_years_required)||0;
@@ -1056,11 +1093,21 @@ function drawDrawer(i){
   const whyNow=i.rising_demand
     ? `A live complex-modality pipeline (${i.n_ct_trials} trial${i.n_ct_trials!==1?'s':''}) — bespoke-figure demand is coming before they feel it.`
     : `${i.total_triggers} public visual-bottleneck signal${i.total_triggers!==1?'s':''}, freshest ${esc(i.recency_human)} ago${i.accelerating?' — and the rate is accelerating':''}.`;
-  const whatWeDo=isEstablished
-    ? `They're already on BioRender — Full-Serve adds done-for-you figures for their hardest modalities (above) plus team-seat expansion. Their ~${nf(figsYr)} figures/yr = ${illYrs} illustrator-years in-house.`
-    : `Done-for-you Full-Serve figures + a team BioRender plan. Their ~${nf(figsYr)} figures/yr would take ${illYrs} illustrator-years in-house.`;
+  // segment-aware Full-Serve play: industry = bespoke illustration of proprietary
+  // modalities into FDA filings / investor decks / patents; academic = consolidate
+  // fragmented per-lab spend into a campus-wide site licence (SSO) + Full-Serve.
+  const isIndustry=(i.segment||"").indexOf("Company")===0;
+  const effort=`Their ~${nf(figsYr)} figures/yr ${isEstablished?'=':'would take'} ${illYrs} illustrator-years in-house.`;
+  const whatWeDo=isIndustry
+    ? (isEstablished
+        ? `Already on BioRender — deepen into <b>Full-Serve: bespoke illustration of their proprietary modalities</b> (above), the figures that go into FDA filings, investor & board decks and patents. ${effort}`
+        : `<b>Full-Serve custom illustration of their proprietary modalities</b> — the figures bound for FDA filings, investor decks and patents — plus a team BioRender plan. ${effort}`)
+    : (isEstablished
+        ? `Already on BioRender lab-by-lab — the play is a <b>campus-wide site licence (SSO)</b> that consolidates that fragmented spend, plus Full-Serve for their hardest modalities (above). ${effort}`
+        : `A <b>campus-wide BioRender site licence (SSO)</b> consolidating scattered per-lab spend, plus Full-Serve for their complex figures. ${effort}`);
   const whereNow=(modNames.length?`High-complexity modalities (${modNames.slice(0,3).join(", ")}) where stock icons fail`
-    :(topFieldNames.length?`Their core fields: ${topFieldNames.join(", ")}`:`Across their published + patent output`))+".";
+    :(topFieldNames.length?`Their core fields: ${topFieldNames.join(", ")}`:`Across their published + patent output`))
+    +(isIndustry?` — into regulatory, investor & patent visuals.`:` — across labs, consolidated under one site licence.`);
   const helpHtml=`<div class="sec"><h4>Why BioRender — the AE case</h4>
     <div class="helprow">
       <div class="help"><div class="hk">Why now</div><div>${whyNow}</div></div>
@@ -1106,6 +1153,8 @@ function drawDrawer(i){
     ${fieldsHtml}
 
     ${upsellHtml}
+
+    ${grantHtml}
 
     ${i.rising_demand?clinicalHtml:""}
 

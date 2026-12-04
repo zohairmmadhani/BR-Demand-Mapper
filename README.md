@@ -39,6 +39,7 @@ Plus scoring factors layered on top of the triggers:
 Plus enrichment per organization (top ~1,000 orgs by trigger activity):
 - **Europe PMC** — publication volume (deal size) + existing BioRender usage. Each lead is tagged an explicit **sales motion**: **net-new** (no BioRender acknowledgements in their recent papers), **upsell – light**, or **upsell – established** (BioRender already in ≥3% of their output → Full-Serve + team-seat expansion).
 - **Per-modality upsell breakdown** — for an account that *already* uses BioRender (e.g. a top-pharma or top-university team), net-new is the wrong story; the play is **Full-Serve on their hardest visuals**. So each org also carries a `modality_demand` table: per high-complexity modality (CAR-T, ADCs, bispecifics, CRISPR, PROTACs/radiopharma), **where they already had a published visual error** (figure corrections / retractions whose title touches that modality) and **where they're investing** (in-press papers, patent-drawing fixes, complex-modality clinical trials). Joined in the UI to the **map-wide figure demand** for that modality — complex visuals with no usable off-the-shelf icons, so ~100% is bespoke Full-Serve territory. The CSV carries each lead's `top_upsell_modality`.
+- **Cross-customer grant intelligence** — for each of an account's own complex modalities, the biggest recent **NIH awards won by _other_ orgs** in that same modality, labelled with the specific program (activity code · funding institute, e.g. `U01 · NIAID`, `SBIR/STTR (R44) · NCI`). The funding space is fragmented, so "labs like yours are landing these exact awards" is a differentiated conversation-opener and proof peers are investing where off-the-shelf icons fail. Queried once **per modality** (a handful of NIH RePORTER calls, not per-org), deduped to the top award per winning org. Source: NIH RePORTER.
 - **Corresponding-author contact** — the name + email the authors printed in each corrected paper, so a rep can reach the actual person behind the trigger (public publication metadata, with the source DOI)
 - **ROR** — canonical institution identity + lat/long for the map
 
@@ -117,6 +118,12 @@ A full-bleed world map with frosted-glass panels:
 - **Left rail — "Target your outreach":** two questions (*which trigger?* /
   *who are you selling to?*) that re-tilt the ranking live, plus a ranked lead
   list showing triggers, recency and deal size.
+- **Segment-aware Full-Serve pitch:** the drawer's "what we do" adapts to who
+  you're selling to — **academic** orgs get the campus-wide **site-licence (SSO)
+  consolidation** play (pull fragmented per-lab spend into one licence + Full-Serve
+  for their hardest figures); **industry** (biotech/pharma) gets **custom
+  illustration of their proprietary modalities** for FDA filings, investor/board
+  decks and patents.
 - **Right drawer:** the fit score, the **opportunity-size box** (Full-Serve +
   seats), a **radar-layer breakdown**, a **"why Full-Serve fits — complex-modality
   gap"** panel listing the high-complexity modalities their triggers touch, the
@@ -177,6 +184,12 @@ Then serve the `web/` folder (`python3 -m http.server -d web`) or open
   (never weighted above a trial already running). **Rising-demand** orgs
   (a live complex-modality pipeline but no publishing/patent trigger yet) are a
   forward-looking lead, not a measured visual bottleneck — they're flagged as such.
+- **Cross-customer grant intelligence** is title-matched NIH awards only (US,
+  English title keywords per modality), deduped to one award per org — so it's a
+  curated "what peers are winning" sample, not a complete funding ledger; non-NIH
+  and non-US grants aren't shown. The program label is parsed from the NIH
+  application id (activity code + institute); a few ids that don't parse show as a
+  generic "NIH award".
 - The **corresponding-author contact** is public metadata the authors printed in
   the paper; it's shown with the source DOI and meant for internal GTM use.
 - Economic figures are **editable** — swap in BioRender's real rate card.

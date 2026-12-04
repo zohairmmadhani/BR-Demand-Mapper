@@ -811,6 +811,7 @@ def main():
                                                if i["tier"] == t["name"])} for t in C.TIERS],
         "weights": C.WEIGHTS, "segments": C.SEGMENTS, "economics": C.ECONOMICS,
         "supply": C.SUPPLY, "supply_demand": supply_demand,
+        "grant_intel": load("grant_intel.json", required=False) or {},
         "proof_points": C.PROOF_POINTS, "regions": list(C.REGIONS.keys()),
         "sources": C.SOURCES,
         "signal_labels": {

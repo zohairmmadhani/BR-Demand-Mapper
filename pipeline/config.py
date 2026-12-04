@@ -278,6 +278,17 @@ CT_MODALITY_QUERIES = {
     "Radiopharmaceuticals & protein degraders (PROTACs)": ["radioligand therapy", "PROTAC",
                                                            "targeted protein degradation"],
 }
+# --------------------------------------------------------------------------
+# GRANT INTELLIGENCE (cross-customer value-add) — the specific, named NIH grant
+# programs peers in the SAME complex modality are winning. The research funding
+# space is fragmented, so showing a prospect "here is the exact kind of award
+# labs like yours are landing in CAR-T, and who landed it" is differentiated
+# intelligence a rep can trade on. We query NIH RePORTER once PER MODALITY (not
+# per org) for the biggest recent title-matched awards — a handful of calls.
+GRANT_INTEL_ENABLED = True
+GRANT_INTEL_PER_MODALITY = 8      # top awards kept per modality (deduped by org)
+GRANT_INTEL_QUERY_LIMIT = 40      # awards pulled per modality before dedup/trim
+
 # "Recent" slice for the growth comparison (last N months vs. the rest of the window).
 MOMENTUM_RECENT_MONTHS = 12
 # An org is flagged "accelerating" on a signal when its recent monthly rate is at

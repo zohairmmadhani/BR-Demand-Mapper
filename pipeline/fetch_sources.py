@@ -795,6 +795,96 @@ def _nih_funding(name):
     return int(sum((r.get("award_amount") or 0) for r in resp.get("results", [])))
 
 
+# NIH institute 2-letter codes -> short readable names (the common funders).
+_NIH_IC = {
+    "CA": "NCI", "AI": "NIAID", "HL": "NHLBI", "NS": "NINDS", "DK": "NIDDK",
+    "GM": "NIGMS", "MH": "NIMH", "AG": "NIA", "EY": "NEI", "DE": "NIDCR",
+    "HD": "NICHD", "AR": "NIAMS", "DA": "NIDA", "AA": "NIAAA", "EB": "NIBIB",
+    "DC": "NIDCD", "ES": "NIEHS", "HG": "NHGRI", "TR": "NCATS", "OD": "NIH OD",
+    "MD": "NIMHD", "AT": "NCCIH", "RR": "NCRR", "LM": "NLM", "FD": "FDA",
+}
+_SBIR_CODES = {"R41", "R42", "R43", "R44", "U43", "U44", "UT1", "UT2"}
+_PROJNUM_RE = __import__("re").compile(r"^\d*([A-Z][A-Z0-9]{2})([A-Z]{2})\d")
+
+
+def _grant_program(project_num):
+    """Turn an NIH application id (e.g. '5U01AI163087-05') into a readable
+    program label: activity code + funding institute, flagging SBIR/STTR."""
+    m = _PROJNUM_RE.match(str(project_num or "").strip())
+    if not m:
+        return None
+    act, ic = m.group(1), m.group(2)
+    inst = _NIH_IC.get(ic, ic)
+    if act in _SBIR_CODES:
+        return f"SBIR/STTR ({act}) · {inst}"
+    return f"{act} · {inst}"
+
+
+def _titlecase_org(name):
+    small = {"of", "the", "and", "for", "at", "in"}
+    out = []
+    for i, w in enumerate(str(name or "").split()):
+        lw = w.lower()
+        out.append(lw if (lw in small and i) else (w if w.isupper() and len(w) <= 4 else w.capitalize()))
+    return " ".join(out)
+
+
+def fetch_grant_intel():
+    """Cross-customer grant intelligence: per complex modality, the biggest recent
+    NIH awards (title-matched), deduped to one per winning org — the specific,
+    named programs peers in that modality are landing. A handful of calls total."""
+    if not getattr(C, "GRANT_INTEL_ENABLED", False):
+        return {}
+    cache = _load("grant_intel.json")
+    if cache:
+        return cache
+    print("  grant intelligence (NIH RePORTER — top awards per modality)...")
+    out = {}
+    for modality, terms in C.CT_MODALITY_QUERIES.items():
+        by_num = {}
+        for term in terms:
+            try:
+                resp = _post(NIH, {
+                    "criteria": {
+                        "advanced_text_search": {"operator": "and",
+                                                 "search_field": "projecttitle",
+                                                 "search_text": term},
+                        "fiscal_years": C.NIH_FISCAL_YEARS},
+                    "include_fields": ["ProjectTitle", "Organization", "AwardAmount",
+                                       "FiscalYear", "ProjectNum"],
+                    "sort_field": "award_amount", "sort_order": "desc",
+                    "limit": C.GRANT_INTEL_QUERY_LIMIT}, "nih", tries=3, hard=30, sock=20)
+            except Exception as e:  # noqa: BLE001
+                print(f"      ! grant-intel query failed for {term!r}: {e}")
+                continue
+            for r in resp.get("results", []):
+                num = r.get("project_num")
+                amt = int(r.get("award_amount") or 0)
+                if not num or amt <= 0:
+                    continue
+                if num not in by_num or amt > by_num[num]["amount"]:
+                    org = (r.get("organization") or {}).get("org_name") or ""
+                    by_num[num] = {
+                        "org": _titlecase_org(org), "org_raw": org.upper(),
+                        "title": (r.get("project_title") or "").strip(),
+                        "amount": amt, "fy": r.get("fiscal_year"),
+                        "program": _grant_program(num), "project_num": num}
+        # keep the single biggest award per winning org, then the top N by $
+        per_org = {}
+        for g in by_num.values():
+            k = g["org_raw"]
+            if k and (k not in per_org or g["amount"] > per_org[k]["amount"]):
+                per_org[k] = g
+        top = sorted(per_org.values(), key=lambda g: g["amount"], reverse=True)[:C.GRANT_INTEL_PER_MODALITY]
+        for g in top:
+            g.pop("org_raw", None)
+        out[modality] = top
+        print(f"    {modality.split(' (')[0][:36]:36} {len(top)} awards "
+              f"(top ${top[0]['amount']:,} — {top[0]['org'][:28]})" if top else f"    {modality[:36]}: none")
+    _save("grant_intel.json", out)
+    return out
+
+
 def enrich(all_triggers, geo):
     cache = _load("enrich.json") or {}
     counts, name_of = Counter(), {}
@@ -1005,6 +1095,8 @@ def main():
     if C.LAYERS_ENABLED.get("preprints", True):
         fetch_preprints()
     enrich(triggers, geo)
+    if getattr(C, "GRANT_INTEL_ENABLED", False):
+        fetch_grant_intel()
     if C.SEC_ENABLED:
         fetch_sec()
     if C.CORDIS_ENABLED:

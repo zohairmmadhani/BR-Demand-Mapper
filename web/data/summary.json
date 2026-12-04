@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-04T18:45:46",
+  "generated_at": "2026-12-04T19:02:09",
   "window": {
     "start": "2023-12-06",
     "end": "2026-12-04",
     "months": 36
   },
   "totals": {
-    "institutions": 1582,
+    "institutions": 1672,
     "trigger_events": 4752,
     "attributed": 3728,
     "unattributed": 1024,
@@ -18,42 +18,43 @@
       "in_press": 944,
       "patents": 1112
     },
-    "opportunity_size_usd": 2268025880
+    "opportunity_size_usd": 2268312080
   },
   "tiers": [
     {
       "name": "Hot",
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
-      "count": 398,
-      "opportunity_size_usd": 2149603640
+      "count": 417,
+      "opportunity_size_usd": 2143975700
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 473,
-      "opportunity_size_usd": 10313700
+      "count": 499,
+      "opportunity_size_usd": 14815740
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 711,
-      "opportunity_size_usd": 108108540
+      "count": 756,
+      "opportunity_size_usd": 109520640
     }
   ],
   "weights": {
     "figure_corrections": 0.2,
     "retractions": 0.04,
-    "in_press": 0.1,
-    "patent_drawings": 0.12,
-    "trigger_recency": 0.13,
-    "modality_fit": 0.12,
-    "budget": 0.12,
+    "in_press": 0.08,
+    "patent_drawings": 0.11,
+    "trigger_recency": 0.11,
+    "modality_fit": 0.11,
+    "budget": 0.11,
+    "clinical_demand": 0.1,
     "funding": 0.06,
-    "publication_volume": 0.03,
-    "not_served": 0.08
+    "publication_volume": 0.02,
+    "not_served": 0.06
   },
   "segments": [
     "University",
@@ -179,6 +180,14 @@
       "note": "Blends NIH grant $ (where visible) with publication volume and patent activity so well-funded biotech/pharma companies (no NIH $) still score as high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."
     },
     {
+      "key": "clinical_demand",
+      "label": "Complex-modality clinical pipeline (demand momentum)",
+      "org": "ClinicalTrials.gov (v2 API)",
+      "vintage": "2023-12-06 to 2026-12-04 (by trial start date)",
+      "url": "https://clinicaltrials.gov/",
+      "note": "Trials in the high-complexity modalities (bispecifics, ADCs, CRISPR/base editing, CAR-T/TCR-T, radioligand/PROTAC) credited to their lead sponsor. An org launching these trials NOW is a rising-demand account — recent starts are recency-weighted, and a sponsor with enough recent trials but no publishing/patent trigger still enters the map as a forward-looking lead (how growing companies surface). Also feeds budget."
+    },
+    {
       "key": "corresponding_author",
       "label": "Corresponding-author contact (public paper metadata)",
       "org": "Europe PMC author records",
@@ -203,6 +212,7 @@
     "trigger_recency": "How fresh their freshest trigger is",
     "modality_fit": "Triggers touch high-complexity modalities (demand>supply gap)",
     "budget": "Budget / ability to pay (NIH $ + company scale)",
+    "clinical_demand": "Complex-modality clinical pipeline (CT.gov demand momentum)",
     "funding": "NIH funding $ (ability to pay)",
     "publication_volume": "Publication volume (deal size)",
     "not_served": "Little/no existing BioRender use (net-new upside)"
@@ -221,6 +231,8 @@
     "USPTO 'drawing objection' is inferred from file-wrapper events (corrected/replacement drawings), not the full 37 CFR 1.84 office-action text.",
     "In-press papers are attributed only where Crossref carries a first-author affiliation.",
     "'Accelerating' compares the last 12 months' per-month trigger rate with the prior period's; it flags a speed-up (>= 1.5x) or a brand-new signal, and is a display flag — it does not change the score.",
+    "Clinical-pipeline demand credits trials to their LEAD SPONSOR only (not collaborators); a future/planned start date is treated as current demand, not weighted above a trial already running.",
+    "'Rising-demand' orgs have a live complex-modality pipeline (2+ recent trials) but no publishing/patent trigger yet — a forward-looking lead, not a measured visual bottleneck.",
     "NIH funding covers US institutions; non-US orgs show $0 funding here.",
     "Publication volume & BioRender usage are enriched only for the busiest institutions."
   ]

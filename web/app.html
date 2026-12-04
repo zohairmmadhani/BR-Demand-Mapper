@@ -531,9 +531,11 @@ function drawDrawer(i){
   ].join("");
   const money=i.roi||{};
 
-  // high-complexity modality block (the structural demand>supply gap)
+  // high-complexity modality block (the structural demand>supply gap).
+  // Suppressed for rising-demand orgs — their modality story is the clinical
+  // pipeline section above, and they have no publishing/patent triggers to speak of.
   const mods=i.modalities||[];
-  const modHtml = mods.length ? `
+  const modHtml = (mods.length && !i.rising_demand) ? `
     <div class="sec"><h4>Why Full-Serve fits — complex-modality gap</h4>
       <div class="modnote">${i.n_modality_triggers} of their ${i.total_triggers} trigger${i.total_triggers!==1?'s':''} touch high-complexity modalities, where off-the-shelf icons fail and bespoke figure work is needed.</div>
       <div class="drivers" style="margin-top:8px">

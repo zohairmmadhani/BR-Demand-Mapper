@@ -233,15 +233,17 @@ SEGMENTS = ["University", "Hospital / medical", "Research institute",
 # "visual bottleneck" opportunity score. Must sum to 1.0.
 # --------------------------------------------------------------------------
 WEIGHTS = {
-    "figure_corrections": 0.13,   # figure/visual corrections (figure-weighted, recency-decayed)
-    "retractions":        0.08,   # retractions (stronger trigger, recency-decayed)
-    "in_press":           0.11,   # just-accepted papers (timely visual window)
+    "figure_corrections": 0.20,   # figure/visual corrections — THE cleanest "who could use
+                                  #   BioRender" signal, so it's the dominant trigger
+    "retractions":        0.04,   # retractions — kept as a minor supporting signal only
+                                  #   (rarer, misconduct-skewed, often old papers)
+    "in_press":           0.10,   # just-accepted papers (timely visual window)
     "patent_drawings":    0.12,   # USPTO drawing objections (legal fix window)
-    "trigger_recency":    0.14,   # how fresh their freshest trigger is (recency bias)
+    "trigger_recency":    0.13,   # how fresh their freshest trigger is (recency bias)
     "modality_fit":       0.12,   # triggers touch high-complexity modalities (structural gap)
     "budget":             0.12,   # ability to pay — NIH $ or company R&D-size proxy
     "funding":            0.06,   # NIH $ specifically (academic ability to pay)
-    "publication_volume": 0.04,   # output (deal size)
+    "publication_volume": 0.03,   # output (deal size)
     "not_served":         0.08,   # little/no existing BioRender use (net-new)
 }
 assert abs(sum(WEIGHTS.values()) - 1.0) < 1e-9, "WEIGHTS must sum to 1.0"

@@ -2,16 +2,44 @@
 
 A map-based **lead finder** for BioRender's go-to-market / Full-Serve team. It
 turns free public research data into an interactive world map where every
-institution that recently had a **public figure/visual stumble** (a correction
-or erratum) is **colour-scored** for how good a Full-Serve opportunity it is —
-with an auto-written outreach pitch and an editable ROI calculator for each.
+organization with a recent **"visual bottleneck"** — a moment where they clearly
+needed better figures — is **colour-scored** for how good a Full-Serve
+opportunity it is, with an auto-written outreach pitch, an **estimated deal
+size**, and an editable ROI calculator for each.
 
-It is a direct port of the Toronto "Open Practice" tool's architecture, with the
-same guiding rule:
+Ported from the Toronto "Open Practice" tool's architecture, with the same rule:
 
 > **No black box.** Every number on screen traces to either a real, dated,
-> public data source, or an assumption that is written down in the open and that
-> the user can edit. Nothing is a mysterious "AI score."
+> public data source, or an assumption written down in the open that you can
+> edit. Nothing is a mysterious "AI score."
+
+---
+
+## The radar — four public "visual bottleneck" triggers
+
+| Layer | What it means | Source |
+|---|---|---|
+| **Figure corrections** | A published figure/visual correction or erratum | Europe PMC |
+| **Retractions** | A retraction (stronger, more sensitive trigger) | Crossref / Retraction Watch |
+| **In-press papers** | A just-accepted paper → a live 7–14 day window to deliver a graphical abstract / cover art | Crossref (`from-accepted-date`) |
+| **Patent drawings** | A biotech (TC 1600) application that filed corrected/replacement drawings — a **37 CFR 1.84** fix window | USPTO Open Data Portal |
+
+Plus enrichment per organization:
+- **NIH RePORTER** — recent grant **dollars** (ability to pay)
+- **Europe PMC** — publication volume (deal size) + existing BioRender usage (net-new vs. upsell)
+- **ROR** — canonical institution identity + lat/long for the map
+
+### Recency bias
+The window is wide (36 months) so the **whole candidate universe** surfaces, but
+each layer signal is **recency-decayed** (a ~9-month half-life), so an
+organization whose pain is freshest ranks highest — those buyers have the
+highest intent and willingness to pay.
+
+### Opportunity sizing
+Each organization gets an estimated **annual deal value** = Full-Serve figure
+work (figures/yr × per-figure fee, floored so every warm lead has value) +
+subscription seats (using BioRender's real list pricing). The header shows a
+live **total mapped opportunity** across everything in view.
 
 ---
 
@@ -22,24 +50,9 @@ same guiding rule:
    (runs offline, now and then)      (web/data/*.json + leads.csv)             (a map, no backend)
 ```
 
-There is **no server and no database**. The pipeline does the slow work once
-(downloading public data, geocoding, scoring); the web page just reads the
-pre-computed files. You can host it on GitHub Pages, any static host, or open
-the self-contained `standalone.html` by double-clicking it.
-
----
-
-## What a "lead" is
-
-| Toronto tool | This tool |
-|---|---|
-| lead = a neighbourhood to open a practice in | **lead = a research institution to sell to** |
-| "need" = unmet patient demand | **"trigger" = a recent figure/visual correction** |
-| "retirement pipeline" = timely reason to act | **recency of the correction = a warm reason now** |
-| "competition" = nearby clinics | **"already served" = do they already use BioRender** |
-| "economics" = funding/capitation | **grant funding + publication volume = can they pay** |
-| auto-written pitch + ROI calculator | **outreach pitch + cost-of-a-bungled-figure calculator** |
-| Tier A/B/C | **Hot / Warm / Cold** |
+No server, no database. The pipeline does the slow work once (download, geocode,
+score); the web page just reads the pre-computed files. Host it on GitHub Pages,
+any static host, or open the self-contained `standalone.html` by double-click.
 
 ---
 
@@ -47,40 +60,36 @@ the self-contained `standalone.html` by double-clicking it.
 
 | File | What it does |
 |---|---|
-| `config.py` | **The single control panel.** Data sources (labelled + dated), the figure/visual vocabulary, scoring weights, tier cut-offs, and every editable economic assumption with a plain-English "basis". Change a number here and re-run. |
-| `geo.py` | Dependency-free map maths (haversine distance, centroid, bounding box, point-in-polygon). |
-| `fetch_sources.py` | **The downloader.** Pulls recent corrections/errata from **Europe PMC**, geocodes each affiliation to a canonical institution via **ROR**, and enriches the busiest institutions with publication volume + existing BioRender-usage counts. Everything is cached in `pipeline/cache/` so re-runs are offline and reproducible. |
-| `build.py` | **The brain.** Groups corrections by institution, turns each transparent signal into a **percentile rank**, blends them (weights from config) into a 0–100 opportunity score + Hot/Warm/Cold tier, recommends a Full-Serve "play", auto-writes the pitch, computes a starting ROI, and writes the data files. |
+| `config.py` | **The single control panel.** Sources, the figure vocabulary, the USPTO art units + drawing-objection event codes, scoring weights, the recency half-life, tier cut-offs, and every editable economic assumption (incl. real BioRender pricing) with a plain-English "basis". |
+| `geo.py` | Dependency-free map maths (haversine, centroid, bounding box, point-in-polygon). |
+| `fetch_sources.py` | **The downloader.** Modular layers (corrections, retractions, in-press, patents) + ROR geocoding + enrichment (pub volume, BioRender usage, NIH $). Everything cached in `pipeline/cache/`; the USPTO scan is throttled and **resumable**. |
+| `build.py` | **The brain.** Groups triggers by organization, applies the recency decay, turns each signal into a **percentile rank**, blends them into a 0–100 opportunity score + Hot/Warm/Cold tier, recommends a Full-Serve "play", auto-writes the pitch, and computes the opportunity size + ROI. |
 | `build_web.py` | **The packager.** Produces `index.html` (reads `data/`) and `standalone.html` (data embedded, Leaflet inlined, double-clickable). |
 
-### Data sources (all open, no API key)
-
-- **Europe PMC** — correction/erratum notices (the trigger layer), publication
-  volume, and BioRender-acknowledgement counts.
-- **ROR (Research Organization Registry)** — turns a messy affiliation string
-  into a canonical institution with a country, city and lat/long for the map.
-- *Planned enrichment (documented in `config.py`, not yet wired):* NIH RePORTER
-  for grant **dollar** amounts, and the Retraction Watch database for retractions
-  (a stronger trigger than corrections).
+### API keys
+Only the **USPTO** layer needs a key — a free one from the
+[USPTO Open Data Portal](https://data.uspto.gov/) (API key management), sent as
+the `X-API-KEY` header. All other sources are open and keyless. If no USPTO key
+is present, the pipeline simply skips the patent layer and still builds.
 
 ---
 
 ## The frontend — `web/app.html`
 
 One file: plain HTML + CSS + vanilla JS + [Leaflet](https://leafletjs.com/).
-A full-bleed world map with frosted-glass panels floating over it:
+A full-bleed world map with frosted-glass panels:
 
-- **Left rail — "Target your outreach":** two simple questions (*which trigger
-  are you acting on?* and *who are you selling to?*) that re-tilt the ranking
-  live, plus a ranked lead list.
-- **Right drawer:** the fit score + verdict, the trigger (the actual correction
-  notices, each linking to its public DOI), who the institution is, the
-  auto-written outreach pitch (copyable), watch-outs, and an **editable ROI
-  calculator** (in-house figure cost + correction risk vs. Full-Serve fee).
-- **ⓘ Sources** modal: every data source, the methodology, the honest limits,
-  and the scoring weights.
-- Per-view **CSV export**, draggable legend / layer toggles, dark & light
-  themes, and saved map state.
+- **Left rail — "Target your outreach":** two questions (*which trigger?* /
+  *who are you selling to?*) that re-tilt the ranking live, plus a ranked lead
+  list showing triggers, recency and deal size.
+- **Right drawer:** the fit score, the **opportunity-size box** (Full-Serve +
+  seats), a **radar-layer breakdown**, the actual trigger notices (each linking
+  to its public DOI or patent), who the organization is (papers/yr, NIH $,
+  BioRender usage), the auto-written pitch, watch-outs, and an **editable ROI /
+  opportunity calculator**.
+- **ⓘ Sources** modal: every source, the methodology, the honest limits, weights.
+- Per-view **CSV export**, draggable legend / layer toggles, dark & light themes,
+  saved map state.
 
 ---
 
@@ -88,28 +97,26 @@ A full-bleed world map with frosted-glass panels floating over it:
 
 ```bash
 cd pipeline
-python3 fetch_sources.py   # downloads public data into cache/ (minutes; cached after)
+python3 fetch_sources.py   # downloads public data into cache/ (batches ~30-60 min; cached after)
 python3 build.py           # scores everything, writes web/data/*
 python3 build_web.py       # packages web/index.html + web/standalone.html
 ```
 
-Then serve the `web/` folder statically (e.g. `python3 -m http.server -d web`)
-or open `web/standalone.html` directly.
-
-No Python packages are required — the pipeline uses only the standard library.
+Then serve the `web/` folder (`python3 -m http.server -d web`) or open
+`web/standalone.html`. No Python packages required — standard library only.
 
 ---
 
 ## Honest limits (v1)
 
-- A **correction is not fraud.** The tool's language is kept to "recently
-  corrected a figure" and links the public record as evidence. This is sales
-  intelligence from public records, meant to stay internal to the GTM team.
-- Figure-relevance is **metadata-only**: a correction is flagged "FIGURE" when
-  its indexed text mentions a figure/schematic/diagram. It does not confirm the
-  correction was visual — verify before citing.
-- Corrections without a usable affiliation are counted but not attributed.
-- Publication volume & BioRender usage are enriched only for the busiest
-  institutions; funding is presence-of-grant, not dollar amounts.
-- Economic figures in the ROI calculator are **editable placeholders** — swap in
-  BioRender's real rate card.
+- A correction/retraction is **not** fraud — language stays at "recently
+  corrected a figure," linking the public record. This is sales intelligence
+  from public records, meant to stay internal to the GTM team.
+- Figure-relevance is **metadata-only** — it flags corrections whose indexed
+  text mentions a figure/schematic/diagram; it doesn't confirm the correction
+  was visual.
+- The USPTO "drawing objection" is inferred from file-wrapper events
+  (corrected/replacement drawings), not the full 37 CFR 1.84 office-action text.
+- In-press papers are attributed only where Crossref carries a first-author
+  affiliation; NIH funding covers US institutions.
+- Economic figures are **editable** — swap in BioRender's real rate card.

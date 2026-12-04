@@ -135,6 +135,7 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .statdl{position:absolute;right:9px;bottom:8px;font-size:9.5px;color:var(--ink-faint);cursor:pointer;opacity:.6;letter-spacing:.2px;text-transform:uppercase;font-weight:600}
 .statdl:hover{color:var(--accent);opacity:1}
 .modnote{font-size:12px;color:var(--ink-soft);line-height:1.5}
+.accel{display:inline-block;margin-left:5px;color:var(--accent);font-weight:800;font-size:11px;vertical-align:1px}
 .corr{border-left:3px solid var(--border);padding:7px 0 7px 11px;margin:9px 0}
 .corr .ct{font-size:12.5px;font-weight:500;line-height:1.4}
 .corr .cm{font-size:11px;color:var(--ink-faint);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -398,9 +399,10 @@ function renderList(){
   vis.slice(0,shownN).forEach(i=>{
     const el=document.createElement("div");
     el.className="lead"+(selected===i.ror_id?" active":"");
+    const accel=i.accelerating?`<span class="accel" title="Trigger rate is accelerating">▲</span>`:"";
     el.innerHTML=`<div class="rk num">${i.rank}</div>
       <div class="dot" style="background:${rampColor(i._fit)}"></div>
-      <div class="meta"><div class="nm">${esc(i.name)}</div>
+      <div class="meta"><div class="nm">${esc(i.name)}${accel}</div>
         <div class="sm">${esc(i.city||i.country||"")} · ${i.total_triggers} trigger${i.total_triggers!==1?'s':''} · ${esc(i.recency_human)} ago · ~$${shortUSD(i.opportunity_size_usd)}</div></div>
       <div class="fit num" style="color:${rampColor(i._fit)}">${i._fit}</div>`;
     el.onclick=()=>select(i.ror_id,true);
@@ -559,6 +561,24 @@ function drawDrawer(i){
     </div>`;
   }
 
+  // momentum — is their pain accelerating? (recent slice vs the prior slice)
+  const mom=i.momentum||{};
+  const momLabels={figure_corrections:"Figure corrections",retractions:"Retractions",
+                   in_press:"In-press",patent_drawings:"Patent drawings"};
+  const momChips=Object.keys(momLabels).filter(k=>mom[k]&&(mom[k].accelerating||mom[k].recent)).map(k=>{
+    const m=mom[k], accel=m.accelerating;
+    const desc=m.new?"new — no prior":(m.ratio!=null?`${m.ratio}× prior rate`:"");
+    const bg=accel?"var(--accent)":"var(--chip)", col=accel?"#fff":"var(--ink-soft)";
+    return `<span class="drv" style="background:${bg};color:${col}">${accel?'▲ ':''}${momLabels[k]} ${m.recent}/12mo${desc?' · '+desc:''}</span>`;
+  }).join("");
+  const priorMonths=Math.max((SUM.window.months||36)-12,1);
+  const momentumHtml=momChips?`
+    <div class="sec"><h4>Momentum — is their pain accelerating?</h4>
+      <div class="modnote">Last 12 months vs. the prior ${priorMonths}. A <b>▲</b> means that signal's rate is speeding up (or is brand-new) — a reason to reach out <i>now</i>, before they feel the full pain.</div>
+      <div class="drivers" style="margin-top:8px">${momChips}</div>
+    </div>`:"";
+  const accelBadge=i.accelerating?`<span class="tierbadge" style="background:var(--accent);margin-left:6px" title="Their trigger rate is speeding up">▲ ACCELERATING</span>`:"";
+
   // budget / ability-to-pay basis (NIH $ + company scale proxies)
   const bb=i.budget_basis||{};
   const budgetScore=(i.signals&&i.signals.budget!=null)?Math.round(i.signals.budget):null;
@@ -572,7 +592,7 @@ function drawDrawer(i){
     <div class="fitrow">
       <div class="fitbig" style="color:${rampColor(i._fit)}">${i._fit}</div>
       <div><div class="verdict">${verdictText(i._fit)}
-        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span></div>
+        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span>${accelBadge}</div>
         <div style="font-size:11.5px;color:var(--ink-faint);margin-top:4px">outreach fit (0–100 percentile) · tilted by “${TRIGGERS.find(t=>t.key===activeTrigger).label}”</div>
       </div>
     </div>
@@ -589,6 +609,8 @@ function drawDrawer(i){
     <div class="sec"><h4>Radar layers that fired</h4>
       <div class="drivers">${layerRow || '<span class="drv" style="background:var(--chip);color:var(--ink-faint)">no layers</span>'}</div>
     </div>
+
+    ${momentumHtml}
 
     ${modHtml}
 
@@ -724,7 +746,7 @@ function exportCSV(){
   const cols=["rank","institution","city","country","segment","fit","tier","opportunity_size_usd",
     "total_triggers","corrections","figure_corrections","retractions","in_press","patent_drawings",
     "modality_triggers","modalities","budget_score","recency_days","pub_volume","biorender_mentions",
-    "nih_funding_usd","contact_name","contact_email","contact_source_doi","play","ror_id"];
+    "nih_funding_usd","accelerating","contact_name","contact_email","contact_source_doi","play","ror_id"];
   const rows=[cols.join(",")];
   ranked.forEach(i=>{const L=i.layers;const ct=i.contact||{};
     rows.push([i.rank,q(i.name),q(i.city),q(i.country),q(i.segment),i._fit,i._tier,
@@ -732,6 +754,7 @@ function exportCSV(){
       i.n_modality_triggers||0,q((i.modalities||[]).map(m=>m.field.split(" (")[0]).join("; ")),
       (i.signals&&i.signals.budget!=null?Math.round(i.signals.budget):""),
       i.recency_days,i.pub_volume,i.biorender_mentions,i.nih_funding_usd,
+      (i.accelerating?"yes":"no"),
       q(ct.name||""),q(ct.email||""),q(ct.source_ref||""),q(i.play),i.ror_id].join(","));
   });
   const blob=new Blob([rows.join("\n")],{type:"text/csv"});

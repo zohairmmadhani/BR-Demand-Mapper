@@ -94,6 +94,42 @@ def decay_weight(days):
     return 0.5 ** (days / C.HALF_LIFE_DAYS)
 
 
+_MOMENTUM_TYPE = {"correction": "figure_corrections", "retraction": "retractions",
+                  "in_press": "in_press", "patent_drawing": "patent_drawings"}
+
+
+def compute_momentum(trs):
+    """Is this org's pain ACCELERATING? Split the window into a recent slice
+    (last MOMENTUM_RECENT_MONTHS) and the prior slice, turn each into a per-month
+    rate, and compare. 'accelerating' = recent rate is >= ACCEL_RATIO x the prior
+    rate (or the signal is brand-new in the recent slice), with a small-sample
+    floor so one stray correction isn't called a trend. Plain terms: not just
+    'they have corrections' but 'their correction rate is speeding up'.
+    """
+    recent_days = C.MOMENTUM_RECENT_MONTHS * 30.4
+    recent_months = max(C.MOMENTUM_RECENT_MONTHS, 1)
+    prior_months = max(C.WINDOW_MONTHS - C.MOMENTUM_RECENT_MONTHS, 1)
+    recent = defaultdict(int)
+    prior = defaultdict(int)
+    for t in trs:
+        key = _MOMENTUM_TYPE.get(t["type"])
+        if key is None:
+            continue
+        bucket = recent if days_since(t.get("date")) <= recent_days else prior
+        bucket[key] += 1
+        bucket["_all"] += 1
+    out = {}
+    for key in ("figure_corrections", "retractions", "in_press", "patent_drawings", "_all"):
+        r, p = recent.get(key, 0), prior.get(key, 0)
+        r_rate, p_rate = r / recent_months, p / prior_months
+        is_new = (p == 0 and r >= C.MOMENTUM_MIN_RECENT)
+        accel = r >= C.MOMENTUM_MIN_RECENT and (p == 0 or r_rate >= p_rate * C.MOMENTUM_ACCEL_RATIO)
+        ratio = round(r_rate / p_rate, 2) if p_rate > 0 else None  # None = no prior baseline
+        out[key] = {"recent": r, "prior": p, "ratio": ratio,
+                    "accelerating": accel, "new": is_new}
+    return out
+
+
 LAYER_LABEL = {
     "figure_corrections": "figure correction", "retractions": "retraction",
     "in_press": "just-accepted paper", "patent_drawings": "USPTO drawing objection",
@@ -322,6 +358,7 @@ def main():
                 "source_date": (c0.get("date") or "")[:10],
                 "n_contacts": len({t.get("contact_email") for t in corr_with_email}),
             }
+        momentum = compute_momentum(trs)
         enr = enrich.get(ror_id, {}) or {}
         pub = int(enr.get("pub_volume") or 0)
         br = int(enr.get("biorender_mentions") or 0)
@@ -344,6 +381,8 @@ def main():
             "modalities": modalities,
             "n_modality_triggers": sum(1 for t in trs if t.get("_modalities")),
             "contact": org_contact,
+            "momentum": momentum,
+            "accelerating": momentum["_all"]["accelerating"],
             "triggers": [
                 {"type": t["type"], "title": t.get("title"), "venue": t.get("venue"),
                  "date": (t.get("date") or "")[:10], "ref": t.get("ref"),
@@ -456,6 +495,9 @@ def main():
             "USPTO 'drawing objection' is inferred from file-wrapper events (corrected/replacement "
             "drawings), not the full 37 CFR 1.84 office-action text.",
             "In-press papers are attributed only where Crossref carries a first-author affiliation.",
+            f"'Accelerating' compares the last {C.MOMENTUM_RECENT_MONTHS} months' per-month trigger "
+            f"rate with the prior period's; it flags a speed-up (>= {C.MOMENTUM_ACCEL_RATIO}x) or a "
+            "brand-new signal, and is a display flag — it does not change the score.",
             "NIH funding covers US institutions; non-US orgs show $0 funding here.",
             "Publication volume & BioRender usage are enriched only for the busiest institutions.",
         ],
@@ -468,7 +510,7 @@ def main():
         w.writerow(["rank", "institution", "city", "country", "segment", "fit", "tier",
                     "opportunity_size_usd", "total_triggers", "corrections", "figure_corrections",
                     "retractions", "in_press", "patent_drawings", "recency_days", "pub_volume",
-                    "biorender_mentions", "nih_funding_usd", "play",
+                    "biorender_mentions", "nih_funding_usd", "accelerating", "play",
                     "contact_name", "contact_email", "contact_source_doi", "ror_id"])
         for i in institutions:
             L = i["layers"]
@@ -477,7 +519,8 @@ def main():
                         i["segment"], i["fit"], i["tier"], i["opportunity_size_usd"],
                         i["total_triggers"], L["corrections"], L["figure"], L["retractions"],
                         L["in_press"], L["patents"], i["recency_days"], i["pub_volume"],
-                        i["biorender_mentions"], i["nih_funding_usd"], i["play"],
+                        i["biorender_mentions"], i["nih_funding_usd"],
+                        "yes" if i.get("accelerating") else "no", i["play"],
                         ct.get("name", ""), ct.get("email", ""), ct.get("source_ref", ""),
                         i["ror_id"]])
 

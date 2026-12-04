@@ -202,6 +202,14 @@ CT_MODALITY_QUERIES = {
 }
 # "Recent" slice for the growth comparison (last N months vs. the rest of the window).
 MOMENTUM_RECENT_MONTHS = 12
+# An org is flagged "accelerating" on a signal when its recent monthly rate is at
+# least this multiple of its prior-period rate (and it clears the floor below).
+# 1.5 = "50% faster than before". A signal that is brand-new in the recent window
+# (nothing prior) also counts as accelerating.
+MOMENTUM_ACCEL_RATIO = 1.5
+# Ignore tiny samples: need at least this many triggers in the recent window
+# before "accelerating" means anything (two corrections is noise, not a trend).
+MOMENTUM_MIN_RECENT = 2
 # A sponsor whose trials geocode to a real institution but that has NO visual-
 # bottleneck trigger can still ENTER the map as a "rising demand" lead if it has at
 # least this many recent modality trials — this is how growing BUSINESSES surface.

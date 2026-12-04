@@ -24,17 +24,26 @@ Ported from the Toronto "Open Practice" tool's architecture, with the same rule:
 | **In-press papers** | A just-accepted paper → a live 7–14 day window to deliver a graphical abstract / cover art | Crossref (`from-accepted-date`) |
 | **Patent drawings** | A biotech (TC 1600) application that filed corrected/replacement drawings — a **37 CFR 1.84** fix window | USPTO Open Data Portal |
 
-Plus three scoring factors layered on top of the triggers:
+Plus scoring factors layered on top of the triggers:
 
 | Factor | What it means | Source |
 |---|---|---|
 | **Complex-modality fit** | A trigger whose title is about a high-complexity modality — **bispecifics/multispecifics, ADCs, CRISPR/base editors, CAR-T/cell therapy, PROTACs/radiopharmaceuticals**. These are the structural **demand > supply** gaps (per BioRender/BCG): off-the-shelf icons fail, so bespoke Full-Serve figures are most needed. | Trigger titles (Europe PMC / Crossref / USPTO) matched against `config.MODALITY_TERMS` |
-| **Budget / ability to pay** | A single 0–1 "can they fund done-for-you figures?" score that works for **companies too** — it blends NIH grant $ with publication scale and patent activity, so a well-funded biotech with zero NIH dollars still surfaces as a high-value target. | NIH RePORTER + Europe PMC + USPTO, via `config.BUDGET_MODEL` |
+| **Clinical pipeline (demand momentum)** | Complex-modality **clinical trials** credited to their lead sponsor. An org launching these **now** is where bespoke-figure demand is heading — and a sponsor with a live pipeline but *no* publishing/patent trigger yet still enters the map as a **"rising demand"** lead (this is how growing **companies** surface). Also feeds the budget score. | ClinicalTrials.gov (v2 API), via `config.CT_MODALITY_QUERIES` |
+| **Budget / ability to pay** | A single 0–1 "can they fund done-for-you figures?" score that works for **companies too** — it blends NIH grant $ with publication scale, patent activity, and clinical-trial count, so a well-funded biotech with zero NIH dollars still surfaces as a high-value target. | NIH RePORTER + Europe PMC + USPTO + ClinicalTrials.gov, via `config.BUDGET_MODEL` |
 | **NIH funding $** | Recent grant dollars specifically (academic ability to pay). | NIH RePORTER |
 
 Plus enrichment per organization:
 - **Europe PMC** — publication volume (deal size) + existing BioRender usage (net-new vs. upsell)
+- **Corresponding-author contact** — the name + email the authors printed in each corrected paper, so a rep can reach the actual person behind the trigger (public publication metadata, with the source DOI)
 - **ROR** — canonical institution identity + lat/long for the map
+
+### Accelerating (momentum)
+Every signal also carries an **"accelerating" flag**: we compare the last 12
+months' per-month rate with the prior period's, and mark a signal that is
+speeding up (or brand-new). Not just *"they have corrections"* but *"their
+correction rate is climbing"* — the thing a target is least likely to see
+coming. It's a display flag; it doesn't change the score.
 
 ### Recency bias
 The window is wide (36 months) so the **whole candidate universe** surfaces, but
@@ -132,7 +141,14 @@ Then serve the `web/` folder (`python3 -m http.server -d web`) or open
 - **Modality fit is title-based** — it flags a trigger when the indexed title
   mentions a complex modality; it doesn't read the full text. Every match is
   shown as evidence so you can sanity-check it.
-- **Budget is a proxy** for non-NIH orgs (publication + patent scale stand in for
-  R&D spend); it's a ranking signal, not an accounting figure. Caps/weights are
-  editable in `config.BUDGET_MODEL`.
+- **Budget is a proxy** for non-NIH orgs (publication + patent + clinical-trial
+  scale stand in for R&D spend); it's a ranking signal, not an accounting figure.
+  Caps/weights are editable in `config.BUDGET_MODEL`.
+- **Clinical pipeline** credits a trial to its **lead sponsor only** (not
+  collaborators), and a planned/future start date counts as current demand
+  (never weighted above a trial already running). **Rising-demand** orgs
+  (a live complex-modality pipeline but no publishing/patent trigger yet) are a
+  forward-looking lead, not a measured visual bottleneck — they're flagged as such.
+- The **corresponding-author contact** is public metadata the authors printed in
+  the paper; it's shown with the source DOI and meant for internal GTM use.
 - Economic figures are **editable** — swap in BioRender's real rate card.

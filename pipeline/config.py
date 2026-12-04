@@ -55,6 +55,7 @@ LAYERS_ENABLED = {
     "retractions": True,
     "in_press": True,
     "patent_drawings": True,
+    "clinical_demand": True,   # ClinicalTrials.gov modality pipeline (demand side)
 }
 
 # --------------------------------------------------------------------------
@@ -118,6 +119,15 @@ SOURCES = [
      "note": "Blends NIH grant $ (where visible) with publication volume and patent "
              "activity so well-funded biotech/pharma companies (no NIH $) still score as "
              "high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."},
+    {"key": "clinical_demand",
+     "label": "Complex-modality clinical pipeline (demand momentum)",
+     "org": "ClinicalTrials.gov (v2 API)", "vintage": f"{WINDOW_START} to {WINDOW_END} (by trial start date)",
+     "url": "https://clinicaltrials.gov/",
+     "note": "Trials in the high-complexity modalities (bispecifics, ADCs, CRISPR/base editing, "
+             "CAR-T/TCR-T, radioligand/PROTAC) credited to their lead sponsor. An org launching "
+             "these trials NOW is a rising-demand account — recent starts are recency-weighted, and "
+             "a sponsor with enough recent trials but no publishing/patent trigger still enters the "
+             "map as a forward-looking lead (how growing companies surface). Also feeds budget."},
     {"key": "corresponding_author",
      "label": "Corresponding-author contact (public paper metadata)",
      "org": "Europe PMC author records", "vintage": f"{WINDOW_START} to {WINDOW_END}",
@@ -254,14 +264,15 @@ WEIGHTS = {
                                   #   BioRender" signal, so it's the dominant trigger
     "retractions":        0.04,   # retractions — kept as a minor supporting signal only
                                   #   (rarer, misconduct-skewed, often old papers)
-    "in_press":           0.10,   # just-accepted papers (timely visual window)
-    "patent_drawings":    0.12,   # USPTO drawing objections (legal fix window)
-    "trigger_recency":    0.13,   # how fresh their freshest trigger is (recency bias)
-    "modality_fit":       0.12,   # triggers touch high-complexity modalities (structural gap)
-    "budget":             0.12,   # ability to pay — NIH $ or company R&D-size proxy
+    "in_press":           0.08,   # just-accepted papers (timely visual window)
+    "patent_drawings":    0.11,   # USPTO drawing objections (legal fix window)
+    "trigger_recency":    0.11,   # how fresh their freshest trigger is (recency bias)
+    "modality_fit":       0.11,   # triggers touch high-complexity modalities (structural gap)
+    "budget":             0.11,   # ability to pay — NIH $ or company R&D-size proxy
+    "clinical_demand":    0.10,   # ClinicalTrials.gov complex-modality pipeline (demand momentum)
     "funding":            0.06,   # NIH $ specifically (academic ability to pay)
-    "publication_volume": 0.03,   # output (deal size)
-    "not_served":         0.08,   # little/no existing BioRender use (net-new)
+    "publication_volume": 0.02,   # output (deal size)
+    "not_served":         0.06,   # little/no existing BioRender use (net-new)
 }
 assert abs(sum(WEIGHTS.values()) - 1.0) < 1e-9, "WEIGHTS must sum to 1.0"
 
@@ -327,10 +338,15 @@ BUDGET_MODEL = {
         "basis": "Papers (window) at/above this maps to full size score — a proxy for org scale/output."},
     "patent_cap": {"value": 10,
         "basis": "Biotech patent applications (our scan) at/above this maps to full R&D-spend score."},
-    # how the three components blend into the raw budget score (sum = 1.0)
-    "w_nih": {"value": 0.55, "basis": "Weight on NIH grant dollars (direct ability-to-pay where visible)."},
-    "w_pub": {"value": 0.20, "basis": "Weight on publication volume (org scale proxy, covers companies)."},
-    "w_patent": {"value": 0.25, "basis": "Weight on patent activity (R&D-spend proxy, covers companies)."},
+    "ct_cap": {"value": 15,
+        "basis": "Complex-modality clinical trials (our CT.gov pull) at/above this maps to full "
+                 "budget score — running this many trials is strong evidence of a large R&D budget, "
+                 "and it's the proxy that covers well-funded companies with no NIH $."},
+    # how the components blend into the raw budget score (sum = 1.0)
+    "w_nih": {"value": 0.45, "basis": "Weight on NIH grant dollars (direct ability-to-pay where visible)."},
+    "w_pub": {"value": 0.15, "basis": "Weight on publication volume (org scale proxy, covers companies)."},
+    "w_patent": {"value": 0.20, "basis": "Weight on patent activity (R&D-spend proxy, covers companies)."},
+    "w_ct": {"value": 0.20, "basis": "Weight on clinical-trial count (R&D-budget proxy for companies/pharma)."},
 }
 
 # --------------------------------------------------------------------------
@@ -352,8 +368,13 @@ FETCH = {
     "page_size": 200,
     "ror_score_min": 0.80,
     "max_retries": 6,
+    # ClinicalTrials.gov: cap trials pulled per modality search term (window-filtered,
+    # newest first) so the demand-momentum pull stays bounded and resumable.
+    "ct_target_per_term": 500,
+    "ct_page_size": 100,
     # polite delay between calls, per host
-    "delay": {"europepmc": 0.4, "crossref": 0.35, "ror": 0.4, "uspto": 1.6, "nih": 0.6},
+    "delay": {"europepmc": 0.4, "crossref": 0.35, "ror": 0.4, "uspto": 1.6, "nih": 0.6,
+              "clinicaltrials": 0.3},
 }
 NIH_FISCAL_YEARS = [TODAY.year, TODAY.year - 1, TODAY.year - 2]
 

@@ -39,6 +39,7 @@ ROR = "https://api.ror.org/v2/organizations"
 CROSSREF = "https://api.crossref.org/works"
 USPTO = "https://api.uspto.gov/api/v1/patent/applications/search"
 NIH = "https://api.reporter.nih.gov/v2/projects/search"
+CTGOV = "https://clinicaltrials.gov/api/v2/studies"
 
 FORCE = os.environ.get("FORCE") == "1"
 _CA = "/root/.ccr/ca-bundle.crt"
@@ -491,6 +492,76 @@ def fetch_patents():
 # ==========================================================================
 # GEOCODE — every distinct org string -> a canonical institution (ROR v2)
 # ==========================================================================
+# ==========================================================================
+# DEMAND SIDE — ClinicalTrials.gov modality pipeline momentum
+# For each complex modality we pull its trials (newest start first, within the
+# window) and credit the LEAD SPONSOR. An org launching these trials now is a
+# "rising demand" account — exactly where bespoke figure work will be needed.
+# ==========================================================================
+def _ct_pages(term, target):
+    token, got = None, 0
+    while got < target:
+        params = {
+            "query.term": f"{term} AND AREA[StartDate]RANGE[{C.WINDOW_START},MAX]",
+            "fields": "NCTId|LeadSponsorName|LeadSponsorClass|StartDate",
+            "pageSize": C.FETCH["ct_page_size"], "sort": "StartDate:desc",
+        }
+        if token:
+            params["pageToken"] = token
+        try:
+            page = _get(CTGOV, params, "clinicaltrials", tries=3, hard=30, sock=20)
+        except Exception as e:  # noqa: BLE001
+            print(f"      ! CT {term!r}: page failed ({e}); stopping with {got}")
+            break
+        studies = page.get("studies") or []
+        if not studies:
+            break
+        for s in studies:
+            ps = s.get("protocolSection") or {}
+            idm = ps.get("identificationModule") or {}
+            sp = (ps.get("sponsorCollaboratorsModule") or {}).get("leadSponsor") or {}
+            st = (ps.get("statusModule") or {}).get("startDateStruct") or {}
+            yield idm.get("nctId"), sp.get("name"), sp.get("class"), st.get("date")
+            got += 1
+            if got >= target:
+                break
+        token = page.get("nextPageToken")
+        if not token:
+            break
+
+
+def fetch_ct_trials():
+    cached = _load("ct_trials.json")
+    if cached is not None:
+        print(f"  [cache] ct_trials: {len(cached)}")
+        return cached
+    by_nct = {}   # nctId -> record; merge modality fields when a trial matches many terms
+    for field, terms in C.CT_MODALITY_QUERIES.items():
+        for term in terms:
+            n0 = len(by_nct)
+            for nct, sponsor, cls, start in _ct_pages(term, C.FETCH["ct_target_per_term"]):
+                if not nct or not sponsor:
+                    continue
+                rec = by_nct.get(nct)
+                if rec is None:
+                    rec = {"type": "ct_trial", "nct": nct, "org_key": sponsor,
+                           "sponsor_class": cls, "date": start, "modalities": []}
+                    by_nct[nct] = rec
+                if field not in rec["modalities"]:
+                    rec["modalities"].append(field)
+            print(f"    CT {field} / {term!r}: +{len(by_nct) - n0} new (total {len(by_nct)})", flush=True)
+            _save("ct_trials.json", list(by_nct.values()))
+    out = list(by_nct.values())
+    for r in out:                      # normalise YYYY-MM -> YYYY-MM-01 so dates parse
+        d = r.get("date") or ""
+        if len(d) == 7:
+            r["date"] = d + "-01"
+    _save("ct_trials.json", out)
+    classes = Counter(r.get("sponsor_class") for r in out)
+    print(f"    -> {len(out)} unique modality trials  (sponsor classes: {dict(classes)})")
+    return out
+
+
 def _ror_match(aff):
     try:
         resp = _get(ROR, {"affiliation": aff}, "ror", tries=3, hard=25, sock=20)
@@ -599,7 +670,12 @@ def main():
     if C.LAYERS_ENABLED["patent_drawings"]:
         triggers += fetch_patents()
     print(f"  total trigger events: {len(triggers)}")
-    geo = geocode(triggers)
+    ct_trials = []
+    if C.LAYERS_ENABLED.get("clinical_demand", True):
+        print("  clinical-trials demand momentum (ClinicalTrials.gov)...")
+        ct_trials = fetch_ct_trials()
+    # geocode both trigger affiliations AND clinical-trial sponsors in one ROR pass
+    geo = geocode(triggers + ct_trials)
     enrich(triggers, geo)
     print("Done. Next: python3 build.py")
 

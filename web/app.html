@@ -306,6 +306,7 @@ const TRIGGERS = [
   {key:"patent",  label:"Patent drawings",      emph:"patent_drawings",    hint:"Tilt toward USPTO applications that filed corrected/replacement drawings — a 37 CFR 1.84 fix window."},
   {key:"modality",label:"Complex modality",     emph:"modality_fit",       hint:"Tilt toward orgs whose triggers touch high-complexity modalities (bispecifics, ADCs, CRISPR, CAR-T, PROTACs) — where stock icons fail and Full-Serve fits best."},
   {key:"budget",  label:"High budget",          emph:"budget",             hint:"Tilt toward high ability-to-pay — NIH $ plus patent & publication scale, so well-funded companies surface too."},
+  {key:"clinical",label:"Clinical pipeline",    emph:"clinical_demand",    hint:"Tilt toward orgs launching complex-modality clinical trials (ClinicalTrials.gov) — rising demand where bespoke figure work will be needed."},
   {key:"funded",  label:"NIH-funded",           emph:"funding",            hint:"Tilt toward NIH-funded institutions specifically — they have grant budget for done-for-you figures."},
   {key:"netnew",  label:"Not yet on BioRender", emph:"not_served",         hint:"Tilt toward institutions with little/no BioRender footprint — net-new territory."}
 ];
@@ -400,9 +401,10 @@ function renderList(){
     const el=document.createElement("div");
     el.className="lead"+(selected===i.ror_id?" active":"");
     const accel=i.accelerating?`<span class="accel" title="Trigger rate is accelerating">▲</span>`:"";
+    const rising=i.rising_demand?`<span class="accel" style="color:#7c3aed" title="Rising demand — live clinical pipeline, no visual trigger yet">◆</span>`:"";
     el.innerHTML=`<div class="rk num">${i.rank}</div>
       <div class="dot" style="background:${rampColor(i._fit)}"></div>
-      <div class="meta"><div class="nm">${esc(i.name)}${accel}</div>
+      <div class="meta"><div class="nm">${esc(i.name)}${accel}${rising}</div>
         <div class="sm">${esc(i.city||i.country||"")} · ${i.total_triggers} trigger${i.total_triggers!==1?'s':''} · ${esc(i.recency_human)} ago · ~$${shortUSD(i.opportunity_size_usd)}</div></div>
       <div class="fit num" style="color:${rampColor(i._fit)}">${i._fit}</div>`;
     el.onclick=()=>select(i.ror_id,true);
@@ -564,7 +566,8 @@ function drawDrawer(i){
   // momentum — is their pain accelerating? (recent slice vs the prior slice)
   const mom=i.momentum||{};
   const momLabels={figure_corrections:"Figure corrections",retractions:"Retractions",
-                   in_press:"In-press",patent_drawings:"Patent drawings"};
+                   in_press:"In-press",patent_drawings:"Patent drawings",
+                   clinical_pipeline:"Clinical trials"};
   const momChips=Object.keys(momLabels).filter(k=>mom[k]&&(mom[k].accelerating||mom[k].recent)).map(k=>{
     const m=mom[k], accel=m.accelerating;
     const desc=m.new?"new — no prior":(m.ratio!=null?`${m.ratio}× prior rate`:"");
@@ -578,6 +581,25 @@ function drawDrawer(i){
       <div class="drivers" style="margin-top:8px">${momChips}</div>
     </div>`:"";
   const accelBadge=i.accelerating?`<span class="tierbadge" style="background:var(--accent);margin-left:6px" title="Their trigger rate is speeding up">▲ ACCELERATING</span>`:"";
+  const risingBadge=i.rising_demand?`<span class="tierbadge" style="background:#7c3aed;margin-left:6px" title="Live complex-modality clinical pipeline, no visual trigger yet — a forward-looking lead">◆ RISING DEMAND</span>`:"";
+
+  // clinical pipeline (ClinicalTrials.gov complex-modality demand)
+  const ctMods=i.ct_modalities||[];
+  let clinicalHtml="";
+  if((i.n_ct_trials||0)>0){
+    const cm=(mom.clinical_pipeline||{});
+    const trend=cm.accelerating?`<span class="drv" style="background:var(--accent);color:#fff">▲ accelerating${cm.ratio!=null?` · ${cm.ratio}× prior`:(cm.new?' · new':'')}</span>`:"";
+    clinicalHtml=`
+    <div class="sec"><h4>Clinical pipeline — complex-modality demand</h4>
+      <div class="modnote">${i.rising_demand?'This lead comes <b>from</b> their clinical pipeline — they have no publishing/patent trigger yet. ':''}Complex-modality trials on ClinicalTrials.gov credited to them as lead sponsor${i.ct_industry?' · <b>industry sponsor</b> (a company)':''}. An org running these now is where bespoke figure demand is heading.</div>
+      <div class="tiles" style="margin-top:8px">
+        <div class="tile"><div class="k">Complex-modality trials</div><div class="v">${i.n_ct_trials}</div><div class="cmp">${i.ct_recent||0} in last 12 mo</div></div>
+        <div class="tile"><div class="k">Pipeline momentum</div><div class="v" style="font-size:14px">${cm.accelerating?'Accelerating':(i.ct_recent?'Active':'—')}</div><div class="cmp">${cm.recent||0} recent vs ${cm.prior||0} prior</div></div>
+      </div>
+      ${ctMods.length?`<div class="drivers" style="margin-top:9px">${ctMods.map(m=>`<span class="drv" style="background:var(--chip);color:var(--ink-soft)">${esc(m.field.split(" (")[0])} · ${m.count}</span>`).join("")}${trend}</div>`:""}
+      <div class="statdl" style="position:static;margin-top:8px;display:inline-block" data-col="n_ct_trials">↓ clinical-trial counts, all orgs</div>
+    </div>`;
+  }
 
   // budget / ability-to-pay basis (NIH $ + company scale proxies)
   const bb=i.budget_basis||{};
@@ -592,7 +614,7 @@ function drawDrawer(i){
     <div class="fitrow">
       <div class="fitbig" style="color:${rampColor(i._fit)}">${i._fit}</div>
       <div><div class="verdict">${verdictText(i._fit)}
-        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span>${accelBadge}</div>
+        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span>${accelBadge}${risingBadge}</div>
         <div style="font-size:11.5px;color:var(--ink-faint);margin-top:4px">outreach fit (0–100 percentile) · tilted by “${TRIGGERS.find(t=>t.key===activeTrigger).label}”</div>
       </div>
     </div>
@@ -611,6 +633,8 @@ function drawDrawer(i){
     </div>
 
     ${momentumHtml}
+
+    ${clinicalHtml}
 
     ${modHtml}
 
@@ -678,6 +702,7 @@ const COL_GETTERS = {
   n_modality_triggers: i=>i.n_modality_triggers||0,
   annual_papers:    i=>annPapers(i),
   nih_funding_usd:  i=>i.nih_funding_usd||0,
+  n_ct_trials:      i=>i.n_ct_trials||0,
 };
 function downloadColumn(col){
   const get=COL_GETTERS[col]; if(!get) return;
@@ -746,7 +771,8 @@ function exportCSV(){
   const cols=["rank","institution","city","country","segment","fit","tier","opportunity_size_usd",
     "total_triggers","corrections","figure_corrections","retractions","in_press","patent_drawings",
     "modality_triggers","modalities","budget_score","recency_days","pub_volume","biorender_mentions",
-    "nih_funding_usd","accelerating","contact_name","contact_email","contact_source_doi","play","ror_id"];
+    "nih_funding_usd","ct_trials","ct_trials_recent12mo","rising_demand","accelerating",
+    "contact_name","contact_email","contact_source_doi","play","ror_id"];
   const rows=[cols.join(",")];
   ranked.forEach(i=>{const L=i.layers;const ct=i.contact||{};
     rows.push([i.rank,q(i.name),q(i.city),q(i.country),q(i.segment),i._fit,i._tier,
@@ -754,6 +780,7 @@ function exportCSV(){
       i.n_modality_triggers||0,q((i.modalities||[]).map(m=>m.field.split(" (")[0]).join("; ")),
       (i.signals&&i.signals.budget!=null?Math.round(i.signals.budget):""),
       i.recency_days,i.pub_volume,i.biorender_mentions,i.nih_funding_usd,
+      i.n_ct_trials||0,i.ct_recent||0,(i.rising_demand?"yes":"no"),
       (i.accelerating?"yes":"no"),
       q(ct.name||""),q(ct.email||""),q(ct.source_ref||""),q(i.play),i.ror_id].join(","));
   });

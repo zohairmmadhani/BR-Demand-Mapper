@@ -98,6 +98,19 @@ _MOMENTUM_TYPE = {"correction": "figure_corrections", "retraction": "retractions
                   "in_press": "in_press", "patent_drawing": "patent_drawings"}
 
 
+def _accel(recent, prior, recent_months=None, prior_months=None):
+    """Turn a recent-count/prior-count pair into an acceleration verdict, rate-
+    adjusted for the (usually unequal) length of the two windows."""
+    recent_months = recent_months or max(C.MOMENTUM_RECENT_MONTHS, 1)
+    prior_months = prior_months or max(C.WINDOW_MONTHS - C.MOMENTUM_RECENT_MONTHS, 1)
+    r_rate, p_rate = recent / recent_months, prior / prior_months
+    is_new = (prior == 0 and recent >= C.MOMENTUM_MIN_RECENT)
+    accel = recent >= C.MOMENTUM_MIN_RECENT and (prior == 0 or r_rate >= p_rate * C.MOMENTUM_ACCEL_RATIO)
+    ratio = round(r_rate / p_rate, 2) if p_rate > 0 else None
+    return {"recent": recent, "prior": prior, "ratio": ratio,
+            "accelerating": accel, "new": is_new}
+
+
 def compute_momentum(trs):
     """Is this org's pain ACCELERATING? Split the window into a recent slice
     (last MOMENTUM_RECENT_MONTHS) and the prior slice, turn each into a per-month
@@ -120,14 +133,40 @@ def compute_momentum(trs):
         bucket["_all"] += 1
     out = {}
     for key in ("figure_corrections", "retractions", "in_press", "patent_drawings", "_all"):
-        r, p = recent.get(key, 0), prior.get(key, 0)
-        r_rate, p_rate = r / recent_months, p / prior_months
-        is_new = (p == 0 and r >= C.MOMENTUM_MIN_RECENT)
-        accel = r >= C.MOMENTUM_MIN_RECENT and (p == 0 or r_rate >= p_rate * C.MOMENTUM_ACCEL_RATIO)
-        ratio = round(r_rate / p_rate, 2) if p_rate > 0 else None  # None = no prior baseline
-        out[key] = {"recent": r, "prior": p, "ratio": ratio,
-                    "accelerating": accel, "new": is_new}
+        out[key] = _accel(recent.get(key, 0), prior.get(key, 0), recent_months, prior_months)
     return out
+
+
+def ct_metrics(ct_list):
+    """Summarise an org's complex-modality clinical pipeline (ClinicalTrials.gov).
+    Future-dated (planned) starts are clamped to 'today' so they count as current
+    demand, not over-weighted. Returns decayed strength, recent/prior momentum,
+    modality mix, and whether any lead sponsor is INDUSTRY (a company)."""
+    recent_days = C.MOMENTUM_RECENT_MONTHS * 30.4
+    strength = 0.0
+    recent = prior = 0
+    modcount = defaultdict(int)
+    industry = False
+    latest = None
+    for r in ct_list:
+        age = max(0, days_since(r.get("date")))   # planned/future start -> treat as now
+        strength += decay_weight(age)
+        if age <= recent_days:
+            recent += 1
+        else:
+            prior += 1
+        for m in r.get("modalities", []):
+            modcount[m] += 1
+        if (r.get("sponsor_class") or "") == "INDUSTRY":
+            industry = True
+        d = (r.get("date") or "")[:10]
+        if d and (latest is None or d > latest):
+            latest = d
+    mods = [{"field": f, "count": n} for f, n in sorted(modcount.items(), key=lambda kv: -kv[1])]
+    return {"n": len(ct_list), "strength": round(strength, 3),
+            "recent": recent, "prior": prior, "modalities": mods,
+            "industry": industry, "latest_date": latest,
+            "momentum": _accel(recent, prior)}
 
 
 LAYER_LABEL = {
@@ -159,20 +198,28 @@ def detect_modalities(*texts):
 
 
 def budget_raw(i):
-    """Blend NIH $ + publication scale + patent activity into one 0-1 ability-to-
-    pay score so well-funded companies (no NIH $) still rank as high-value. Every
-    cap/weight is an editable assumption in config.BUDGET_MODEL."""
+    """Blend NIH $ + publication scale + patent activity + clinical-trial count into
+    one 0-1 ability-to-pay score so well-funded companies (no NIH $) still rank as
+    high-value. Every cap/weight is an editable assumption in config.BUDGET_MODEL."""
     b = {k: v["value"] for k, v in C.BUDGET_MODEL.items()}
     nih_c = min(1.0, (i["nih_funding_usd"] or 0) / b["nih_cap_usd"]) if b["nih_cap_usd"] else 0.0
     pub_c = min(1.0, (i["pub_volume"] or 0) / b["pub_cap"]) if b["pub_cap"] else 0.0
     pat_c = min(1.0, i["layers"]["patents"] / b["patent_cap"]) if b["patent_cap"] else 0.0
-    raw = b["w_nih"] * nih_c + b["w_pub"] * pub_c + b["w_patent"] * pat_c
+    ct_c = min(1.0, (i.get("n_ct_trials") or 0) / b["ct_cap"]) if b.get("ct_cap") else 0.0
+    raw = b["w_nih"] * nih_c + b["w_pub"] * pub_c + b["w_patent"] * pat_c + b["w_ct"] * ct_c
     return raw, {"nih_component": round(nih_c, 3), "pub_component": round(pub_c, 3),
-                 "patent_component": round(pat_c, 3), "raw": round(raw, 3)}
+                 "patent_component": round(pat_c, 3), "ct_component": round(ct_c, 3),
+                 "raw": round(raw, 3)}
 
 
 def recommend_play(i):
     L = i["layers"]
+    if i.get("rising_demand"):
+        top = (i["ct_modalities"][0]["field"].split(" (")[0]) if i.get("ct_modalities") else "a complex modality"
+        who = "biotech/pharma" if i.get("ct_industry") else "this group"
+        return ("Rising-demand land play",
+                f"{i['ct_recent']} recent {top} trial{'s' if i['ct_recent'] != 1 else ''} but no publishing/patent "
+                f"trigger yet — get in early with {who} before the figure crunch hits.")
     if i.get("n_modality_triggers", 0) >= 2 and i.get("budget_raw", 0) >= 0.3:
         top = (i["modalities"][0]["field"].split(" (")[0]) if i.get("modalities") else "a complex modality"
         return ("Complex-modality Full-Serve play",
@@ -205,6 +252,15 @@ def recommend_play(i):
 def write_pitch(i):
     where = ", ".join([p for p in [i.get("city"), i.get("country")] if p])
     L = i["layers"]
+    if i.get("rising_demand"):
+        tops = ", ".join(m["field"].split(" (")[0] for m in (i.get("ct_modalities") or [])[:2]) or "complex modalities"
+        kind = "a biotech/pharma company" if i.get("ct_industry") else "a research sponsor"
+        bits = [f"{i['name']}{f' ({where})' if where else ''} is {kind} with a live pipeline in {tops}: "
+                f"{i['n_ct_trials']} complex-modality clinical trial{'s' if i['n_ct_trials'] != 1 else ''} "
+                f"on ClinicalTrials.gov ({i['ct_recent']} started in the last {C.MOMENTUM_RECENT_MONTHS} months)."]
+        bits.append("They have no figure-correction or patent-drawing trigger yet — this is a forward-looking, "
+                    "land-early play: bespoke figures for the papers, posters and filings these programs will generate.")
+        return " ".join(bits)
     parts = []
     if L["corrections"]:
         fig = f" ({i['n_figure']} confirmed about a figure)" if i["n_figure"] else ""
@@ -298,6 +354,21 @@ def main():
             continue
         grouped[inst["ror_id"]].append((inst, t))
 
+    # ---- demand side: ClinicalTrials.gov complex-modality pipeline -----------
+    ct_trials = load("ct_trials.json", required=False) or []
+    ct_by_ror = defaultdict(list)
+    ct_meta = {}
+    ct_unattributed = 0
+    for r in ct_trials:
+        inst = geo.get(r.get("org_key")) if r.get("org_key") else None
+        if not (inst and inst.get("ror_id") and inst.get("lat") is not None):
+            ct_unattributed += 1
+            continue
+        ct_by_ror[inst["ror_id"]].append(r)
+        ct_meta[inst["ror_id"]] = inst
+    print(f"  clinical pipeline: {len(ct_trials)} trials -> {len(ct_by_ror)} orgs "
+          f"({ct_unattributed} sponsors unmatched)")
+
     institutions = []
     for ror_id, items in grouped.items():
         meta = items[0][0]
@@ -359,6 +430,8 @@ def main():
                 "n_contacts": len({t.get("contact_email") for t in corr_with_email}),
             }
         momentum = compute_momentum(trs)
+        ctm = ct_metrics(ct_by_ror.get(ror_id, []))
+        momentum["clinical_pipeline"] = ctm["momentum"]
         enr = enrich.get(ror_id, {}) or {}
         pub = int(enr.get("pub_volume") or 0)
         br = int(enr.get("biorender_mentions") or 0)
@@ -383,6 +456,10 @@ def main():
             "contact": org_contact,
             "momentum": momentum,
             "accelerating": momentum["_all"]["accelerating"],
+            "n_ct_trials": ctm["n"], "ct_strength": ctm["strength"],
+            "ct_recent": ctm["recent"], "ct_modalities": ctm["modalities"],
+            "ct_industry": ctm["industry"], "ct_latest": ctm["latest_date"],
+            "rising_demand": False,   # true only for CT-only orgs added below
             "triggers": [
                 {"type": t["type"], "title": t.get("title"), "venue": t.get("venue"),
                  "date": (t.get("date") or "")[:10], "ref": t.get("ref"),
@@ -393,6 +470,48 @@ def main():
                 for t in trs[:18]
             ],
         })
+
+    # ---- rising-demand entrants: sponsors with a live complex-modality pipeline
+    #      but NO visual-bottleneck trigger yet. This is how growing companies
+    #      (and labs) surface as forward-looking leads before they feel the pain.
+    existing_rors = set(grouped.keys())
+    rising_added = 0
+    for ror_id, ct_list in ct_by_ror.items():
+        if ror_id in existing_rors:
+            continue
+        ctm = ct_metrics(ct_list)
+        if ctm["recent"] < C.CT_MIN_RECENT_TRIALS_TO_ADD:
+            continue
+        meta = ct_meta[ror_id]
+        enr = enrich.get(ror_id, {}) or {}
+        pub, br = int(enr.get("pub_volume") or 0), int(enr.get("biorender_mentions") or 0)
+        nih = int(enr.get("nih_funding_usd") or 0)
+        recency = max(0, min(days_since(r.get("date")) for r in ct_list))
+        momentum = {k: _accel(0, 0) for k in
+                    ("figure_corrections", "retractions", "in_press", "patent_drawings", "_all")}
+        momentum["clinical_pipeline"] = ctm["momentum"]
+        institutions.append({
+            "ror_id": ror_id, "name": meta["name"], "city": meta.get("city"),
+            "country": meta.get("country"), "country_code": meta.get("country_code"),
+            "lat": meta.get("lat"), "lng": meta.get("lng"),
+            "segment": segment_of(meta.get("types")),
+            "layers": {"corrections": 0, "figure": 0, "retractions": 0, "in_press": 0, "patents": 0},
+            "decayed": {"figure_corrections": 0.0, "retractions": 0.0, "in_press": 0.0, "patent_drawings": 0.0},
+            "total_triggers": 0, "n_corrections": 0, "n_figure": 0, "figure_share": 0.0,
+            "recency_days": recency, "recency_human": human_ago(recency),
+            "latest_trigger_type": "ct_trial", "latest_venue": None,
+            "pub_volume": pub, "biorender_mentions": br, "nih_funding_usd": nih,
+            "funded": nih > 0, "served_ratio": round(br / max(pub, 1), 4),
+            "modality_strength": ctm["strength"], "modalities": ctm["modalities"],
+            "n_modality_triggers": ctm["n"], "contact": None,
+            "momentum": momentum, "accelerating": ctm["momentum"]["accelerating"],
+            "n_ct_trials": ctm["n"], "ct_strength": ctm["strength"],
+            "ct_recent": ctm["recent"], "ct_modalities": ctm["modalities"],
+            "ct_industry": ctm["industry"], "ct_latest": ctm["latest_date"],
+            "rising_demand": True, "triggers": [],
+        })
+        rising_added += 1
+    print(f"  rising-demand (CT-only) orgs added: {rising_added}")
 
     if not institutions:
         raise SystemExit("No institutions produced — check caches.")
@@ -413,6 +532,8 @@ def main():
         "modality_fit": [i["modality_strength"] for i in institutions],
         # NEW: budget / ability to pay — NIH $ + company R&D-size proxy
         "budget": [i["budget_raw"] for i in institutions],
+        # NEW: ClinicalTrials.gov complex-modality pipeline (demand momentum)
+        "clinical_demand": [i["ct_strength"] for i in institutions],
         "funding": [i["nih_funding_usd"] for i in institutions],
         "publication_volume": [i["pub_volume"] for i in institutions],
         "not_served": [1.0 - i["served_ratio"] for i in institutions],
@@ -467,6 +588,7 @@ def main():
             "trigger_recency": "How fresh their freshest trigger is",
             "modality_fit": "Triggers touch high-complexity modalities (demand>supply gap)",
             "budget": "Budget / ability to pay (NIH $ + company scale)",
+            "clinical_demand": "Complex-modality clinical pipeline (CT.gov demand momentum)",
             "funding": "NIH funding $ (ability to pay)",
             "publication_volume": "Publication volume (deal size)",
             "not_served": "Little/no existing BioRender use (net-new upside)",
@@ -498,6 +620,10 @@ def main():
             f"'Accelerating' compares the last {C.MOMENTUM_RECENT_MONTHS} months' per-month trigger "
             f"rate with the prior period's; it flags a speed-up (>= {C.MOMENTUM_ACCEL_RATIO}x) or a "
             "brand-new signal, and is a display flag — it does not change the score.",
+            "Clinical-pipeline demand credits trials to their LEAD SPONSOR only (not collaborators); a "
+            "future/planned start date is treated as current demand, not weighted above a trial already running.",
+            f"'Rising-demand' orgs have a live complex-modality pipeline ({C.CT_MIN_RECENT_TRIALS_TO_ADD}+ recent "
+            "trials) but no publishing/patent trigger yet — a forward-looking lead, not a measured visual bottleneck.",
             "NIH funding covers US institutions; non-US orgs show $0 funding here.",
             "Publication volume & BioRender usage are enriched only for the busiest institutions.",
         ],

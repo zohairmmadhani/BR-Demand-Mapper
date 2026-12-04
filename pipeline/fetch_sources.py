@@ -40,6 +40,8 @@ CROSSREF = "https://api.crossref.org/works"
 USPTO = "https://api.uspto.gov/api/v1/patent/applications/search"
 NIH = "https://api.reporter.nih.gov/v2/projects/search"
 CTGOV = "https://clinicaltrials.gov/api/v2/studies"
+SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
+SEC_FRAMES = "https://data.sec.gov/api/xbrl/frames/us-gaap"
 
 FORCE = os.environ.get("FORCE") == "1"
 _CA = "/root/.ccr/ca-bundle.crt"
@@ -656,6 +658,85 @@ def enrich(all_triggers, geo):
 
 
 # ==========================================================================
+# BUDGET + URGENCY — SEC EDGAR public-company R&D spend and capital raised.
+# Structured XBRL "frames": one value per filer per period, one request each.
+# No geocoding — matched to our company orgs by exact normalised name in build.
+# ==========================================================================
+def _sec_get(url):
+    return _request(url, "sec", headers={"User-Agent": C.SEC_USER_AGENT},
+                    tries=4, hard=40, sock=30)
+
+
+def _sec_frame(concept, period):
+    """One XBRL frame: {cik: value} for every filer that reported `concept` in
+    `period` (e.g. CY2024). Returns {} on any error — SEC is a bonus layer."""
+    try:
+        d = _sec_get(f"{SEC_FRAMES}/{concept}/USD/{period}.json")
+    except Exception as e:  # noqa: BLE001
+        print(f"      ! SEC frame {concept}/{period} failed ({e})")
+        return {}
+    out = {}
+    for row in d.get("data", []):
+        cik = row.get("cik")
+        val = row.get("val")
+        if cik is not None and val is not None:
+            out[int(cik)] = {"val": val, "name": row.get("entityName")}
+    return out
+
+
+def fetch_sec():
+    if not C.SEC_ENABLED:
+        return {}
+    cached = _load("sec_by_name.json")
+    if cached is not None:
+        print(f"  [cache] sec: {len(cached)} companies")
+        return cached
+    print("  SEC EDGAR: tickers + R&D + capital-raised frames...")
+    # 1) CIK -> ticker/name
+    try:
+        tickers = _sec_get(SEC_TICKERS)
+    except Exception as e:  # noqa: BLE001
+        print(f"    ! SEC tickers failed ({e}); skipping SEC layer")
+        return {}
+    cik_ticker = {}
+    for v in tickers.values():
+        cik_ticker[int(v["cik_str"])] = {"ticker": v.get("ticker"), "title": v.get("title")}
+    # 2) R&D expense (latest year wins) and 3) capital raised (largest across concepts/years)
+    rd, raised = {}, {}
+    for period in C.SEC_YEARS:
+        for cik, rec in _sec_frame(C.SEC_RD_CONCEPT, period).items():
+            if cik not in rd:                       # SEC_YEARS newest-first
+                rd[cik] = {"val": rec["val"], "name": rec["name"], "period": period}
+    for concept in C.SEC_RAISE_CONCEPTS:
+        for period in C.SEC_YEARS:
+            for cik, rec in _sec_frame(concept, period).items():
+                cur = raised.get(cik)
+                if cur is None or rec["val"] > cur["val"]:
+                    raised[cik] = {"val": rec["val"], "name": rec["name"], "period": period}
+    # 4) build normalised-name -> record (only companies with R&D or a raise)
+    by_name = {}
+    for cik in set(rd) | set(raised):
+        meta = cik_ticker.get(cik, {})
+        name = (rd.get(cik) or raised.get(cik) or {}).get("name") or meta.get("title")
+        norm = C.normalize_company_name(name)
+        if not norm:
+            continue
+        rec = {"cik": cik, "name": name, "ticker": meta.get("ticker"),
+               "rd_usd": (rd.get(cik) or {}).get("val"),
+               "rd_period": (rd.get(cik) or {}).get("period"),
+               "raised_usd": (raised.get(cik) or {}).get("val"),
+               "raised_period": (raised.get(cik) or {}).get("period")}
+        # on a normalised-name collision keep the bigger R&D filer (more likely the match)
+        prev = by_name.get(norm)
+        if prev is None or (rec["rd_usd"] or 0) > (prev["rd_usd"] or 0):
+            by_name[norm] = rec
+    _save("sec_by_name.json", by_name)
+    print(f"    -> {len(by_name)} SEC companies (R&D for {sum(1 for r in by_name.values() if r['rd_usd'])}, "
+          f"capital-raise for {sum(1 for r in by_name.values() if r['raised_usd'])})")
+    return by_name
+
+
+# ==========================================================================
 def main():
     os.makedirs(C.CACHE_DIR, exist_ok=True)
     print("== BioRender Demand Mapper :: fetch_sources (Visual Bottleneck Radar) ==")
@@ -677,6 +758,8 @@ def main():
     # geocode both trigger affiliations AND clinical-trial sponsors in one ROR pass
     geo = geocode(triggers + ct_trials)
     enrich(triggers, geo)
+    if C.SEC_ENABLED:
+        fetch_sec()
     print("Done. Next: python3 build.py")
 
 

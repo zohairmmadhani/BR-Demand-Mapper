@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T19:02:09",
+  "generated_at": "2026-12-04T19:14:19",
   "window": {
     "start": "2023-12-06",
     "end": "2026-12-04",
@@ -26,21 +26,21 @@
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
       "count": 417,
-      "opportunity_size_usd": 2143975700
+      "opportunity_size_usd": 2143970300
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 499,
-      "opportunity_size_usd": 14815740
+      "count": 509,
+      "opportunity_size_usd": 16283940
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 756,
-      "opportunity_size_usd": 109520640
+      "count": 746,
+      "opportunity_size_usd": 108057840
     }
   ],
   "weights": {
@@ -188,6 +188,14 @@
       "note": "Trials in the high-complexity modalities (bispecifics, ADCs, CRISPR/base editing, CAR-T/TCR-T, radioligand/PROTAC) credited to their lead sponsor. An org launching these trials NOW is a rising-demand account — recent starts are recency-weighted, and a sponsor with enough recent trials but no publishing/patent trigger still enters the map as a forward-looking lead (how growing companies surface). Also feeds budget."
     },
     {
+      "key": "sec_edgar",
+      "label": "Public-company R&D spend & capital raised (budget + urgency)",
+      "org": "SEC EDGAR (XBRL frames API)",
+      "vintage": "latest reported fiscal years",
+      "url": "https://www.sec.gov/edgar",
+      "note": "For public biotech/pharma companies on the map, their SEC-reported annual R&D spend (DIRECT budget evidence — real 10-K dollars, not a proxy) and recent equity raised (a company that just raised is about to spend, and has budget now). Matched to a company by EXACT normalised name, so a match is high-confidence. Feeds the budget score and a 'recently raised' flag."
+    },
+    {
       "key": "corresponding_author",
       "label": "Corresponding-author contact (public paper metadata)",
       "org": "Europe PMC author records",
@@ -233,6 +241,7 @@
     "'Accelerating' compares the last 12 months' per-month trigger rate with the prior period's; it flags a speed-up (>= 1.5x) or a brand-new signal, and is a display flag — it does not change the score.",
     "Clinical-pipeline demand credits trials to their LEAD SPONSOR only (not collaborators); a future/planned start date is treated as current demand, not weighted above a trial already running.",
     "'Rising-demand' orgs have a live complex-modality pipeline (2+ recent trials) but no publishing/patent trigger yet — a forward-looking lead, not a measured visual bottleneck.",
+    "SEC R&D $ / capital-raised cover US-listed public companies only, matched by exact name; private and foreign companies show none, and name collisions (e.g. a lab geocoded to a same-named company) are possible — treat the ticker as the check.",
     "NIH funding covers US institutions; non-US orgs show $0 funding here.",
     "Publication volume & BioRender usage are enriched only for the busiest institutions."
   ]

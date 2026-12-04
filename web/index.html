@@ -603,6 +603,22 @@ function drawDrawer(i){
     </div>`;
   }
 
+  // SEC EDGAR — public-company R&D spend + capital raised (direct budget evidence)
+  const hasSEC=(i.sec_rd_usd||i.sec_raised_usd);
+  const raisedBadge=i.recently_raised?`<span class="tierbadge" style="background:#b45309;margin-left:6px" title="Recently raised equity capital — budget now, about to spend">$ RAISED CAPITAL</span>`:"";
+  let secHtml="";
+  if(hasSEC){
+    const tk=i.sec_ticker?` · <span style="font-weight:700">${esc(i.sec_ticker)}</span>`:"";
+    secHtml=`
+    <div class="sec"><h4>SEC filings — budget, straight from their 10-K</h4>
+      <div class="modnote">Public-company numbers from SEC EDGAR${tk}. R&D spend is <b>direct</b> budget evidence (real reported dollars, not a proxy); a recent raise means budget now and spend coming.</div>
+      <div class="tiles" style="margin-top:8px">
+        <div class="tile"><div class="k">R&D spend / yr</div><div class="v" style="font-size:17px">${i.sec_rd_usd?'$'+shortUSD(i.sec_rd_usd):'—'}</div><div class="cmp">${i.sec_rd_period?esc(i.sec_rd_period.replace('CY','FY ')):'SEC 10-K'}</div></div>
+        <div class="tile"><div class="k">Capital raised</div><div class="v" style="font-size:17px">${i.sec_raised_usd?'$'+shortUSD(i.sec_raised_usd):'—'}</div><div class="cmp">${i.recently_raised?'recently raised — act now':(i.sec_raised_period?esc(i.sec_raised_period.replace('CY','FY ')):'equity issuance')}</div></div>
+      </div>
+    </div>`;
+  }
+
   // budget / ability-to-pay basis (NIH $ + company scale proxies)
   const bb=i.budget_basis||{};
   const budgetScore=(i.signals&&i.signals.budget!=null)?Math.round(i.signals.budget):null;
@@ -616,7 +632,7 @@ function drawDrawer(i){
     <div class="fitrow">
       <div class="fitbig" style="color:${rampColor(i._fit)}">${i._fit}</div>
       <div><div class="verdict">${verdictText(i._fit)}
-        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span>${accelBadge}${risingBadge}</div>
+        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span>${accelBadge}${risingBadge}${raisedBadge}</div>
         <div style="font-size:11.5px;color:var(--ink-faint);margin-top:4px">outreach fit (0–100 percentile) · tilted by “${TRIGGERS.find(t=>t.key===activeTrigger).label}”</div>
       </div>
     </div>
@@ -637,6 +653,8 @@ function drawDrawer(i){
     ${momentumHtml}
 
     ${clinicalHtml}
+
+    ${secHtml}
 
     ${modHtml}
 
@@ -670,6 +688,8 @@ function drawDrawer(i){
             <span title="NIH grant dollars, normalised">NIH ${Math.round((bb.nih_component||0)*100)}%</span> ·
             <span title="Publication scale (org size proxy)">output ${Math.round((bb.pub_component||0)*100)}%</span> ·
             <span title="Patent activity (R&D-spend proxy)">patents ${Math.round((bb.patent_component||0)*100)}%</span>
+            ${bb.ct_component?` · <span title="Clinical-trial count (R&D-budget proxy)">trials ${Math.round(bb.ct_component*100)}%</span>`:''}
+            ${bb.sec_rd_component?` · <span title="SEC-reported R&D $ (direct evidence)">SEC R&D ${Math.round(bb.sec_rd_component*100)}%</span>`:''}
           </div>
           <div class="cmp">${i.nih_funding_usd?'grant-funded':(i.segment.startsWith('Company')?'company — scale-based budget proxy':'scale-based budget proxy')}</div></div>
         <div class="tile"><div class="k">Already on BioRender</div><div class="v" style="font-size:16px">${i.biorender_mentions||0}</div><div class="cmp">${i.biorender_mentions?'upsell candidate':'likely net-new'}</div></div>
@@ -774,6 +794,7 @@ function exportCSV(){
     "total_triggers","corrections","figure_corrections","retractions","in_press","patent_drawings",
     "modality_triggers","modalities","budget_score","recency_days","pub_volume","biorender_mentions",
     "nih_funding_usd","ct_trials","ct_trials_recent12mo","rising_demand","accelerating",
+    "sec_ticker","sec_rd_usd","sec_capital_raised_usd","recently_raised",
     "contact_name","contact_email","contact_source_doi","play","ror_id"];
   const rows=[cols.join(",")];
   ranked.forEach(i=>{const L=i.layers;const ct=i.contact||{};
@@ -784,6 +805,7 @@ function exportCSV(){
       i.recency_days,i.pub_volume,i.biorender_mentions,i.nih_funding_usd,
       i.n_ct_trials||0,i.ct_recent||0,(i.rising_demand?"yes":"no"),
       (i.accelerating?"yes":"no"),
+      q(i.sec_ticker||""),i.sec_rd_usd||"",i.sec_raised_usd||"",(i.recently_raised?"yes":"no"),
       q(ct.name||""),q(ct.email||""),q(ct.source_ref||""),q(i.play),i.ror_id].join(","));
   });
   const blob=new Blob([rows.join("\n")],{type:"text/csv"});

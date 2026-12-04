@@ -206,10 +206,12 @@ def budget_raw(i):
     pub_c = min(1.0, (i["pub_volume"] or 0) / b["pub_cap"]) if b["pub_cap"] else 0.0
     pat_c = min(1.0, i["layers"]["patents"] / b["patent_cap"]) if b["patent_cap"] else 0.0
     ct_c = min(1.0, (i.get("n_ct_trials") or 0) / b["ct_cap"]) if b.get("ct_cap") else 0.0
-    raw = b["w_nih"] * nih_c + b["w_pub"] * pub_c + b["w_patent"] * pat_c + b["w_ct"] * ct_c
+    sec_c = min(1.0, (i.get("sec_rd_usd") or 0) / b["sec_rd_cap_usd"]) if b.get("sec_rd_cap_usd") else 0.0
+    raw = (b["w_nih"] * nih_c + b["w_pub"] * pub_c + b["w_patent"] * pat_c
+           + b["w_ct"] * ct_c + b["w_sec_rd"] * sec_c)
     return raw, {"nih_component": round(nih_c, 3), "pub_component": round(pub_c, 3),
                  "patent_component": round(pat_c, 3), "ct_component": round(ct_c, 3),
-                 "raw": round(raw, 3)}
+                 "sec_rd_component": round(sec_c, 3), "raw": round(raw, 3)}
 
 
 def recommend_play(i):
@@ -369,6 +371,9 @@ def main():
     print(f"  clinical pipeline: {len(ct_trials)} trials -> {len(ct_by_ror)} orgs "
           f"({ct_unattributed} sponsors unmatched)")
 
+    # ---- SEC EDGAR: public-company R&D spend + capital raised (by exact name) --
+    sec_by_name = load("sec_by_name.json", required=False) or {}
+
     institutions = []
     for ror_id, items in grouped.items():
         meta = items[0][0]
@@ -516,6 +521,26 @@ def main():
     if not institutions:
         raise SystemExit("No institutions produced — check caches.")
 
+    # attach SEC EDGAR R&D $ + capital raised to company orgs (exact name match)
+    sec_matched = 0
+    for i in institutions:
+        i["sec_rd_usd"] = None
+        i["sec_raised_usd"] = None
+        i["sec_ticker"] = None
+        i["recently_raised"] = False
+        if not i["segment"].startswith("Company"):
+            continue
+        rec = sec_by_name.get(C.normalize_company_name(i["name"]))
+        if rec:
+            i["sec_rd_usd"] = rec.get("rd_usd")
+            i["sec_raised_usd"] = rec.get("raised_usd")
+            i["sec_ticker"] = rec.get("ticker")
+            i["sec_rd_period"] = rec.get("rd_period")
+            i["sec_raised_period"] = rec.get("raised_period")
+            i["recently_raised"] = bool((rec.get("raised_usd") or 0) >= C.SEC_RAISE_FLAG_USD)
+            sec_matched += 1
+    print(f"  SEC EDGAR: matched {sec_matched} company orgs to a public filer")
+
     # budget raw + basis (blends NIH $ with company-visible scale proxies)
     for i in institutions:
         i["budget_raw"], i["budget_basis"] = budget_raw(i)
@@ -624,6 +649,9 @@ def main():
             "future/planned start date is treated as current demand, not weighted above a trial already running.",
             f"'Rising-demand' orgs have a live complex-modality pipeline ({C.CT_MIN_RECENT_TRIALS_TO_ADD}+ recent "
             "trials) but no publishing/patent trigger yet — a forward-looking lead, not a measured visual bottleneck.",
+            "SEC R&D $ / capital-raised cover US-listed public companies only, matched by exact name; private "
+            "and foreign companies show none, and name collisions (e.g. a lab geocoded to a same-named company) "
+            "are possible — treat the ticker as the check.",
             "NIH funding covers US institutions; non-US orgs show $0 funding here.",
             "Publication volume & BioRender usage are enriched only for the busiest institutions.",
         ],
@@ -636,7 +664,8 @@ def main():
         w.writerow(["rank", "institution", "city", "country", "segment", "fit", "tier",
                     "opportunity_size_usd", "total_triggers", "corrections", "figure_corrections",
                     "retractions", "in_press", "patent_drawings", "recency_days", "pub_volume",
-                    "biorender_mentions", "nih_funding_usd", "accelerating", "play",
+                    "biorender_mentions", "nih_funding_usd", "n_ct_trials", "accelerating",
+                    "sec_ticker", "sec_rd_usd", "sec_raised_usd", "recently_raised", "play",
                     "contact_name", "contact_email", "contact_source_doi", "ror_id"])
         for i in institutions:
             L = i["layers"]
@@ -645,9 +674,11 @@ def main():
                         i["segment"], i["fit"], i["tier"], i["opportunity_size_usd"],
                         i["total_triggers"], L["corrections"], L["figure"], L["retractions"],
                         L["in_press"], L["patents"], i["recency_days"], i["pub_volume"],
-                        i["biorender_mentions"], i["nih_funding_usd"],
-                        "yes" if i.get("accelerating") else "no", i["play"],
-                        ct.get("name", ""), ct.get("email", ""), ct.get("source_ref", ""),
+                        i["biorender_mentions"], i["nih_funding_usd"], i.get("n_ct_trials", 0),
+                        "yes" if i.get("accelerating") else "no",
+                        i.get("sec_ticker") or "", i.get("sec_rd_usd") or "",
+                        i.get("sec_raised_usd") or "", "yes" if i.get("recently_raised") else "no",
+                        i["play"], ct.get("name", ""), ct.get("email", ""), ct.get("source_ref", ""),
                         i["ror_id"]])
 
     print(f"Built {len(institutions)} institutions ({tier_counts}) across {len(countries)} countries.")

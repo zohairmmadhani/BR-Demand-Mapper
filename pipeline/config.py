@@ -23,6 +23,32 @@ existing BioRender usage (net-new vs. upsell).
 from __future__ import annotations
 import datetime as _dt
 import os
+import re as _re
+
+# --------------------------------------------------------------------------
+# Company-name normalisation — shared by the SEC-EDGAR matcher (fetch) and the
+# org matcher (build), so a company string lines up with its SEC filer name.
+# Strips a trailing "(Country)" disambiguation, punctuation, and common legal
+# suffixes, then collapses whitespace. Precision-first: we only attach SEC data
+# on an EXACT normalised match, so a loose match never invents a budget number.
+# --------------------------------------------------------------------------
+# Only true legal-entity suffixes — NOT industry words like "pharmaceuticals" or
+# "therapeutics", which distinguish otherwise-identical company names.
+_LEGAL_SUFFIXES = {
+    "inc", "incorporated", "corp", "corporation", "co", "company", "ltd", "limited",
+    "llc", "lp", "plc", "gmbh", "ag", "sa", "nv", "ab", "oyj", "as", "spa", "bv", "the",
+}
+
+
+def normalize_company_name(name):
+    if not name:
+        return ""
+    s = name.lower()
+    s = _re.sub(r"\([^)]*\)", " ", s)          # drop "(united states)" etc.
+    s = _re.sub(r"[^a-z0-9 ]", " ", s)          # drop punctuation
+    toks = [t for t in s.split() if t and t not in _LEGAL_SUFFIXES]
+    return " ".join(toks)
+
 
 # --------------------------------------------------------------------------
 # Paths
@@ -128,6 +154,15 @@ SOURCES = [
              "these trials NOW is a rising-demand account — recent starts are recency-weighted, and "
              "a sponsor with enough recent trials but no publishing/patent trigger still enters the "
              "map as a forward-looking lead (how growing companies surface). Also feeds budget."},
+    {"key": "sec_edgar",
+     "label": "Public-company R&D spend & capital raised (budget + urgency)",
+     "org": "SEC EDGAR (XBRL frames API)", "vintage": "latest reported fiscal years",
+     "url": "https://www.sec.gov/edgar",
+     "note": "For public biotech/pharma companies on the map, their SEC-reported annual R&D "
+             "spend (DIRECT budget evidence — real 10-K dollars, not a proxy) and recent equity "
+             "raised (a company that just raised is about to spend, and has budget now). Matched "
+             "to a company by EXACT normalised name, so a match is high-confidence. Feeds the "
+             "budget score and a 'recently raised' flag."},
     {"key": "corresponding_author",
      "label": "Corresponding-author contact (public paper metadata)",
      "org": "Europe PMC author records", "vintage": f"{WINDOW_START} to {WINDOW_END}",
@@ -342,11 +377,15 @@ BUDGET_MODEL = {
         "basis": "Complex-modality clinical trials (our CT.gov pull) at/above this maps to full "
                  "budget score — running this many trials is strong evidence of a large R&D budget, "
                  "and it's the proxy that covers well-funded companies with no NIH $."},
+    "sec_rd_cap_usd": {"value": 500_000_000,
+        "basis": "SEC-reported annual R&D spend at/above this maps to full budget score. This is "
+                 "DIRECT evidence (not a proxy) for public companies — real dollars from their 10-K."},
     # how the components blend into the raw budget score (sum = 1.0)
-    "w_nih": {"value": 0.45, "basis": "Weight on NIH grant dollars (direct ability-to-pay where visible)."},
-    "w_pub": {"value": 0.15, "basis": "Weight on publication volume (org scale proxy, covers companies)."},
-    "w_patent": {"value": 0.20, "basis": "Weight on patent activity (R&D-spend proxy, covers companies)."},
-    "w_ct": {"value": 0.20, "basis": "Weight on clinical-trial count (R&D-budget proxy for companies/pharma)."},
+    "w_nih": {"value": 0.40, "basis": "Weight on NIH grant dollars (direct ability-to-pay where visible)."},
+    "w_pub": {"value": 0.12, "basis": "Weight on publication volume (org scale proxy, covers companies)."},
+    "w_patent": {"value": 0.15, "basis": "Weight on patent activity (R&D-spend proxy, covers companies)."},
+    "w_ct": {"value": 0.15, "basis": "Weight on clinical-trial count (R&D-budget proxy for companies/pharma)."},
+    "w_sec_rd": {"value": 0.18, "basis": "Weight on SEC-reported R&D $ (direct budget evidence for public companies)."},
 }
 
 # --------------------------------------------------------------------------
@@ -377,5 +416,23 @@ FETCH = {
               "clinicaltrials": 0.3},
 }
 NIH_FISCAL_YEARS = [TODAY.year, TODAY.year - 1, TODAY.year - 2]
+
+# --------------------------------------------------------------------------
+# SEC EDGAR — public-company R&D spend (budget) + recent capital raised (urgency).
+# Structured XBRL "frames" give one value per filer per period in a single call,
+# so this is fast and needs no per-company requests. Matched to our company orgs
+# by EXACT normalised name (precision-first) — no geocoding.
+# --------------------------------------------------------------------------
+SEC_ENABLED = True
+SEC_RD_CONCEPT = "ResearchAndDevelopmentExpense"
+# equity raised — two common concepts; we take the larger reported value
+SEC_RAISE_CONCEPTS = ["ProceedsFromIssuanceOfCommonStock", "ProceedsFromIssuanceOrSaleOfEquity"]
+# most-recent complete calendar years first; we keep the latest value we find
+SEC_YEARS = [f"CY{TODAY.year - 1}", f"CY{TODAY.year - 2}"]
+# a company whose latest equity raise is at/above this is flagged "recently raised"
+SEC_RAISE_FLAG_USD = 10_000_000
+# SEC asks automated clients to send a descriptive User-Agent with a contact.
+# We send a generic one — never the user's own identity/email (that stays private).
+SEC_USER_AGENT = "BR-Demand-Mapper research prototype (contact: research@example.com)"
 
 USER_AGENT = "BR-Demand-Mapper/0.2 (BioRender GTM prototype; mailto:gtm@example.com)"

@@ -1,0 +1,5 @@
+# Reproducible API cache — regenerate with fetch_sources.py; not committed.
+pipeline/cache/
+__pycache__/
+*.pyc
+.DS_Store

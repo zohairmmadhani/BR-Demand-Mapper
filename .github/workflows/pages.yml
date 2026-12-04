@@ -1,0 +1,38 @@
+name: Deploy to GitHub Pages
+
+# Publishes the static site in web/ (index.html + data/ + standalone.html).
+# GitHub normally only allows Pages deploys from the default branch, so the
+# live link goes up when this is merged to main; the workflow_dispatch and
+# branch triggers let it try from a feature branch too.
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - "web/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

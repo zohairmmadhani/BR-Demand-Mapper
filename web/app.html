@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BioRender Demand Mapper — Visual Bottleneck Radar</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------------------------------------------------------------------
+   BioRender Demand Mapper — frosted-glass skin over a full-bleed map.
+   Plain HTML + CSS + vanilla JS + Leaflet. No framework, no build step.
+   "No black box": every number on screen traces to a public record or an
+   editable assumption (see the ⓘ sources panel and the ROI calculator).
+---------------------------------------------------------------------- */
+:root{
+  --bg:#eef2f7; --ink:#0f172a; --ink-soft:#475569; --ink-faint:#94a3b8;
+  --panel:rgba(255,255,255,.72); --panel-solid:#ffffff; --border:rgba(15,23,42,.10);
+  --accent:#0891b2; --accent-2:#0e7490; --shadow:0 10px 40px rgba(15,23,42,.14);
+  --hot:#dc2626; --warm:#f97316; --cold:#f59e0b;
+  --good:#059669; --bad:#dc2626; --chip:rgba(15,23,42,.05);
+  --map-filter:saturate(.92) hue-rotate(-6deg) brightness(1.02);
+  --grid:rgba(15,23,42,.035);
+}
+html[data-theme="dark"]{
+  --bg:#0b1220; --ink:#e5edf7; --ink-soft:#9fb3c8; --ink-faint:#5b708a;
+  --panel:rgba(17,26,43,.72); --panel-solid:#0f1830; --border:rgba(148,197,255,.14);
+  --accent:#22d3ee; --accent-2:#38bdf8; --shadow:0 12px 44px rgba(0,0,0,.5);
+  --hot:#f87171; --warm:#fb923c; --cold:#fbbf24;
+  --good:#34d399; --bad:#f87171; --chip:rgba(148,197,255,.08);
+  --map-filter:saturate(.9) brightness(.9) contrast(1.02);
+  --grid:rgba(148,197,255,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+.num{font-family:"Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+#map{position:fixed;inset:0;z-index:0;background:var(--bg)}
+#map .leaflet-tile-pane{filter:var(--map-filter)}
+#map::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:42px 42px;}
+.leaflet-container{background:var(--bg)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;height:52px;z-index:500;display:flex;align-items:center;
+  gap:12px;padding:0 16px;background:var(--panel);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-family:"Space Grotesk";box-shadow:0 2px 10px rgba(8,145,178,.5)}
+header h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px}
+header .tag{font-size:11px;color:var(--ink-faint);font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1px}
+header .spacer{flex:1}
+header .count{font-size:12px;color:var(--ink-soft)}
+header .count b{color:var(--accent);font-family:"Space Grotesk"}
+.iconbtn{border:1px solid var(--border);background:var(--chip);color:var(--ink);border-radius:9px;
+  height:32px;padding:0 10px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.iconbtn:hover{border-color:var(--accent)}
+
+/* generic panel card */
+.card{background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--border);
+  border-radius:16px;box-shadow:var(--shadow)}
+
+/* left rail */
+#rail{position:fixed;top:64px;left:14px;bottom:14px;width:360px;max-width:92vw;z-index:420;
+  display:flex;flex-direction:column;overflow:hidden}
+#rail .inner{padding:16px;overflow-y:auto}
+.step{font-size:11px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);font-weight:700;margin:2px 0 10px}
+.q{font-size:13px;font-weight:600;margin:16px 0 8px}
+.q:first-of-type{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--border);background:var(--chip);border-radius:999px;padding:7px 12px;font-size:12.5px;
+  cursor:pointer;color:var(--ink-soft);font-weight:500;transition:.12s;user-select:none}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 12px rgba(8,145,178,.45)}
+.hint{font-size:11.5px;color:var(--ink-faint);margin-top:7px;line-height:1.5}
+.rule{height:1px;background:var(--border);margin:16px 0}
+.listhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.listhead h2{font-size:13px;margin:0;font-weight:700}
+.listhead .sub{font-size:11px;color:var(--ink-faint)}
+.lead{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.lead:hover{background:var(--chip);border-color:var(--border)}
+.lead.active{background:var(--chip);border-color:var(--accent)}
+.lead .rk{font-family:"Space Grotesk";font-size:12px;color:var(--ink-faint);width:20px;text-align:right;font-weight:600}
+.lead .dot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--panel-solid)}
+.lead .meta{flex:1;min-width:0}
+.lead .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead .sm{font-size:11px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead .fit{font-family:"Space Grotesk";font-weight:700;font-size:15px}
+.morebtn{width:100%;margin-top:8px;border:1px dashed var(--border);background:none;color:var(--ink-soft);
+  padding:8px;border-radius:10px;font-size:12px;cursor:pointer}
+.morebtn:hover{border-color:var(--accent);color:var(--ink)}
+
+/* legend */
+#legend{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:430;padding:10px 14px;
+  font-size:11.5px;cursor:grab;min-width:230px}
+#legend.drag{cursor:grabbing}
+#legend h3{margin:0 0 7px;font-size:11px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft)}
+.lg-row{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--ink-soft)}
+.lg-ramp{height:9px;border-radius:5px;flex:1;background:linear-gradient(90deg,var(--cold),var(--warm),var(--hot))}
+.lg-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;margin:5px 0}
+.lg-toggle input{accent-color:var(--accent)}
+.lg-pin{width:10px;height:10px;border-radius:50%}
+
+/* right drawer */
+#drawer{position:fixed;top:64px;right:14px;bottom:14px;width:430px;max-width:94vw;z-index:440;
+  transform:translateX(calc(100% + 24px));transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer .inner{padding:18px;overflow-y:auto}
+.dw-close{position:absolute;top:12px;right:12px;border:none;background:var(--chip);color:var(--ink);
+  width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1}
+.dw-seg{font-size:11px;font-family:"Space Grotesk";letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint)}
+.dw-name{font-size:19px;font-weight:700;margin:3px 0 2px;line-height:1.2;padding-right:30px}
+.dw-where{font-size:12.5px;color:var(--ink-soft)}
+.fitrow{display:flex;align-items:center;gap:14px;margin:16px 0}
+.fitbig{font-family:"Space Grotesk";font-size:46px;font-weight:700;line-height:1}
+.verdict{font-size:13px;font-weight:600}
+.verdict .tierbadge{display:inline-block;padding:2px 9px;border-radius:999px;color:#fff;font-size:11px;margin-left:4px;vertical-align:middle}
+.sec{margin-top:18px}
+.sec h4{font-size:12px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin:0 0 9px}
+.pitch{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:13px;font-size:13px;line-height:1.6}
+.copybtn{margin-top:8px}
+.drivers{display:flex;flex-wrap:wrap;gap:6px}
+.drv{font-size:11px;padding:4px 9px;border-radius:999px;font-weight:500}
+.drv.up{background:rgba(5,150,105,.14);color:var(--good)}
+.drv.down{background:rgba(220,38,38,.12);color:var(--bad)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:11px}
+.tile .k{font-size:11px;color:var(--ink-faint)}
+.tile .v{font-family:"Space Grotesk";font-size:20px;font-weight:700;margin-top:3px}
+.tile .cmp{font-size:10.5px;margin-top:3px;font-weight:600}
+.corr{border-left:3px solid var(--border);padding:7px 0 7px 11px;margin:9px 0}
+.corr .ct{font-size:12.5px;font-weight:500;line-height:1.4}
+.corr .cm{font-size:11px;color:var(--ink-faint);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flag{font-size:9.5px;padding:1px 6px;border-radius:5px;font-weight:700;letter-spacing:.3px}
+.flag.fig{background:rgba(8,145,178,.16);color:var(--accent-2)}
+.flag.oa{background:rgba(5,150,105,.14);color:var(--good)}
+.watch li{font-size:12px;color:var(--ink-soft);margin:6px 0;line-height:1.45}
+
+/* calculator */
+.calc{background:var(--chip);border:1px solid var(--border);border-radius:14px;padding:13px}
+.calc .fld{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.calc .fld label{font-size:12px;color:var(--ink-soft);flex:1}
+.calc .fld input{width:104px;text-align:right;font-family:"Space Grotesk";font-size:13px;padding:6px 8px;
+  border:1px solid var(--border);border-radius:8px;background:var(--panel-solid);color:var(--ink)}
+.calc .fld input:focus{outline:none;border-color:var(--accent)}
+.calc .out{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;border-top:1px dashed var(--border);margin-top:4px}
+.calc .out b{font-family:"Space Grotesk"}
+.calc .net{margin-top:8px;padding:11px;border-radius:10px;background:var(--panel-solid);border:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center}
+.calc .net .lbl{font-size:12px;color:var(--ink-soft)}
+.calc .net .val{font-family:"Space Grotesk";font-size:22px;font-weight:700}
+.srcnote{font-size:10.5px;color:var(--ink-faint);margin-top:8px;line-height:1.5}
+.dl{cursor:pointer;color:var(--ink-faint);font-size:11px;text-decoration:none;margin-left:5px}
+.dl:hover{color:var(--accent)}
+
+/* sources modal */
+#modal{position:fixed;inset:0;z-index:900;background:rgba(5,10,20,.55);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.open{display:flex}
+#modal .box{max-width:720px;max-height:84vh;overflow:auto;padding:22px;width:100%}
+#modal h2{margin:0 0 4px;font-size:18px}
+#modal .msub{color:var(--ink-soft);font-size:12.5px;margin-bottom:14px}
+#modal table{width:100%;border-collapse:collapse;font-size:12px}
+#modal td,#modal th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+#modal th{color:var(--ink-faint);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+#modal .limits li{font-size:12px;color:var(--ink-soft);margin:5px 0}
+#modal a{color:var(--accent)}
+.hamburger{display:none}
+
+/* mobile */
+@media (max-width:860px){
+  #rail{transform:translateX(calc(-100% - 24px));transition:transform .28s}
+  #rail.open{transform:none}
+  .hamburger{display:inline-flex}
+  #drawer{width:94vw}
+  #legend{display:none}
+}
+.resizer{position:absolute;top:0;bottom:0;width:7px;cursor:col-resize;z-index:5}
+#rail .resizer{right:-3px}
+#drawer .resizer{left:-3px}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<header>
+  <button class="iconbtn hamburger" id="burger" title="Menu">☰</button>
+  <div class="logo">◆</div>
+  <h1>Demand Mapper <span class="tag">· Visual Bottleneck Radar</span></h1>
+  <div class="spacer"></div>
+  <div class="count">Showing <b id="shownCount">0</b> institutions</div>
+  <button class="iconbtn" id="exportBtn" title="Export the ranked lead list as CSV">↓ CSV</button>
+  <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ Sources</button>
+  <button class="iconbtn" id="themeBtn" title="Toggle dark / light">◐</button>
+</header>
+
+<!-- LEGEND / layer toggles (draggable) -->
+<div id="legend" class="card">
+  <h3>Outreach fit</h3>
+  <div class="lg-row"><span>cool</span><div class="lg-ramp"></div><span>hot</span></div>
+  <div class="lg-row" style="margin-top:6px">Marker size = recent corrections</div>
+  <div class="rule" style="margin:8px 0"></div>
+  <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot leads</label>
+  <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm leads</label>
+  <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:var(--cold)"></span> Cold leads</label>
+</div>
+
+<!-- LEFT RAIL -->
+<div id="rail" class="card">
+  <div class="inner">
+    <div class="step">① Target your outreach</div>
+
+    <div class="q">Which trigger are you acting on?</div>
+    <div class="chips" id="triggerChips"></div>
+    <div class="hint" id="triggerHint">The "hard" factors (freshness, funding, net-new upside) are always baked in — this just tilts the map toward what you care about most.</div>
+
+    <div class="q">Who are you selling to?</div>
+    <div class="chips" id="segChips"></div>
+
+    <div class="rule"></div>
+
+    <div class="listhead">
+      <h2>Top opportunities</h2>
+      <span class="sub" id="listSub"></span>
+    </div>
+    <div id="leadList"></div>
+    <button class="morebtn" id="moreBtn">Show more</button>
+
+    <div class="srcnote" id="genNote"></div>
+  </div>
+  <div class="resizer" id="railResizer"></div>
+</div>
+
+<!-- RIGHT DRAWER -->
+<div id="drawer" class="card">
+  <div class="resizer" id="drawerResizer"></div>
+  <button class="dw-close" id="dwClose">✕</button>
+  <div class="inner" id="drawerInner"></div>
+</div>
+
+<!-- SOURCES MODAL -->
+<div id="modal">
+  <div class="box card">
+    <button class="dw-close" id="modalClose" style="position:sticky;float:right;top:0">✕</button>
+    <h2>No black box — where every number comes from</h2>
+    <div class="msub" id="modalMethod"></div>
+    <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase">Data sources</h4>
+    <table><thead><tr><th>Signal / layer</th><th>Source</th><th>Vintage</th></tr></thead><tbody id="srcRows"></tbody></table>
+    <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-top:18px">Honest limits</h4>
+    <ul class="limits" id="limitRows"></ul>
+    <div class="srcnote" style="margin-top:14px"><b>Scoring weights</b> (editable in <code>pipeline/config.py</code>): <span id="weightLine"></span></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+"use strict";
+
+/* ===================================================================
+   Data loading — embedded (standalone build) or fetched (data/ folder)
+=================================================================== */
+async function loadData(){
+  if (window.__DATA__) return window.__DATA__;
+  const [institutions, summary] = await Promise.all([
+    fetch("data/institutions.json").then(r=>r.json()),
+    fetch("data/summary.json").then(r=>r.json())
+  ]);
+  return {institutions, summary};
+}
+
+const LS = {
+  get:(k,d)=>{try{const v=localStorage.getItem("brdm:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set:(k,v)=>{try{localStorage.setItem("brdm:"+k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ===================================================================
+   State
+=================================================================== */
+let DATA, INST, SUM, MAP, markerLayer, canvasRenderer;
+let activeTrigger = "any", activeSeg = "any", shownN = 5, selected = null;
+const markers = new Map();           // ror_id -> circleMarker
+let ranked = [];                     // current live ranking
+
+const TRIGGERS = [
+  {key:"any",     label:"Any signal",             emph:null,                 hint:"Balanced blend of every signal — our default ranking."},
+  {key:"figure",  label:"Figure corrections",     emph:"figure_relevance",   hint:"Tilt toward institutions whose corrections were confirmed to be about a figure/schematic — the clearest Full-Serve story."},
+  {key:"volume",  label:"Heavy correction activity",emph:"correction_volume",hint:"Tilt toward repeat offenders — many recent visual corrections = recurring pain."},
+  {key:"funded",  label:"Well-funded labs",       emph:"funding",            hint:"Tilt toward funded work — they have budget to spend on done-for-you figures."},
+  {key:"netnew",  label:"Not yet on BioRender",   emph:"not_served",         hint:"Tilt toward institutions with little/no BioRender footprint — net-new territory."}
+];
+
+/* color ramp: live score 0..100 -> cold->warm->hot */
+function lerp(a,b,t){return a+(b-a)*t}
+function hex(c){return "#"+c.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,"0")).join("")}
+function rampColor(score){
+  const dark = document.documentElement.getAttribute("data-theme")==="dark";
+  // stops: cold(amber) -> warm(orange) -> hot(red)
+  const stops = dark
+    ? [[251,191,36],[251,146,60],[248,113,113]]
+    : [[245,158,11],[249,115,22],[220,38,38]];
+  const t = Math.max(0,Math.min(1,score/100));
+  const seg = t<0.5 ? 0 : 1, lt = t<0.5 ? t/0.5 : (t-0.5)/0.5;
+  const a=stops[seg], b=stops[seg+1];
+  return hex([lerp(a[0],b[0],lt),lerp(a[1],b[1],lt),lerp(a[2],b[2],lt)]);
+}
+function tierOf(fit){ return fit>=75?"Hot":fit>=45?"Warm":"Cold"; }
+function tierColor(t){ return t==="Hot"?getCSS("--hot"):t==="Warm"?getCSS("--warm"):getCSS("--cold"); }
+function getCSS(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+
+/* ===================================================================
+   Live scoring — tilt base weights toward the chosen trigger
+=================================================================== */
+function liveWeights(){
+  const base = {...SUM.weights};
+  const t = TRIGGERS.find(x=>x.key===activeTrigger);
+  if(t && t.emph){ base[t.emph] *= 2.4; }
+  const s = Object.values(base).reduce((a,b)=>a+b,0);
+  Object.keys(base).forEach(k=>base[k]/=s);
+  return base;
+}
+function recompute(){
+  const w = liveWeights();
+  INST.forEach(i=>{
+    i._live = Object.keys(w).reduce((acc,k)=>acc + w[k]*(i.signals[k]||0), 0);
+  });
+  // percentile-rank the live scores so colour + tiers spread evenly
+  const vals = INST.map(i=>i._live).sort((a,b)=>a-b);
+  const n = vals.length;
+  INST.forEach(i=>{
+    let lo=0,hi=n;
+    // binary search bounds
+    let a=0,b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<i._live)a=m+1;else b=m;} lo=a;
+    a=0;b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<=i._live)a=m+1;else b=m;} hi=a;
+    i._fit = Math.round(1000*((lo+hi)/2)/n)/10;
+    i._tier = tierOf(i._fit);
+  });
+  ranked = INST.filter(passSeg).sort((a,b)=>b._fit-a._fit);
+}
+function passSeg(i){ return activeSeg==="any" || i.segment===activeSeg; }
+function tierOn(t){ return document.getElementById("tg"+t).checked; }
+
+/* ===================================================================
+   Rendering
+=================================================================== */
+function renderChips(){
+  const tc = document.getElementById("triggerChips");
+  tc.innerHTML="";
+  TRIGGERS.forEach(t=>{
+    const el=document.createElement("div");
+    el.className="chip"+(t.key===activeTrigger?" on":"");
+    el.textContent=t.label;
+    el.onclick=()=>{activeTrigger=t.key;document.getElementById("triggerHint").textContent=t.hint;
+      LS.set("trigger",t.key);refresh();};
+    tc.appendChild(el);
+  });
+  const sc=document.getElementById("segChips");
+  sc.innerHTML="";
+  ["any",...SUM.segments].forEach(s=>{
+    const el=document.createElement("div");
+    el.className="chip"+(s===activeSeg?" on":"");
+    el.textContent = s==="any"?"Everyone":s;
+    el.onclick=()=>{activeSeg=s;LS.set("seg",s);refresh();};
+    sc.appendChild(el);
+  });
+}
+
+function renderList(){
+  const list=document.getElementById("leadList");
+  list.innerHTML="";
+  const vis = ranked.filter(i=>tierOn(i._tier));
+  vis.slice(0,shownN).forEach(i=>{
+    const el=document.createElement("div");
+    el.className="lead"+(selected===i.ror_id?" active":"");
+    el.innerHTML=`<div class="rk num">${i.rank}</div>
+      <div class="dot" style="background:${rampColor(i._fit)}"></div>
+      <div class="meta"><div class="nm">${esc(i.name)}</div>
+        <div class="sm">${esc(i.segment)} · ${esc(i.city||i.country||"")} · ${i.n_corrections} corr.</div></div>
+      <div class="fit num" style="color:${rampColor(i._fit)}">${i._fit}</div>`;
+    el.onclick=()=>select(i.ror_id,true);
+    list.appendChild(el);
+  });
+  document.getElementById("moreBtn").style.display = vis.length>shownN?"block":"none";
+  document.getElementById("moreBtn").textContent = shownN>=vis.length?"":`Show more (${vis.length-shownN})`;
+  document.getElementById("listSub").textContent = `${vis.length} match`;
+  document.getElementById("shownCount").textContent = vis.length;
+}
+
+function renderMarkers(){
+  markerLayer.clearLayers();
+  markers.clear();
+  ranked.filter(i=>tierOn(i._tier)).forEach(i=>{
+    const r = 5 + Math.min(16, Math.sqrt(i.n_corrections)*3);
+    const m = L.circleMarker([i.lat,i.lng],{
+      renderer:canvasRenderer, radius:r, weight:1.2,
+      color:"rgba(255,255,255,.75)", fillColor:rampColor(i._fit), fillOpacity:.82
+    });
+    m.bindTooltip(`<b>${esc(i.name)}</b><br>fit ${i._fit} · ${i.n_corrections} corrections · ${i._tier}`,{direction:"top"});
+    m.on("click",()=>select(i.ror_id,false));
+    m.addTo(markerLayer);
+    markers.set(i.ror_id,m);
+  });
+}
+
+function refresh(){
+  recompute();
+  // keep stable ranks for display from the "any"-independent fit? use live rank
+  ranked.forEach((i,ix)=>i.rank=ix+1);
+  renderChips(); renderList(); renderMarkers();
+}
+
+/* ------- detail drawer ------- */
+function select(id, pan){
+  selected=id;
+  const i = INST.find(x=>x.ror_id===id);
+  if(!i) return;
+  if(pan && i.lat!=null) MAP.setView([i.lat,i.lng], Math.max(MAP.getZoom(),5),{animate:true});
+  const m = markers.get(id); if(m) m.openTooltip();
+  drawDrawer(i);
+  document.getElementById("drawer").classList.add("open");
+  renderList();
+}
+function verdictText(fit){
+  return fit>=75?"Strong opportunity":fit>=60?"Solid, worth a real push":fit>=45?"Solid, with caveats":fit>=25?"Mixed":"Weak right now";
+}
+function cmpBadge(v){ // v = "× city norm" style multiplier vs median
+  if(v==null) return "";
+  const good = v>=1; return `<div class="cmp" style="color:${good?'var(--good)':'var(--ink-faint)'}">×${v.toFixed(1)} vs median</div>`;
+}
+function drawDrawer(i){
+  const w = liveWeights();
+  const sl = SUM.signal_labels;
+  const ups=[],downs=[];
+  Object.keys(sl).forEach(k=>{
+    if(i.signals[k]>=62) ups.push(sl[k]);
+    else if(i.signals[k]<=38) downs.push(sl[k]);
+  });
+  // watch-outs
+  const watch=["A correction is <b>not</b> fraud — open with “recently corrected a figure,” never an accusation. Link the public record as evidence."];
+  if(i.served_ratio>=0.03&&i.biorender_mentions>=5) watch.push("They already use BioRender — frame Full-Serve as an <b>upgrade</b>, not an intro.");
+  if(i.n_figure===0) watch.push("Figure-relevance here is unconfirmed (metadata only) — verify the correction is visual before citing it.");
+  if(!i.funded) watch.push("No grant metadata found — confirm there is budget before a full ABM push.");
+
+  const ann = Math.round((i.pub_volume||0)*12/SUM.window.months);
+  const corrHtml = i.corrections.map(c=>`
+    <div class="corr">
+      <div class="ct">${esc(c.title||"(correction notice)")}</div>
+      <div class="cm">
+        <span>${esc(c.journal||"—")}</span><span>${esc((c.date||"").slice(0,10))}</span>
+        ${c.figure_measured?'<span class="flag fig">FIGURE</span>':''}
+        ${c.open_access?'<span class="flag oa">OPEN</span>':''}
+        ${c.doi?`<a class="dl" href="https://doi.org/${encodeURIComponent(c.doi)}" target="_blank" rel="noopener">DOI ↗</a>`:''}
+      </div>
+    </div>`).join("");
+
+  const d = document.getElementById("drawerInner");
+  d.innerHTML=`
+    <div class="dw-seg">${esc(i.segment)} · rank #${i.rank}</div>
+    <div class="dw-name">${esc(i.name)}</div>
+    <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
+
+    <div class="fitrow">
+      <div class="fitbig" style="color:${rampColor(i._fit)}">${i._fit}</div>
+      <div><div class="verdict">${verdictText(i._fit)}
+        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span></div>
+        <div style="font-size:11.5px;color:var(--ink-faint);margin-top:4px">outreach fit (0–100 percentile) · tilted by “${TRIGGERS.find(t=>t.key===activeTrigger).label}”</div>
+      </div>
+    </div>
+
+    <div class="drivers">
+      ${ups.map(u=>`<span class="drv up">▲ ${esc(u)}</span>`).join("")}
+      ${downs.map(u=>`<span class="drv down">▼ ${esc(u)}</span>`).join("")}
+    </div>
+
+    <div class="sec"><h4>The trigger — recent visual corrections</h4>
+      <div class="tiles">
+        <div class="tile"><div class="k">Recent corrections</div><div class="v">${i.n_corrections}</div><div class="cmp">${i.n_figure} confirmed about a figure</div></div>
+        <div class="tile"><div class="k">Most recent</div><div class="v" style="font-size:15px">${esc(i.recency_human)} ago</div><div class="cmp">${esc(i.latest_journal||"")}</div></div>
+      </div>
+      ${corrHtml}
+    </div>
+
+    <div class="sec"><h4>Who they are</h4>
+      <div class="tiles">
+        <div class="tile"><div class="k">Papers / yr (approx)</div><div class="v">${ann?ann.toLocaleString():"—"}</div><div class="cmp">${i.pub_volume?'Europe PMC':'not enriched'}</div></div>
+        <div class="tile"><div class="k">Already on BioRender</div><div class="v">${i.biorender_mentions||0}</div><div class="cmp">${i.biorender_mentions?'upsell candidate':'likely net-new'}</div></div>
+      </div>
+      <div class="tiles" style="margin-top:9px">
+        <div class="tile" style="grid-column:1/3"><div class="k">Funding signal</div><div class="v" style="font-size:14px">${i.funded?esc(i.grant_agencies.slice(0,4).join(", ")):"No grant metadata found"}</div></div>
+      </div>
+    </div>
+
+    <div class="sec"><h4>Auto-written outreach pitch</h4>
+      <div class="pitch" id="pitchText">${esc(i.pitch)}</div>
+      <button class="iconbtn copybtn" id="copyPitch">⧉ Copy pitch</button>
+    </div>
+
+    <div class="sec"><h4>Watch-outs</h4>
+      <ul class="watch">${watch.map(w=>`<li>${w}</li>`).join("")}</ul>
+    </div>
+
+    <div class="sec"><h4>The money — Full-Serve ROI (editable)</h4>
+      <div class="calc" id="calc"></div>
+      <div class="srcnote">Every field is an editable assumption from <code>pipeline/config.py</code>, seeded from this institution's own numbers. Change any number and the maths updates live.</div>
+    </div>`;
+
+  document.getElementById("copyPitch").onclick=()=>{
+    navigator.clipboard?.writeText(i.pitch);
+    const b=document.getElementById("copyPitch"); b.textContent="✓ Copied"; setTimeout(()=>b.textContent="⧉ Copy pitch",1200);
+  };
+  buildCalc(i);
+}
+
+/* ------- editable ROI calculator ------- */
+function buildCalc(i){
+  const roi=i.roi, a=roi.assumptions;
+  const fields=[
+    ["annual_papers","Papers / year", roi.annual_papers],
+    ["figures_per_paper","Figures per paper", a.figures_per_paper],
+    ["fullserve_fee_per_figure_usd","Full-Serve fee / figure ($)", a.fullserve_fee_per_figure_usd],
+    ["inhouse_redraw_hours_per_figure","In-house hours / figure", a.inhouse_redraw_hours_per_figure],
+    ["loaded_hourly_cost_usd","Loaded hourly cost ($)", a.loaded_hourly_cost_usd],
+    ["annual_corrections","Corrections / year", Math.round(i.n_corrections*12/SUM.window.months*10)/10],
+    ["correction_soft_cost_usd","Cost per correction ($)", a.correction_soft_cost_usd],
+  ];
+  const calc=document.getElementById("calc");
+  calc.innerHTML = fields.map(f=>`<div class="fld"><label>${f[1]}</label>
+      <input type="number" step="any" id="f_${f[0]}" value="${f[2]}"></div>`).join("")+
+    `<div class="out"><span>Figures / year</span><b id="o_fig">—</b></div>
+     <div class="out"><span>In-house cost of those figures</span><b id="o_in">—</b></div>
+     <div class="out"><span>BioRender Full-Serve cost</span><b id="o_fs">—</b></div>
+     <div class="out"><span>Correction cost at current rate</span><b id="o_corr">—</b></div>
+     <div class="net"><div class="lbl">Value BioRender unlocks / year<br><span style="font-size:10px">(in-house time + correction risk − Full-Serve fee)</span></div>
+        <div class="val" id="o_net">—</div></div>`;
+  const get=id=>parseFloat(document.getElementById("f_"+id).value)||0;
+  function run(){
+    const figs=get("annual_papers")*get("figures_per_paper");
+    const inhouse=figs*get("inhouse_redraw_hours_per_figure")*get("loaded_hourly_cost_usd");
+    const fs=figs*get("fullserve_fee_per_figure_usd");
+    const corr=get("annual_corrections")*get("correction_soft_cost_usd");
+    const net=inhouse+corr-fs;
+    const $=id=>document.getElementById(id);
+    $("o_fig").textContent=Math.round(figs).toLocaleString();
+    $("o_in").textContent="$"+Math.round(inhouse).toLocaleString();
+    $("o_fs").textContent="$"+Math.round(fs).toLocaleString();
+    $("o_corr").textContent="$"+Math.round(corr).toLocaleString();
+    $("o_net").textContent=(net<0?"-$":"$")+Math.abs(Math.round(net)).toLocaleString();
+    $("o_net").style.color = net>=0?"var(--good)":"var(--bad)";
+  }
+  fields.forEach(f=>document.getElementById("f_"+f[0]).addEventListener("input",run));
+  run();
+}
+
+/* ===================================================================
+   CSV export (works in standalone too — built from data in memory)
+=================================================================== */
+function exportCSV(){
+  const cols=["rank","institution","city","country","segment","fit","tier","corrections",
+    "figure_corrections","recency_days","pub_volume","biorender_mentions","play","latest_journal","ror_id"];
+  const rows=[cols.join(",")];
+  ranked.forEach(i=>{
+    rows.push([i.rank,q(i.name),q(i.city),q(i.country),q(i.segment),i._fit,i._tier,
+      i.n_corrections,i.n_figure,i.recency_days,i.pub_volume,i.biorender_mentions,
+      q(i.play),q(i.latest_journal),i.ror_id].join(","));
+  });
+  const blob=new Blob([rows.join("\n")],{type:"text/csv"});
+  const u=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=u;link.download="biorender_leads.csv";link.click();URL.revokeObjectURL(u);
+}
+function q(s){s=(s==null?"":""+s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function esc(s){return (s==null?"":""+s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ===================================================================
+   Sources modal
+=================================================================== */
+function fillModal(){
+  document.getElementById("modalMethod").textContent = SUM.methodology;
+  document.getElementById("srcRows").innerHTML = SUM.sources.map(s=>
+    `<tr><td><b>${esc(s.label)}</b><br><span style="color:var(--ink-faint)">${esc(s.note)}</span></td>
+      <td>${esc(s.org)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener">link ↗</a></td>
+      <td>${esc(s.vintage)}</td></tr>`).join("");
+  document.getElementById("limitRows").innerHTML = SUM.honest_limits.map(l=>`<li>${esc(l)}</li>`).join("");
+  document.getElementById("weightLine").textContent =
+    Object.entries(SUM.weights).map(([k,v])=>`${k} ${Math.round(v*100)}%`).join(" · ");
+}
+
+/* ===================================================================
+   Map + base layers + theme + persistence
+=================================================================== */
+const TILES = {
+  light:"https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+  dark:"https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+};
+let tileLayer;
+function setTiles(){
+  if(tileLayer) MAP.removeLayer(tileLayer);
+  const dark=document.documentElement.getAttribute("data-theme")==="dark";
+  tileLayer=L.tileLayer(dark?TILES.dark:TILES.light,{
+    subdomains:"abcd",maxZoom:18,
+    attribution:'&copy; OpenStreetMap, &copy; CARTO · corrections: Europe PMC · geo: ROR'
+  }).addTo(MAP);
+}
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  LS.set("theme",t);
+  if(MAP){setTiles(); renderMarkers(); if(selected){const i=INST.find(x=>x.ror_id===selected); if(i) drawDrawer(i);} renderList();}
+}
+
+function initMap(){
+  const saved=LS.get("view",null);
+  canvasRenderer=L.canvas({padding:.5});
+  MAP=L.map("map",{preferCanvas:true,zoomControl:true,worldCopyJump:true})
+       .setView(saved?saved.c:[30,5], saved?saved.z:2);
+  setTiles();
+  markerLayer=L.layerGroup().addTo(MAP);
+  MAP.on("moveend",()=>LS.set("view",{c:[MAP.getCenter().lat,MAP.getCenter().lng],z:MAP.getZoom()}));
+}
+
+/* legend drag + persistence */
+function initLegendDrag(){
+  const lg=document.getElementById("legend");
+  const pos=LS.get("legend",null);
+  if(pos){lg.style.left=pos.x+"px";lg.style.top=pos.y+"px";lg.style.transform="none";}
+  let sx,sy,ox,oy,drag=false;
+  lg.addEventListener("pointerdown",e=>{
+    if(e.target.tagName==="INPUT"||e.target.tagName==="LABEL") return;
+    drag=true;lg.classList.add("drag");lg.setPointerCapture(e.pointerId);
+    const r=lg.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
+    lg.style.transform="none";
+  });
+  lg.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const x=ox+(e.clientX-sx),y=oy+(e.clientY-sy);
+    lg.style.left=x+"px";lg.style.top=y+"px";
+  });
+  lg.addEventListener("pointerup",e=>{
+    if(!drag)return;drag=false;lg.classList.remove("drag");
+    const r=lg.getBoundingClientRect();LS.set("legend",{x:r.left,y:r.top});
+  });
+}
+
+/* panel resizers */
+function initResizer(id,panel,side){
+  const h=document.getElementById(id);let drag=false;
+  h.addEventListener("pointerdown",e=>{drag=true;h.setPointerCapture(e.pointerId);e.preventDefault();});
+  window.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const p=document.getElementById(panel);const r=p.getBoundingClientRect();
+    let w = side==="left" ? (e.clientX-r.left) : (r.right-e.clientX);
+    w=Math.max(300,Math.min(640,w));p.style.width=w+"px";
+  });
+  window.addEventListener("pointerup",()=>drag=false);
+}
+
+/* ===================================================================
+   Boot
+=================================================================== */
+(async function(){
+  // theme first (prefers-color-scheme fallback)
+  const savedTheme=LS.get("theme", matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.setAttribute("data-theme",savedTheme);
+
+  DATA=await loadData(); INST=DATA.institutions; SUM=DATA.summary;
+  // restore saved selectors
+  activeTrigger=LS.get("trigger","any"); activeSeg=LS.get("seg","any");
+
+  initMap(); setTiles();
+  fillModal();
+  document.getElementById("genNote").innerHTML =
+    `Data as of ${esc(SUM.generated_at.slice(0,10))} · ${SUM.totals.institutions} institutions · `+
+    `${SUM.totals.corrections_attributed} corrections mapped · ${SUM.totals.countries} countries. `+
+    `<a href="#" id="srcLink" style="color:var(--accent)">Methodology ↗</a>`;
+  document.getElementById("srcLink").onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
+
+  refresh();
+
+  // auto-open the #1 lead for first-time visitors
+  if(ranked.length && !LS.get("seen",false)){ select(ranked[0].ror_id,true); LS.set("seen",true); }
+
+  // wiring
+  document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+  document.getElementById("srcBtn").onclick=()=>document.getElementById("modal").classList.add("open");
+  document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
+  document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};
+  document.getElementById("exportBtn").onclick=exportCSV;
+  document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderList();};
+  document.getElementById("moreBtn").onclick=()=>{shownN+=5;renderList();};
+  document.getElementById("burger").onclick=()=>document.getElementById("rail").classList.toggle("open");
+  ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
+
+  initLegendDrag();
+  initResizer("railResizer","rail","left");
+  initResizer("drawerResizer","drawer","right");
+})();
+</script>
+</body>
+</html>

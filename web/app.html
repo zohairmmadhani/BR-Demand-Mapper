@@ -17,20 +17,20 @@
    editable assumption (see the ⓘ sources panel and the ROI calculator).
 ---------------------------------------------------------------------- */
 :root{
-  --bg:#eef2f7; --ink:#0f172a; --ink-soft:#475569; --ink-faint:#94a3b8;
-  --panel:rgba(255,255,255,.72); --panel-solid:#ffffff; --border:rgba(15,23,42,.10);
-  --accent:#0891b2; --accent-2:#0e7490; --shadow:0 10px 40px rgba(15,23,42,.14);
+  --bg:#eaf0f6; --ink:#0f172a; --ink-soft:#475569; --ink-faint:#94a3b8;
+  --panel:rgba(255,255,255,.90); --panel-solid:#ffffff; --border:rgba(15,23,42,.09);
+  --accent:#0d9488; --accent-2:#0f766e; --shadow:0 8px 32px rgba(15,23,42,.13);
   --hot:#dc2626; --warm:#f97316; --cold:#f59e0b;
-  --good:#059669; --bad:#dc2626; --chip:rgba(15,23,42,.05);
-  --map-filter:saturate(.92) hue-rotate(-6deg) brightness(1.02);
-  --grid:rgba(15,23,42,.035);
+  --good:#0d9488; --bad:#dc2626; --chip:rgba(15,23,42,.045);
+  --map-filter:saturate(.95) hue-rotate(-8deg) brightness(1.02);
+  --grid:rgba(15,23,42,.03);
 }
 html[data-theme="dark"]{
   --bg:#0b1220; --ink:#e5edf7; --ink-soft:#9fb3c8; --ink-faint:#5b708a;
-  --panel:rgba(17,26,43,.72); --panel-solid:#0f1830; --border:rgba(148,197,255,.14);
-  --accent:#22d3ee; --accent-2:#38bdf8; --shadow:0 12px 44px rgba(0,0,0,.5);
+  --panel:rgba(17,26,43,.80); --panel-solid:#0f1830; --border:rgba(148,197,255,.14);
+  --accent:#2dd4bf; --accent-2:#5eead4; --shadow:0 12px 44px rgba(0,0,0,.5);
   --hot:#f87171; --warm:#fb923c; --cold:#fbbf24;
-  --good:#34d399; --bad:#f87171; --chip:rgba(148,197,255,.08);
+  --good:#2dd4bf; --bad:#f87171; --chip:rgba(148,197,255,.08);
   --map-filter:saturate(.9) brightness(.9) contrast(1.02);
   --grid:rgba(148,197,255,.05);
 }
@@ -131,12 +131,17 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .tile .k{font-size:11px;color:var(--ink-faint)}
 .tile .v{font-family:"Space Grotesk";font-size:20px;font-weight:700;margin-top:3px}
 .tile .cmp{font-size:10.5px;margin-top:3px;font-weight:600}
+.tile{position:relative}
+.statdl{position:absolute;right:9px;bottom:8px;font-size:9.5px;color:var(--ink-faint);cursor:pointer;opacity:.6;letter-spacing:.2px;text-transform:uppercase;font-weight:600}
+.statdl:hover{color:var(--accent);opacity:1}
+.modnote{font-size:12px;color:var(--ink-soft);line-height:1.5}
 .corr{border-left:3px solid var(--border);padding:7px 0 7px 11px;margin:9px 0}
 .corr .ct{font-size:12.5px;font-weight:500;line-height:1.4}
 .corr .cm{font-size:11px;color:var(--ink-faint);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .flag{font-size:9.5px;padding:1px 6px;border-radius:5px;font-weight:700;letter-spacing:.3px}
 .flag.fig{background:rgba(8,145,178,.16);color:var(--accent-2)}
 .flag.oa{background:rgba(5,150,105,.14);color:var(--good)}
+.flag.mod{background:var(--accent);color:#fff;text-transform:none;letter-spacing:0}
 .watch li{font-size:12px;color:var(--ink-soft);margin:6px 0;line-height:1.45}
 
 /* calculator */
@@ -287,7 +292,7 @@ const LS = {
 /* ===================================================================
    State
 =================================================================== */
-let DATA, INST, SUM, MAP, markerLayer, canvasRenderer;
+let DATA, INST, SUM, MAP, markerLayer, canvasRenderer, MEDIANS={};
 let activeTrigger = "any", activeSeg = "any", shownN = 5, selected = null;
 const markers = new Map();           // ror_id -> circleMarker
 let ranked = [];                     // current live ranking
@@ -298,7 +303,9 @@ const TRIGGERS = [
   {key:"retract", label:"Retractions",          emph:"retractions",        hint:"Tilt toward recent retractions (Retraction Watch via Crossref) — a strong, sensitive trigger."},
   {key:"inpress", label:"In-press papers",      emph:"in_press",           hint:"Tilt toward just-accepted papers — a live 7-14 day window to deliver a graphical abstract or cover art."},
   {key:"patent",  label:"Patent drawings",      emph:"patent_drawings",    hint:"Tilt toward USPTO applications that filed corrected/replacement drawings — a 37 CFR 1.84 fix window."},
-  {key:"funded",  label:"Well-funded",          emph:"funding",            hint:"Tilt toward NIH-funded institutions — they have budget for done-for-you figures."},
+  {key:"modality",label:"Complex modality",     emph:"modality_fit",       hint:"Tilt toward orgs whose triggers touch high-complexity modalities (bispecifics, ADCs, CRISPR, CAR-T, PROTACs) — where stock icons fail and Full-Serve fits best."},
+  {key:"budget",  label:"High budget",          emph:"budget",             hint:"Tilt toward high ability-to-pay — NIH $ plus patent & publication scale, so well-funded companies surface too."},
+  {key:"funded",  label:"NIH-funded",           emph:"funding",            hint:"Tilt toward NIH-funded institutions specifically — they have grant budget for done-for-you figures."},
   {key:"netnew",  label:"Not yet on BioRender", emph:"not_served",         hint:"Tilt toward institutions with little/no BioRender footprint — net-new territory."}
 ];
 // icon + colour per radar layer (used in the drawer breakdown + trigger list)
@@ -444,9 +451,33 @@ function select(id, pan){
 function verdictText(fit){
   return fit>=75?"Strong opportunity":fit>=60?"Solid, worth a real push":fit>=45?"Solid, with caveats":fit>=25?"Mixed":"Weak right now";
 }
-function cmpBadge(v){ // v = "× city norm" style multiplier vs median
-  if(v==null) return "";
-  const good = v>=1; return `<div class="cmp" style="color:${good?'var(--good)':'var(--ink-faint)'}">×${v.toFixed(1)} vs median</div>`;
+/* medians across ALL mapped orgs — the "× median" context the reference tool shows */
+function median(arr){
+  const a=arr.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y);
+  if(!a.length) return 0;
+  const m=Math.floor(a.length/2);
+  return a.length%2 ? a[m] : (a[m-1]+a[m])/2;
+}
+function annPapers(i){ return Math.round((i.pub_volume||0)*12/SUM.window.months); }
+function computeMedians(){
+  MEDIANS = {
+    total_triggers: median(INST.map(i=>i.total_triggers)),
+    ann_papers:     median(INST.map(annPapers)),
+    nih:            median(INST.map(i=>i.nih_funding_usd||0)),
+    opportunity:    median(INST.map(i=>i.opportunity_size_usd||0)),
+    modality:       median(INST.map(i=>i.n_modality_triggers||0)),
+    biorender:      median(INST.map(i=>i.biorender_mentions||0)),
+  };
+}
+/* a "× median" badge like the reference platform: green when above the norm */
+function cmpBadge(value, key, unit){
+  const med = MEDIANS[key];
+  if(med==null) return "";
+  if(!med){ return value>0 ? `<div class="cmp" style="color:var(--good)">only ${value? '':''}above a zero median</div>` : ""; }
+  const mult = value/med;
+  const good = mult>=1;
+  const label = good ? `×${mult.toFixed(1)} vs median` : `${(mult*100).toFixed(0)}% of median`;
+  return `<div class="cmp" style="color:${good?'var(--good)':'var(--ink-faint)'}">${label}${unit?' '+unit:''}</div>`;
 }
 function drawDrawer(i){
   const w = liveWeights();
@@ -471,12 +502,13 @@ function drawDrawer(i){
     if(c.ref && c.ref_kind==="doi") link=`<a class="dl" href="https://doi.org/${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">DOI ↗</a>`;
     else if(c.ref && c.ref_kind==="appnum") link=`<a class="dl" href="https://patents.google.com/?q=${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">App ${esc(c.ref)} ↗</a>`;
     const ev=(c.extra&&c.extra.event_desc)?` · ${esc(c.extra.event_desc)}`:"";
+    const mod=(c.modalities||[]).map(f=>`<span class="flag mod" title="High-complexity modality — Full-Serve fits best here">${esc(f.split(" (")[0])}</span>`).join("");
     return `<div class="corr" style="border-left-color:${m.color}">
       <div class="ct">${esc(c.title||m.label)}</div>
       <div class="cm">
         <span style="color:${m.color};font-weight:600">${m.label}</span>
         <span>${esc(c.venue||"—")}</span><span>${esc((c.date||"").slice(0,10))}</span>
-        ${c.figure_measured?'<span class="flag fig">FIGURE</span>':''}${ev?`<span style="color:var(--ink-faint)">${ev}</span>`:''}
+        ${c.figure_measured?'<span class="flag fig">FIGURE</span>':''}${mod}${ev?`<span style="color:var(--ink-faint)">${ev}</span>`:''}
         ${link}
       </div>
     </div>`;}).join("");
@@ -491,6 +523,20 @@ function drawDrawer(i){
     layerBadge("patent_drawing",L.patents,L.patents===1?"patent drawing":"patent drawings"),
   ].join("");
   const money=i.roi||{};
+
+  // high-complexity modality block (the structural demand>supply gap)
+  const mods=i.modalities||[];
+  const modHtml = mods.length ? `
+    <div class="sec"><h4>Why Full-Serve fits — complex-modality gap</h4>
+      <div class="modnote">${i.n_modality_triggers} of their ${i.total_triggers} trigger${i.total_triggers!==1?'s':''} touch high-complexity modalities, where off-the-shelf icons fail and bespoke figure work is needed.</div>
+      <div class="drivers" style="margin-top:8px">
+        ${mods.map(m=>`<span class="drv" style="background:var(--accent);color:#fff">${esc(m.field)} · ${m.count}</span>`).join("")}
+      </div>
+    </div>` : "";
+
+  // budget / ability-to-pay basis (NIH $ + company scale proxies)
+  const bb=i.budget_basis||{};
+  const budgetScore=(i.signals&&i.signals.budget!=null)?Math.round(i.signals.budget):null;
 
   const d = document.getElementById("drawerInner");
   d.innerHTML=`
@@ -519,6 +565,8 @@ function drawDrawer(i){
       <div class="drivers">${layerRow || '<span class="drv" style="background:var(--chip);color:var(--ink-faint)">no layers</span>'}</div>
     </div>
 
+    ${modHtml}
+
     <div class="drivers" style="margin-top:12px">
       ${ups.map(u=>`<span class="drv up">▲ ${esc(u)}</span>`).join("")}
       ${downs.map(u=>`<span class="drv down">▼ ${esc(u)}</span>`).join("")}
@@ -527,18 +575,29 @@ function drawDrawer(i){
     <div class="sec"><h4>The triggers — ${i.total_triggers} visual-bottleneck signal${i.total_triggers!==1?'s':''}</h4>
       <div class="tiles">
         <div class="tile"><div class="k">Freshest trigger</div><div class="v" style="font-size:15px">${esc(i.recency_human)} ago</div><div class="cmp">${esc((LAYER_META[i.latest_trigger_type]||{}).label||'')} · ${esc(i.latest_venue||"")}</div></div>
+        <div class="tile"><div class="k">Total triggers</div><div class="v">${i.total_triggers}</div>${cmpBadge(i.total_triggers,"total_triggers")}<div class="statdl" data-col="total_triggers" title="Download this column for every org">↓ all orgs</div></div>
+      </div>
+      <div class="tiles" style="margin-top:9px">
         <div class="tile"><div class="k">Across layers</div><div class="v">${[i.layers.corrections,i.layers.retractions,i.layers.in_press,i.layers.patents].filter(x=>x).length}/4</div><div class="cmp">${i.n_figure} figure-confirmed</div></div>
+        <div class="tile"><div class="k">Complex-modality hits</div><div class="v">${i.n_modality_triggers||0}</div>${cmpBadge(i.n_modality_triggers||0,"modality")}<div class="statdl" data-col="n_modality_triggers" title="Download this column for every org">↓ all orgs</div></div>
       </div>
       ${trigHtml}
     </div>
 
     <div class="sec"><h4>Who they are</h4>
       <div class="tiles">
-        <div class="tile"><div class="k">Papers / yr (approx)</div><div class="v">${ann?ann.toLocaleString():"—"}</div><div class="cmp">${i.pub_volume?'Europe PMC':'not enriched'}</div></div>
-        <div class="tile"><div class="k">NIH funding (recent)</div><div class="v" style="font-size:${i.nih_funding_usd?'17px':'20px'}">${i.nih_funding_usd?'$'+i.nih_funding_usd.toLocaleString():'—'}</div><div class="cmp">${i.nih_funding_usd?'RePORTER':'no NIH $ found'}</div></div>
+        <div class="tile"><div class="k">Papers / yr (approx)</div><div class="v">${ann?ann.toLocaleString():"—"}</div>${ann?cmpBadge(ann,"ann_papers"):'<div class="cmp">not enriched</div>'}<div class="statdl" data-col="annual_papers" title="Download this column for every org">↓ all orgs</div></div>
+        <div class="tile"><div class="k">NIH funding (recent)</div><div class="v" style="font-size:${i.nih_funding_usd?'17px':'20px'}">${i.nih_funding_usd?'$'+shortUSD(i.nih_funding_usd):'—'}</div>${i.nih_funding_usd?cmpBadge(i.nih_funding_usd,"nih"):'<div class="cmp">no NIH $ found</div>'}<div class="statdl" data-col="nih_funding_usd" title="Download this column for every org">↓ all orgs</div></div>
       </div>
       <div class="tiles" style="margin-top:9px">
-        <div class="tile" style="grid-column:1/3"><div class="k">Already on BioRender</div><div class="v" style="font-size:16px">${i.biorender_mentions||0} acknowledgements</div><div class="cmp">${i.biorender_mentions?'upsell candidate':'likely net-new'}</div></div>
+        <div class="tile"><div class="k">Budget / ability to pay ${budgetScore!=null?`<span style="color:var(--accent);font-weight:700">· ${budgetScore}/100</span>`:''}</div>
+          <div class="v" style="font-size:13px;line-height:1.5">
+            <span title="NIH grant dollars, normalised">NIH ${Math.round((bb.nih_component||0)*100)}%</span> ·
+            <span title="Publication scale (org size proxy)">output ${Math.round((bb.pub_component||0)*100)}%</span> ·
+            <span title="Patent activity (R&D-spend proxy)">patents ${Math.round((bb.patent_component||0)*100)}%</span>
+          </div>
+          <div class="cmp">${i.nih_funding_usd?'grant-funded':(i.segment.startsWith('Company')?'company — scale-based budget proxy':'scale-based budget proxy')}</div></div>
+        <div class="tile"><div class="k">Already on BioRender</div><div class="v" style="font-size:16px">${i.biorender_mentions||0}</div><div class="cmp">${i.biorender_mentions?'upsell candidate':'likely net-new'}</div></div>
       </div>
     </div>
 
@@ -560,7 +619,27 @@ function drawDrawer(i){
     navigator.clipboard?.writeText(i.pitch);
     const b=document.getElementById("copyPitch"); b.textContent="✓ Copied"; setTimeout(()=>b.textContent="⧉ Copy pitch",1200);
   };
+  d.querySelectorAll(".statdl").forEach(el=>el.onclick=()=>downloadColumn(el.getAttribute("data-col")));
   buildCalc(i);
+}
+
+/* per-stat download: export one column for EVERY mapped org (like the reference tool) */
+const COL_GETTERS = {
+  total_triggers:   i=>i.total_triggers,
+  n_modality_triggers: i=>i.n_modality_triggers||0,
+  annual_papers:    i=>annPapers(i),
+  nih_funding_usd:  i=>i.nih_funding_usd||0,
+};
+function downloadColumn(col){
+  const get=COL_GETTERS[col]; if(!get) return;
+  const rows=[["rank","institution","city","country","segment",col]];
+  INST.slice().sort((a,b)=>a.rank-b.rank).forEach(i=>
+    rows.push([i.rank,i.name,i.city||"",i.country||"",i.segment,get(i)]));
+  const csv=rows.map(r=>r.map(q).join(",")).join("\n");
+  const blob=new Blob([csv],{type:"text/csv"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=`brdm_${col}.csv`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 }
 
 /* ------- editable ROI calculator ------- */
@@ -617,11 +696,14 @@ function buildCalc(i){
 function exportCSV(){
   const cols=["rank","institution","city","country","segment","fit","tier","opportunity_size_usd",
     "total_triggers","corrections","figure_corrections","retractions","in_press","patent_drawings",
-    "recency_days","pub_volume","biorender_mentions","nih_funding_usd","play","ror_id"];
+    "modality_triggers","modalities","budget_score","recency_days","pub_volume","biorender_mentions",
+    "nih_funding_usd","play","ror_id"];
   const rows=[cols.join(",")];
   ranked.forEach(i=>{const L=i.layers;
     rows.push([i.rank,q(i.name),q(i.city),q(i.country),q(i.segment),i._fit,i._tier,
       i.opportunity_size_usd,i.total_triggers,L.corrections,L.figure,L.retractions,L.in_press,L.patents,
+      i.n_modality_triggers||0,q((i.modalities||[]).map(m=>m.field.split(" (")[0]).join("; ")),
+      (i.signals&&i.signals.budget!=null?Math.round(i.signals.budget):""),
       i.recency_days,i.pub_volume,i.biorender_mentions,i.nih_funding_usd,q(i.play),i.ror_id].join(","));
   });
   const blob=new Blob([rows.join("\n")],{type:"text/csv"});
@@ -723,6 +805,7 @@ function initResizer(id,panel,side){
   document.documentElement.setAttribute("data-theme",savedTheme);
 
   DATA=await loadData(); INST=DATA.institutions; SUM=DATA.summary;
+  computeMedians();
   // restore saved selectors
   activeTrigger=LS.get("trigger","any"); activeSeg=LS.get("seg","any");
 

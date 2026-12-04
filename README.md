@@ -24,8 +24,15 @@ Ported from the Toronto "Open Practice" tool's architecture, with the same rule:
 | **In-press papers** | A just-accepted paper → a live 7–14 day window to deliver a graphical abstract / cover art | Crossref (`from-accepted-date`) |
 | **Patent drawings** | A biotech (TC 1600) application that filed corrected/replacement drawings — a **37 CFR 1.84** fix window | USPTO Open Data Portal |
 
+Plus three scoring factors layered on top of the triggers:
+
+| Factor | What it means | Source |
+|---|---|---|
+| **Complex-modality fit** | A trigger whose title is about a high-complexity modality — **bispecifics/multispecifics, ADCs, CRISPR/base editors, CAR-T/cell therapy, PROTACs/radiopharmaceuticals**. These are the structural **demand > supply** gaps (per BioRender/BCG): off-the-shelf icons fail, so bespoke Full-Serve figures are most needed. | Trigger titles (Europe PMC / Crossref / USPTO) matched against `config.MODALITY_TERMS` |
+| **Budget / ability to pay** | A single 0–1 "can they fund done-for-you figures?" score that works for **companies too** — it blends NIH grant $ with publication scale and patent activity, so a well-funded biotech with zero NIH dollars still surfaces as a high-value target. | NIH RePORTER + Europe PMC + USPTO, via `config.BUDGET_MODEL` |
+| **NIH funding $** | Recent grant dollars specifically (academic ability to pay). | NIH RePORTER |
+
 Plus enrichment per organization:
-- **NIH RePORTER** — recent grant **dollars** (ability to pay)
 - **Europe PMC** — publication volume (deal size) + existing BioRender usage (net-new vs. upsell)
 - **ROR** — canonical institution identity + lat/long for the map
 
@@ -83,10 +90,13 @@ A full-bleed world map with frosted-glass panels:
   *who are you selling to?*) that re-tilt the ranking live, plus a ranked lead
   list showing triggers, recency and deal size.
 - **Right drawer:** the fit score, the **opportunity-size box** (Full-Serve +
-  seats), a **radar-layer breakdown**, the actual trigger notices (each linking
-  to its public DOI or patent), who the organization is (papers/yr, NIH $,
-  BioRender usage), the auto-written pitch, watch-outs, and an **editable ROI /
-  opportunity calculator**.
+  seats), a **radar-layer breakdown**, a **"why Full-Serve fits — complex-modality
+  gap"** panel listing the high-complexity modalities their triggers touch, the
+  actual trigger notices (each tagged with its modality and linking to its public
+  DOI or patent), who the organization is (papers/yr, NIH $, a **budget/ability-
+  to-pay** tile that shows its NIH/output/patent components, BioRender usage) —
+  each stat carries a **"× median" badge** and a per-stat **↓ download** — the
+  auto-written pitch, watch-outs, and an **editable ROI / opportunity calculator**.
 - **ⓘ Sources** modal: every source, the methodology, the honest limits, weights.
 - Per-view **CSV export**, draggable legend / layer toggles, dark & light themes,
   saved map state.
@@ -119,4 +129,10 @@ Then serve the `web/` folder (`python3 -m http.server -d web`) or open
   (corrected/replacement drawings), not the full 37 CFR 1.84 office-action text.
 - In-press papers are attributed only where Crossref carries a first-author
   affiliation; NIH funding covers US institutions.
+- **Modality fit is title-based** — it flags a trigger when the indexed title
+  mentions a complex modality; it doesn't read the full text. Every match is
+  shown as evidence so you can sanity-check it.
+- **Budget is a proxy** for non-NIH orgs (publication + patent scale stand in for
+  R&D spend); it's a ranking signal, not an accounting figure. Caps/weights are
+  editable in `config.BUDGET_MODEL`.
 - Economic figures are **editable** — swap in BioRender's real rate card.

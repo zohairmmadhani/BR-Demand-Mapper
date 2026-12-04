@@ -99,9 +99,49 @@ LAYER_LABEL = {
     "in_press": "just-accepted paper", "patent_drawings": "USPTO drawing objection",
 }
 
+# Pre-lowercased modality vocabulary (built once from config).
+_MODALITY_TERMS = {field: [kw.lower() for kw in kws] for field, kws in C.MODALITY_TERMS.items()}
+
+
+def detect_modalities(*texts):
+    """Return the set of high-complexity modality fields a trigger's text touches.
+
+    Scans the trigger's own title/venue (lower-cased). A match means the paper or
+    patent is ABOUT a modality where off-the-shelf icons fail — so Full-Serve
+    bespoke figure work is most needed. Kept explainable: we return which fields
+    matched so the score can cite the evidence."""
+    blob = " ".join(t for t in texts if t).lower()
+    if not blob:
+        return set()
+    hits = set()
+    for field, kws in _MODALITY_TERMS.items():
+        for kw in kws:
+            if kw in blob:
+                hits.add(field)
+                break
+    return hits
+
+
+def budget_raw(i):
+    """Blend NIH $ + publication scale + patent activity into one 0-1 ability-to-
+    pay score so well-funded companies (no NIH $) still rank as high-value. Every
+    cap/weight is an editable assumption in config.BUDGET_MODEL."""
+    b = {k: v["value"] for k, v in C.BUDGET_MODEL.items()}
+    nih_c = min(1.0, (i["nih_funding_usd"] or 0) / b["nih_cap_usd"]) if b["nih_cap_usd"] else 0.0
+    pub_c = min(1.0, (i["pub_volume"] or 0) / b["pub_cap"]) if b["pub_cap"] else 0.0
+    pat_c = min(1.0, i["layers"]["patents"] / b["patent_cap"]) if b["patent_cap"] else 0.0
+    raw = b["w_nih"] * nih_c + b["w_pub"] * pub_c + b["w_patent"] * pat_c
+    return raw, {"nih_component": round(nih_c, 3), "pub_component": round(pub_c, 3),
+                 "patent_component": round(pat_c, 3), "raw": round(raw, 3)}
+
 
 def recommend_play(i):
     L = i["layers"]
+    if i.get("n_modality_triggers", 0) >= 2 and i.get("budget_raw", 0) >= 0.3:
+        top = (i["modalities"][0]["field"].split(" (")[0]) if i.get("modalities") else "a complex modality"
+        return ("Complex-modality Full-Serve play",
+                f"Multiple triggers in {top} — a structural demand>supply gap where stock icons fail "
+                "and this well-resourced account can fund bespoke figure work.")
     if L["patents"] and (L["corrections"] or L["in_press"]):
         return ("Multi-channel ABM play",
                 "Visual friction across both publishing and patents — the strongest done-for-you case.")
@@ -148,8 +188,15 @@ def write_pitch(i):
     if i["pub_volume"]:
         ann = round(i["pub_volume"] * 12.0 / C.WINDOW_MONTHS)
         bits.append(f"They publish ~{ann:,} indexed papers/yr — a lot of figures to get right.")
+    if i.get("modalities"):
+        top = ", ".join(m["field"].split(" (")[0] for m in i["modalities"][:2])
+        bits.append(f"{i['n_modality_triggers']} of their triggers touch high-complexity modalities "
+                    f"({top}) — exactly where off-the-shelf icons fail and bespoke Full-Serve figures are needed.")
     if i["nih_funding_usd"]:
         bits.append(f"Recent NIH funding ≈ ${i['nih_funding_usd']:,}, so there is budget to spend.")
+    elif i.get("budget_raw", 0) >= 0.4 and i["segment"].startswith("Company"):
+        bits.append("No public NIH $ (they're a company), but their patent + publication scale "
+                    "flags real R&D budget — a high-value commercial target.")
     if i["biorender_mentions"]:
         bits.append(f"They already acknowledge BioRender in ~{i['biorender_mentions']:,} papers (upsell candidate).")
     else:
@@ -231,6 +278,8 @@ def main():
         # recency-decayed per-layer signal strength (fresh triggers dominate)
         decayed = {"figure_corrections": 0.0, "retractions": 0.0,
                    "in_press": 0.0, "patent_drawings": 0.0}
+        modality_strength = 0.0          # recency-decayed weight of modality-touching triggers
+        modality_counts = defaultdict(int)  # field -> how many triggers touched it
         for t in trs:
             dw = decay_weight(days_since(t.get("date")))
             if t["type"] == "correction":
@@ -241,6 +290,15 @@ def main():
                 decayed["in_press"] += dw
             elif t["type"] == "patent_drawing":
                 decayed["patent_drawings"] += dw
+            # modality detection on this trigger's own title/venue text
+            mhits = detect_modalities(t.get("title"), t.get("venue"))
+            if mhits:
+                t["_modalities"] = sorted(mhits)   # carried into the stored trigger for the drawer
+                modality_strength += dw * C.MODALITY_HIT_WEIGHT
+                for f in mhits:
+                    modality_counts[f] += 1
+        modalities = [{"field": f, "count": n}
+                      for f, n in sorted(modality_counts.items(), key=lambda kv: -kv[1])]
         enr = enrich.get(ror_id, {}) or {}
         pub = int(enr.get("pub_volume") or 0)
         br = int(enr.get("biorender_mentions") or 0)
@@ -259,10 +317,14 @@ def main():
             "latest_trigger_type": latest.get("type"), "latest_venue": latest.get("venue"),
             "pub_volume": pub, "biorender_mentions": br, "nih_funding_usd": nih,
             "funded": nih > 0, "served_ratio": round(br / max(pub, 1), 4),
+            "modality_strength": round(modality_strength, 3),
+            "modalities": modalities,
+            "n_modality_triggers": sum(1 for t in trs if t.get("_modalities")),
             "triggers": [
                 {"type": t["type"], "title": t.get("title"), "venue": t.get("venue"),
                  "date": (t.get("date") or "")[:10], "ref": t.get("ref"),
                  "ref_kind": t.get("ref_kind"), "figure_measured": t.get("figure_measured"),
+                 "modalities": t.get("_modalities") or [],
                  "extra": t.get("extra") or {}}
                 for t in trs[:18]
             ],
@@ -270,6 +332,10 @@ def main():
 
     if not institutions:
         raise SystemExit("No institutions produced — check caches.")
+
+    # budget raw + basis (blends NIH $ with company-visible scale proxies)
+    for i in institutions:
+        i["budget_raw"], i["budget_basis"] = budget_raw(i)
 
     # ---- transparent signals -> percentile ranks -------------------------
     raw = {
@@ -279,6 +345,10 @@ def main():
         "in_press": [i["decayed"]["in_press"] for i in institutions],
         "patent_drawings": [i["decayed"]["patent_drawings"] for i in institutions],
         "trigger_recency": [decay_weight(i["recency_days"]) for i in institutions],
+        # NEW: triggers that touch high-complexity modalities (structural gap)
+        "modality_fit": [i["modality_strength"] for i in institutions],
+        # NEW: budget / ability to pay — NIH $ + company R&D-size proxy
+        "budget": [i["budget_raw"] for i in institutions],
         "funding": [i["nih_funding_usd"] for i in institutions],
         "publication_volume": [i["pub_volume"] for i in institutions],
         "not_served": [1.0 - i["served_ratio"] for i in institutions],
@@ -331,6 +401,8 @@ def main():
             "in_press": "Just-accepted papers (visual-delivery window)",
             "patent_drawings": "USPTO drawing objections (37 CFR 1.84)",
             "trigger_recency": "How fresh their freshest trigger is",
+            "modality_fit": "Triggers touch high-complexity modalities (demand>supply gap)",
+            "budget": "Budget / ability to pay (NIH $ + company scale)",
             "funding": "NIH funding $ (ability to pay)",
             "publication_volume": "Publication volume (deal size)",
             "not_served": "Little/no existing BioRender use (net-new upside)",

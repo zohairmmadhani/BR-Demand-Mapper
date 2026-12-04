@@ -17,6 +17,7 @@ Run after build.py.  python3 build_web.py
 from __future__ import annotations
 import json
 import os
+import re
 import ssl
 import urllib.request
 
@@ -60,18 +61,18 @@ def main():
 
     standalone = html
 
-    # inline Leaflet CSS
+    # inline Leaflet CSS. NOTE: pass a REPLACEMENT FUNCTION, not a string —
+    # the downloaded CSS/JS contains backslash sequences (e.g. "\s") that re.sub
+    # would otherwise try to interpret as template escapes and crash on.
     css = _download(LEAFLET_CSS)
     if css:
-        import re
         standalone = re.sub(r'<link rel="stylesheet" href="https://unpkg.com/leaflet[^>]*>',
-                            f"<style>{css}</style>", standalone)
+                            lambda _m: f"<style>{css}</style>", standalone)
     # inline Leaflet JS
     js = _download(LEAFLET_JS)
     if js:
-        import re
         standalone = re.sub(r'<script src="https://unpkg.com/leaflet[^<]*</script>',
-                            f"<script>{js}</script>", standalone)
+                            lambda _m: f"<script>{js}</script>", standalone)
 
     # inject embedded data just before the main application <script>
     marker = '<script>\n"use strict";'

@@ -104,6 +104,20 @@ SOURCES = [
      "org": "Europe PMC (EMBL-EBI)", "vintage": f"{WINDOW_START} to {WINDOW_END}",
      "url": "https://europepmc.org/RestfulWebService",
      "note": "hitCount of 'BioRender' AND AFF:\"<institution>\"."},
+    {"key": "modality_complexity",
+     "label": "High-complexity modality fit (demand > supply gap)",
+     "org": "BioRender / BCG complex-medicines analysis", "vintage": "2026",
+     "url": "https://www.biorender.com/",
+     "note": "A trigger whose title mentions a high-complexity modality (bispecifics, "
+             "ADCs, CRISPR/base editors, CAR-T, PROTACs/radiopharmaceuticals) is boosted — "
+             "off-the-shelf icons fail there, so Full-Serve bespoke figure work is most needed."},
+    {"key": "budget_model",
+     "label": "Budget / ability to pay (incl. companies)",
+     "org": "Derived: NIH RePORTER $ + publication & patent scale", "vintage": f"{WINDOW_START} to {WINDOW_END}",
+     "url": "https://api.reporter.nih.gov/",
+     "note": "Blends NIH grant $ (where visible) with publication volume and patent "
+             "activity so well-funded biotech/pharma companies (no NIH $) still score as "
+             "high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."},
     {"key": "ror",
      "label": "Institution identity & geolocation",
      "org": "Research Organization Registry (ROR)", "vintage": "ROR v2 API (live)",
@@ -119,6 +133,48 @@ FIGURE_TERMS = [
     "figure", "schematic", "diagram", "graphical abstract", "illustration",
     "mechanism diagram", "pathway", "scheme", "panel", "image", "cover art",
 ]
+
+# --------------------------------------------------------------------------
+# HIGH-COMPLEXITY MODALITY VOCABULARY — the structural "demand > supply" gap.
+# --------------------------------------------------------------------------
+# From the BioRender "Demand vs. Supply Gap in Complex Medicines" analysis
+# (BCG: new modalities = 57% of the $347B pipeline, but only ~80-95 accredited
+# medical illustrators graduate/yr). When a trigger (a correction, retraction,
+# in-press paper or patent) is ABOUT one of these modalities, off-the-shelf
+# icons fail and bespoke figure work (Full-Serve) is most needed — so it should
+# LIFT the score. We detect the modality by scanning the trigger's own title/
+# venue text for these phrases (case-insensitive). Every match is stored as
+# evidence so the score stays explainable ("3 triggers touch CAR-T / bispecific").
+MODALITY_TERMS = {
+    "Multispecific antibodies": [
+        "bispecific", "trispecific", "multispecific", "bi-specific", "tri-specific",
+        "dvd-ig", "crossmab", "bite", "t-cell engager", "t cell engager",
+        "dual-affinity", "dual affinity", "tandem scfv", "duobody",
+    ],
+    "Antibody-drug conjugates (ADCs)": [
+        "antibody-drug conjugate", "antibody drug conjugate", "adc ", " adcs",
+        "cleavable linker", "payload-linker", "linker-payload", "drug conjugate",
+        "bystander effect", "cytotoxic payload",
+    ],
+    "In-vivo gene editing / CRISPR / base editors": [
+        "crispr", "base editor", "base editing", "prime editor", "prime editing",
+        "cas9", "cas12", "cas13", "guide rna", "grna", "gene editing",
+        "lipid nanoparticle", "lnp", "aav vector", "viral vector delivery",
+    ],
+    "Cell therapies (CAR-T / TCR-T / in-vivo CAR)": [
+        "car-t", "car t", "cart cell", "car-t cell", "tcr-t", "tcr t",
+        "chimeric antigen receptor", "in vivo car", "cell therapy",
+        "allogeneic", "autologous", "tumor microenvironment", "tumour microenvironment",
+    ],
+    "Radiopharmaceuticals & protein degraders (PROTACs)": [
+        "protac", "protein degrader", "targeted protein degradation", "molecular glue",
+        "e3 ligase", "radiopharmaceutical", "radioligand", "radioconjugate",
+        "theranostic", "radionuclide", "isotope", "chelator",
+    ],
+}
+# How much a trigger that touches a complex modality is boosted vs. a plain one
+# when aggregating the recency-decayed modality signal. Editable.
+MODALITY_HIT_WEIGHT = 1.0
 
 # --------------------------------------------------------------------------
 # USPTO — biotech art units (TC 1600) and the drawing-objection event codes we
@@ -155,14 +211,16 @@ SEGMENTS = ["University", "Hospital / medical", "Research institute",
 # "visual bottleneck" opportunity score. Must sum to 1.0.
 # --------------------------------------------------------------------------
 WEIGHTS = {
-    "figure_corrections": 0.17,   # figure/visual corrections (figure-weighted, recency-decayed)
-    "retractions":        0.10,   # retractions (stronger trigger, recency-decayed)
-    "in_press":           0.14,   # just-accepted papers (timely visual window)
-    "patent_drawings":    0.15,   # USPTO drawing objections (legal fix window)
-    "trigger_recency":    0.16,   # how fresh their freshest trigger is (recency bias)
-    "funding":            0.12,   # NIH $ (ability to pay)
-    "publication_volume": 0.06,   # output (deal size)
-    "not_served":         0.10,   # little/no existing BioRender use (net-new)
+    "figure_corrections": 0.13,   # figure/visual corrections (figure-weighted, recency-decayed)
+    "retractions":        0.08,   # retractions (stronger trigger, recency-decayed)
+    "in_press":           0.11,   # just-accepted papers (timely visual window)
+    "patent_drawings":    0.12,   # USPTO drawing objections (legal fix window)
+    "trigger_recency":    0.14,   # how fresh their freshest trigger is (recency bias)
+    "modality_fit":       0.12,   # triggers touch high-complexity modalities (structural gap)
+    "budget":             0.12,   # ability to pay — NIH $ or company R&D-size proxy
+    "funding":            0.06,   # NIH $ specifically (academic ability to pay)
+    "publication_volume": 0.04,   # output (deal size)
+    "not_served":         0.08,   # little/no existing BioRender use (net-new)
 }
 assert abs(sum(WEIGHTS.values()) - 1.0) < 1e-9, "WEIGHTS must sum to 1.0"
 
@@ -202,6 +260,28 @@ ECONOMICS = {
         "basis": "BioRender Industry Team per-seat (~$475/mo for 5 seats). Used for company/industry accounts."},
     "estimated_seats": {"value": 5,
         "basis": "Assumed BioRender seats per account for the subscription-expansion estimate. Editable per lead."},
+}
+
+# --------------------------------------------------------------------------
+# BUDGET / ABILITY-TO-PAY MODEL — surfaces high-value targets, companies too.
+# --------------------------------------------------------------------------
+# NIH RePORTER only covers US academic/hospital grantees, so it misses well-
+# funded biotech/pharma companies. The budget signal blends what we CAN see for
+# everyone into one 0-1 "can they afford done-for-you figures?" score, then
+# percentile-ranks it. Each component is normalised on a plain, editable cap so
+# the math is inspectable — no black box. Companies with lots of patents and
+# papers score high even with zero NIH dollars.
+BUDGET_MODEL = {
+    "nih_cap_usd": {"value": 50_000_000,
+        "basis": "NIH $ at/above this maps to a full budget score. Editable."},
+    "pub_cap": {"value": 3000,
+        "basis": "Papers (window) at/above this maps to full size score — a proxy for org scale/output."},
+    "patent_cap": {"value": 10,
+        "basis": "Biotech patent applications (our scan) at/above this maps to full R&D-spend score."},
+    # how the three components blend into the raw budget score (sum = 1.0)
+    "w_nih": {"value": 0.55, "basis": "Weight on NIH grant dollars (direct ability-to-pay where visible)."},
+    "w_pub": {"value": 0.20, "basis": "Weight on publication volume (org scale proxy, covers companies)."},
+    "w_patent": {"value": 0.25, "basis": "Weight on patent activity (R&D-spend proxy, covers companies)."},
 }
 
 # --------------------------------------------------------------------------

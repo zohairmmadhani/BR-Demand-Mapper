@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-04T21:02:21",
+  "generated_at": "2026-12-04T22:15:08",
   "window": {
     "start": "2023-12-06",
     "end": "2026-12-04",
     "months": 36
   },
   "totals": {
-    "institutions": 1588,
-    "trigger_events": 4752,
-    "attributed": 3472,
+    "institutions": 1659,
+    "trigger_events": 21419,
+    "attributed": 20139,
     "unattributed": 1280,
-    "countries": 92,
+    "countries": 94,
     "layer_totals": {
       "corrections": 1507,
       "figure": 361,
@@ -18,43 +18,44 @@
       "in_press": 942,
       "patents": 869
     },
-    "opportunity_size_usd": 187568591
+    "opportunity_size_usd": 205138513
   },
   "tiers": [
     {
       "name": "Hot",
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
-      "count": 400,
-      "opportunity_size_usd": 134441728
+      "count": 416,
+      "opportunity_size_usd": 157830365
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 475,
-      "opportunity_size_usd": 35347159
+      "count": 497,
+      "opportunity_size_usd": 32996720
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 713,
-      "opportunity_size_usd": 17779704
+      "count": 746,
+      "opportunity_size_usd": 14311428
     }
   ],
   "weights": {
-    "figure_corrections": 0.2,
+    "figure_corrections": 0.18,
     "retractions": 0.04,
-    "in_press": 0.08,
-    "patent_drawings": 0.11,
-    "trigger_recency": 0.11,
+    "preprints": 0.08,
+    "in_press": 0.07,
+    "patent_drawings": 0.1,
+    "trigger_recency": 0.1,
     "modality_fit": 0.11,
-    "budget": 0.11,
-    "clinical_demand": 0.1,
+    "budget": 0.1,
+    "clinical_demand": 0.09,
     "funding": 0.06,
     "publication_volume": 0.02,
-    "not_served": 0.06
+    "not_served": 0.05
   },
   "segments": [
     "University",
@@ -134,43 +135,43 @@
     "illustrator_years_of_work_on_map": 77732,
     "active_illustrators": 2000,
     "graduates_per_year": 75,
-    "accelerating_orgs": 335,
-    "accelerating_share": 0.211,
+    "accelerating_orgs": 810,
+    "accelerating_share": 0.488,
     "by_modality": [
       {
         "field": "Cell therapies (CAR-T / TCR-T / in-vivo CAR)",
-        "orgs": 88,
-        "triggers": 259,
-        "trials": 536,
-        "demand_figures_per_year": 1554
-      },
-      {
-        "field": "Multispecific antibodies",
-        "orgs": 69,
-        "triggers": 178,
-        "trials": 361,
-        "demand_figures_per_year": 1068
-      },
-      {
-        "field": "Antibody-drug conjugates (ADCs)",
-        "orgs": 61,
-        "triggers": 132,
-        "trials": 336,
-        "demand_figures_per_year": 792
+        "orgs": 109,
+        "triggers": 222,
+        "trials": 570,
+        "demand_figures_per_year": 1332
       },
       {
         "field": "In-vivo gene editing / CRISPR / base editors",
-        "orgs": 46,
-        "triggers": 64,
-        "trials": 92,
-        "demand_figures_per_year": 384
+        "orgs": 126,
+        "triggers": 181,
+        "trials": 102,
+        "demand_figures_per_year": 1086
+      },
+      {
+        "field": "Multispecific antibodies",
+        "orgs": 67,
+        "triggers": 115,
+        "trials": 385,
+        "demand_figures_per_year": 690
+      },
+      {
+        "field": "Antibody-drug conjugates (ADCs)",
+        "orgs": 49,
+        "triggers": 107,
+        "trials": 344,
+        "demand_figures_per_year": 642
       },
       {
         "field": "Radiopharmaceuticals & protein degraders (PROTACs)",
-        "orgs": 37,
-        "triggers": 60,
-        "trials": 99,
-        "demand_figures_per_year": 360
+        "orgs": 67,
+        "triggers": 93,
+        "trials": 122,
+        "demand_figures_per_year": 558
       }
     ],
     "note": "Demand is the annual figure load of the orgs on THIS map only (a subset — orgs with a visible trigger); the true national gap is larger. Supply assumes every active illustrator works full-time on figures, which overstates real capacity. Both numbers are editable in config.SUPPLY / config.ECONOMICS."
@@ -257,6 +258,14 @@
       "vintage": "2023-12-06 to 2026-12-04",
       "url": "https://api.crossref.org",
       "note": "Works with update-type:retraction. A stronger trigger than a correction; attributed to the original paper's institution."
+    },
+    {
+      "key": "biorxiv_preprints",
+      "label": "Preprints (bioRxiv / medRxiv) — earliest visual-demand signal",
+      "org": "bioRxiv / medRxiv (Cold Spring Harbor Laboratory)",
+      "vintage": "last 120 days",
+      "url": "https://api.biorxiv.org/",
+      "note": "Just-posted preprints, attributed to the corresponding-author institution the API prints on every record. A preprint needs publication figures / a graphical abstract within weeks — the earliest public demand signal, before any journal or correction."
     },
     {
       "key": "crossref_inpress",
@@ -358,6 +367,7 @@
   "signal_labels": {
     "figure_corrections": "Figure/visual corrections (figure-weighted)",
     "retractions": "Retractions (stronger trigger)",
+    "preprints": "Preprints (bioRxiv/medRxiv) — earliest demand",
     "in_press": "Just-accepted papers (visual-delivery window)",
     "patent_drawings": "USPTO drawing objections (37 CFR 1.84)",
     "trigger_recency": "How fresh their freshest trigger is",
@@ -371,16 +381,18 @@
   "layer_labels": {
     "figure_corrections": "Figure corrections",
     "retractions": "Retractions",
+    "preprints": "Preprints",
     "in_press": "In-press papers",
     "patent_drawings": "Patent drawings"
   },
   "methodology": "Each institution's signals are converted to a percentile rank across all institutions, blended with the weights above into a 0-100 opportunity score, and tiered Hot/Warm/Cold. The layer signals are RECENCY-DECAYED (a trigger 270 days old counts half as much as a fresh one), so the whole candidate universe is surfaced but the freshest pain ranks highest. Every figure traces to a public record (Europe PMC corrections, Crossref retractions & accepted-date, USPTO file wrappers), a geolocation (ROR), funding (NIH RePORTER), or an editable assumption (economics). Figure-relevance is MEASURED where a correction's indexed text mentions a figure/schematic/diagram and ESTIMATED otherwise. Triggers without a usable affiliation/applicant are counted but not attributed.",
   "honest_limits": [
     "A correction/retraction is NOT fraud — language stays at 'recently corrected a figure'.",
-    "1280 of 4752 triggers lacked a usable affiliation and are unattributed.",
+    "1280 of 21419 triggers lacked a usable affiliation and are unattributed.",
     "Figure-relevance is metadata-only; it does not confirm the correction was visual.",
     "USPTO 'drawing objection' is inferred from file-wrapper events (corrected/replacement drawings), not the full 37 CFR 1.84 office-action text.",
     "In-press papers are attributed only where Crossref carries a first-author affiliation.",
+    "Preprints (bioRxiv/medRxiv) are attributed by matching the corresponding-author institution the API prints to an org already on the map (exact/normalised name), so preprints from orgs not otherwise mapped, under acronyms, or in non-English names are missed — an undercount, not a mis-attribution. A preprint is an early demand signal (a figure is coming), not a visual error.",
     "'Accelerating' compares the last 12 months' per-month trigger rate with the prior period's; it flags a speed-up (>= 1.5x) or a brand-new signal, and is a display flag — it does not change the score.",
     "Clinical-pipeline demand credits trials to their LEAD SPONSOR only (not collaborators); a future/planned start date is treated as current demand, not weighted above a trial already running.",
     "'Rising-demand' orgs have a live complex-modality pipeline (2+ recent trials) but no publishing/patent trigger yet — a forward-looking lead, not a measured visual bottleneck.",

@@ -88,6 +88,47 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
   background-position:calc(100% - 15px) 51%,calc(100% - 10px) 51%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .sel:focus{outline:none;border-color:var(--accent)}
 
+/* signal slider rows (toggle + hurdle) */
+.sigrows{display:flex;flex-direction:column;gap:8px}
+.sigrow2{border:1px solid var(--border);border-radius:11px;padding:9px 11px;background:var(--chip);opacity:.6;transition:.15s}
+.sigrow2.on{opacity:1;border-color:var(--accent);background:var(--panel-solid)}
+.sigtop{display:flex;align-items:center;gap:9px}
+.sigttl{font-size:12.5px;font-weight:700;flex:1}
+.sigval{font-family:"Space Grotesk";font-size:11px;font-weight:700;color:var(--ink-faint)}
+.sigrow2.on .sigval{color:var(--accent-2)}
+.sigdesc{font-size:10.5px;color:var(--ink-faint);line-height:1.4;margin:5px 0 8px}
+.sw{position:relative;display:inline-block;width:30px;height:17px;flex:none;cursor:pointer}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw .track{position:absolute;inset:0;background:var(--border);border-radius:999px;transition:.15s}
+.sw .track::before{content:"";position:absolute;width:13px;height:13px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked + .track{background:var(--accent)}
+.sw input:checked + .track::before{transform:translateX(13px)}
+.hurdleval{font-size:10.5px;color:var(--ink-faint);margin-top:6px;text-align:center}
+.hurdleval b{font-family:"Space Grotesk";font-weight:700;color:var(--ink)}
+.sigrow2:not(.on) .hurdleval{opacity:.5}
+.sigrow2.on .hurdleval b{color:var(--accent-2)}
+.hurdlerow{display:flex;align-items:center;gap:8px}
+.hurdlerow .hm{font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.hurdle{flex:1;height:4px;-webkit-appearance:none;appearance:none;background:var(--border);border-radius:3px;outline:none;cursor:pointer}
+.hurdle::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--panel-solid);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.hurdle::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--panel-solid)}
+.hurdle:disabled{opacity:.45;cursor:not-allowed}
+.hurdle:disabled::-webkit-slider-thumb{background:var(--ink-faint)}
+
+/* multi-select dropdown */
+.ms{position:relative}
+.msbtn{width:100%;border:1px solid var(--border);background:var(--panel-solid);color:var(--ink);border-radius:9px;
+  padding:8px 26px 8px 10px;font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msbtn::after{content:"";position:absolute;right:11px;top:50%;margin-top:-2px;border:4px solid transparent;border-top-color:var(--ink-faint)}
+.msbtn:hover{border-color:var(--accent)}
+.mspanel{position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;max-height:240px;overflow-y:auto;
+  background:var(--panel-solid);border:1px solid var(--accent);border-radius:10px;box-shadow:var(--shadow);padding:5px;display:none}
+.mspanel.open{display:block}
+.msopt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:12px;user-select:none}
+.msopt:hover{background:var(--chip)}
+.msopt input{accent-color:var(--accent)}
+.msopt .mc{margin-left:auto;font-size:10px;color:var(--ink-faint);font-family:"Space Grotesk"}
+
 /* queue header */
 .listhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
 .listhead h2{font-size:12px;margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)}
@@ -308,7 +349,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="logo">◆</div>
   <h1>Demand Mapper <span class="tag">· Visual Bottleneck Radar</span></h1>
   <div class="spacer"></div>
-  <div class="count">Showing <b id="shownCount">0</b> orgs · opportunity <b id="oppTotal">—</b></div>
+  <div class="count" title="Organizations flagged by at least one live, public demand signal (figure corrections, preprints, retractions, in-press, patents, or a complex-modality clinical pipeline), that pass your current filters."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> demand</div>
   <button class="iconbtn" id="exportBtn" title="Export the ranked lead list as CSV">↓ CSV</button>
   <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ Sources</button>
   <button class="iconbtn" id="themeBtn" title="Toggle dark / light">◐</button>
@@ -318,7 +359,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <div id="legend" class="card">
   <h3>Demand signal strength</h3>
   <div class="lg-row"><span>cool</span><div class="lg-ramp"></div><span>hot</span></div>
-  <div class="lg-row" style="margin-top:6px">Marker size = total signals fired</div>
+  <div class="lg-row" style="margin-top:6px">Colour = strength (for signals you've toggled on)</div>
+  <div class="lg-row">Marker size = opportunity ($/yr)</div>
   <div class="rule" style="margin:8px 0"></div>
   <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot leads</label>
   <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm leads</label>
@@ -331,17 +373,17 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="step">Demand queue</div>
     <div class="steplead">Accounts flagged by a live, public <b>visual-bottleneck</b> signal — ranked, batched by region, ready to work.</div>
 
-    <div class="q">Signal to act on</div>
-    <div class="chips" id="triggerChips"></div>
-    <div class="hint" id="triggerHint">Row bars below scale to this signal's volume. Freshness, funding and net-new upside stay baked into the ranking.</div>
+    <div class="q">Signals to act on <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-faint)">· toggle + set a strength hurdle</span></div>
+    <div class="sigrows" id="sigRows"></div>
+    <div class="hint">Turn a signal on to hunt it; drag its hurdle up to keep only the strongest. Map + queue update live, and the ranking tilts toward whatever's on. All off = the full ranked universe.</div>
 
     <div class="rule"></div>
 
     <div class="filters">
       <div class="filt"><label>Region</label>
-        <select class="sel" id="regionSel"></select></div>
+        <div class="ms" id="regionMS"></div></div>
       <div class="filt"><label>Entity type</label>
-        <select class="sel" id="entitySel"></select></div>
+        <div class="ms" id="entityMS"></div></div>
     </div>
 
     <div class="rule"></div>
@@ -407,7 +449,11 @@ const LS = {
    State
 =================================================================== */
 let DATA, INST, SUM, MAP, markerLayer, canvasRenderer, MEDIANS={};
-let activeTrigger = "any", activeSeg = "any", activeRegion = "any", shownN = 6, selected = null;
+let shownN = 6, selected = null;
+let signalState = {};                 // signal key -> {on:bool, hurdle:0-100}
+let selRegions = new Set();           // empty = all regions
+let selEntities = new Set();          // empty = all entity types
+const SIG_DEFAULT_HURDLE = 0;   // bracket index: loosest (any of this signal)
 const markers = new Map();           // ror_id -> circleMarker
 let ranked = [];                     // current live ranking
 
@@ -418,6 +464,7 @@ function signalCount(i, key){
   const L=i.layers||{};
   switch(key){
     case "figure":  return L.figure||0;
+    case "preprint":return L.preprints||0;
     case "retract": return L.retractions||0;
     case "inpress": return L.in_press||0;
     case "patent":  return L.patents||0;
@@ -427,27 +474,79 @@ function signalCount(i, key){
   }
 }
 function signalNoun(key){
-  return {figure:"figure corrections",retract:"retractions",inpress:"in-press papers",
+  return {figure:"figure corrections",preprint:"preprints",retract:"retractions",inpress:"in-press papers",
           patent:"patent-drawing fixes",clinical:"complex-modality trials",
           modality:"complex-modality signals"}[key] || "total signals";
 }
 
-const TRIGGERS = [
-  {key:"any",     label:"Any signal",           emph:null,                 hint:"Balanced blend of every radar signal — our default ranking."},
-  {key:"figure",  label:"Figure corrections",   emph:"figure_corrections", hint:"Tilt toward published figure/visual corrections — the clearest 'we'd have caught this' story."},
-  {key:"retract", label:"Retractions",          emph:"retractions",        hint:"Tilt toward recent retractions (Retraction Watch via Crossref) — a strong, sensitive trigger."},
-  {key:"inpress", label:"In-press papers",      emph:"in_press",           hint:"Tilt toward just-accepted papers — a live 7-14 day window to deliver a graphical abstract or cover art."},
-  {key:"patent",  label:"Patent drawings",      emph:"patent_drawings",    hint:"Tilt toward USPTO applications that filed corrected/replacement drawings — a 37 CFR 1.84 fix window."},
-  {key:"modality",label:"Complex modality",     emph:"modality_fit",       hint:"Tilt toward orgs whose triggers touch high-complexity modalities (bispecifics, ADCs, CRISPR, CAR-T, PROTACs) — where stock icons fail and Full-Serve fits best."},
-  {key:"budget",  label:"High budget",          emph:"budget",             hint:"Tilt toward high ability-to-pay — NIH $ plus patent & publication scale, so well-funded companies surface too."},
-  {key:"clinical",label:"Clinical pipeline",    emph:"clinical_demand",    hint:"Tilt toward orgs launching complex-modality clinical trials (ClinicalTrials.gov) — rising demand where bespoke figure work will be needed."},
-  {key:"funded",  label:"NIH-funded",           emph:"funding",            hint:"Tilt toward NIH-funded institutions specifically — they have grant budget for done-for-you figures."},
-  {key:"netnew",  label:"Not yet on BioRender", emph:"not_served",         hint:"Tilt toward institutions with little/no BioRender footprint — net-new territory."}
+// Each signal is an independent gate: toggle it on and set a strength hurdle
+// (0-100 percentile on i.signals[key]). `layer` ties the row-intensity bars to
+// a countable layer; null signals fall back to total triggers for the bars.
+// Each signal's hurdle slider snaps to real "quant brackets": the slider value
+// is an index into `brackets`, and the gate compares the account's RAW number
+// (not a percentile) against that bracket's threshold `t`. `dir` is "gte" for
+// "at least this much" signals and "lte" for the net-new signal (small footprint
+// is the signal). Every bracket label carries its unit so it reads unambiguously.
+const SIGNALS = [
+  {key:"figure_corrections", label:"Figure corrections", layer:"figure",   dir:"gte",
+   desc:"Published figure/visual corrections — the clearest 'we'd have caught this' story.",
+   brackets:[{t:1,label:"≥ 1 correction"},{t:2,label:"≥ 2 corrections"},{t:4,label:"≥ 4 corrections"},{t:9,label:"≥ 9 corrections"}]},
+  {key:"preprints",          label:"Preprints",          layer:"preprint", dir:"gte",
+   desc:"Just-posted bioRxiv/medRxiv — the earliest demand: a figure is needed within weeks.",
+   brackets:[{t:1,label:"≥ 1 preprint"},{t:5,label:"≥ 5 preprints"},{t:25,label:"≥ 25 preprints"},{t:50,label:"≥ 50 preprints"}]},
+  {key:"retractions",        label:"Retractions",        layer:"retract",  dir:"gte",
+   desc:"Recent retractions — a strong, sensitive trigger (handle with care).",
+   brackets:[{t:1,label:"≥ 1 retraction"},{t:2,label:"≥ 2 retractions"},{t:3,label:"≥ 3 retractions"}]},
+  {key:"in_press",           label:"In-press papers",    layer:"inpress",  dir:"gte",
+   desc:"Just-accepted papers — a live 7–14 day graphical-abstract / cover-art window.",
+   brackets:[{t:1,label:"≥ 1 in-press paper"},{t:2,label:"≥ 2 in-press papers"},{t:5,label:"≥ 5 in-press papers"},{t:10,label:"≥ 10 in-press papers"}]},
+  {key:"patent_drawings",    label:"Patent drawings",    layer:"patent",   dir:"gte",
+   desc:"USPTO corrected/replacement drawings — a 37 CFR 1.84 formal-figure window.",
+   brackets:[{t:1,label:"≥ 1 patent-drawing fix"},{t:2,label:"≥ 2 patent-drawing fixes"},{t:5,label:"≥ 5 patent-drawing fixes"},{t:10,label:"≥ 10 patent-drawing fixes"}]},
+  {key:"modality_fit",       label:"Complex modality",   layer:"modality", dir:"gte",
+   desc:"Triggers touch high-complexity modalities (ADCs, CAR-T, CRISPR) where stock icons fail.",
+   brackets:[{t:1,label:"≥ 1 modality trigger"},{t:2,label:"≥ 2 modality triggers"},{t:5,label:"≥ 5 modality triggers"},{t:10,label:"≥ 10 modality triggers"}]},
+  {key:"clinical_demand",    label:"Clinical pipeline",  layer:"clinical", dir:"gte",
+   desc:"Complex-modality clinical trials — rising demand where bespoke figures are coming.",
+   brackets:[{t:1,label:"≥ 1 clinical trial"},{t:2,label:"≥ 2 clinical trials"},{t:5,label:"≥ 5 clinical trials"},{t:10,label:"≥ 10 clinical trials"}]},
+  {key:"budget",             label:"Ability to pay",     layer:null,       dir:"gte",
+   desc:"Composite 0–100 pay-ability index (blends NIH + EU $, company R&D, publishing/patent scale) — not dollars.",
+   brackets:[{t:10,label:"≥ 10 / 100 pay-ability"},{t:20,label:"≥ 20 / 100 pay-ability"},{t:40,label:"≥ 40 / 100 pay-ability"}]},
+  {key:"funding",            label:"NIH-funded",         layer:null,       dir:"gte",
+   desc:"Recent NIH grant dollars specifically — academic budget for done-for-you figures.",
+   brackets:[{t:1e6,label:"≥ $1M NIH"},{t:1e7,label:"≥ $10M NIH"},{t:1e8,label:"≥ $100M NIH"}]},
+  {key:"not_served",         label:"Net-new (not on BioRender)", layer:null, dir:"lte",
+   desc:"Small/no existing BioRender footprint — net-new territory. Tighter = fewer of their papers cite BioRender.",
+   brackets:[{t:0.10,label:"≤ 10% of papers on BioRender"},{t:0.03,label:"≤ 3% of papers on BioRender"},{t:0.01,label:"≤ 1% of papers on BioRender"},{t:0,label:"0% — pure net-new"}]},
 ];
+function enabledSignals(){ return SIGNALS.filter(s=>signalState[s.key] && signalState[s.key].on); }
+// the account's RAW number for a signal (what the hurdle brackets compare against)
+function rawSignal(i, key){
+  const L=i.layers||{};
+  switch(key){
+    case "figure_corrections": return L.corrections||0;
+    case "preprints":          return L.preprints||0;
+    case "retractions":        return L.retractions||0;
+    case "in_press":           return L.in_press||0;
+    case "patent_drawings":    return L.patents||0;
+    case "modality_fit":       return i.n_modality_triggers||0;
+    case "clinical_demand":    return i.n_ct_trials||0;
+    case "budget":             return Math.round((i.budget_raw||0)*100);
+    case "funding":            return i.nih_funding_usd||0;
+    case "not_served":         return i.served_ratio||0;
+  }
+  return 0;
+}
+// clamp a saved hurdle index into a signal's bracket range
+function clampHurdle(sg, h){ const n=sg.brackets.length; return (typeof h==="number" && h>=0 && h<n) ? h : 0; }
+// the single enabled signal's layer drives the per-row intensity bars; if 0 or
+// many are on, bars show total triggers.
+function rowLayer(){ const en=enabledSignals(); return (en.length===1 && en[0].layer) ? en[0].layer : "any"; }
 // icon + colour per radar layer (used in the drawer breakdown + trigger list)
 const LAYER_META = {
   correction:   {label:"Correction", short:"corr", color:"#0891b2"},
   retraction:   {label:"Retraction", short:"retract", color:"#dc2626"},
+  preprint:     {label:"Preprint",   short:"preprint", color:"#16a34a"},
   in_press:     {label:"In-press",   short:"in-press", color:"#7c3aed"},
   patent_drawing:{label:"Patent drawing", short:"patent", color:"#ca8a04"}
 };
@@ -475,8 +574,7 @@ function getCSS(v){return getComputedStyle(document.documentElement).getProperty
 =================================================================== */
 function liveWeights(){
   const base = {...SUM.weights};
-  const t = TRIGGERS.find(x=>x.key===activeTrigger);
-  if(t && t.emph){ base[t.emph] *= 2.4; }
+  enabledSignals().forEach(sg=>{ if(base[sg.key]!=null) base[sg.key]*=2.4; });
   const s = Object.values(base).reduce((a,b)=>a+b,0);
   Object.keys(base).forEach(k=>base[k]/=s);
   return base;
@@ -500,8 +598,16 @@ function recompute(){
   ranked = INST.filter(passFilters).sort((a,b)=>b._fit-a._fit);
 }
 function passFilters(i){
-  if(activeSeg!=="any"   && i.segment!==activeSeg) return false;
-  if(activeRegion!=="any"&& (i.region||"Other")!==activeRegion) return false;
+  if(selEntities.size && !selEntities.has(i.segment)) return false;
+  if(selRegions.size  && !selRegions.has(i.region||"Other")) return false;
+  // signal hurdle gate: an org passes if it clears the hurdle on AT LEAST ONE
+  // enabled signal (union). No signal on = no signal gate (whole universe).
+  const en=enabledSignals();
+  if(en.length && !en.some(sg=>{
+    const b=sg.brackets[ clampHurdle(sg, signalState[sg.key].hurdle) ];
+    const raw=rawSignal(i, sg.key);
+    return sg.dir==="lte" ? raw<=b.t : raw>=b.t;
+  })) return false;
   return true;
 }
 function tierOn(t){ return document.getElementById("tg"+t).checked; }
@@ -509,34 +615,76 @@ function tierOn(t){ return document.getElementById("tg"+t).checked; }
 /* ===================================================================
    Rendering
 =================================================================== */
-function renderChips(){
-  const tc = document.getElementById("triggerChips");
-  tc.innerHTML="";
-  TRIGGERS.forEach(t=>{
-    const el=document.createElement("div");
-    el.className="chip"+(t.key===activeTrigger?" on":"");
-    el.textContent=t.label;
-    el.onclick=()=>{activeTrigger=t.key;document.getElementById("triggerHint").textContent=t.hint;
-      LS.set("trigger",t.key);refresh();};
-    tc.appendChild(el);
+/* signal slider rows — built once; toggles + hurdles mutate signalState live */
+function renderSignals(){
+  const box=document.getElementById("sigRows");
+  box.innerHTML="";
+  SIGNALS.forEach(sg=>{
+    const st=signalState[sg.key];
+    st.hurdle=clampHurdle(sg, st.hurdle);
+    const br=sg.brackets;
+    const row=document.createElement("div");
+    row.className="sigrow2"+(st.on?" on":"");
+    row.innerHTML=`
+      <div class="sigtop">
+        <label class="sw"><input type="checkbox" ${st.on?"checked":""}><span class="track"></span></label>
+        <div class="sigttl">${esc(sg.label)}</div>
+        <div class="sigval">${st.on?"ON":"off"}</div>
+      </div>
+      <div class="sigdesc">${esc(sg.desc)}</div>
+      <div class="hurdlerow"><span class="hm">looser</span>
+        <input type="range" class="hurdle" min="0" max="${br.length-1}" step="1" value="${st.hurdle}" ${st.on?"":"disabled"}>
+        <span class="hm">tighter</span></div>
+      <div class="hurdleval">show <b>${br[st.hurdle].label}</b></div>`;
+    const cb=row.querySelector(".sw input");
+    const rng=row.querySelector(".hurdle");
+    const val=row.querySelector(".sigval");
+    const hv=row.querySelector(".hurdleval");
+    cb.onchange=()=>{ st.on=cb.checked; row.classList.toggle("on",st.on); rng.disabled=!st.on;
+      val.textContent=st.on?"ON":"off"; saveSignals(); refresh(); };
+    rng.oninput=()=>{ st.hurdle=+rng.value; hv.innerHTML="show <b>"+br[st.hurdle].label+"</b>"; };
+    rng.onchange=()=>{ st.hurdle=+rng.value; saveSignals(); refresh(); };
+    box.appendChild(row);
   });
-  // region + entity dropdowns (CRM-style filters)
-  const counts = region=>INST.filter(i=>(activeSeg==="any"||i.segment===activeSeg) &&
-                 (region==="any"||(i.region||"Other")===region)).length;
-  const rs=document.getElementById("regionSel");
-  const regionsPresent = REGION_ORDER.filter(r=>INST.some(i=>(i.region||"Other")===r));
-  rs.innerHTML = [`<option value="any">All regions (${counts("any")})</option>`]
-    .concat(regionsPresent.map(r=>`<option value="${esc(r)}">${esc(r)} (${INST.filter(i=>(i.region||"Other")===r).length})</option>`)).join("");
-  rs.value=activeRegion;
-  const es=document.getElementById("entitySel");
-  es.innerHTML = [`<option value="any">All entity types</option>`]
-    .concat(SUM.segments.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`)).join("");
-  es.value=activeSeg;
+}
+function saveSignals(){ LS.set("signals", signalState); }
+
+/* custom multi-select (region / entity) — built once */
+function buildMultiSelect(elId, options, selSet, allLabel, onChange){
+  const host=document.getElementById(elId);
+  host.innerHTML=`<button class="msbtn" type="button"></button><div class="mspanel"></div>`;
+  const btn=host.querySelector(".msbtn"), panel=host.querySelector(".mspanel");
+  function summary(){
+    if(!selSet.size) return allLabel;
+    if(selSet.size===1) return [...selSet][0];
+    return `${selSet.size} selected`;
+  }
+  function paint(){ btn.textContent=summary(); }
+  panel.innerHTML=options.map(o=>
+    `<label class="msopt"><input type="checkbox" value="${esc(o.value)}" ${selSet.has(o.value)?"checked":""}>
+      <span>${esc(o.label)}</span>${o.count!=null?`<span class="mc">${o.count}</span>`:""}</label>`).join("");
+  panel.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{
+    if(inp.checked) selSet.add(inp.value); else selSet.delete(inp.value);
+    paint(); onChange();
+  });
+  btn.onclick=(e)=>{ e.stopPropagation(); document.querySelectorAll(".mspanel.open").forEach(p=>{if(p!==panel)p.classList.remove("open");}); panel.classList.toggle("open"); };
+  paint();
+}
+function initFilters(){
+  const regionsPresent=REGION_ORDER.filter(r=>INST.some(i=>(i.region||"Other")===r))
+    .map(r=>({value:r,label:r,count:INST.filter(i=>(i.region||"Other")===r).length}));
+  buildMultiSelect("regionMS", regionsPresent, selRegions, "All regions",
+    ()=>{ LS.set("regions",[...selRegions]); shownN=6; refresh(); });
+  buildMultiSelect("entityMS", SUM.segments.map(s=>({value:s,label:s,
+    count:INST.filter(i=>i.segment===s).length})), selEntities, "All entity types",
+    ()=>{ LS.set("entities",[...selEntities]); shownN=6; refresh(); });
+  document.addEventListener("click",()=>document.querySelectorAll(".mspanel.open").forEach(p=>p.classList.remove("open")));
 }
 
 // one CRM row
 function leadRow(i, maxSig){
-  const cnt=signalCount(i,activeTrigger);
+  const rl=rowLayer();
+  const cnt=signalCount(i,rl);
   const pipN=maxSig>0?Math.max(1,Math.round(6*cnt/maxSig)):0;
   const pips=Array.from({length:6},(_,k)=>`<span class="pip${k<pipN?' on':''}"></span>`).join("");
   const accel=i.accelerating?`<span class="acc-i" title="This signal's rate is accelerating">▲</span>`:"";
@@ -554,28 +702,27 @@ function leadRow(i, maxSig){
       <div class="tags"><span class="ftag ent">${esc(shortSeg(i.segment))}</span>${topField}${motion}</div>
     </div>
     <div class="right">
-      <div class="pips" title="${cnt} ${signalNoun(activeTrigger)}">${pips}</div>
-      <div class="pc">${cnt} ${shortNoun(activeTrigger)}</div>
+      <div class="pips" title="${cnt} ${signalNoun(rl)}">${pips}</div>
+      <div class="pc">${cnt} ${shortNoun(rl)}</div>
       <div class="sc" title="Demand-signal strength (0–100 percentile)">fit ${i._fit}</div>
     </div>`;
   el.onclick=()=>select(i.ror_id,true);
   return el;
 }
 function shortSeg(s){return (s||"").replace("Company (biotech / pharma)","Company").replace("Hospital / medical","Hospital").replace("Research institute","Institute").replace("Government lab","Gov lab");}
-function shortNoun(key){return {figure:"fig. corr.",retract:"retract.",inpress:"in-press",patent:"patents",clinical:"trials",modality:"complex"}[key]||"signals";}
+function shortNoun(key){return {figure:"fig. corr.",preprint:"preprints",retract:"retract.",inpress:"in-press",patent:"patents",clinical:"trials",modality:"complex"}[key]||"signals";}
 
 function renderList(){
   const list=document.getElementById("leadList");
   list.innerHTML="";
   const vis = ranked.filter(i=>tierOn(i._tier));
-  const maxSig = vis.reduce((m,i)=>Math.max(m,signalCount(i,activeTrigger)),0);
+  const rl=rowLayer();
+  const maxSig = vis.reduce((m,i)=>Math.max(m,signalCount(i,rl)),0);
 
-  // group into region batches (unless a single region is already selected)
-  const groups = activeRegion==="any"
-    ? REGION_ORDER.map(r=>[r, vis.filter(i=>(i.region||"Other")===r)]).filter(g=>g[1].length)
-    : [[activeRegion, vis]];
-  // order batches by size when showing all regions
-  if(activeRegion==="any") groups.sort((a,b)=>b[1].length-a[1].length);
+  // region batches in a fixed geography order (US first), honouring the region
+  // multi-select; when some regions are picked, show only those.
+  const regionsToShow = selRegions.size ? REGION_ORDER.filter(r=>selRegions.has(r)) : REGION_ORDER;
+  const groups = regionsToShow.map(r=>[r, vis.filter(i=>(i.region||"Other")===r)]).filter(g=>g[1].length);
 
   groups.forEach(([region,orgs])=>{
     const opp=orgs.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
@@ -591,7 +738,7 @@ function renderList(){
   document.getElementById("moreBtn").style.display = over?"block":"none";
   document.getElementById("moreBtn").textContent = over?`Show more per region`:"";
   document.getElementById("listSub").textContent = `${vis.length} flagged`;
-  document.getElementById("shownCount").textContent = vis.length;
+  document.getElementById("shownCount").textContent = vis.length.toLocaleString();
   const oppSum = vis.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
   document.getElementById("oppTotal").textContent = "$"+shortUSD(oppSum)+"/yr";
 }
@@ -600,12 +747,16 @@ function renderMarkers(){
   markerLayer.clearLayers();
   markers.clear();
   ranked.filter(i=>tierOn(i._tier)).forEach(i=>{
-    const r = 5 + Math.min(16, Math.sqrt(i.total_triggers)*3);
+    // size = opportunity ($/yr), colour = demand-signal strength (tilted by the
+    // active signal chip) — so toggling signal/region/entity reshapes the map.
+    const r = 4 + Math.min(18, Math.sqrt((i.opportunity_size_usd||0)/40000));
     const m = L.circleMarker([i.lat,i.lng],{
       renderer:canvasRenderer, radius:r, weight:1.2,
       color:"rgba(255,255,255,.75)", fillColor:rampColor(i._fit), fillOpacity:.82
     });
-    m.bindTooltip(`<b>${esc(i.name)}</b><br>fit ${i._fit} · ${i.total_triggers} triggers · ${i._tier}`,{direction:"top"});
+    const rl=rowLayer();
+    const sig=signalCount(i,rl);
+    m.bindTooltip(`<b>${esc(i.name)}</b><br>~$${shortUSD(i.opportunity_size_usd)}/yr · ${sig} ${shortNoun(rl)} · ${i._tier}`,{direction:"top"});
     m.on("click",()=>select(i.ror_id,false));
     m.addTo(markerLayer);
     markers.set(i.ror_id,m);
@@ -616,7 +767,7 @@ function refresh(){
   recompute();
   // keep stable ranks for display from the "any"-independent fit? use live rank
   ranked.forEach((i,ix)=>i.rank=ix+1);
-  renderChips(); renderList(); renderMarkers();
+  renderList(); renderMarkers();
 }
 
 /* ------- detail drawer ------- */
@@ -746,7 +897,7 @@ function drawDrawer(i){
   // momentum — is their pain accelerating? (recent slice vs the prior slice)
   const mom=i.momentum||{};
   const momLabels={figure_corrections:"Figure corrections",retractions:"Retractions",
-                   in_press:"In-press",patent_drawings:"Patent drawings",
+                   preprints:"Preprints",in_press:"In-press",patent_drawings:"Patent drawings",
                    clinical_pipeline:"Clinical trials"};
   const momChips=Object.keys(momLabels).filter(k=>mom[k]&&(mom[k].accelerating||mom[k].recent)).map(k=>{
     const m=mom[k], accel=m.accelerating;
@@ -824,12 +975,14 @@ function drawDrawer(i){
   // "why now" — the flagged demand signal, quantitative
   const firedSigs=[
     {n:i.layers.corrections,l:"corrections",k:"figure"},
+    {n:i.layers.preprints||0,l:"preprints",k:"preprint"},
     {n:i.layers.retractions,l:"retractions",k:"retract"},
     {n:i.layers.in_press,l:"in-press",k:"inpress"},
     {n:i.layers.patents,l:"patent fixes",k:"patent"},
     {n:i.n_ct_trials||0,l:"cx trials",k:"clinical"},
   ].filter(s=>s.n>0);
-  const sigCells=firedSigs.map(s=>`<div class="sig${s.k===activeTrigger?' hot':''}"><div class="n">${s.n}</div><div class="l">${s.l}</div></div>`).join("");
+  const enabledLayers=new Set(enabledSignals().map(sg=>sg.layer));
+  const sigCells=firedSigs.map(s=>`<div class="sig${enabledLayers.has(s.k)?' hot':''}"><div class="n">${s.n}</div><div class="l">${s.l}</div></div>`).join("");
   const accNote=i.accelerating?` · <span style="color:var(--accent-2);font-weight:700">rate accelerating ▲</span>`:"";
   const freshline=`Freshest signal <b>${esc(i.recency_human)} ago</b> — ${esc((LAYER_META[i.latest_trigger_type]||{}).label||'signal')}${i.latest_venue?` in <i>${esc(i.latest_venue)}</i>`:''}.${i.n_figure?` ${i.n_figure} figure-confirmed.`:''}${accNote}`;
   const sigLede=i.rising_demand
@@ -865,6 +1018,7 @@ function drawDrawer(i){
     const inv=[];
     if(m.trials) inv.push(`<span class="udot inv">${m.trials} trial${m.trials!==1?'s':''}</span>`);
     if(m.patents) inv.push(`<span class="udot inv">${m.patents} patent fix${m.patents!==1?'es':''}</span>`);
+    if(m.preprints) inv.push(`<span class="udot inv">${m.preprints} preprint${m.preprints!==1?'s':''}</span>`);
     if(m.in_press) inv.push(`<span class="udot inv">${m.in_press} in-press</span>`);
     const dem=marketDem[m.field];
     return `<div class="urow">
@@ -898,7 +1052,7 @@ function drawDrawer(i){
   const proofCards=proofs.map(p=>`<div class="proofcard"><div class="pstat"><b>${esc(p.stat)}</b><div class="pc">${esc(p.claim)}</div></div>
     ${p.source?`<div class="psrc"><a href="${esc(p.source)}" target="_blank" rel="noopener">source ↗</a></div>`:""}</div>`).join("");
   const topFieldNames=(i.fields||[]).slice(0,2).map(f=>f.field.split(" & ")[0].split(" (")[0]);
-  const modNames=[...myMods].map(s=>s.split(" (")[0]);
+  const modNames=md.map(m=>m.field.split(" (")[0]);
   const whyNow=i.rising_demand
     ? `A live complex-modality pipeline (${i.n_ct_trials} trial${i.n_ct_trials!==1?'s':''}) — bespoke-figure demand is coming before they feel it.`
     : `${i.total_triggers} public visual-bottleneck signal${i.total_triggers!==1?'s':''}, freshest ${esc(i.recency_human)} ago${i.accelerating?' — and the rate is accelerating':''}.`;
@@ -1063,7 +1217,7 @@ function buildCalc(i){
 =================================================================== */
 function exportCSV(){
   const cols=["rank","institution","city","country","segment","fit","tier","opportunity_size_usd",
-    "total_triggers","corrections","figure_corrections","retractions","in_press","patent_drawings",
+    "total_triggers","corrections","figure_corrections","retractions","preprints","in_press","patent_drawings",
     "modality_triggers","modalities","budget_score","recency_days","pub_volume","biorender_mentions",
     "br_usage","nih_funding_usd","ct_trials","ct_trials_recent12mo","rising_demand","accelerating",
     "sec_ticker","sec_rd_usd","sec_capital_raised_usd","recently_raised",
@@ -1072,7 +1226,7 @@ function exportCSV(){
   const rows=[cols.join(",")];
   ranked.forEach(i=>{const L=i.layers;const ct=i.contact||{};
     rows.push([i.rank,q(i.name),q(i.city),q(i.country),q(i.segment),i._fit,i._tier,
-      i.opportunity_size_usd,i.total_triggers,L.corrections,L.figure,L.retractions,L.in_press,L.patents,
+      i.opportunity_size_usd,i.total_triggers,L.corrections,L.figure,L.retractions,(L.preprints||0),L.in_press,L.patents,
       i.n_modality_triggers||0,q((i.modalities||[]).map(m=>m.field.split(" (")[0]).join("; ")),
       (i.signals&&i.signals.budget!=null?Math.round(i.signals.budget):""),
       i.recency_days,i.pub_volume,i.biorender_mentions,q((i.br_usage||{}).tag||""),i.nih_funding_usd,
@@ -1201,8 +1355,17 @@ function initResizer(id,panel,side){
 
   DATA=await loadData(); INST=DATA.institutions; SUM=DATA.summary;
   computeMedians();
-  // restore saved selectors
-  activeTrigger=LS.get("trigger","any"); activeSeg=LS.get("seg","any"); activeRegion=LS.get("region","any");
+
+  // restore signal toggles/hurdles: start every signal off at the default
+  // hurdle, then layer any saved state on top.
+  const savedSig=LS.get("signals",{})||{};
+  SIGNALS.forEach(sg=>{
+    const s=savedSig[sg.key]||{};
+    signalState[sg.key]={ on:!!s.on, hurdle:clampHurdle(sg, s.hurdle) };
+  });
+  // restore region / entity multi-selects (empty = all)
+  (LS.get("regions",[])||[]).forEach(r=>selRegions.add(r));
+  (LS.get("entities",[])||[]).forEach(e=>selEntities.add(e));
 
   initMap(); setTiles();
   fillModal();
@@ -1213,6 +1376,8 @@ function initResizer(id,panel,side){
     `<a href="#" id="srcLink" style="color:var(--accent)">Methodology ↗</a>`;
   document.getElementById("srcLink").onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
 
+  renderSignals();   // left-rail signal slider rows (toggle + hurdle), built once
+  initFilters();     // region / entity multi-select dropdowns, built once
   refresh();
 
   // auto-open the #1 lead for first-time visitors
@@ -1226,8 +1391,6 @@ function initResizer(id,panel,side){
   document.getElementById("exportBtn").onclick=exportCSV;
   document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderList();};
   document.getElementById("moreBtn").onclick=()=>{shownN+=6;renderList();};
-  document.getElementById("regionSel").onchange=(e)=>{activeRegion=e.target.value;LS.set("region",activeRegion);shownN=6;refresh();};
-  document.getElementById("entitySel").onchange=(e)=>{activeSeg=e.target.value;LS.set("seg",activeSeg);shownN=6;refresh();};
   document.getElementById("burger").onclick=()=>document.getElementById("rail").classList.toggle("open");
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
 

@@ -177,6 +177,28 @@ MODALITY_TERMS = {
 MODALITY_HIT_WEIGHT = 1.0
 
 # --------------------------------------------------------------------------
+# MODALITY DEMAND MOMENTUM — ClinicalTrials.gov pipeline growth per org.
+# --------------------------------------------------------------------------
+# For each modality we pull its trials (by lead sponsor + start date) and credit
+# the sponsor. Recent starts count more (same recency decay), so an org LAUNCHING
+# these trials now scores higher than one that ran them years ago — "rising demand".
+# One search term list per modality field (merged, de-duplicated by trial id).
+CT_MODALITY_QUERIES = {
+    "Multispecific antibodies": ["bispecific antibody", "trispecific antibody", "T-cell engager"],
+    "Antibody-drug conjugates (ADCs)": ["antibody-drug conjugate"],
+    "In-vivo gene editing / CRISPR / base editors": ["CRISPR", "base editing", "prime editing"],
+    "Cell therapies (CAR-T / TCR-T / in-vivo CAR)": ["chimeric antigen receptor", "TCR-T"],
+    "Radiopharmaceuticals & protein degraders (PROTACs)": ["radioligand therapy", "PROTAC",
+                                                           "targeted protein degradation"],
+}
+# "Recent" slice for the growth comparison (last N months vs. the rest of the window).
+MOMENTUM_RECENT_MONTHS = 12
+# A sponsor whose trials geocode to a real institution but that has NO visual-
+# bottleneck trigger can still ENTER the map as a "rising demand" lead if it has at
+# least this many recent modality trials — this is how growing BUSINESSES surface.
+CT_MIN_RECENT_TRIALS_TO_ADD = 2
+
+# --------------------------------------------------------------------------
 # USPTO — biotech art units (TC 1600) and the drawing-objection event codes we
 # detected in the real file-wrapper data.
 # --------------------------------------------------------------------------

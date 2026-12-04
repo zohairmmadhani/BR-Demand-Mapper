@@ -103,6 +103,10 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .sw .track::before{content:"";position:absolute;width:13px;height:13px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .sw input:checked + .track{background:var(--accent)}
 .sw input:checked + .track::before{transform:translateX(13px)}
+.hurdleval{font-size:10.5px;color:var(--ink-faint);margin-top:6px;text-align:center}
+.hurdleval b{font-family:"Space Grotesk";font-weight:700;color:var(--ink)}
+.sigrow2:not(.on) .hurdleval{opacity:.5}
+.sigrow2.on .hurdleval b{color:var(--accent-2)}
 .hurdlerow{display:flex;align-items:center;gap:8px}
 .hurdlerow .hm{font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 .hurdle{flex:1;height:4px;-webkit-appearance:none;appearance:none;background:var(--border);border-radius:3px;outline:none;cursor:pointer}
@@ -449,7 +453,7 @@ let shownN = 6, selected = null;
 let signalState = {};                 // signal key -> {on:bool, hurdle:0-100}
 let selRegions = new Set();           // empty = all regions
 let selEntities = new Set();          // empty = all entity types
-const SIG_DEFAULT_HURDLE = 50;
+const SIG_DEFAULT_HURDLE = 0;   // bracket index: loosest (any of this signal)
 const markers = new Map();           // ror_id -> circleMarker
 let ranked = [];                     // current live ranking
 
@@ -478,19 +482,63 @@ function signalNoun(key){
 // Each signal is an independent gate: toggle it on and set a strength hurdle
 // (0-100 percentile on i.signals[key]). `layer` ties the row-intensity bars to
 // a countable layer; null signals fall back to total triggers for the bars.
+// Each signal's hurdle slider snaps to real "quant brackets": the slider value
+// is an index into `brackets`, and the gate compares the account's RAW number
+// (not a percentile) against that bracket's threshold `t`. `dir` is "gte" for
+// "at least this much" signals and "lte" for the net-new signal (small footprint
+// is the signal). Every bracket label carries its unit so it reads unambiguously.
 const SIGNALS = [
-  {key:"figure_corrections", label:"Figure corrections", layer:"figure",   desc:"Published figure/visual corrections — the clearest 'we'd have caught this' story."},
-  {key:"preprints",          label:"Preprints",          layer:"preprint", desc:"Just-posted bioRxiv/medRxiv — the earliest demand: a figure is needed within weeks."},
-  {key:"retractions",        label:"Retractions",        layer:"retract",  desc:"Recent retractions — a strong, sensitive trigger (handle with care)."},
-  {key:"in_press",           label:"In-press papers",    layer:"inpress",  desc:"Just-accepted papers — a live 7–14 day graphical-abstract / cover-art window."},
-  {key:"patent_drawings",    label:"Patent drawings",    layer:"patent",   desc:"USPTO corrected/replacement drawings — a 37 CFR 1.84 formal-figure window."},
-  {key:"modality_fit",       label:"Complex modality",   layer:"modality", desc:"Triggers touch high-complexity modalities (ADCs, CAR-T, CRISPR) where stock icons fail."},
-  {key:"clinical_demand",    label:"Clinical pipeline",  layer:"clinical", desc:"Complex-modality clinical trials — rising demand where bespoke figures are coming."},
-  {key:"budget",             label:"Ability to pay",     layer:null,       desc:"NIH + EU $ and company R&D scale — can they fund Full-Serve."},
-  {key:"funding",            label:"NIH-funded",         layer:null,       desc:"NIH grant dollars specifically — academic budget for done-for-you figures."},
-  {key:"not_served",         label:"Net-new (not on BioRender)", layer:null, desc:"Little/no existing BioRender footprint — net-new territory."},
+  {key:"figure_corrections", label:"Figure corrections", layer:"figure",   dir:"gte",
+   desc:"Published figure/visual corrections — the clearest 'we'd have caught this' story.",
+   brackets:[{t:1,label:"≥ 1 correction"},{t:2,label:"≥ 2 corrections"},{t:4,label:"≥ 4 corrections"},{t:9,label:"≥ 9 corrections"}]},
+  {key:"preprints",          label:"Preprints",          layer:"preprint", dir:"gte",
+   desc:"Just-posted bioRxiv/medRxiv — the earliest demand: a figure is needed within weeks.",
+   brackets:[{t:1,label:"≥ 1 preprint"},{t:2,label:"≥ 2 preprints"},{t:4,label:"≥ 4 preprints"},{t:8,label:"≥ 8 preprints"}]},
+  {key:"retractions",        label:"Retractions",        layer:"retract",  dir:"gte",
+   desc:"Recent retractions — a strong, sensitive trigger (handle with care).",
+   brackets:[{t:1,label:"≥ 1 retraction"},{t:2,label:"≥ 2 retractions"},{t:3,label:"≥ 3 retractions"}]},
+  {key:"in_press",           label:"In-press papers",    layer:"inpress",  dir:"gte",
+   desc:"Just-accepted papers — a live 7–14 day graphical-abstract / cover-art window.",
+   brackets:[{t:1,label:"≥ 1 in-press paper"},{t:2,label:"≥ 2 in-press papers"},{t:5,label:"≥ 5 in-press papers"},{t:10,label:"≥ 10 in-press papers"}]},
+  {key:"patent_drawings",    label:"Patent drawings",    layer:"patent",   dir:"gte",
+   desc:"USPTO corrected/replacement drawings — a 37 CFR 1.84 formal-figure window.",
+   brackets:[{t:1,label:"≥ 1 patent-drawing fix"},{t:2,label:"≥ 2 patent-drawing fixes"},{t:5,label:"≥ 5 patent-drawing fixes"},{t:10,label:"≥ 10 patent-drawing fixes"}]},
+  {key:"modality_fit",       label:"Complex modality",   layer:"modality", dir:"gte",
+   desc:"Triggers touch high-complexity modalities (ADCs, CAR-T, CRISPR) where stock icons fail.",
+   brackets:[{t:1,label:"≥ 1 modality trigger"},{t:2,label:"≥ 2 modality triggers"},{t:5,label:"≥ 5 modality triggers"},{t:10,label:"≥ 10 modality triggers"}]},
+  {key:"clinical_demand",    label:"Clinical pipeline",  layer:"clinical", dir:"gte",
+   desc:"Complex-modality clinical trials — rising demand where bespoke figures are coming.",
+   brackets:[{t:1,label:"≥ 1 clinical trial"},{t:2,label:"≥ 2 clinical trials"},{t:5,label:"≥ 5 clinical trials"},{t:10,label:"≥ 10 clinical trials"}]},
+  {key:"budget",             label:"Ability to pay",     layer:null,       dir:"gte",
+   desc:"Composite 0–100 pay-ability index (blends NIH + EU $, company R&D, publishing/patent scale) — not dollars.",
+   brackets:[{t:10,label:"≥ 10 / 100 pay-ability"},{t:20,label:"≥ 20 / 100 pay-ability"},{t:40,label:"≥ 40 / 100 pay-ability"}]},
+  {key:"funding",            label:"NIH-funded",         layer:null,       dir:"gte",
+   desc:"Recent NIH grant dollars specifically — academic budget for done-for-you figures.",
+   brackets:[{t:1e6,label:"≥ $1M NIH"},{t:1e7,label:"≥ $10M NIH"},{t:1e8,label:"≥ $100M NIH"}]},
+  {key:"not_served",         label:"Net-new (not on BioRender)", layer:null, dir:"lte",
+   desc:"Small/no existing BioRender footprint — net-new territory. Tighter = fewer of their papers cite BioRender.",
+   brackets:[{t:0.10,label:"≤ 10% of papers on BioRender"},{t:0.03,label:"≤ 3% of papers on BioRender"},{t:0.01,label:"≤ 1% of papers on BioRender"},{t:0,label:"0% — pure net-new"}]},
 ];
 function enabledSignals(){ return SIGNALS.filter(s=>signalState[s.key] && signalState[s.key].on); }
+// the account's RAW number for a signal (what the hurdle brackets compare against)
+function rawSignal(i, key){
+  const L=i.layers||{};
+  switch(key){
+    case "figure_corrections": return L.corrections||0;
+    case "preprints":          return L.preprints||0;
+    case "retractions":        return L.retractions||0;
+    case "in_press":           return L.in_press||0;
+    case "patent_drawings":    return L.patents||0;
+    case "modality_fit":       return i.n_modality_triggers||0;
+    case "clinical_demand":    return i.n_ct_trials||0;
+    case "budget":             return Math.round((i.budget_raw||0)*100);
+    case "funding":            return i.nih_funding_usd||0;
+    case "not_served":         return i.served_ratio||0;
+  }
+  return 0;
+}
+// clamp a saved hurdle index into a signal's bracket range
+function clampHurdle(sg, h){ const n=sg.brackets.length; return (typeof h==="number" && h>=0 && h<n) ? h : 0; }
 // the single enabled signal's layer drives the per-row intensity bars; if 0 or
 // many are on, bars show total triggers.
 function rowLayer(){ const en=enabledSignals(); return (en.length===1 && en[0].layer) ? en[0].layer : "any"; }
@@ -555,7 +603,11 @@ function passFilters(i){
   // signal hurdle gate: an org passes if it clears the hurdle on AT LEAST ONE
   // enabled signal (union). No signal on = no signal gate (whole universe).
   const en=enabledSignals();
-  if(en.length && !en.some(sg=>(i.signals[sg.key]||0) >= signalState[sg.key].hurdle)) return false;
+  if(en.length && !en.some(sg=>{
+    const b=sg.brackets[ clampHurdle(sg, signalState[sg.key].hurdle) ];
+    const raw=rawSignal(i, sg.key);
+    return sg.dir==="lte" ? raw<=b.t : raw>=b.t;
+  })) return false;
   return true;
 }
 function tierOn(t){ return document.getElementById("tg"+t).checked; }
@@ -569,24 +621,28 @@ function renderSignals(){
   box.innerHTML="";
   SIGNALS.forEach(sg=>{
     const st=signalState[sg.key];
+    st.hurdle=clampHurdle(sg, st.hurdle);
+    const br=sg.brackets;
     const row=document.createElement("div");
     row.className="sigrow2"+(st.on?" on":"");
     row.innerHTML=`
       <div class="sigtop">
         <label class="sw"><input type="checkbox" ${st.on?"checked":""}><span class="track"></span></label>
         <div class="sigttl">${esc(sg.label)}</div>
-        <div class="sigval">${st.on?("≥ "+st.hurdle):"off"}</div>
+        <div class="sigval">${st.on?"ON":"off"}</div>
       </div>
       <div class="sigdesc">${esc(sg.desc)}</div>
-      <div class="hurdlerow"><span class="hm">weak</span>
-        <input type="range" class="hurdle" min="0" max="100" step="5" value="${st.hurdle}" ${st.on?"":"disabled"}>
-        <span class="hm">strong</span></div>`;
+      <div class="hurdlerow"><span class="hm">looser</span>
+        <input type="range" class="hurdle" min="0" max="${br.length-1}" step="1" value="${st.hurdle}" ${st.on?"":"disabled"}>
+        <span class="hm">tighter</span></div>
+      <div class="hurdleval">show <b>${br[st.hurdle].label}</b></div>`;
     const cb=row.querySelector(".sw input");
     const rng=row.querySelector(".hurdle");
     const val=row.querySelector(".sigval");
+    const hv=row.querySelector(".hurdleval");
     cb.onchange=()=>{ st.on=cb.checked; row.classList.toggle("on",st.on); rng.disabled=!st.on;
-      val.textContent=st.on?("≥ "+st.hurdle):"off"; saveSignals(); refresh(); };
-    rng.oninput=()=>{ st.hurdle=+rng.value; val.textContent="≥ "+st.hurdle; };
+      val.textContent=st.on?"ON":"off"; saveSignals(); refresh(); };
+    rng.oninput=()=>{ st.hurdle=+rng.value; hv.innerHTML="show <b>"+br[st.hurdle].label+"</b>"; };
     rng.onchange=()=>{ st.hurdle=+rng.value; saveSignals(); refresh(); };
     box.appendChild(row);
   });
@@ -1305,7 +1361,7 @@ function initResizer(id,panel,side){
   const savedSig=LS.get("signals",{})||{};
   SIGNALS.forEach(sg=>{
     const s=savedSig[sg.key]||{};
-    signalState[sg.key]={ on:!!s.on, hurdle:(typeof s.hurdle==="number")?s.hurdle:SIG_DEFAULT_HURDLE };
+    signalState[sg.key]={ on:!!s.on, hurdle:clampHurdle(sg, s.hurdle) };
   });
   // restore region / entity multi-selects (empty = all)
   (LS.get("regions",[])||[]).forEach(r=>selRegions.add(r));

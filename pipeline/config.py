@@ -118,6 +118,15 @@ SOURCES = [
      "note": "Blends NIH grant $ (where visible) with publication volume and patent "
              "activity so well-funded biotech/pharma companies (no NIH $) still score as "
              "high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."},
+    {"key": "corresponding_author",
+     "label": "Corresponding-author contact (public paper metadata)",
+     "org": "Europe PMC author records", "vintage": f"{WINDOW_START} to {WINDOW_END}",
+     "url": "https://europepmc.org/RestfulWebService",
+     "note": "Name + email of the corresponding author, read straight from the "
+             "correction's own Europe PMC record. These are the contact details the "
+             "authors themselves printed in the paper so readers can reach them — public "
+             "publication metadata, not private data. Shown so a rep can reach the actual "
+             "person behind the trigger, with the source DOI alongside it."},
     {"key": "ror",
      "label": "Institution identity & geolocation",
      "org": "Research Organization Registry (ROR)", "vintage": "ROR v2 API (live)",

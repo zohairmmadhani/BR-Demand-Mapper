@@ -23,6 +23,7 @@ Usage:   python3 fetch_sources.py          (uses cache where present)
 from __future__ import annotations
 import json
 import os
+import re
 import signal
 import ssl
 import sys
@@ -177,6 +178,47 @@ def _epmc_pages(query, result_type, target):
         seen.add(cursor)
 
 
+_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+
+
+def _extract_contact(rec):
+    """Pull the corresponding author's name + public email from an EPMC core
+    record. These are the contact details the authors themselves printed in
+    the paper so readers can reach them; we only surface what is already
+    public. Returns {name, email} with None where not found. No extra request:
+    the record is one the corrections fetch already downloaded.
+    """
+    authors = ((rec.get("authorList") or {}).get("author")) or []
+    name = email = None
+    # Prefer an author explicitly flagged corresponding; else first author
+    # that carries an email; else first author with a name.
+    for a in authors:
+        flag = str(a.get("authorCorrespondenceStatus") or a.get("corresponding") or "").lower()
+        em = a.get("email")
+        if not em:
+            # EPMC sometimes tucks the email inside the affiliation string.
+            aff = a.get("affiliation") or ""
+            m = _EMAIL_RE.search(aff) if isinstance(aff, str) else None
+            em = m.group(0) if m else None
+        is_corr = flag in ("y", "yes", "true", "1") or a.get("authorCorrespondenceStatus") == "Y"
+        if is_corr and em:
+            return {"name": a.get("fullName"), "email": em}
+        if email is None and em:
+            name, email = a.get("fullName"), em
+    if email:
+        return {"name": name, "email": email}
+    # Last resort: scan the record-level affiliation / correspondence text.
+    for key in ("affiliation",):
+        txt = rec.get(key)
+        if isinstance(txt, str):
+            m = _EMAIL_RE.search(txt)
+            if m:
+                first = authors[0].get("fullName") if authors else None
+                return {"name": first, "email": m.group(0)}
+    first = authors[0].get("fullName") if authors else None
+    return {"name": first, "email": None}
+
+
 def _corr_query(figure_only):
     base = (f'(PUB_TYPE:"Published Erratum" OR TITLE:"Correction" OR TITLE:"Corrigendum" '
             f'OR TITLE:"Author Correction" OR TITLE:"Publisher Correction") '
@@ -207,6 +249,7 @@ def fetch_corrections():
         key = (rec.get("source"), rec.get("id"))
         aff = rec.get("affiliation") or ((rec.get("authorList") or {}).get("author") or [{}])[0].get("affiliation")
         title = rec.get("title") or ""
+        contact = _extract_contact(rec)
         out.append({
             "type": "correction", "org_key": aff,
             "date": rec.get("firstPublicationDate") or rec.get("electronicPublicationDate"),
@@ -214,6 +257,8 @@ def fetch_corrections():
             "venue": ((rec.get("journalInfo") or {}).get("journal") or {}).get("title"),
             "ref": rec.get("doi"), "ref_kind": "doi",
             "figure_measured": (key in figure_ids) or _figure_terms_hit(title),
+            "contact_name": contact["name"],
+            "contact_email": contact["email"],
             "extra": {"open_access": rec.get("isOpenAccess") == "Y"},
         })
         if len(out) % 400 == 0:

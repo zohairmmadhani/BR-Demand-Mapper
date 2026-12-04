@@ -1,46 +1,46 @@
 {
-  "generated_at": "2026-12-04T18:28:41",
+  "generated_at": "2026-12-04T18:40:09",
   "window": {
     "start": "2023-12-06",
     "end": "2026-12-04",
     "months": 36
   },
   "totals": {
-    "institutions": 1583,
+    "institutions": 1582,
     "trigger_events": 4752,
-    "attributed": 3730,
-    "unattributed": 1022,
+    "attributed": 3728,
+    "unattributed": 1024,
     "countries": 92,
     "layer_totals": {
-      "corrections": 1510,
+      "corrections": 1508,
       "figure": 361,
       "retractions": 164,
       "in_press": 944,
       "patents": 1112
     },
-    "opportunity_size_usd": 2268033380
+    "opportunity_size_usd": 2268025880
   },
   "tiers": [
     {
       "name": "Hot",
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
-      "count": 399,
-      "opportunity_size_usd": 2149611140
+      "count": 398,
+      "opportunity_size_usd": 2149603640
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 471,
-      "opportunity_size_usd": 10298700
+      "count": 473,
+      "opportunity_size_usd": 10313700
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 713,
-      "opportunity_size_usd": 108123540
+      "count": 711,
+      "opportunity_size_usd": 108108540
     }
   ],
   "weights": {
@@ -179,6 +179,14 @@
       "note": "Blends NIH grant $ (where visible) with publication volume and patent activity so well-funded biotech/pharma companies (no NIH $) still score as high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."
     },
     {
+      "key": "corresponding_author",
+      "label": "Corresponding-author contact (public paper metadata)",
+      "org": "Europe PMC author records",
+      "vintage": "2023-12-06 to 2026-12-04",
+      "url": "https://europepmc.org/RestfulWebService",
+      "note": "Name + email of the corresponding author, read straight from the correction's own Europe PMC record. These are the contact details the authors themselves printed in the paper so readers can reach them — public publication metadata, not private data. Shown so a rep can reach the actual person behind the trigger, with the source DOI alongside it."
+    },
+    {
       "key": "ror",
       "label": "Institution identity & geolocation",
       "org": "Research Organization Registry (ROR)",
@@ -208,7 +216,7 @@
   "methodology": "Each institution's signals are converted to a percentile rank across all institutions, blended with the weights above into a 0-100 opportunity score, and tiered Hot/Warm/Cold. The layer signals are RECENCY-DECAYED (a trigger 270 days old counts half as much as a fresh one), so the whole candidate universe is surfaced but the freshest pain ranks highest. Every figure traces to a public record (Europe PMC corrections, Crossref retractions & accepted-date, USPTO file wrappers), a geolocation (ROR), funding (NIH RePORTER), or an editable assumption (economics). Figure-relevance is MEASURED where a correction's indexed text mentions a figure/schematic/diagram and ESTIMATED otherwise. Triggers without a usable affiliation/applicant are counted but not attributed.",
   "honest_limits": [
     "A correction/retraction is NOT fraud — language stays at 'recently corrected a figure'.",
-    "1022 of 4752 triggers lacked a usable affiliation and are unattributed.",
+    "1024 of 4752 triggers lacked a usable affiliation and are unattributed.",
     "Figure-relevance is metadata-only; it does not confirm the correction was visual.",
     "USPTO 'drawing objection' is inferred from file-wrapper events (corrected/replacement drawings), not the full 37 CFR 1.84 office-action text.",
     "In-press papers are attributed only where Crossref carries a first-author affiliation.",

@@ -503,13 +503,16 @@ function drawDrawer(i){
     else if(c.ref && c.ref_kind==="appnum") link=`<a class="dl" href="https://patents.google.com/?q=${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">App ${esc(c.ref)} ↗</a>`;
     const ev=(c.extra&&c.extra.event_desc)?` · ${esc(c.extra.event_desc)}`:"";
     const mod=(c.modalities||[]).map(f=>`<span class="flag mod" title="High-complexity modality — Full-Serve fits best here">${esc(f.split(" (")[0])}</span>`).join("");
+    const who=c.contact_email
+      ? `<a class="dl" href="mailto:${encodeURIComponent(c.contact_email)}" title="Corresponding author printed in this paper">✉ ${esc(c.contact_name||c.contact_email)}</a>`
+      : (c.contact_name?`<span style="color:var(--ink-faint)" title="Corresponding author (no email printed)">${esc(c.contact_name)}</span>`:"");
     return `<div class="corr" style="border-left-color:${m.color}">
       <div class="ct">${esc(c.title||m.label)}</div>
       <div class="cm">
         <span style="color:${m.color};font-weight:600">${m.label}</span>
         <span>${esc(c.venue||"—")}</span><span>${esc((c.date||"").slice(0,10))}</span>
         ${c.figure_measured?'<span class="flag fig">FIGURE</span>':''}${mod}${ev?`<span style="color:var(--ink-faint)">${ev}</span>`:''}
-        ${link}
+        ${link}${who}
       </div>
     </div>`;}).join("");
   // radar-layer breakdown badges
@@ -533,6 +536,28 @@ function drawDrawer(i){
         ${mods.map(m=>`<span class="drv" style="background:var(--accent);color:#fff">${esc(m.field)} · ${m.count}</span>`).join("")}
       </div>
     </div>` : "";
+
+  // corresponding-author contact — public metadata printed in the paper itself
+  const ct=i.contact||null;
+  let contactHtml="";
+  if(ct && (ct.email||ct.name)){
+    const mail = ct.email
+      ? `<a class="dl" href="mailto:${encodeURIComponent(ct.email)}" style="font-size:13px">${esc(ct.email)}</a>`
+      : `<span style="color:var(--ink-faint)">no email printed in this paper</span>`;
+    const src = ct.source_ref
+      ? ` · <a class="dl" href="https://doi.org/${encodeURIComponent(ct.source_ref)}" target="_blank" rel="noopener">source paper ↗</a>`
+      : "";
+    const more = (ct.n_contacts>1) ? `<span class="drv" style="background:var(--chip);color:var(--ink-soft)">${ct.n_contacts} contacts in CSV export</span>` : "";
+    contactHtml = `
+    <div class="sec"><h4>Who to contact</h4>
+      <div class="modnote">Corresponding author of their most recent corrected paper — the contact details the authors themselves printed so readers could reach them (public publication metadata, not private data).</div>
+      <div class="oppbox" style="margin-top:8px;display:block">
+        <div style="font-weight:700;font-size:15px">${esc(ct.name||"—")}</div>
+        <div style="margin-top:3px">${mail}${src}</div>
+        ${more?`<div style="margin-top:8px">${more}</div>`:""}
+      </div>
+    </div>`;
+  }
 
   // budget / ability-to-pay basis (NIH $ + company scale proxies)
   const bb=i.budget_basis||{};
@@ -566,6 +591,8 @@ function drawDrawer(i){
     </div>
 
     ${modHtml}
+
+    ${contactHtml}
 
     <div class="drivers" style="margin-top:12px">
       ${ups.map(u=>`<span class="drv up">▲ ${esc(u)}</span>`).join("")}
@@ -697,14 +724,15 @@ function exportCSV(){
   const cols=["rank","institution","city","country","segment","fit","tier","opportunity_size_usd",
     "total_triggers","corrections","figure_corrections","retractions","in_press","patent_drawings",
     "modality_triggers","modalities","budget_score","recency_days","pub_volume","biorender_mentions",
-    "nih_funding_usd","play","ror_id"];
+    "nih_funding_usd","contact_name","contact_email","contact_source_doi","play","ror_id"];
   const rows=[cols.join(",")];
-  ranked.forEach(i=>{const L=i.layers;
+  ranked.forEach(i=>{const L=i.layers;const ct=i.contact||{};
     rows.push([i.rank,q(i.name),q(i.city),q(i.country),q(i.segment),i._fit,i._tier,
       i.opportunity_size_usd,i.total_triggers,L.corrections,L.figure,L.retractions,L.in_press,L.patents,
       i.n_modality_triggers||0,q((i.modalities||[]).map(m=>m.field.split(" (")[0]).join("; ")),
       (i.signals&&i.signals.budget!=null?Math.round(i.signals.budget):""),
-      i.recency_days,i.pub_volume,i.biorender_mentions,i.nih_funding_usd,q(i.play),i.ror_id].join(","));
+      i.recency_days,i.pub_volume,i.biorender_mentions,i.nih_funding_usd,
+      q(ct.name||""),q(ct.email||""),q(ct.source_ref||""),q(i.play),i.ror_id].join(","));
   });
   const blob=new Blob([rows.join("\n")],{type:"text/csv"});
   const u=URL.createObjectURL(blob),link=document.createElement("a");

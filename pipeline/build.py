@@ -305,6 +305,23 @@ def main():
                     modality_counts[f] += 1
         modalities = [{"field": f, "count": n}
                       for f, n in sorted(modality_counts.items(), key=lambda kv: -kv[1])]
+        # Representative contact: the public corresponding-author of the most
+        # recent correction that printed an email. This is contact metadata the
+        # authors published in the paper, not private data we dug up.
+        org_contact = None
+        corr_with_email = [t for t in trs
+                           if t["type"] == "correction" and t.get("contact_email")]
+        corr_with_email.sort(key=lambda t: (t.get("date") or ""), reverse=True)
+        if corr_with_email:
+            c0 = corr_with_email[0]
+            org_contact = {
+                "name": c0.get("contact_name"),
+                "email": c0.get("contact_email"),
+                "source_title": c0.get("title"),
+                "source_ref": c0.get("ref"),
+                "source_date": (c0.get("date") or "")[:10],
+                "n_contacts": len({t.get("contact_email") for t in corr_with_email}),
+            }
         enr = enrich.get(ror_id, {}) or {}
         pub = int(enr.get("pub_volume") or 0)
         br = int(enr.get("biorender_mentions") or 0)
@@ -326,11 +343,13 @@ def main():
             "modality_strength": round(modality_strength, 3),
             "modalities": modalities,
             "n_modality_triggers": sum(1 for t in trs if t.get("_modalities")),
+            "contact": org_contact,
             "triggers": [
                 {"type": t["type"], "title": t.get("title"), "venue": t.get("venue"),
                  "date": (t.get("date") or "")[:10], "ref": t.get("ref"),
                  "ref_kind": t.get("ref_kind"), "figure_measured": t.get("figure_measured"),
                  "modalities": t.get("_modalities") or [],
+                 "contact_name": t.get("contact_name"), "contact_email": t.get("contact_email"),
                  "extra": t.get("extra") or {}}
                 for t in trs[:18]
             ],
@@ -449,14 +468,18 @@ def main():
         w.writerow(["rank", "institution", "city", "country", "segment", "fit", "tier",
                     "opportunity_size_usd", "total_triggers", "corrections", "figure_corrections",
                     "retractions", "in_press", "patent_drawings", "recency_days", "pub_volume",
-                    "biorender_mentions", "nih_funding_usd", "play", "ror_id"])
+                    "biorender_mentions", "nih_funding_usd", "play",
+                    "contact_name", "contact_email", "contact_source_doi", "ror_id"])
         for i in institutions:
             L = i["layers"]
+            ct = i.get("contact") or {}
             w.writerow([i["rank"], i["name"], i.get("city", ""), i.get("country", ""),
                         i["segment"], i["fit"], i["tier"], i["opportunity_size_usd"],
                         i["total_triggers"], L["corrections"], L["figure"], L["retractions"],
                         L["in_press"], L["patents"], i["recency_days"], i["pub_volume"],
-                        i["biorender_mentions"], i["nih_funding_usd"], i["play"], i["ror_id"]])
+                        i["biorender_mentions"], i["nih_funding_usd"], i["play"],
+                        ct.get("name", ""), ct.get("email", ""), ct.get("source_ref", ""),
+                        i["ror_id"]])
 
     print(f"Built {len(institutions)} institutions ({tier_counts}) across {len(countries)} countries.")
     print(f"  layer totals: {layer_totals}")

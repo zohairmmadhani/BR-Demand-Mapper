@@ -211,7 +211,11 @@ def roi_sample(i):
     ann_patent_fig = round(i["layers"]["patents"] * 12.0 / C.WINDOW_MONTHS) * e["figures_per_paper"]
     figures_yr = ann_papers * e["figures_per_paper"] + ann_patent_fig
     inhouse = figures_yr * e["inhouse_redraw_hours_per_figure"] * e["loaded_hourly_cost_usd"]
-    fullserve = figures_yr * e["fullserve_fee_per_figure_usd"]
+    # complex-modality figures command the top of the comp range: lift the fee by
+    # the modality-linked share of their trigger activity (0 = none, 1 = all).
+    mod_share = (i.get("n_modality_triggers", 0) / i["total_triggers"]) if i["total_triggers"] else 0.0
+    eff_fee = e["fullserve_fee_per_figure_usd"] * (1 + mod_share * (e["fullserve_complex_premium_mult"] - 1))
+    fullserve = figures_yr * eff_fee
     ann_corr = (i["n_corrections"] + i["layers"]["retractions"]) * 12.0 / C.WINDOW_MONTHS
     correction_cost = ann_corr * e["correction_soft_cost_usd"]
     # OPPORTUNITY SIZE = Full-Serve (done-for-you figures) + subscription seats.
@@ -221,7 +225,7 @@ def roi_sample(i):
     #    companies, academic otherwise), annualised. Real BioRender pricing.
     seat_mo = e["industry_seat_usd_mo"] if i["segment"].startswith("Company") else e["academic_seat_usd_mo"]
     subscription = e["estimated_seats"] * seat_mo * 12
-    trigger_floor = i["total_triggers"] * e["figures_per_paper"] * e["fullserve_fee_per_figure_usd"]
+    trigger_floor = i["total_triggers"] * e["figures_per_paper"] * eff_fee
     fullserve_opp = max(fullserve, trigger_floor)
     deal_value = round(fullserve_opp + subscription)
     return {"annual_papers": ann_papers, "figures_per_year": figures_yr,
@@ -230,6 +234,8 @@ def roi_sample(i):
             "annual_correction_cost_usd": round(correction_cost),
             "fullserve_opportunity_usd": round(fullserve_opp),
             "subscription_opportunity_usd": round(subscription),
+            "effective_fee_per_figure_usd": round(eff_fee),
+            "modality_share": round(mod_share, 2),
             "seat_price_mo_usd": seat_mo,
             "deal_value_usd": deal_value, "assumptions": e}
 

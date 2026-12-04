@@ -265,9 +265,17 @@ MAX_INSTITUTIONS_TO_ENRICH = 160
 ECONOMICS = {
     "figures_per_paper": {"value": 6,
         "basis": "Rough average of main + supplementary display items in a life-sciences paper. Editable."},
-    "fullserve_fee_per_figure_usd": {"value": 850,
-        "basis": "ESTIMATE of a BioRender Full-Serve / Custom Assets per-figure fee (the done-for-you line "
-                 "— ~6-10% of ARR, custom-priced). Placeholder — replace with the real rate card."},
+    "fullserve_fee_per_figure_usd": {"value": 900,
+        "basis": "BioRender's Full-Serve per-figure price is NOT public (sales-gated; the Custom tier runs "
+                 "~6-10% of ARR). So this is anchored to professional done-for-you COMPS: detailed colour "
+                 "figures $300-800, complex/3D/multi-panel $800-1,500+ (Vox Illustration); institutional rate "
+                 "~$109/hr x 11-25 hrs = $1,200-2,725 (Ohio State HSL). $900 is the scarcity-adjusted midpoint "
+                 "— qualified medical illustrators are a constrained supply (~50-95 graduate/yr vs a $347B "
+                 "modality pipeline), so pricing power sits high. Editable; replace with the real rate card."},
+    "fullserve_complex_premium_mult": {"value": 1.6,
+        "basis": "Figures tied to high-complexity modalities (bispecifics, ADCs, CRISPR, CAR-T, PROTACs) can't "
+                 "reuse stock assets and need bespoke architecture, so they command the TOP of the comp range. "
+                 "Applied to the modality-linked share of an org's figure work. Editable."},
     "inhouse_redraw_hours_per_figure": {"value": 9,
         "basis": "Hours a scientist spends making & revising one publication-grade figure in general tools. Editable."},
     "loaded_hourly_cost_usd": {"value": 55,

@@ -28,6 +28,7 @@ import signal
 import ssl
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -564,6 +565,53 @@ def fetch_ct_trials():
     return out
 
 
+_ROR_STOP = {"inc", "incorporated", "corp", "corporation", "co", "company", "ltd", "limited",
+             "llc", "lp", "plc", "gmbh", "ag", "sa", "nv", "ab", "oyj", "spa", "bv", "the",
+             "of", "and", "for", "der", "die", "und", "las", "los", "del", "dei", "degli",
+             "university", "universitat", "universite", "universidad", "universita", "universitat",
+             "department", "dept", "institute", "institut", "college", "school", "center",
+             "centre", "hospital", "clinic", "laboratory", "laboratories", "lab", "research"}
+
+
+def _ascii_fold(s):
+    """Lowercase + strip accents/diacritics so 'Adıyaman'/'München' compare across
+    languages (ROR often stores an English display name for a non-English org)."""
+    s = unicodedata.normalize("NFKD", (s or "").lower())
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
+def _sig_tokens(s):
+    s = _ascii_fold(s)
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    return {t for t in s.split() if len(t) >= 3 and t not in _ROR_STOP}
+
+
+def _name_overlap_ok(query, names):
+    """Guard against ROR's confident-but-wrong matches (e.g. 'SYSTIMMUNE, INC.'
+    -> 'Nike' at score 0.89). Require the matched org to share a meaningful word
+    with the query, across ANY of its names/aliases (acronyms included), or a
+    substring containment. Precision over recall: an unattributed trigger beats a
+    mis-attributed one."""
+    q = _sig_tokens(query)
+    if not q:
+        return True  # nothing distinctive to check (rare) — don't block
+    qjoin = " ".join(sorted(q))
+    for nm in names:
+        nt = _sig_tokens(nm)
+        if nt and (q & nt):
+            return True
+        njoin = " ".join(sorted(nt))
+        if njoin and (qjoin in njoin or njoin in qjoin):
+            return True
+        # acronym: query is an all-caps token matching the name's initials
+        folded = _ascii_fold(nm)
+        initials = "".join(w[0] for w in re.sub(r"[^a-z ]", " ", folded).split() if w)
+        for tok in q:
+            if len(tok) >= 2 and tok == initials[:len(tok)]:
+                return True
+    return False
+
+
 def _ror_match(aff):
     try:
         resp = _get(ROR, {"affiliation": aff}, "ror", tries=3, hard=25, sock=20)
@@ -572,9 +620,13 @@ def _ror_match(aff):
         return None
     best = None
     for item in resp.get("items", []):
-        if item.get("chosen") or item.get("score", 0) >= C.FETCH["ror_score_min"]:
-            if best is None or item.get("score", 0) > best.get("score", 0):
-                best = item
+        if not (item.get("chosen") or item.get("score", 0) >= C.FETCH["ror_score_min"]):
+            continue
+        all_names = [n["value"] for n in (item.get("organization", {}).get("names") or [])]
+        if not _name_overlap_ok(aff, all_names):
+            continue  # confident-but-wrong ROR match — skip it
+        if best is None or item.get("score", 0) > best.get("score", 0):
+            best = item
     if not best:
         return None
     org = best["organization"]

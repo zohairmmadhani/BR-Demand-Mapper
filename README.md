@@ -30,11 +30,13 @@ Plus scoring factors layered on top of the triggers:
 |---|---|---|
 | **Complex-modality fit** | A trigger whose title is about a high-complexity modality — **bispecifics/multispecifics, ADCs, CRISPR/base editors, CAR-T/cell therapy, PROTACs/radiopharmaceuticals**. These are the structural **demand > supply** gaps (per BioRender/BCG): off-the-shelf icons fail, so bespoke Full-Serve figures are most needed. | Trigger titles (Europe PMC / Crossref / USPTO) matched against `config.MODALITY_TERMS` |
 | **Clinical pipeline (demand momentum)** | Complex-modality **clinical trials** credited to their lead sponsor. An org launching these **now** is where bespoke-figure demand is heading — and a sponsor with a live pipeline but *no* publishing/patent trigger yet still enters the map as a **"rising demand"** lead (this is how growing **companies** surface). Also feeds the budget score. | ClinicalTrials.gov (v2 API), via `config.CT_MODALITY_QUERIES` |
-| **Budget / ability to pay** | A single 0–1 "can they fund done-for-you figures?" score that works for **companies too** — it blends NIH grant $ with publication scale, patent activity, and clinical-trial count, so a well-funded biotech with zero NIH dollars still surfaces as a high-value target. | NIH RePORTER + Europe PMC + USPTO + ClinicalTrials.gov, via `config.BUDGET_MODEL` |
-| **NIH funding $** | Recent grant dollars specifically (academic ability to pay). | NIH RePORTER |
+| **Budget / ability to pay** | A single 0–1 "can they fund done-for-you figures?" score that works for **companies and non-US orgs too** — it blends NIH grant $, **EU (Horizon/ERC) funding**, **SEC-reported R&D $**, publication scale, patent activity, and clinical-trial count, so a well-funded biotech with zero NIH dollars still surfaces as a high-value target. | NIH RePORTER + CORDIS + SEC EDGAR + Europe PMC + USPTO + ClinicalTrials.gov, via `config.BUDGET_MODEL` |
+| **NIH funding $** | Recent grant dollars specifically (US academic ability to pay). | NIH RePORTER |
+| **EU funding $ (non-US)** | NIH is US-only, so every European org would score zero on funding. **CORDIS** gives them a real signal: summed **Horizon Europe / ERC EC contribution** per organisation (an open, dated EU dataset), matched by exact normalised name — the non-US counterpart to NIH. | European Commission / CORDIS (`cordis-HORIZONprojects`) |
+| **SEC R&D $ & capital raised** | For US-listed public biotech/pharma: their **10-K R&D spend** (direct budget evidence, not a proxy) and a recent **equity raise** (budget now, spend coming → "recently raised" flag). | SEC EDGAR XBRL frames API |
 
-Plus enrichment per organization:
-- **Europe PMC** — publication volume (deal size) + existing BioRender usage (net-new vs. upsell)
+Plus enrichment per organization (top ~1,000 orgs by trigger activity):
+- **Europe PMC** — publication volume (deal size) + existing BioRender usage. Each lead is tagged an explicit **sales motion**: **net-new** (no BioRender acknowledgements in their recent papers), **upsell – light**, or **upsell – established** (BioRender already in ≥3% of their output → Full-Serve + team-seat expansion).
 - **Corresponding-author contact** — the name + email the authors printed in each corrected paper, so a rep can reach the actual person behind the trigger (public publication metadata, with the source DOI)
 - **ROR** — canonical institution identity + lat/long for the map
 
@@ -53,9 +55,24 @@ highest intent and willingness to pay.
 
 ### Opportunity sizing
 Each organization gets an estimated **annual deal value** = Full-Serve figure
-work (figures/yr × per-figure fee, floored so every warm lead has value) +
-subscription seats (using BioRender's real list pricing). The header shows a
-live **total mapped opportunity** across everything in view.
+work + subscription seats (using BioRender's real list pricing). The Full-Serve
+line is **figures/yr × a capture rate × per-figure fee** — the capture rate
+(default **2%**, editable) is the realistic share of an org's output that would
+actually go to done-for-you figures, so the headline reads as a **credible annual
+deal, not a TAM ceiling**. It's the single biggest lever on deal size, and it's
+written in the open in `config.ECONOMICS`. The header shows a live **total mapped
+opportunity** across everything in view.
+
+### Demand &gt; supply (the thesis, as a number)
+The whole case for BioRender is a structural **demand &gt; supply** gap: figure
+demand grows every year while the trained medical-illustrator workforce is tiny
+and roughly flat (~50–95 new certified illustrators graduate a year in North
+America). We make that a real, editable number (`config.SUPPLY`): the annual
+figure load of every org on the map vs. what the specialist workforce can
+physically produce. Each lead also shows how many **illustrator-years** its own
+figure load would need — the reason to self-serve or outsource. The gap is
+surfaced in the methodology panel, and it's **widening**: a share of mapped orgs
+show *accelerating* demand while graduate supply stays flat.
 
 ---
 
@@ -137,7 +154,16 @@ Then serve the `web/` folder (`python3 -m http.server -d web`) or open
 - The USPTO "drawing objection" is inferred from file-wrapper events
   (corrected/replacement drawings), not the full 37 CFR 1.84 office-action text.
 - In-press papers are attributed only where Crossref carries a first-author
-  affiliation; NIH funding covers US institutions.
+  affiliation. **NIH covers US institutions only**; non-US orgs get an EU signal
+  from **CORDIS** (Horizon/ERC), matched by exact normalised name — so EU orgs
+  under native-language legal names can be missed (an undercount, never an
+  overcount), euros are converted at a fixed editable rate (not live FX), and
+  national funders (DFG, UKRI, CIHR, Wellcome) are not yet covered.
+- **SEC** R&D $ / capital-raised cover US-listed public companies only, matched by
+  exact name — treat the ticker as the check against a name collision.
+- The **demand &gt; supply gap** counts only orgs on this map and assumes every
+  active illustrator works full-time on figures — so it *understates* demand and
+  *overstates* supply; the real gap is larger. All of `config.SUPPLY` is editable.
 - **Modality fit is title-based** — it flags a trigger when the indexed title
   mentions a complex modality; it doesn't read the full text. Every match is
   shown as evidence so you can sanity-check it.

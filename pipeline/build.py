@@ -207,11 +207,13 @@ def budget_raw(i):
     pat_c = min(1.0, i["layers"]["patents"] / b["patent_cap"]) if b["patent_cap"] else 0.0
     ct_c = min(1.0, (i.get("n_ct_trials") or 0) / b["ct_cap"]) if b.get("ct_cap") else 0.0
     sec_c = min(1.0, (i.get("sec_rd_usd") or 0) / b["sec_rd_cap_usd"]) if b.get("sec_rd_cap_usd") else 0.0
+    cordis_c = min(1.0, (i.get("cordis_eur") or 0) / b["cordis_cap_eur"]) if b.get("cordis_cap_eur") else 0.0
     raw = (b["w_nih"] * nih_c + b["w_pub"] * pub_c + b["w_patent"] * pat_c
-           + b["w_ct"] * ct_c + b["w_sec_rd"] * sec_c)
+           + b["w_ct"] * ct_c + b["w_sec_rd"] * sec_c + b.get("w_cordis", 0) * cordis_c)
     return raw, {"nih_component": round(nih_c, 3), "pub_component": round(pub_c, 3),
                  "patent_component": round(pat_c, 3), "ct_component": round(ct_c, 3),
-                 "sec_rd_component": round(sec_c, 3), "raw": round(raw, 3)}
+                 "sec_rd_component": round(sec_c, 3), "cordis_component": round(cordis_c, 3),
+                 "raw": round(raw, 3)}
 
 
 def recommend_play(i):
@@ -309,7 +311,12 @@ def roi_sample(i):
     # the modality-linked share of their trigger activity (0 = none, 1 = all).
     mod_share = (i.get("n_modality_triggers", 0) / i["total_triggers"]) if i["total_triggers"] else 0.0
     eff_fee = e["fullserve_fee_per_figure_usd"] * (1 + mod_share * (e["fullserve_complex_premium_mult"] - 1))
-    fullserve = figures_yr * eff_fee
+    # CAPTURE RATE: only a realistic share of all figures actually goes to Full-Serve
+    # (nobody buys bespoke figures for 100% of output). This makes the headline a
+    # credible annual deal, not a TAM ceiling. Editable in config.ECONOMICS.
+    capture = e.get("fullserve_capture_rate", 1.0)
+    captured_figures = figures_yr * capture
+    fullserve = captured_figures * eff_fee
     ann_corr = (i["n_corrections"] + i["layers"]["retractions"]) * 12.0 / C.WINDOW_MONTHS
     correction_cost = ann_corr * e["correction_soft_cost_usd"]
     # OPPORTUNITY SIZE = Full-Serve (done-for-you figures) + subscription seats.
@@ -322,7 +329,14 @@ def roi_sample(i):
     trigger_floor = i["total_triggers"] * e["figures_per_paper"] * eff_fee
     fullserve_opp = max(fullserve, trigger_floor)
     deal_value = round(fullserve_opp + subscription)
+    # SUPPLY SIDE: how much of the scarce specialist workforce this one org's annual
+    # figure load would consume. There aren't enough illustrators to go around, which
+    # is exactly why orgs self-serve (BioRender) or outsource (Full-Serve). No black box.
+    fpi = C.SUPPLY["figures_per_illustrator_per_year"]["value"] or 1
+    illustrator_years = figures_yr / fpi
     return {"annual_papers": ann_papers, "figures_per_year": figures_yr,
+            "capture_rate": capture, "captured_figures_per_year": round(captured_figures, 1),
+            "illustrator_years_required": round(illustrator_years, 2),
             "annual_corrections": round(ann_corr, 1),
             "inhouse_cost_usd": round(inhouse), "fullserve_cost_usd": round(fullserve),
             "annual_correction_cost_usd": round(correction_cost),
@@ -332,6 +346,33 @@ def roi_sample(i):
             "modality_share": round(mod_share, 2),
             "seat_price_mo_usd": seat_mo,
             "deal_value_usd": deal_value, "assumptions": e}
+
+
+# Share-of-output above which an org counts as an ESTABLISHED (not just light)
+# BioRender user. 0.03 = BioRender acknowledged in ~3%+ of their recent papers.
+# Matches the net-new/served threshold used in recommend_play. Editable.
+BR_ESTABLISHED_RATIO = 0.03
+
+
+def br_usage(pub, br, served_ratio):
+    """Classify a lead by EXISTING BioRender footprint, measured from how often
+    their recent papers acknowledge BioRender (Europe PMC). Turns every lead into
+    an explicit sales motion — net-new vs upsell — instead of a guess. No black box:
+    pub_volume and biorender_mentions are both real hit-counts; the cut is editable."""
+    if not pub and not br:
+        return {"tag": "unknown", "intensity": None,
+                "label": "BioRender usage not yet measured for this org"}
+    if br <= 0:
+        return {"tag": "net-new", "intensity": None,
+                "label": "No BioRender acknowledgements found in their recent papers — likely NET-NEW"}
+    pct = round(served_ratio * 100, 1)
+    if served_ratio >= BR_ESTABLISHED_RATIO:
+        return {"tag": "upsell", "intensity": "established",
+                "label": f"Established BioRender user — acknowledged in ~{br:,} papers ({pct}% of output). "
+                         f"UPSELL: Full-Serve figures + team-seat expansion."}
+    return {"tag": "upsell", "intensity": "light",
+            "label": f"Light BioRender use — ~{br:,} papers ({pct}% of output). "
+                     f"UPSELL: convert ad-hoc use into seats / done-for-you work."}
 
 
 def main():
@@ -373,6 +414,7 @@ def main():
 
     # ---- SEC EDGAR: public-company R&D spend + capital raised (by exact name) --
     sec_by_name = load("sec_by_name.json", required=False) or {}
+    cordis_by_name = load("cordis_by_name.json", required=False) or {}
 
     institutions = []
     for ror_id, items in grouped.items():
@@ -455,6 +497,7 @@ def main():
             "latest_trigger_type": latest.get("type"), "latest_venue": latest.get("venue"),
             "pub_volume": pub, "biorender_mentions": br, "nih_funding_usd": nih,
             "funded": nih > 0, "served_ratio": round(br / max(pub, 1), 4),
+            "br_usage": br_usage(pub, br, br / max(pub, 1)),
             "modality_strength": round(modality_strength, 3),
             "modalities": modalities,
             "n_modality_triggers": sum(1 for t in trs if t.get("_modalities")),
@@ -507,6 +550,7 @@ def main():
             "latest_trigger_type": "ct_trial", "latest_venue": None,
             "pub_volume": pub, "biorender_mentions": br, "nih_funding_usd": nih,
             "funded": nih > 0, "served_ratio": round(br / max(pub, 1), 4),
+            "br_usage": br_usage(pub, br, br / max(pub, 1)),
             "modality_strength": ctm["strength"], "modalities": ctm["modalities"],
             "n_modality_triggers": ctm["n"], "contact": None,
             "momentum": momentum, "accelerating": ctm["momentum"]["accelerating"],
@@ -540,6 +584,27 @@ def main():
             i["recently_raised"] = bool((rec.get("raised_usd") or 0) >= C.SEC_RAISE_FLAG_USD)
             sec_matched += 1
     print(f"  SEC EDGAR: matched {sec_matched} company orgs to a public filer")
+
+    # attach CORDIS EU funding (Horizon Europe/ERC) — the non-US counterpart to NIH.
+    # Exact normalised-name match, and we require the country to agree when both are
+    # known, so a generic name can't pull an unrelated EU org's money onto a US lead.
+    cordis_matched = 0
+    for i in institutions:
+        i["cordis_eur"] = None
+        i["cordis_usd"] = None
+        i["cordis_projects"] = 0
+        rec = cordis_by_name.get(C.normalize_company_name(i["name"]))
+        if not rec or (rec.get("eur") or 0) <= 0:
+            continue
+        cc = (i.get("country_code") or "").upper()
+        rc = (rec.get("country") or "").upper()
+        if cc and rc and cc != rc:
+            continue  # name collides but different country — skip
+        i["cordis_eur"] = rec["eur"]
+        i["cordis_usd"] = round(rec["eur"] * C.CORDIS_EUR_USD)
+        i["cordis_projects"] = rec.get("n_projects", 0)
+        cordis_matched += 1
+    print(f"  CORDIS: matched {cordis_matched} orgs to EU (Horizon/ERC) funding")
 
     # budget raw + basis (blends NIH $ with company-visible scale proxies)
     for i in institutions:
@@ -586,6 +651,35 @@ def main():
     with open(os.path.join(C.DATA_DIR, "institutions.json"), "w", encoding="utf-8") as f:
         json.dump(institutions, f, ensure_ascii=False)
 
+    # ---- demand vs supply gap (the structural thesis, as a real number) ---
+    # DEMAND: the annual publication-grade figure load across every org on this map.
+    # SUPPLY: what the trained medical-illustrator workforce can physically produce.
+    # The delta is the figures/yr that specialists simply cannot absorb — the gap
+    # that forces self-serve tools and done-for-you scale. "Growing" because demand
+    # accelerates (momentum) while the graduate pipeline is flat.
+    demand_figs = sum(i["roi"]["figures_per_year"] for i in institutions)
+    captured_demand = sum(i["roi"]["captured_figures_per_year"] for i in institutions)
+    sup = {k: v["value"] for k, v in C.SUPPLY.items()}
+    supply_figs = sup["active_medical_illustrators"] * sup["figures_per_illustrator_per_year"]
+    n_accel = sum(1 for i in institutions if i.get("accelerating"))
+    supply_demand = {
+        "demand_figures_per_year": round(demand_figs),
+        "captured_demand_figures_per_year": round(captured_demand),
+        "supply_figures_per_year": round(supply_figs),
+        "illustrator_capacity_per_year": round(supply_figs),
+        "delta_figures_per_year": round(demand_figs - supply_figs),
+        "demand_supply_ratio": round(demand_figs / supply_figs, 1) if supply_figs else None,
+        "illustrator_years_of_work_on_map": round(demand_figs / (sup["figures_per_illustrator_per_year"] or 1)),
+        "active_illustrators": sup["active_medical_illustrators"],
+        "graduates_per_year": sup["medical_illustrators_graduating_per_year"],
+        "accelerating_orgs": n_accel,
+        "accelerating_share": round(n_accel / len(institutions), 3) if institutions else 0.0,
+        "note": ("Demand is the annual figure load of the orgs on THIS map only (a subset — orgs with a "
+                 "visible trigger); the true national gap is larger. Supply assumes every active illustrator "
+                 "works full-time on figures, which overstates real capacity. Both numbers are editable in "
+                 "config.SUPPLY / config.ECONOMICS."),
+    }
+
     tier_counts = {t["name"]: sum(1 for i in institutions if i["tier"] == t["name"]) for t in C.TIERS}
     layer_totals = {k: sum(i["layers"][k] for i in institutions)
                     for k in ("corrections", "figure", "retractions", "in_press", "patents")}
@@ -604,6 +698,7 @@ def main():
                    "opportunity_size_usd": sum(i["opportunity_size_usd"] for i in institutions
                                                if i["tier"] == t["name"])} for t in C.TIERS],
         "weights": C.WEIGHTS, "segments": C.SEGMENTS, "economics": C.ECONOMICS,
+        "supply": C.SUPPLY, "supply_demand": supply_demand,
         "sources": C.SOURCES,
         "signal_labels": {
             "figure_corrections": "Figure/visual corrections (figure-weighted)",
@@ -612,7 +707,7 @@ def main():
             "patent_drawings": "USPTO drawing objections (37 CFR 1.84)",
             "trigger_recency": "How fresh their freshest trigger is",
             "modality_fit": "Triggers touch high-complexity modalities (demand>supply gap)",
-            "budget": "Budget / ability to pay (NIH $ + company scale)",
+            "budget": "Budget / ability to pay (NIH $ + EU Horizon/ERC $ + company scale)",
             "clinical_demand": "Complex-modality clinical pipeline (CT.gov demand momentum)",
             "funding": "NIH funding $ (ability to pay)",
             "publication_volume": "Publication volume (deal size)",
@@ -652,8 +747,16 @@ def main():
             "SEC R&D $ / capital-raised cover US-listed public companies only, matched by exact name; private "
             "and foreign companies show none, and name collisions (e.g. a lab geocoded to a same-named company) "
             "are possible — treat the ticker as the check.",
-            "NIH funding covers US institutions; non-US orgs show $0 funding here.",
-            "Publication volume & BioRender usage are enriched only for the busiest institutions.",
+            "NIH funding covers US institutions only. Non-US orgs get an EU-funding signal instead, from "
+            "CORDIS (Horizon Europe/ERC EC contribution, dataset dated 2026-11), matched by exact normalised "
+            "name — so EU orgs under native-language legal names can be missed (an undercount, never an overcount).",
+            "CORDIS euros are converted to USD at a fixed, editable rate (config.CORDIS_EUR_USD), not live FX; "
+            "and CORDIS covers EU-programme funding only, not national funders (e.g. DFG, UKRI, CIHR) — those remain future layers.",
+            "BioRender-usage tags (net-new vs upsell) are measured from BioRender acknowledgements in an org's "
+            "recent papers; an org not yet enriched shows 'usage not measured' rather than a guess.",
+            "The demand>supply figure gap counts only orgs on this map (those with a visible trigger), and assumes "
+            "every active medical illustrator works full-time on figures — so it UNDERstates demand and OVERstates supply; the real gap is larger.",
+            "Publication volume & BioRender usage are enriched for the top ~1,000 institutions by trigger activity.",
         ],
     }
     with open(os.path.join(C.DATA_DIR, "summary.json"), "w", encoding="utf-8") as f:
@@ -664,8 +767,9 @@ def main():
         w.writerow(["rank", "institution", "city", "country", "segment", "fit", "tier",
                     "opportunity_size_usd", "total_triggers", "corrections", "figure_corrections",
                     "retractions", "in_press", "patent_drawings", "recency_days", "pub_volume",
-                    "biorender_mentions", "nih_funding_usd", "n_ct_trials", "accelerating",
-                    "sec_ticker", "sec_rd_usd", "sec_raised_usd", "recently_raised", "play",
+                    "biorender_mentions", "br_usage", "nih_funding_usd", "n_ct_trials", "accelerating",
+                    "sec_ticker", "sec_rd_usd", "sec_raised_usd", "recently_raised",
+                    "cordis_eu_funding_usd", "cordis_projects", "play",
                     "contact_name", "contact_email", "contact_source_doi", "ror_id"])
         for i in institutions:
             L = i["layers"]
@@ -674,10 +778,12 @@ def main():
                         i["segment"], i["fit"], i["tier"], i["opportunity_size_usd"],
                         i["total_triggers"], L["corrections"], L["figure"], L["retractions"],
                         L["in_press"], L["patents"], i["recency_days"], i["pub_volume"],
-                        i["biorender_mentions"], i["nih_funding_usd"], i.get("n_ct_trials", 0),
+                        i["biorender_mentions"], (i.get("br_usage") or {}).get("tag", ""),
+                        i["nih_funding_usd"], i.get("n_ct_trials", 0),
                         "yes" if i.get("accelerating") else "no",
                         i.get("sec_ticker") or "", i.get("sec_rd_usd") or "",
                         i.get("sec_raised_usd") or "", "yes" if i.get("recently_raised") else "no",
+                        i.get("cordis_usd") or "", i.get("cordis_projects") or 0,
                         i["play"], ct.get("name", ""), ct.get("email", ""), ct.get("source_ref", ""),
                         i["ror_id"]])
 

@@ -260,6 +260,8 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
     <button class="dw-close" id="modalClose" style="position:sticky;float:right;top:0">✕</button>
     <h2>No black box — where every number comes from</h2>
     <div class="msub" id="modalMethod"></div>
+    <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase">The demand &gt; supply gap</h4>
+    <div id="demandSupply"></div>
     <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase">Data sources</h4>
     <table><thead><tr><th>Signal / layer</th><th>Source</th><th>Vintage</th></tr></thead><tbody id="srcRows"></tbody></table>
     <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-top:18px">Honest limits</h4>
@@ -584,6 +586,13 @@ function drawDrawer(i){
     </div>`:"";
   const accelBadge=i.accelerating?`<span class="tierbadge" style="background:var(--accent);margin-left:6px" title="Their trigger rate is speeding up">▲ ACCELERATING</span>`:"";
   const risingBadge=i.rising_demand?`<span class="tierbadge" style="background:#7c3aed;margin-left:6px" title="Live complex-modality clinical pipeline, no visual trigger yet — a forward-looking lead">◆ RISING DEMAND</span>`:"";
+  const bu=i.br_usage||{};
+  const buColor=bu.tag==="net-new"?"#0f766e":(bu.tag==="upsell"?"#1d4ed8":"#64748b");
+  const brUsageHtml=(bu.label)?`<div class="sec"><h4>Sales motion — do they already use BioRender?</h4>
+      <div class="modnote" style="border-left:3px solid ${buColor};padding-left:9px">${esc(bu.label)}</div>
+      <div style="font-size:11px;color:var(--ink-faint);margin-top:5px">Measured from BioRender acknowledgements in their recent papers (Europe PMC): ${(i.biorender_mentions||0).toLocaleString()} of ~${(i.pub_volume||0).toLocaleString()} papers.</div>
+    </div>`:"";
+  const brBadge=(bu.tag&&bu.tag!=="unknown")?`<span class="tierbadge" style="background:${buColor};margin-left:6px" title="${esc(bu.label||"")}">${bu.tag==="net-new"?"◇ NET-NEW":"◆ UPSELL"+(bu.intensity==="established"?" (established)":"")}</span>`:"";
 
   // clinical pipeline (ClinicalTrials.gov complex-modality demand)
   const ctMods=i.ct_modalities||[];
@@ -632,7 +641,7 @@ function drawDrawer(i){
     <div class="fitrow">
       <div class="fitbig" style="color:${rampColor(i._fit)}">${i._fit}</div>
       <div><div class="verdict">${verdictText(i._fit)}
-        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span>${accelBadge}${risingBadge}${raisedBadge}</div>
+        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span>${accelBadge}${risingBadge}${raisedBadge}${brBadge}</div>
         <div style="font-size:11.5px;color:var(--ink-faint);margin-top:4px">outreach fit (0–100 percentile) · tilted by “${TRIGGERS.find(t=>t.key===activeTrigger).label}”</div>
       </div>
     </div>
@@ -644,11 +653,14 @@ function drawDrawer(i){
         <div><span class="num">$${(money.fullserve_opportunity_usd||0).toLocaleString()}</span><br>Full-Serve</div>
         <div><span class="num">$${(money.subscription_opportunity_usd||0).toLocaleString()}</span><br>${(money.estimated_seats||i.roi.assumptions.estimated_seats)} seats</div>
       </div>
+      ${i.roi.illustrator_years_required?`<div style="font-size:11px;color:var(--ink-faint);margin-top:8px;border-top:1px solid var(--border);padding-top:7px">⚖︎ Their ~${Math.round(i.roi.figures_per_year).toLocaleString()} figures/yr = <b>${i.roi.illustrator_years_required} illustrator-years</b> of scarce specialist time — the reason to self-serve or outsource.</div>`:""}
     </div>
 
     <div class="sec"><h4>Radar layers that fired</h4>
       <div class="drivers">${layerRow || '<span class="drv" style="background:var(--chip);color:var(--ink-faint)">no layers</span>'}</div>
     </div>
+
+    ${brUsageHtml}
 
     ${momentumHtml}
 
@@ -690,9 +702,10 @@ function drawDrawer(i){
             <span title="Patent activity (R&D-spend proxy)">patents ${Math.round((bb.patent_component||0)*100)}%</span>
             ${bb.ct_component?` · <span title="Clinical-trial count (R&D-budget proxy)">trials ${Math.round(bb.ct_component*100)}%</span>`:''}
             ${bb.sec_rd_component?` · <span title="SEC-reported R&D $ (direct evidence)">SEC R&D ${Math.round(bb.sec_rd_component*100)}%</span>`:''}
+            ${bb.cordis_component?` · <span title="EU Horizon Europe / ERC funding (direct evidence)">EU ${Math.round(bb.cordis_component*100)}%</span>`:''}
           </div>
-          <div class="cmp">${i.nih_funding_usd?'grant-funded':(i.segment.startsWith('Company')?'company — scale-based budget proxy':'scale-based budget proxy')}</div></div>
-        <div class="tile"><div class="k">Already on BioRender</div><div class="v" style="font-size:16px">${i.biorender_mentions||0}</div><div class="cmp">${i.biorender_mentions?'upsell candidate':'likely net-new'}</div></div>
+          <div class="cmp">${i.nih_funding_usd?'grant-funded':(i.cordis_usd?'EU-funded (Horizon/ERC)':(i.segment.startsWith('Company')?'company — scale-based budget proxy':'scale-based budget proxy'))}</div></div>
+        ${i.cordis_usd?`<div class="tile"><div class="k">EU funding — Horizon/ERC</div><div class="v" style="font-size:17px">$${shortUSD(i.cordis_usd)}</div><div class="cmp">€${shortUSD(i.cordis_eur)} EC contribution · ${i.cordis_projects||0} project${i.cordis_projects===1?'':'s'}</div></div>`:`<div class="tile"><div class="k">Already on BioRender</div><div class="v" style="font-size:16px">${i.biorender_mentions||0}</div><div class="cmp">${i.biorender_mentions?'upsell candidate':'likely net-new'}</div></div>`}
       </div>
     </div>
 
@@ -747,6 +760,7 @@ function buildCalc(i){
     ["figures_per_paper","Figures per paper", a.figures_per_paper],
     ["patent_figs","Patent figure-sets / yr", Math.round(i.layers.patents*12/SUM.window.months)],
     ["fullserve_fee_per_figure_usd","Full-Serve fee / figure ($)", roi.effective_fee_per_figure_usd||a.fullserve_fee_per_figure_usd],
+    ["fullserve_capture_rate","Full-Serve capture rate (0–1)", (roi.capture_rate!=null?roi.capture_rate:a.fullserve_capture_rate)],
     ["inhouse_redraw_hours_per_figure","In-house hours / figure", a.inhouse_redraw_hours_per_figure],
     ["loaded_hourly_cost_usd","Loaded hourly cost ($)", a.loaded_hourly_cost_usd],
     ["annual_corrections","Corrections+retractions / yr", roi.annual_corrections],
@@ -758,6 +772,7 @@ function buildCalc(i){
   calc.innerHTML = fields.map(f=>`<div class="fld"><label>${f[1]}</label>
       <input type="number" step="any" id="f_${f[0]}" value="${f[2]}"></div>`).join("")+
     `<div class="out"><span>Figures / year (papers + patents)</span><b id="o_fig">—</b></div>
+     <div class="out"><span>Figures captured by Full-Serve (× capture rate)</span><b id="o_cap">—</b></div>
      <div class="out"><span>In-house cost of those figures</span><b id="o_in">—</b></div>
      <div class="out"><span>Full-Serve opportunity (BioRender revenue)</span><b id="o_fs">—</b></div>
      <div class="out"><span>Subscription opportunity (seats)</span><b id="o_sub">—</b></div>
@@ -769,13 +784,16 @@ function buildCalc(i){
   const get=id=>parseFloat(document.getElementById("f_"+id).value)||0;
   function run(){
     const figs=get("annual_papers")*get("figures_per_paper") + get("patent_figs")*get("figures_per_paper");
+    const cap=get("fullserve_capture_rate");
+    const captured=figs*cap;
     const inhouse=figs*get("inhouse_redraw_hours_per_figure")*get("loaded_hourly_cost_usd");
-    const fs=figs*get("fullserve_fee_per_figure_usd");
+    const fs=captured*get("fullserve_fee_per_figure_usd");
     const sub=get("estimated_seats")*get("seat_price_mo")*12;
     const corr=get("annual_corrections")*get("correction_soft_cost_usd");
     const opp=fs+sub, net=inhouse+corr-fs;
     const $=id=>document.getElementById(id), m=v=>"$"+Math.round(v).toLocaleString();
     $("o_fig").textContent=Math.round(figs).toLocaleString();
+    $("o_cap").textContent=Math.round(captured).toLocaleString()+" ("+Math.round(cap*100)+"%)";
     $("o_in").textContent=m(inhouse); $("o_fs").textContent=m(fs);
     $("o_sub").textContent=m(sub); $("o_corr").textContent=m(corr);
     $("o_opp").textContent=m(opp); $("o_opp").style.color="var(--accent-2)";
@@ -793,8 +811,9 @@ function exportCSV(){
   const cols=["rank","institution","city","country","segment","fit","tier","opportunity_size_usd",
     "total_triggers","corrections","figure_corrections","retractions","in_press","patent_drawings",
     "modality_triggers","modalities","budget_score","recency_days","pub_volume","biorender_mentions",
-    "nih_funding_usd","ct_trials","ct_trials_recent12mo","rising_demand","accelerating",
+    "br_usage","nih_funding_usd","ct_trials","ct_trials_recent12mo","rising_demand","accelerating",
     "sec_ticker","sec_rd_usd","sec_capital_raised_usd","recently_raised",
+    "eu_funding_usd","eu_projects",
     "contact_name","contact_email","contact_source_doi","play","ror_id"];
   const rows=[cols.join(",")];
   ranked.forEach(i=>{const L=i.layers;const ct=i.contact||{};
@@ -802,10 +821,11 @@ function exportCSV(){
       i.opportunity_size_usd,i.total_triggers,L.corrections,L.figure,L.retractions,L.in_press,L.patents,
       i.n_modality_triggers||0,q((i.modalities||[]).map(m=>m.field.split(" (")[0]).join("; ")),
       (i.signals&&i.signals.budget!=null?Math.round(i.signals.budget):""),
-      i.recency_days,i.pub_volume,i.biorender_mentions,i.nih_funding_usd,
+      i.recency_days,i.pub_volume,i.biorender_mentions,q((i.br_usage||{}).tag||""),i.nih_funding_usd,
       i.n_ct_trials||0,i.ct_recent||0,(i.rising_demand?"yes":"no"),
       (i.accelerating?"yes":"no"),
       q(i.sec_ticker||""),i.sec_rd_usd||"",i.sec_raised_usd||"",(i.recently_raised?"yes":"no"),
+      i.cordis_usd||"",i.cordis_projects||0,
       q(ct.name||""),q(ct.email||""),q(ct.source_ref||""),q(i.play),i.ror_id].join(","));
   });
   const blob=new Blob([rows.join("\n")],{type:"text/csv"});
@@ -821,6 +841,25 @@ function shortUSD(n){n=n||0;if(n>=1e9)return (n/1e9).toFixed(1)+"B";if(n>=1e6)re
 =================================================================== */
 function fillModal(){
   document.getElementById("modalMethod").textContent = SUM.methodology;
+  const sd=SUM.supply_demand;
+  const dsEl=document.getElementById("demandSupply");
+  if(sd && dsEl){
+    const nf=n=>Math.round(n).toLocaleString();
+    const accelPct=Math.round((sd.accelerating_share||0)*100);
+    dsEl.innerHTML=
+      `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 6px">
+         <div class="card" style="padding:10px"><div style="font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.5px">Figure demand / yr (orgs on this map)</div>
+           <div style="font-size:20px;font-weight:700">${nf(sd.demand_figures_per_year)}</div></div>
+         <div class="card" style="padding:10px"><div style="font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.5px">Specialist capacity / yr</div>
+           <div style="font-size:20px;font-weight:700">${nf(sd.supply_figures_per_year)}</div>
+           <div style="font-size:11px;color:var(--ink-soft)">${nf(sd.active_illustrators)} illustrators · ~${sd.graduates_per_year} new grads/yr</div></div>
+       </div>
+       <div class="card" style="padding:10px;border-left:3px solid var(--accent-2)">
+         <div style="font-size:13px"><b>Gap: ${nf(sd.delta_figures_per_year)} figures/yr</b> that trained illustrators cannot absorb${sd.demand_supply_ratio?` — demand runs ${sd.demand_supply_ratio}× specialist capacity`:""}.</div>
+         <div style="font-size:12px;color:var(--ink-soft);margin-top:4px">Producing just the figures on this map the specialist way would take <b>${nf(sd.illustrator_years_of_work_on_map)} illustrator-years</b>. And it's widening: <b>${accelPct}%</b> of mapped orgs show accelerating demand while the graduate pipeline stays flat.</div>
+       </div>
+       <div class="srcnote" style="margin:8px 0 4px">${esc(sd.note||"")}</div>`;
+  }
   document.getElementById("srcRows").innerHTML = SUM.sources.map(s=>
     `<tr><td><b>${esc(s.label)}</b><br><span style="color:var(--ink-faint)">${esc(s.note)}</span></td>
       <td>${esc(s.org)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener">link ↗</a></td>

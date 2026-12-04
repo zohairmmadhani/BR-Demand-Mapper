@@ -163,6 +163,15 @@ SOURCES = [
              "raised (a company that just raised is about to spend, and has budget now). Matched "
              "to a company by EXACT normalised name, so a match is high-confidence. Feeds the "
              "budget score and a 'recently raised' flag."},
+    {"key": "cordis_eu_funding",
+     "label": "EU research funding — Horizon Europe / ERC (non-US ability to pay)",
+     "org": "European Commission / CORDIS", "vintage": "Horizon Europe 2021-2027 (dataset dated 2026-11)",
+     "url": "https://cordis.europa.eu/about/services",
+     "note": "NIH only covers US grantees, so European orgs would otherwise score zero on funding. "
+             "CORDIS publishes an OPEN, dated bulk dataset of EC contributions per participating "
+             "organisation (Horizon Europe, ERC, Marie Curie, EIC). Summed per org and matched by "
+             "EXACT normalised name — DIRECT funding evidence, the non-US counterpart to NIH. EUR is "
+             "converted to USD at an editable fixed rate (config.CORDIS_EUR_USD), not live FX."},
     {"key": "corresponding_author",
      "label": "Corresponding-author contact (public paper metadata)",
      "org": "Europe PMC author records", "vintage": f"{WINDOW_START} to {WINDOW_END}",
@@ -319,7 +328,10 @@ TIERS = [
 ]
 
 MIN_TRIGGERS_FOR_ENRICH = 1
-MAX_INSTITUTIONS_TO_ENRICH = 160
+# Enrich enough orgs to cover every actionable (Hot + Warm) lead, not just the
+# busiest few — so publication volume, BioRender usage and NIH $ (and therefore
+# budget, net-new and deal size) are real for the whole shortlist, not zeros.
+MAX_INSTITUTIONS_TO_ENRICH = 1000
 
 # --------------------------------------------------------------------------
 # ECONOMICS — editable assumptions behind the ROI calculator. Each carries a
@@ -355,6 +367,37 @@ ECONOMICS = {
         "basis": "BioRender Industry Team per-seat (~$475/mo for 5 seats). Used for company/industry accounts."},
     "estimated_seats": {"value": 5,
         "basis": "Assumed BioRender seats per account for the subscription-expansion estimate. Editable per lead."},
+    "fullserve_capture_rate": {"value": 0.02,
+        "basis": "The realistic SHARE of an org's annual figures that would actually go to Full-Serve — "
+                 "nobody buys bespoke figures for 100% of their output. This turns the headline from a TAM "
+                 "ceiling (every figure x fee) into a credible annual deal. 0.02 = the top ~2% highest-stakes "
+                 "figures (grant/flagship/complex-modality work). Editable — the single biggest lever on deal size."},
+}
+
+# --------------------------------------------------------------------------
+# SUPPLY SIDE — the scarce specialist workforce behind "done-for-you" figures.
+# The whole BioRender thesis is a structural DEMAND > SUPPLY gap: life-science
+# figure demand grows every year while the trained medical-illustrator pipeline
+# is tiny and roughly flat. We make that gap a real, editable number instead of
+# a slogan. Each value carries a cited, dated basis — no black box.
+# --------------------------------------------------------------------------
+SUPPLY = {
+    "medical_illustrators_graduating_per_year": {"value": 75,
+        "basis": "North America's CAAHEP-accredited master's programs in medical illustration (currently ~4: "
+                 "Johns Hopkins, Augusta U., U. Illinois Chicago, Rochester IT) graduate only small cohorts — "
+                 "~50-95 new certified medical illustrators a year combined (Association of Medical Illustrators "
+                 "program data). 75 = midpoint. This is the inflow that has to serve a $300B+ life-science R&D "
+                 "base. Editable."},
+    "active_medical_illustrators": {"value": 2000,
+        "basis": "Working medical/biological illustrators in North America. The Association of Medical "
+                 "Illustrators (AMI) has ~900 members; total active professionals (members + non-members, "
+                 "incl. in-house and freelance) is commonly put around ~2,000. Used as the specialist "
+                 "capacity base. Editable — lower it for a stricter 'board-certified only' view."},
+    "figures_per_illustrator_per_year": {"value": 120,
+        "basis": "Publication-grade figures one full-time medical illustrator can finish in a year. A detailed "
+                 "figure is days, not hours, of work (Vox Illustration / institutional rate cards imply 11-25 "
+                 "billable hrs each), so a ~1,800-hr year lands near ~100-150 finished figures. 120 = midpoint. "
+                 "Editable."},
 }
 
 # --------------------------------------------------------------------------
@@ -380,12 +423,17 @@ BUDGET_MODEL = {
     "sec_rd_cap_usd": {"value": 500_000_000,
         "basis": "SEC-reported annual R&D spend at/above this maps to full budget score. This is "
                  "DIRECT evidence (not a proxy) for public companies — real dollars from their 10-K."},
+    "cordis_cap_eur": {"value": 50_000_000,
+        "basis": "EU research funding (Horizon Europe / ERC EC contribution, from CORDIS) at/above this "
+                 "maps to full budget score — the NON-US counterpart to the NIH cap, so European orgs "
+                 "(which NIH never covers) get real ability-to-pay credit. DIRECT evidence. Editable."},
     # how the components blend into the raw budget score (sum = 1.0)
-    "w_nih": {"value": 0.40, "basis": "Weight on NIH grant dollars (direct ability-to-pay where visible)."},
+    "w_nih": {"value": 0.34, "basis": "Weight on NIH grant dollars (direct ability-to-pay for US grantees)."},
     "w_pub": {"value": 0.12, "basis": "Weight on publication volume (org scale proxy, covers companies)."},
-    "w_patent": {"value": 0.15, "basis": "Weight on patent activity (R&D-spend proxy, covers companies)."},
-    "w_ct": {"value": 0.15, "basis": "Weight on clinical-trial count (R&D-budget proxy for companies/pharma)."},
-    "w_sec_rd": {"value": 0.18, "basis": "Weight on SEC-reported R&D $ (direct budget evidence for public companies)."},
+    "w_patent": {"value": 0.13, "basis": "Weight on patent activity (R&D-spend proxy, covers companies)."},
+    "w_ct": {"value": 0.13, "basis": "Weight on clinical-trial count (R&D-budget proxy for companies/pharma)."},
+    "w_sec_rd": {"value": 0.16, "basis": "Weight on SEC-reported R&D $ (direct budget evidence for public companies)."},
+    "w_cordis": {"value": 0.12, "basis": "Weight on EU (Horizon/ERC) funding (direct ability-to-pay for non-US orgs)."},
 }
 
 # --------------------------------------------------------------------------
@@ -413,7 +461,7 @@ FETCH = {
     "ct_page_size": 100,
     # polite delay between calls, per host
     "delay": {"europepmc": 0.4, "crossref": 0.35, "ror": 0.4, "uspto": 1.6, "nih": 0.6,
-              "clinicaltrials": 0.3},
+              "clinicaltrials": 0.3, "cordis": 0.0},
 }
 NIH_FISCAL_YEARS = [TODAY.year, TODAY.year - 1, TODAY.year - 2]
 
@@ -434,5 +482,18 @@ SEC_RAISE_FLAG_USD = 10_000_000
 # SEC asks automated clients to send a descriptive User-Agent with a contact.
 # We send a generic one — never the user's own identity/email (that stays private).
 SEC_USER_AGENT = "BR-Demand-Mapper research prototype (contact: research@example.com)"
+
+# --------------------------------------------------------------------------
+# CORDIS — EU research funding (Horizon Europe / ERC / Marie Curie / EIC).
+# NIH only covers US grantees, so every European org scores zero on funding.
+# CORDIS publishes an OPEN, dated bulk dataset (organization.csv) with the EC
+# contribution per participating org — the non-US counterpart to NIH RePORTER.
+# One download, parsed to {normalised name -> EUR}, matched like SEC. No auth.
+# --------------------------------------------------------------------------
+CORDIS_ENABLED = True
+CORDIS_HE_URL = "https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip"
+# EC contribution is reported in EUR; convert to USD for the (USD) budget caps.
+# Editable fixed rate — a rough recent EUR->USD average, NOT live FX.
+CORDIS_EUR_USD = 1.08
 
 USER_AGENT = "BR-Demand-Mapper/0.2 (BioRender GTM prototype; mailto:gtm@example.com)"

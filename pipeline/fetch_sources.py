@@ -21,6 +21,7 @@ Usage:   python3 fetch_sources.py          (uses cache where present)
 """
 
 from __future__ import annotations
+import csv
 import json
 import os
 import re
@@ -100,6 +101,32 @@ def _request(url, host, data=None, headers=None, tries=None, hard=45, sock=30):
             last = e
             time.sleep(2.0 * (attempt + 1))
     raise RuntimeError(f"request failed after retries: {url}\n  last: {last}")
+
+
+def _request_bytes(url, host, headers=None, tries=3, hard=240, sock=120):
+    """Like _request but returns raw bytes (for bulk zip/file downloads), not JSON.
+    Same hard wall-clock deadline via SIGALRM so a trickling transfer can't hang."""
+    hdrs = {"User-Agent": C.USER_AGENT}
+    if headers:
+        hdrs.update(headers)
+    last = None
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=hdrs, method="GET")
+            signal.alarm(int(hard))
+            try:
+                with urllib.request.urlopen(req, timeout=sock, context=_SSL) as r:
+                    data = r.read()
+            finally:
+                signal.alarm(0)
+            time.sleep(C.FETCH["delay"].get(host, 0.4))
+            return data
+        except _HardTimeout:
+            last = f"hard timeout after {hard}s"
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2.0 * (attempt + 1))
+    raise RuntimeError(f"byte request failed after retries: {url}\n  last: {last}")
 
 
 def _get(url, params, host, **kw):
@@ -789,6 +816,79 @@ def fetch_sec():
 
 
 # ==========================================================================
+# BUDGET (non-US) — CORDIS EU research funding (Horizon Europe / ERC / Marie
+# Curie / EIC). NIH is US-only, so European orgs would otherwise score zero on
+# funding. CORDIS publishes an OPEN, dated bulk dataset (organization.csv) with
+# the EC contribution per participating org. One download -> {norm name -> EUR},
+# matched to our orgs by exact normalised name in build (the non-US NIH).
+# ==========================================================================
+def _eur_amount(s):
+    """Parse a CORDIS ecContribution. Values are plain integer EUR (e.g. '299250'),
+    but be robust to European decimal/thousands formatting just in case."""
+    if not s:
+        return 0.0
+    s = s.strip().replace(" ", "").replace(" ", "")
+    if "," in s and "." in s:          # 1.234.567,89 -> 1234567.89
+        s = s.replace(".", "").replace(",", ".")
+    elif "," in s:                      # 1234567,89 -> 1234567.89
+        s = s.replace(",", ".")
+    try:
+        return float(s)
+    except ValueError:
+        return 0.0
+
+
+def fetch_cordis():
+    if not C.CORDIS_ENABLED:
+        return {}
+    cached = _load("cordis_by_name.json")
+    if cached is not None:
+        print(f"  [cache] cordis: {len(cached)} EU orgs")
+        return cached
+    print("  CORDIS: downloading Horizon Europe organizations (~38MB, open data)...")
+    import zipfile
+    import io
+    try:
+        raw = _request_bytes(C.CORDIS_HE_URL, "cordis", hard=300, sock=150)
+    except Exception as e:  # noqa: BLE001
+        print(f"    ! CORDIS download failed ({e}); skipping EU-funding layer")
+        return {}
+    csv.field_size_limit(10_000_000)
+    by_name = {}
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            with z.open("organization.csv") as fh:
+                text = io.TextIOWrapper(fh, encoding="utf-8-sig", newline="")
+                for r in csv.DictReader(text, delimiter=";"):
+                    name = (r.get("name") or "").strip()
+                    if not name:
+                        continue
+                    norm = C.normalize_company_name(name)
+                    if not norm:
+                        continue
+                    eur = _eur_amount(r.get("ecContribution"))
+                    rec = by_name.get(norm)
+                    if rec is None:
+                        rec = by_name[norm] = {"eur": 0.0, "name": name,
+                                               "country": r.get("country"),
+                                               "n_projects": 0, "activity_types": {}}
+                    rec["eur"] += eur
+                    rec["n_projects"] += 1
+                    at = (r.get("activityType") or "").strip()
+                    if at:
+                        rec["activity_types"][at] = rec["activity_types"].get(at, 0) + 1
+    except Exception as e:  # noqa: BLE001
+        print(f"    ! CORDIS parse failed ({e}); skipping EU-funding layer")
+        return {}
+    for rec in by_name.values():
+        rec["eur"] = round(rec["eur"])
+        rec["activity_types"] = sorted(rec["activity_types"], key=rec["activity_types"].get, reverse=True)
+    _save("cordis_by_name.json", by_name)
+    print(f"    -> {len(by_name)} CORDIS orgs ({sum(1 for v in by_name.values() if v['eur'] > 0)} with EC funding)")
+    return by_name
+
+
+# ==========================================================================
 def main():
     os.makedirs(C.CACHE_DIR, exist_ok=True)
     print("== BioRender Demand Mapper :: fetch_sources (Visual Bottleneck Radar) ==")
@@ -812,6 +912,8 @@ def main():
     enrich(triggers, geo)
     if C.SEC_ENABLED:
         fetch_sec()
+    if C.CORDIS_ENABLED:
+        fetch_cordis()
     print("Done. Next: python3 build.py")
 
 

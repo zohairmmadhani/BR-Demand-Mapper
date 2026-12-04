@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BioRender Demand Mapper — Visual Bottleneck Radar</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------------------------------------------------------------------
+   BioRender Demand Mapper — frosted-glass skin over a full-bleed map.
+   Plain HTML + CSS + vanilla JS + Leaflet. No framework, no build step.
+   "No black box": every number on screen traces to a public record or an
+   editable assumption (see the ⓘ sources panel and the ROI calculator).
+---------------------------------------------------------------------- */
+:root{
+  --bg:#eaf0f6; --ink:#0f172a; --ink-soft:#475569; --ink-faint:#94a3b8;
+  --panel:rgba(255,255,255,.90); --panel-solid:#ffffff; --border:rgba(15,23,42,.09);
+  --accent:#0d9488; --accent-2:#0f766e; --shadow:0 8px 32px rgba(15,23,42,.13);
+  --hot:#dc2626; --warm:#f97316; --cold:#f59e0b;
+  --good:#0d9488; --bad:#dc2626; --chip:rgba(15,23,42,.045);
+  --map-filter:saturate(.95) hue-rotate(-8deg) brightness(1.02);
+  --grid:rgba(15,23,42,.03);
+}
+html[data-theme="dark"]{
+  --bg:#0b1220; --ink:#e5edf7; --ink-soft:#9fb3c8; --ink-faint:#5b708a;
+  --panel:rgba(17,26,43,.80); --panel-solid:#0f1830; --border:rgba(148,197,255,.14);
+  --accent:#2dd4bf; --accent-2:#5eead4; --shadow:0 12px 44px rgba(0,0,0,.5);
+  --hot:#f87171; --warm:#fb923c; --cold:#fbbf24;
+  --good:#2dd4bf; --bad:#f87171; --chip:rgba(148,197,255,.08);
+  --map-filter:saturate(.9) brightness(.9) contrast(1.02);
+  --grid:rgba(148,197,255,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+.num{font-family:"Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+#map{position:fixed;inset:0;z-index:0;background:var(--bg)}
+#map .leaflet-tile-pane{filter:var(--map-filter)}
+#map::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:42px 42px;}
+.leaflet-container{background:var(--bg)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;height:52px;z-index:500;display:flex;align-items:center;
+  gap:12px;padding:0 16px;background:var(--panel);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-family:"Space Grotesk";box-shadow:0 2px 10px rgba(8,145,178,.5)}
+header h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px}
+header .tag{font-size:11px;color:var(--ink-faint);font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1px}
+header .spacer{flex:1}
+header .count{font-size:12px;color:var(--ink-soft)}
+header .count b{color:var(--accent);font-family:"Space Grotesk"}
+.iconbtn{border:1px solid var(--border);background:var(--chip);color:var(--ink);border-radius:9px;
+  height:32px;padding:0 10px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.iconbtn:hover{border-color:var(--accent)}
+
+/* generic panel card */
+.card{background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--border);
+  border-radius:16px;box-shadow:var(--shadow)}
+
+/* left rail */
+#rail{position:fixed;top:64px;left:14px;bottom:14px;width:360px;max-width:92vw;z-index:420;
+  display:flex;flex-direction:column;overflow:hidden}
+#rail .inner{padding:16px;overflow-y:auto}
+.step{font-size:11px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);font-weight:700;margin:2px 0 10px}
+.q{font-size:13px;font-weight:600;margin:16px 0 8px}
+.q:first-of-type{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--border);background:var(--chip);border-radius:999px;padding:7px 12px;font-size:12.5px;
+  cursor:pointer;color:var(--ink-soft);font-weight:500;transition:.12s;user-select:none}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 12px rgba(8,145,178,.45)}
+.hint{font-size:11.5px;color:var(--ink-faint);margin-top:7px;line-height:1.5}
+.rule{height:1px;background:var(--border);margin:16px 0}
+.listhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.listhead h2{font-size:13px;margin:0;font-weight:700}
+.listhead .sub{font-size:11px;color:var(--ink-faint)}
+.lead{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.lead:hover{background:var(--chip);border-color:var(--border)}
+.lead.active{background:var(--chip);border-color:var(--accent)}
+.lead .rk{font-family:"Space Grotesk";font-size:12px;color:var(--ink-faint);width:20px;text-align:right;font-weight:600}
+.lead .dot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--panel-solid)}
+.lead .meta{flex:1;min-width:0}
+.lead .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead .sm{font-size:11px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead .fit{font-family:"Space Grotesk";font-weight:700;font-size:15px}
+.morebtn{width:100%;margin-top:8px;border:1px dashed var(--border);background:none;color:var(--ink-soft);
+  padding:8px;border-radius:10px;font-size:12px;cursor:pointer}
+.morebtn:hover{border-color:var(--accent);color:var(--ink)}
+
+/* legend */
+#legend{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:430;padding:10px 14px;
+  font-size:11.5px;cursor:grab;min-width:230px}
+#legend.drag{cursor:grabbing}
+#legend h3{margin:0 0 7px;font-size:11px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft)}
+.lg-row{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--ink-soft)}
+.lg-ramp{height:9px;border-radius:5px;flex:1;background:linear-gradient(90deg,var(--cold),var(--warm),var(--hot))}
+.lg-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;margin:5px 0}
+.lg-toggle input{accent-color:var(--accent)}
+.lg-pin{width:10px;height:10px;border-radius:50%}
+
+/* right drawer */
+#drawer{position:fixed;top:64px;right:14px;bottom:14px;width:430px;max-width:94vw;z-index:440;
+  transform:translateX(calc(100% + 24px));transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer .inner{padding:18px;overflow-y:auto}
+.dw-close{position:absolute;top:12px;right:12px;border:none;background:var(--chip);color:var(--ink);
+  width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1}
+.dw-seg{font-size:11px;font-family:"Space Grotesk";letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint)}
+.dw-name{font-size:19px;font-weight:700;margin:3px 0 2px;line-height:1.2;padding-right:30px}
+.dw-where{font-size:12.5px;color:var(--ink-soft)}
+.fitrow{display:flex;align-items:center;gap:14px;margin:16px 0}
+.fitbig{font-family:"Space Grotesk";font-size:46px;font-weight:700;line-height:1}
+.verdict{font-size:13px;font-weight:600}
+.verdict .tierbadge{display:inline-block;padding:2px 9px;border-radius:999px;color:#fff;font-size:11px;margin-left:4px;vertical-align:middle}
+.sec{margin-top:18px}
+.sec h4{font-size:12px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin:0 0 9px}
+.pitch{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:13px;font-size:13px;line-height:1.6}
+.copybtn{margin-top:8px}
+.drivers{display:flex;flex-wrap:wrap;gap:6px}
+.drv{font-size:11px;padding:4px 9px;border-radius:999px;font-weight:500}
+.drv.up{background:rgba(5,150,105,.14);color:var(--good)}
+.drv.down{background:rgba(220,38,38,.12);color:var(--bad)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:11px}
+.tile .k{font-size:11px;color:var(--ink-faint)}
+.tile .v{font-family:"Space Grotesk";font-size:20px;font-weight:700;margin-top:3px}
+.tile .cmp{font-size:10.5px;margin-top:3px;font-weight:600}
+.tile{position:relative}
+.statdl{position:absolute;right:9px;bottom:8px;font-size:9.5px;color:var(--ink-faint);cursor:pointer;opacity:.6;letter-spacing:.2px;text-transform:uppercase;font-weight:600}
+.statdl:hover{color:var(--accent);opacity:1}
+.modnote{font-size:12px;color:var(--ink-soft);line-height:1.5}
+.corr{border-left:3px solid var(--border);padding:7px 0 7px 11px;margin:9px 0}
+.corr .ct{font-size:12.5px;font-weight:500;line-height:1.4}
+.corr .cm{font-size:11px;color:var(--ink-faint);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flag{font-size:9.5px;padding:1px 6px;border-radius:5px;font-weight:700;letter-spacing:.3px}
+.flag.fig{background:rgba(8,145,178,.16);color:var(--accent-2)}
+.flag.oa{background:rgba(5,150,105,.14);color:var(--good)}
+.flag.mod{background:var(--accent);color:#fff;text-transform:none;letter-spacing:0}
+.watch li{font-size:12px;color:var(--ink-soft);margin:6px 0;line-height:1.45}
+
+/* calculator */
+.calc{background:var(--chip);border:1px solid var(--border);border-radius:14px;padding:13px}
+.calc .fld{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.calc .fld label{font-size:12px;color:var(--ink-soft);flex:1}
+.calc .fld input{width:104px;text-align:right;font-family:"Space Grotesk";font-size:13px;padding:6px 8px;
+  border:1px solid var(--border);border-radius:8px;background:var(--panel-solid);color:var(--ink)}
+.calc .fld input:focus{outline:none;border-color:var(--accent)}
+.calc .out{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;border-top:1px dashed var(--border);margin-top:4px}
+.calc .out b{font-family:"Space Grotesk"}
+.calc .net{margin-top:8px;padding:11px;border-radius:10px;background:var(--panel-solid);border:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center}
+.calc .net .lbl{font-size:12px;color:var(--ink-soft)}
+.calc .net .val{font-family:"Space Grotesk";font-size:22px;font-weight:700}
+.oppbox{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 2px;
+  padding:13px 15px;border-radius:14px;background:linear-gradient(135deg,rgba(8,145,178,.14),rgba(14,116,144,.07));
+  border:1px solid var(--border)}
+.oppbox .k{font-size:11px;color:var(--ink-soft)}
+.oppv{font-family:"Space Grotesk";font-size:27px;font-weight:700;color:var(--accent-2);margin-top:2px}
+.oppyr{font-size:13px;color:var(--ink-faint);font-weight:500}
+.oppsplit{display:flex;gap:14px;text-align:right;font-size:10.5px;color:var(--ink-faint);line-height:1.5}
+.oppsplit .num{font-size:14px;font-weight:700;color:var(--ink)}
+.srcnote{font-size:10.5px;color:var(--ink-faint);margin-top:8px;line-height:1.5}
+.dl{cursor:pointer;color:var(--ink-faint);font-size:11px;text-decoration:none;margin-left:5px}
+.dl:hover{color:var(--accent)}
+
+/* sources modal */
+#modal{position:fixed;inset:0;z-index:900;background:rgba(5,10,20,.55);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.open{display:flex}
+#modal .box{max-width:720px;max-height:84vh;overflow:auto;padding:22px;width:100%}
+#modal h2{margin:0 0 4px;font-size:18px}
+#modal .msub{color:var(--ink-soft);font-size:12.5px;margin-bottom:14px}
+#modal table{width:100%;border-collapse:collapse;font-size:12px}
+#modal td,#modal th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+#modal th{color:var(--ink-faint);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+#modal .limits li{font-size:12px;color:var(--ink-soft);margin:5px 0}
+#modal a{color:var(--accent)}
+.hamburger{display:none}
+
+/* mobile */
+@media (max-width:860px){
+  #rail{transform:translateX(calc(-100% - 24px));transition:transform .28s}
+  #rail.open{transform:none}
+  .hamburger{display:inline-flex}
+  #drawer{width:94vw}
+  #legend{display:none}
+}
+.resizer{position:absolute;top:0;bottom:0;width:7px;cursor:col-resize;z-index:5}
+#rail .resizer{right:-3px}
+#drawer .resizer{left:-3px}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<header>
+  <button class="iconbtn hamburger" id="burger" title="Menu">☰</button>
+  <div class="logo">◆</div>
+  <h1>Demand Mapper <span class="tag">· Visual Bottleneck Radar</span></h1>
+  <div class="spacer"></div>
+  <div class="count">Showing <b id="shownCount">0</b> orgs · opportunity <b id="oppTotal">—</b></div>
+  <button class="iconbtn" id="exportBtn" title="Export the ranked lead list as CSV">↓ CSV</button>
+  <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ Sources</button>
+  <button class="iconbtn" id="themeBtn" title="Toggle dark / light">◐</button>
+</header>
+
+<!-- LEGEND / layer toggles (draggable) -->
+<div id="legend" class="card">
+  <h3>Outreach fit</h3>
+  <div class="lg-row"><span>cool</span><div class="lg-ramp"></div><span>hot</span></div>
+  <div class="lg-row" style="margin-top:6px">Marker size = total triggers</div>
+  <div class="rule" style="margin:8px 0"></div>
+  <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot leads</label>
+  <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm leads</label>
+  <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:var(--cold)"></span> Cold leads</label>
+</div>
+
+<!-- LEFT RAIL -->
+<div id="rail" class="card">
+  <div class="inner">
+    <div class="step">① Target your outreach</div>
+
+    <div class="q">Which trigger are you acting on?</div>
+    <div class="chips" id="triggerChips"></div>
+    <div class="hint" id="triggerHint">The "hard" factors (freshness, funding, net-new upside) are always baked in — this just tilts the map toward what you care about most.</div>
+
+    <div class="q">Who are you selling to?</div>
+    <div class="chips" id="segChips"></div>
+
+    <div class="rule"></div>
+
+    <div class="listhead">
+      <h2>Top opportunities</h2>
+      <span class="sub" id="listSub"></span>
+    </div>
+    <div id="leadList"></div>
+    <button class="morebtn" id="moreBtn">Show more</button>
+
+    <div class="srcnote" id="genNote"></div>
+  </div>
+  <div class="resizer" id="railResizer"></div>
+</div>
+
+<!-- RIGHT DRAWER -->
+<div id="drawer" class="card">
+  <div class="resizer" id="drawerResizer"></div>
+  <button class="dw-close" id="dwClose">✕</button>
+  <div class="inner" id="drawerInner"></div>
+</div>
+
+<!-- SOURCES MODAL -->
+<div id="modal">
+  <div class="box card">
+    <button class="dw-close" id="modalClose" style="position:sticky;float:right;top:0">✕</button>
+    <h2>No black box — where every number comes from</h2>
+    <div class="msub" id="modalMethod"></div>
+    <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase">Data sources</h4>
+    <table><thead><tr><th>Signal / layer</th><th>Source</th><th>Vintage</th></tr></thead><tbody id="srcRows"></tbody></table>
+    <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-top:18px">Honest limits</h4>
+    <ul class="limits" id="limitRows"></ul>
+    <div class="srcnote" style="margin-top:14px"><b>Scoring weights</b> (editable in <code>pipeline/config.py</code>): <span id="weightLine"></span></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+"use strict";
+
+/* ===================================================================
+   Data loading — embedded (standalone build) or fetched (data/ folder)
+=================================================================== */
+async function loadData(){
+  if (window.__DATA__) return window.__DATA__;
+  const [institutions, summary] = await Promise.all([
+    fetch("data/institutions.json").then(r=>r.json()),
+    fetch("data/summary.json").then(r=>r.json())
+  ]);
+  return {institutions, summary};
+}
+
+const LS = {
+  get:(k,d)=>{try{const v=localStorage.getItem("brdm:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set:(k,v)=>{try{localStorage.setItem("brdm:"+k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ===================================================================
+   State
+=================================================================== */
+let DATA, INST, SUM, MAP, markerLayer, canvasRenderer, MEDIANS={};
+let activeTrigger = "any", activeSeg = "any", shownN = 5, selected = null;
+const markers = new Map();           // ror_id -> circleMarker
+let ranked = [];                     // current live ranking
+
+const TRIGGERS = [
+  {key:"any",     label:"Any signal",           emph:null,                 hint:"Balanced blend of every radar signal — our default ranking."},
+  {key:"figure",  label:"Figure corrections",   emph:"figure_corrections", hint:"Tilt toward published figure/visual corrections — the clearest 'we'd have caught this' story."},
+  {key:"retract", label:"Retractions",          emph:"retractions",        hint:"Tilt toward recent retractions (Retraction Watch via Crossref) — a strong, sensitive trigger."},
+  {key:"inpress", label:"In-press papers",      emph:"in_press",           hint:"Tilt toward just-accepted papers — a live 7-14 day window to deliver a graphical abstract or cover art."},
+  {key:"patent",  label:"Patent drawings",      emph:"patent_drawings",    hint:"Tilt toward USPTO applications that filed corrected/replacement drawings — a 37 CFR 1.84 fix window."},
+  {key:"modality",label:"Complex modality",     emph:"modality_fit",       hint:"Tilt toward orgs whose triggers touch high-complexity modalities (bispecifics, ADCs, CRISPR, CAR-T, PROTACs) — where stock icons fail and Full-Serve fits best."},
+  {key:"budget",  label:"High budget",          emph:"budget",             hint:"Tilt toward high ability-to-pay — NIH $ plus patent & publication scale, so well-funded companies surface too."},
+  {key:"funded",  label:"NIH-funded",           emph:"funding",            hint:"Tilt toward NIH-funded institutions specifically — they have grant budget for done-for-you figures."},
+  {key:"netnew",  label:"Not yet on BioRender", emph:"not_served",         hint:"Tilt toward institutions with little/no BioRender footprint — net-new territory."}
+];
+// icon + colour per radar layer (used in the drawer breakdown + trigger list)
+const LAYER_META = {
+  correction:   {label:"Correction", short:"corr", color:"#0891b2"},
+  retraction:   {label:"Retraction", short:"retract", color:"#dc2626"},
+  in_press:     {label:"In-press",   short:"in-press", color:"#7c3aed"},
+  patent_drawing:{label:"Patent drawing", short:"patent", color:"#ca8a04"}
+};
+
+/* color ramp: live score 0..100 -> cold->warm->hot */
+function lerp(a,b,t){return a+(b-a)*t}
+function hex(c){return "#"+c.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,"0")).join("")}
+function rampColor(score){
+  const dark = document.documentElement.getAttribute("data-theme")==="dark";
+  // stops: cold(amber) -> warm(orange) -> hot(red)
+  const stops = dark
+    ? [[251,191,36],[251,146,60],[248,113,113]]
+    : [[245,158,11],[249,115,22],[220,38,38]];
+  const t = Math.max(0,Math.min(1,score/100));
+  const seg = t<0.5 ? 0 : 1, lt = t<0.5 ? t/0.5 : (t-0.5)/0.5;
+  const a=stops[seg], b=stops[seg+1];
+  return hex([lerp(a[0],b[0],lt),lerp(a[1],b[1],lt),lerp(a[2],b[2],lt)]);
+}
+function tierOf(fit){ return fit>=75?"Hot":fit>=45?"Warm":"Cold"; }
+function tierColor(t){ return t==="Hot"?getCSS("--hot"):t==="Warm"?getCSS("--warm"):getCSS("--cold"); }
+function getCSS(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+
+/* ===================================================================
+   Live scoring — tilt base weights toward the chosen trigger
+=================================================================== */
+function liveWeights(){
+  const base = {...SUM.weights};
+  const t = TRIGGERS.find(x=>x.key===activeTrigger);
+  if(t && t.emph){ base[t.emph] *= 2.4; }
+  const s = Object.values(base).reduce((a,b)=>a+b,0);
+  Object.keys(base).forEach(k=>base[k]/=s);
+  return base;
+}
+function recompute(){
+  const w = liveWeights();
+  INST.forEach(i=>{
+    i._live = Object.keys(w).reduce((acc,k)=>acc + w[k]*(i.signals[k]||0), 0);
+  });
+  // percentile-rank the live scores so colour + tiers spread evenly
+  const vals = INST.map(i=>i._live).sort((a,b)=>a-b);
+  const n = vals.length;
+  INST.forEach(i=>{
+    let lo=0,hi=n;
+    // binary search bounds
+    let a=0,b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<i._live)a=m+1;else b=m;} lo=a;
+    a=0;b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<=i._live)a=m+1;else b=m;} hi=a;
+    i._fit = Math.round(1000*((lo+hi)/2)/n)/10;
+    i._tier = tierOf(i._fit);
+  });
+  ranked = INST.filter(passSeg).sort((a,b)=>b._fit-a._fit);
+}
+function passSeg(i){ return activeSeg==="any" || i.segment===activeSeg; }
+function tierOn(t){ return document.getElementById("tg"+t).checked; }
+
+/* ===================================================================
+   Rendering
+=================================================================== */
+function renderChips(){
+  const tc = document.getElementById("triggerChips");
+  tc.innerHTML="";
+  TRIGGERS.forEach(t=>{
+    const el=document.createElement("div");
+    el.className="chip"+(t.key===activeTrigger?" on":"");
+    el.textContent=t.label;
+    el.onclick=()=>{activeTrigger=t.key;document.getElementById("triggerHint").textContent=t.hint;
+      LS.set("trigger",t.key);refresh();};
+    tc.appendChild(el);
+  });
+  const sc=document.getElementById("segChips");
+  sc.innerHTML="";
+  ["any",...SUM.segments].forEach(s=>{
+    const el=document.createElement("div");
+    el.className="chip"+(s===activeSeg?" on":"");
+    el.textContent = s==="any"?"Everyone":s;
+    el.onclick=()=>{activeSeg=s;LS.set("seg",s);refresh();};
+    sc.appendChild(el);
+  });
+}
+
+function renderList(){
+  const list=document.getElementById("leadList");
+  list.innerHTML="";
+  const vis = ranked.filter(i=>tierOn(i._tier));
+  vis.slice(0,shownN).forEach(i=>{
+    const el=document.createElement("div");
+    el.className="lead"+(selected===i.ror_id?" active":"");
+    el.innerHTML=`<div class="rk num">${i.rank}</div>
+      <div class="dot" style="background:${rampColor(i._fit)}"></div>
+      <div class="meta"><div class="nm">${esc(i.name)}</div>
+        <div class="sm">${esc(i.city||i.country||"")} · ${i.total_triggers} trigger${i.total_triggers!==1?'s':''} · ${esc(i.recency_human)} ago · ~$${shortUSD(i.opportunity_size_usd)}</div></div>
+      <div class="fit num" style="color:${rampColor(i._fit)}">${i._fit}</div>`;
+    el.onclick=()=>select(i.ror_id,true);
+    list.appendChild(el);
+  });
+  document.getElementById("moreBtn").style.display = vis.length>shownN?"block":"none";
+  document.getElementById("moreBtn").textContent = shownN>=vis.length?"":`Show more (${vis.length-shownN})`;
+  document.getElementById("listSub").textContent = `${vis.length} match`;
+  document.getElementById("shownCount").textContent = vis.length;
+  const oppSum = vis.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
+  document.getElementById("oppTotal").textContent = "$"+shortUSD(oppSum)+"/yr";
+}
+
+function renderMarkers(){
+  markerLayer.clearLayers();
+  markers.clear();
+  ranked.filter(i=>tierOn(i._tier)).forEach(i=>{
+    const r = 5 + Math.min(16, Math.sqrt(i.total_triggers)*3);
+    const m = L.circleMarker([i.lat,i.lng],{
+      renderer:canvasRenderer, radius:r, weight:1.2,
+      color:"rgba(255,255,255,.75)", fillColor:rampColor(i._fit), fillOpacity:.82
+    });
+    m.bindTooltip(`<b>${esc(i.name)}</b><br>fit ${i._fit} · ${i.total_triggers} triggers · ${i._tier}`,{direction:"top"});
+    m.on("click",()=>select(i.ror_id,false));
+    m.addTo(markerLayer);
+    markers.set(i.ror_id,m);
+  });
+}
+
+function refresh(){
+  recompute();
+  // keep stable ranks for display from the "any"-independent fit? use live rank
+  ranked.forEach((i,ix)=>i.rank=ix+1);
+  renderChips(); renderList(); renderMarkers();
+}
+
+/* ------- detail drawer ------- */
+function select(id, pan){
+  selected=id;
+  const i = INST.find(x=>x.ror_id===id);
+  if(!i) return;
+  if(pan && i.lat!=null) MAP.setView([i.lat,i.lng], Math.max(MAP.getZoom(),5),{animate:true});
+  const m = markers.get(id); if(m) m.openTooltip();
+  drawDrawer(i);
+  document.getElementById("drawer").classList.add("open");
+  renderList();
+}
+function verdictText(fit){
+  return fit>=75?"Strong opportunity":fit>=60?"Solid, worth a real push":fit>=45?"Solid, with caveats":fit>=25?"Mixed":"Weak right now";
+}
+/* medians across ALL mapped orgs — the "× median" context the reference tool shows */
+function median(arr){
+  const a=arr.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y);
+  if(!a.length) return 0;
+  const m=Math.floor(a.length/2);
+  return a.length%2 ? a[m] : (a[m-1]+a[m])/2;
+}
+function annPapers(i){ return Math.round((i.pub_volume||0)*12/SUM.window.months); }
+function computeMedians(){
+  MEDIANS = {
+    total_triggers: median(INST.map(i=>i.total_triggers)),
+    ann_papers:     median(INST.map(annPapers)),
+    nih:            median(INST.map(i=>i.nih_funding_usd||0)),
+    opportunity:    median(INST.map(i=>i.opportunity_size_usd||0)),
+    modality:       median(INST.map(i=>i.n_modality_triggers||0)),
+    biorender:      median(INST.map(i=>i.biorender_mentions||0)),
+  };
+}
+/* a "× median" badge like the reference platform: green when above the norm */
+function cmpBadge(value, key, unit){
+  const med = MEDIANS[key];
+  if(med==null) return "";
+  if(!med){ return value>0 ? `<div class="cmp" style="color:var(--good)">above median · most have none</div>` : ""; }
+  const mult = value/med;
+  const good = mult>=1;
+  const label = good ? `×${mult.toFixed(1)} vs median` : `${(mult*100).toFixed(0)}% of median`;
+  return `<div class="cmp" style="color:${good?'var(--good)':'var(--ink-faint)'}">${label}${unit?' '+unit:''}</div>`;
+}
+function drawDrawer(i){
+  const w = liveWeights();
+  const sl = SUM.signal_labels;
+  const ups=[],downs=[];
+  Object.keys(sl).forEach(k=>{
+    if(i.signals[k]>=62) ups.push(sl[k]);
+    else if(i.signals[k]<=38) downs.push(sl[k]);
+  });
+  // watch-outs
+  const watch=["A correction/retraction is <b>not</b> fraud — open with “recently corrected a figure,” never an accusation. Link the public record as evidence."];
+  if(i.layers.retractions) watch.push("This includes a <b>retraction</b> — the most sensitive trigger. Lead with the service, not the stumble.");
+  if(i.served_ratio>=0.03&&i.biorender_mentions>=5) watch.push("They already use BioRender — frame Full-Serve as an <b>upgrade</b>, not an intro.");
+  if(i.n_corrections&&i.n_figure===0) watch.push("Figure-relevance here is unconfirmed (metadata only) — verify the correction is visual before citing it.");
+  if(!i.funded&&i.country&&i.country!=='United States') watch.push("NIH funding covers US orgs only — confirm budget for this non-US account before a full push.");
+
+  const ann = Math.round((i.pub_volume||0)*12/SUM.window.months);
+  // mixed, recency-sorted trigger list (corrections / retractions / in-press / patents)
+  const trigHtml = (i.triggers||[]).map(c=>{
+    const m = LAYER_META[c.type] || {label:c.type, color:"#64748b"};
+    let link="";
+    if(c.ref && c.ref_kind==="doi") link=`<a class="dl" href="https://doi.org/${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">DOI ↗</a>`;
+    else if(c.ref && c.ref_kind==="appnum") link=`<a class="dl" href="https://patents.google.com/?q=${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">App ${esc(c.ref)} ↗</a>`;
+    const ev=(c.extra&&c.extra.event_desc)?` · ${esc(c.extra.event_desc)}`:"";
+    const mod=(c.modalities||[]).map(f=>`<span class="flag mod" title="High-complexity modality — Full-Serve fits best here">${esc(f.split(" (")[0])}</span>`).join("");
+    return `<div class="corr" style="border-left-color:${m.color}">
+      <div class="ct">${esc(c.title||m.label)}</div>
+      <div class="cm">
+        <span style="color:${m.color};font-weight:600">${m.label}</span>
+        <span>${esc(c.venue||"—")}</span><span>${esc((c.date||"").slice(0,10))}</span>
+        ${c.figure_measured?'<span class="flag fig">FIGURE</span>':''}${mod}${ev?`<span style="color:var(--ink-faint)">${ev}</span>`:''}
+        ${link}
+      </div>
+    </div>`;}).join("");
+  // radar-layer breakdown badges
+  const L=i.layers;
+  const layerBadge=(key,count,lbl)=>count?`<span class="drv" style="background:${LAYER_META[key].color}22;color:${LAYER_META[key].color}">${count} ${lbl}</span>`:"";
+  const layerRow=[
+    layerBadge("correction",L.corrections,L.corrections===1?"correction":"corrections"),
+    L.figure?`<span class="drv" style="background:var(--chip);color:var(--ink-soft)">${L.figure} figure-confirmed</span>`:"",
+    layerBadge("retraction",L.retractions,L.retractions===1?"retraction":"retractions"),
+    layerBadge("in_press",L.in_press,"in-press"),
+    layerBadge("patent_drawing",L.patents,L.patents===1?"patent drawing":"patent drawings"),
+  ].join("");
+  const money=i.roi||{};
+
+  // high-complexity modality block (the structural demand>supply gap)
+  const mods=i.modalities||[];
+  const modHtml = mods.length ? `
+    <div class="sec"><h4>Why Full-Serve fits — complex-modality gap</h4>
+      <div class="modnote">${i.n_modality_triggers} of their ${i.total_triggers} trigger${i.total_triggers!==1?'s':''} touch high-complexity modalities, where off-the-shelf icons fail and bespoke figure work is needed.</div>
+      <div class="drivers" style="margin-top:8px">
+        ${mods.map(m=>`<span class="drv" style="background:var(--accent);color:#fff">${esc(m.field)} · ${m.count}</span>`).join("")}
+      </div>
+    </div>` : "";
+
+  // budget / ability-to-pay basis (NIH $ + company scale proxies)
+  const bb=i.budget_basis||{};
+  const budgetScore=(i.signals&&i.signals.budget!=null)?Math.round(i.signals.budget):null;
+
+  const d = document.getElementById("drawerInner");
+  d.innerHTML=`
+    <div class="dw-seg">${esc(i.segment)} · rank #${i.rank}</div>
+    <div class="dw-name">${esc(i.name)}</div>
+    <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
+
+    <div class="fitrow">
+      <div class="fitbig" style="color:${rampColor(i._fit)}">${i._fit}</div>
+      <div><div class="verdict">${verdictText(i._fit)}
+        <span class="tierbadge" style="background:${tierColor(i._tier)}">${i._tier}</span></div>
+        <div style="font-size:11.5px;color:var(--ink-faint);margin-top:4px">outreach fit (0–100 percentile) · tilted by “${TRIGGERS.find(t=>t.key===activeTrigger).label}”</div>
+      </div>
+    </div>
+
+    <div class="oppbox">
+      <div><div class="k">Opportunity size <span style="font-weight:400;color:var(--ink-faint)">· est. annual</span></div>
+        <div class="oppv num">$${(i.opportunity_size_usd||0).toLocaleString()}<span class="oppyr">/yr</span></div></div>
+      <div class="oppsplit">
+        <div><span class="num">$${(money.fullserve_opportunity_usd||0).toLocaleString()}</span><br>Full-Serve</div>
+        <div><span class="num">$${(money.subscription_opportunity_usd||0).toLocaleString()}</span><br>${(money.estimated_seats||i.roi.assumptions.estimated_seats)} seats</div>
+      </div>
+    </div>
+
+    <div class="sec"><h4>Radar layers that fired</h4>
+      <div class="drivers">${layerRow || '<span class="drv" style="background:var(--chip);color:var(--ink-faint)">no layers</span>'}</div>
+    </div>
+
+    ${modHtml}
+
+    <div class="drivers" style="margin-top:12px">
+      ${ups.map(u=>`<span class="drv up">▲ ${esc(u)}</span>`).join("")}
+      ${downs.map(u=>`<span class="drv down">▼ ${esc(u)}</span>`).join("")}
+    </div>
+
+    <div class="sec"><h4>The triggers — ${i.total_triggers} visual-bottleneck signal${i.total_triggers!==1?'s':''}</h4>
+      <div class="tiles">
+        <div class="tile"><div class="k">Freshest trigger</div><div class="v" style="font-size:15px">${esc(i.recency_human)} ago</div><div class="cmp">${esc((LAYER_META[i.latest_trigger_type]||{}).label||'')} · ${esc(i.latest_venue||"")}</div></div>
+        <div class="tile"><div class="k">Total triggers</div><div class="v">${i.total_triggers}</div>${cmpBadge(i.total_triggers,"total_triggers")}<div class="statdl" data-col="total_triggers" title="Download this column for every org">↓ all orgs</div></div>
+      </div>
+      <div class="tiles" style="margin-top:9px">
+        <div class="tile"><div class="k">Across layers</div><div class="v">${[i.layers.corrections,i.layers.retractions,i.layers.in_press,i.layers.patents].filter(x=>x).length}/4</div><div class="cmp">${i.n_figure} figure-confirmed</div></div>
+        <div class="tile"><div class="k">Complex-modality hits</div><div class="v">${i.n_modality_triggers||0}</div>${cmpBadge(i.n_modality_triggers||0,"modality")}<div class="statdl" data-col="n_modality_triggers" title="Download this column for every org">↓ all orgs</div></div>
+      </div>
+      ${trigHtml}
+    </div>
+
+    <div class="sec"><h4>Who they are</h4>
+      <div class="tiles">
+        <div class="tile"><div class="k">Papers / yr (approx)</div><div class="v">${ann?ann.toLocaleString():"—"}</div>${ann?cmpBadge(ann,"ann_papers"):'<div class="cmp">not enriched</div>'}<div class="statdl" data-col="annual_papers" title="Download this column for every org">↓ all orgs</div></div>
+        <div class="tile"><div class="k">NIH funding (recent)</div><div class="v" style="font-size:${i.nih_funding_usd?'17px':'20px'}">${i.nih_funding_usd?'$'+shortUSD(i.nih_funding_usd):'—'}</div>${i.nih_funding_usd?cmpBadge(i.nih_funding_usd,"nih"):'<div class="cmp">no NIH $ found</div>'}<div class="statdl" data-col="nih_funding_usd" title="Download this column for every org">↓ all orgs</div></div>
+      </div>
+      <div class="tiles" style="margin-top:9px">
+        <div class="tile"><div class="k">Budget / ability to pay ${budgetScore!=null?`<span style="color:var(--accent);font-weight:700">· ${budgetScore}/100</span>`:''}</div>
+          <div class="v" style="font-size:13px;line-height:1.5">
+            <span title="NIH grant dollars, normalised">NIH ${Math.round((bb.nih_component||0)*100)}%</span> ·
+            <span title="Publication scale (org size proxy)">output ${Math.round((bb.pub_component||0)*100)}%</span> ·
+            <span title="Patent activity (R&D-spend proxy)">patents ${Math.round((bb.patent_component||0)*100)}%</span>
+          </div>
+          <div class="cmp">${i.nih_funding_usd?'grant-funded':(i.segment.startsWith('Company')?'company — scale-based budget proxy':'scale-based budget proxy')}</div></div>
+        <div class="tile"><div class="k">Already on BioRender</div><div class="v" style="font-size:16px">${i.biorender_mentions||0}</div><div class="cmp">${i.biorender_mentions?'upsell candidate':'likely net-new'}</div></div>
+      </div>
+    </div>
+
+    <div class="sec"><h4>Auto-written outreach pitch</h4>
+      <div class="pitch" id="pitchText">${esc(i.pitch)}</div>
+      <button class="iconbtn copybtn" id="copyPitch">⧉ Copy pitch</button>
+    </div>
+
+    <div class="sec"><h4>Watch-outs</h4>
+      <ul class="watch">${watch.map(w=>`<li>${w}</li>`).join("")}</ul>
+    </div>
+
+    <div class="sec"><h4>The money — Full-Serve ROI (editable)</h4>
+      <div class="calc" id="calc"></div>
+      <div class="srcnote">Every field is an editable assumption from <code>pipeline/config.py</code>, seeded from this institution's own numbers. Change any number and the maths updates live.</div>
+    </div>`;
+
+  document.getElementById("copyPitch").onclick=()=>{
+    navigator.clipboard?.writeText(i.pitch);
+    const b=document.getElementById("copyPitch"); b.textContent="✓ Copied"; setTimeout(()=>b.textContent="⧉ Copy pitch",1200);
+  };
+  d.querySelectorAll(".statdl").forEach(el=>el.onclick=()=>downloadColumn(el.getAttribute("data-col")));
+  buildCalc(i);
+}
+
+/* per-stat download: export one column for EVERY mapped org (like the reference tool) */
+const COL_GETTERS = {
+  total_triggers:   i=>i.total_triggers,
+  n_modality_triggers: i=>i.n_modality_triggers||0,
+  annual_papers:    i=>annPapers(i),
+  nih_funding_usd:  i=>i.nih_funding_usd||0,
+};
+function downloadColumn(col){
+  const get=COL_GETTERS[col]; if(!get) return;
+  const rows=[["rank","institution","city","country","segment",col]];
+  INST.slice().sort((a,b)=>a.rank-b.rank).forEach(i=>
+    rows.push([i.rank,i.name,i.city||"",i.country||"",i.segment,get(i)]));
+  const csv=rows.map(r=>r.map(q).join(",")).join("\n");
+  const blob=new Blob([csv],{type:"text/csv"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=`brdm_${col}.csv`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+
+/* ------- editable ROI calculator ------- */
+function buildCalc(i){
+  const roi=i.roi, a=roi.assumptions;
+  const seatMo = i.segment.indexOf("Company")===0 ? a.industry_seat_usd_mo : a.academic_seat_usd_mo;
+  const fields=[
+    ["annual_papers","Papers / year", roi.annual_papers],
+    ["figures_per_paper","Figures per paper", a.figures_per_paper],
+    ["patent_figs","Patent figure-sets / yr", Math.round(i.layers.patents*12/SUM.window.months)],
+    ["fullserve_fee_per_figure_usd","Full-Serve fee / figure ($)", a.fullserve_fee_per_figure_usd],
+    ["inhouse_redraw_hours_per_figure","In-house hours / figure", a.inhouse_redraw_hours_per_figure],
+    ["loaded_hourly_cost_usd","Loaded hourly cost ($)", a.loaded_hourly_cost_usd],
+    ["annual_corrections","Corrections+retractions / yr", roi.annual_corrections],
+    ["correction_soft_cost_usd","Cost per correction ($)", a.correction_soft_cost_usd],
+    ["estimated_seats","BioRender seats", a.estimated_seats],
+    ["seat_price_mo","Seat price / mo ($)", seatMo],
+  ];
+  const calc=document.getElementById("calc");
+  calc.innerHTML = fields.map(f=>`<div class="fld"><label>${f[1]}</label>
+      <input type="number" step="any" id="f_${f[0]}" value="${f[2]}"></div>`).join("")+
+    `<div class="out"><span>Figures / year (papers + patents)</span><b id="o_fig">—</b></div>
+     <div class="out"><span>In-house cost of those figures</span><b id="o_in">—</b></div>
+     <div class="out"><span>Full-Serve opportunity (BioRender revenue)</span><b id="o_fs">—</b></div>
+     <div class="out"><span>Subscription opportunity (seats)</span><b id="o_sub">—</b></div>
+     <div class="out"><span>Correction/retraction cost avoided</span><b id="o_corr">—</b></div>
+     <div class="net"><div class="lbl">Total opportunity size / year<br><span style="font-size:10px">(Full-Serve + subscription seats)</span></div>
+        <div class="val" id="o_opp">—</div></div>
+     <div class="net" style="margin-top:6px"><div class="lbl">Value BioRender unlocks for them / year<br><span style="font-size:10px">(in-house time saved + correction risk − Full-Serve fee)</span></div>
+        <div class="val" id="o_net">—</div></div>`;
+  const get=id=>parseFloat(document.getElementById("f_"+id).value)||0;
+  function run(){
+    const figs=get("annual_papers")*get("figures_per_paper") + get("patent_figs")*get("figures_per_paper");
+    const inhouse=figs*get("inhouse_redraw_hours_per_figure")*get("loaded_hourly_cost_usd");
+    const fs=figs*get("fullserve_fee_per_figure_usd");
+    const sub=get("estimated_seats")*get("seat_price_mo")*12;
+    const corr=get("annual_corrections")*get("correction_soft_cost_usd");
+    const opp=fs+sub, net=inhouse+corr-fs;
+    const $=id=>document.getElementById(id), m=v=>"$"+Math.round(v).toLocaleString();
+    $("o_fig").textContent=Math.round(figs).toLocaleString();
+    $("o_in").textContent=m(inhouse); $("o_fs").textContent=m(fs);
+    $("o_sub").textContent=m(sub); $("o_corr").textContent=m(corr);
+    $("o_opp").textContent=m(opp); $("o_opp").style.color="var(--accent-2)";
+    $("o_net").textContent=(net<0?"-$":"$")+Math.abs(Math.round(net)).toLocaleString();
+    $("o_net").style.color = net>=0?"var(--good)":"var(--bad)";
+  }
+  fields.forEach(f=>document.getElementById("f_"+f[0]).addEventListener("input",run));
+  run();
+}
+
+/* ===================================================================
+   CSV export (works in standalone too — built from data in memory)
+=================================================================== */
+function exportCSV(){
+  const cols=["rank","institution","city","country","segment","fit","tier","opportunity_size_usd",
+    "total_triggers","corrections","figure_corrections","retractions","in_press","patent_drawings",
+    "modality_triggers","modalities","budget_score","recency_days","pub_volume","biorender_mentions",
+    "nih_funding_usd","play","ror_id"];
+  const rows=[cols.join(",")];
+  ranked.forEach(i=>{const L=i.layers;
+    rows.push([i.rank,q(i.name),q(i.city),q(i.country),q(i.segment),i._fit,i._tier,
+      i.opportunity_size_usd,i.total_triggers,L.corrections,L.figure,L.retractions,L.in_press,L.patents,
+      i.n_modality_triggers||0,q((i.modalities||[]).map(m=>m.field.split(" (")[0]).join("; ")),
+      (i.signals&&i.signals.budget!=null?Math.round(i.signals.budget):""),
+      i.recency_days,i.pub_volume,i.biorender_mentions,i.nih_funding_usd,q(i.play),i.ror_id].join(","));
+  });
+  const blob=new Blob([rows.join("\n")],{type:"text/csv"});
+  const u=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=u;link.download="biorender_leads.csv";link.click();URL.revokeObjectURL(u);
+}
+function q(s){s=(s==null?"":""+s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function esc(s){return (s==null?"":""+s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function shortUSD(n){n=n||0;if(n>=1e9)return (n/1e9).toFixed(1)+"B";if(n>=1e6)return (n/1e6).toFixed(1)+"M";if(n>=1e3)return Math.round(n/1e3)+"K";return ""+Math.round(n);}
+
+/* ===================================================================
+   Sources modal
+=================================================================== */
+function fillModal(){
+  document.getElementById("modalMethod").textContent = SUM.methodology;
+  document.getElementById("srcRows").innerHTML = SUM.sources.map(s=>
+    `<tr><td><b>${esc(s.label)}</b><br><span style="color:var(--ink-faint)">${esc(s.note)}</span></td>
+      <td>${esc(s.org)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener">link ↗</a></td>
+      <td>${esc(s.vintage)}</td></tr>`).join("");
+  document.getElementById("limitRows").innerHTML = SUM.honest_limits.map(l=>`<li>${esc(l)}</li>`).join("");
+  document.getElementById("weightLine").textContent =
+    Object.entries(SUM.weights).map(([k,v])=>`${k} ${Math.round(v*100)}%`).join(" · ");
+}
+
+/* ===================================================================
+   Map + base layers + theme + persistence
+=================================================================== */
+const TILES = {
+  light:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  dark:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+};
+let tileLayer;
+function setTiles(){
+  if(tileLayer) MAP.removeLayer(tileLayer);
+  const dark=document.documentElement.getAttribute("data-theme")==="dark";
+  tileLayer=L.tileLayer(dark?TILES.dark:TILES.light,{
+    maxZoom:16,
+    attribution:'Tiles &copy; Esri · corrections: Europe PMC · retractions: Crossref · patents: USPTO · geo: ROR'
+  }).addTo(MAP);
+}
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  LS.set("theme",t);
+  if(MAP){setTiles(); renderMarkers(); if(selected){const i=INST.find(x=>x.ror_id===selected); if(i) drawDrawer(i);} renderList();}
+}
+
+function initMap(){
+  const saved=LS.get("view",null);
+  canvasRenderer=L.canvas({padding:.5});
+  MAP=L.map("map",{preferCanvas:true,zoomControl:true,worldCopyJump:true})
+       .setView(saved?saved.c:[30,5], saved?saved.z:2);
+  setTiles();
+  markerLayer=L.layerGroup().addTo(MAP);
+  MAP.on("moveend",()=>LS.set("view",{c:[MAP.getCenter().lat,MAP.getCenter().lng],z:MAP.getZoom()}));
+}
+
+/* legend drag + persistence */
+function initLegendDrag(){
+  const lg=document.getElementById("legend");
+  const pos=LS.get("legend",null);
+  if(pos){lg.style.left=pos.x+"px";lg.style.top=pos.y+"px";lg.style.transform="none";}
+  let sx,sy,ox,oy,drag=false;
+  lg.addEventListener("pointerdown",e=>{
+    if(e.target.tagName==="INPUT"||e.target.tagName==="LABEL") return;
+    drag=true;lg.classList.add("drag");lg.setPointerCapture(e.pointerId);
+    const r=lg.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
+    lg.style.transform="none";
+  });
+  lg.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const x=ox+(e.clientX-sx),y=oy+(e.clientY-sy);
+    lg.style.left=x+"px";lg.style.top=y+"px";
+  });
+  lg.addEventListener("pointerup",e=>{
+    if(!drag)return;drag=false;lg.classList.remove("drag");
+    const r=lg.getBoundingClientRect();LS.set("legend",{x:r.left,y:r.top});
+  });
+}
+
+/* panel resizers */
+function initResizer(id,panel,side){
+  const h=document.getElementById(id);let drag=false;
+  h.addEventListener("pointerdown",e=>{drag=true;h.setPointerCapture(e.pointerId);e.preventDefault();});
+  window.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const p=document.getElementById(panel);const r=p.getBoundingClientRect();
+    let w = side==="left" ? (e.clientX-r.left) : (r.right-e.clientX);
+    w=Math.max(300,Math.min(640,w));p.style.width=w+"px";
+  });
+  window.addEventListener("pointerup",()=>drag=false);
+}
+
+/* ===================================================================
+   Boot
+=================================================================== */
+(async function(){
+  // theme first (prefers-color-scheme fallback)
+  const savedTheme=LS.get("theme", matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.setAttribute("data-theme",savedTheme);
+
+  DATA=await loadData(); INST=DATA.institutions; SUM=DATA.summary;
+  computeMedians();
+  // restore saved selectors
+  activeTrigger=LS.get("trigger","any"); activeSeg=LS.get("seg","any");
+
+  initMap(); setTiles();
+  fillModal();
+  document.getElementById("genNote").innerHTML =
+    `Data as of ${esc(SUM.generated_at.slice(0,10))} · ${SUM.totals.institutions} orgs · `+
+    `${SUM.totals.attributed} triggers mapped · ${SUM.totals.countries} countries · `+
+    `$${shortUSD(SUM.totals.opportunity_size_usd)} total opportunity. `+
+    `<a href="#" id="srcLink" style="color:var(--accent)">Methodology ↗</a>`;
+  document.getElementById("srcLink").onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
+
+  refresh();
+
+  // auto-open the #1 lead for first-time visitors
+  if(ranked.length && !LS.get("seen",false)){ select(ranked[0].ror_id,true); LS.set("seen",true); }
+
+  // wiring
+  document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+  document.getElementById("srcBtn").onclick=()=>document.getElementById("modal").classList.add("open");
+  document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
+  document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};
+  document.getElementById("exportBtn").onclick=exportCSV;
+  document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderList();};
+  document.getElementById("moreBtn").onclick=()=>{shownN+=5;renderList();};
+  document.getElementById("burger").onclick=()=>document.getElementById("rail").classList.toggle("open");
+  ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
+
+  initLegendDrag();
+  initResizer("railResizer","rail","left");
+  initResizer("drawerResizer","drawer","right");
+})();
+</script>
+</body>
+</html>

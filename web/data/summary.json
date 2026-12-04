@@ -1,0 +1,214 @@
+{
+  "generated_at": "2026-12-04T13:26:44",
+  "window": {
+    "start": "2023-12-06",
+    "end": "2026-12-04",
+    "months": 36
+  },
+  "totals": {
+    "institutions": 1583,
+    "trigger_events": 4752,
+    "attributed": 3730,
+    "unattributed": 1022,
+    "countries": 92,
+    "layer_totals": {
+      "corrections": 1510,
+      "figure": 361,
+      "retractions": 164,
+      "in_press": 944,
+      "patents": 1112
+    },
+    "opportunity_size_usd": 2080975200
+  },
+  "tiers": [
+    {
+      "name": "Hot",
+      "min_fit": 75,
+      "blurb": "Act now — multiple fresh visual triggers, fundable.",
+      "count": 399,
+      "opportunity_size_usd": 1968995400
+    },
+    {
+      "name": "Warm",
+      "min_fit": 45,
+      "blurb": "Solid lead — a real, recent reason to reach out.",
+      "count": 471,
+      "opportunity_size_usd": 9759600
+    },
+    {
+      "name": "Cold",
+      "min_fit": 0,
+      "blurb": "Low priority for Full-Serve right now.",
+      "count": 713,
+      "opportunity_size_usd": 102220200
+    }
+  ],
+  "weights": {
+    "figure_corrections": 0.2,
+    "retractions": 0.04,
+    "in_press": 0.1,
+    "patent_drawings": 0.12,
+    "trigger_recency": 0.13,
+    "modality_fit": 0.12,
+    "budget": 0.12,
+    "funding": 0.06,
+    "publication_volume": 0.03,
+    "not_served": 0.08
+  },
+  "segments": [
+    "University",
+    "Hospital / medical",
+    "Research institute",
+    "Government lab",
+    "Company (biotech / pharma)",
+    "Other"
+  ],
+  "economics": {
+    "figures_per_paper": {
+      "value": 6,
+      "basis": "Rough average of main + supplementary display items in a life-sciences paper. Editable."
+    },
+    "fullserve_fee_per_figure_usd": {
+      "value": 850,
+      "basis": "ESTIMATE of a BioRender Full-Serve / Custom Assets per-figure fee (the done-for-you line — ~6-10% of ARR, custom-priced). Placeholder — replace with the real rate card."
+    },
+    "inhouse_redraw_hours_per_figure": {
+      "value": 9,
+      "basis": "Hours a scientist spends making & revising one publication-grade figure in general tools. Editable."
+    },
+    "loaded_hourly_cost_usd": {
+      "value": 55,
+      "basis": "Loaded hourly cost of a postdoc/scientist's time (salary + overhead). Editable."
+    },
+    "correction_soft_cost_usd": {
+      "value": 7500,
+      "basis": "ESTIMATE of the hidden cost of a published figure correction/retraction: staff time + reputational drag. Editable."
+    },
+    "academic_seat_usd_mo": {
+      "value": 35,
+      "basis": "BioRender Academic Individual list price ($35/mo)."
+    },
+    "industry_seat_usd_mo": {
+      "value": 95,
+      "basis": "BioRender Industry Individual list price ($95/mo)."
+    },
+    "team_seat_usd_mo": {
+      "value": 95,
+      "basis": "BioRender Industry Team per-seat (~$475/mo for 5 seats). Used for company/industry accounts."
+    },
+    "estimated_seats": {
+      "value": 5,
+      "basis": "Assumed BioRender seats per account for the subscription-expansion estimate. Editable per lead."
+    }
+  },
+  "sources": [
+    {
+      "key": "europepmc_corrections",
+      "label": "Published corrections & errata (figure/visual triggers)",
+      "org": "Europe PMC (EMBL-EBI)",
+      "vintage": "2023-12-06 to 2026-12-04",
+      "url": "https://europepmc.org/RestfulWebService",
+      "note": "REST search for correction/erratum notices, with the figure-term subset flagged. The primary TRIGGER layer."
+    },
+    {
+      "key": "crossref_retractions",
+      "label": "Retractions (Retraction Watch via Crossref)",
+      "org": "Crossref / Retraction Watch",
+      "vintage": "2023-12-06 to 2026-12-04",
+      "url": "https://api.crossref.org",
+      "note": "Works with update-type:retraction. A stronger trigger than a correction; attributed to the original paper's institution."
+    },
+    {
+      "key": "crossref_inpress",
+      "label": "Just-accepted / in-press papers (visual-delivery window)",
+      "org": "Crossref",
+      "vintage": "2023-12-06 to 2026-12-04",
+      "url": "https://api.crossref.org",
+      "note": "Works filtered by from-accepted-date — labs with a 7-14 day window to deliver a high-impact figure or graphical abstract."
+    },
+    {
+      "key": "uspto_drawings",
+      "label": "USPTO drawing objections (37 CFR 1.84)",
+      "org": "USPTO Open Data Portal",
+      "vintage": "2023-12-06 to 2026-12-04",
+      "url": "https://data.uspto.gov/",
+      "note": "Biotech applications (TC 1600) whose file wrapper shows corrected / replacement drawings — a statutory window to deliver formal figures. Requires a free USPTO ODP API key."
+    },
+    {
+      "key": "nih_reporter",
+      "label": "Grant funding ($, ability to pay)",
+      "org": "NIH RePORTER",
+      "vintage": "recent fiscal years",
+      "url": "https://api.reporter.nih.gov/",
+      "note": "Summed recent NIH award dollars for the institution — the 'can they afford Full-Serve?' signal."
+    },
+    {
+      "key": "europepmc_pubvolume",
+      "label": "Publication volume per institution (deal size)",
+      "org": "Europe PMC (EMBL-EBI)",
+      "vintage": "2023-12-06 to 2026-12-04",
+      "url": "https://europepmc.org/RestfulWebService",
+      "note": "hitCount of AFF:\"<institution>\" in the window — how many figures they produce."
+    },
+    {
+      "key": "europepmc_biorender",
+      "label": "Existing BioRender usage (net-new vs. upsell)",
+      "org": "Europe PMC (EMBL-EBI)",
+      "vintage": "2023-12-06 to 2026-12-04",
+      "url": "https://europepmc.org/RestfulWebService",
+      "note": "hitCount of 'BioRender' AND AFF:\"<institution>\"."
+    },
+    {
+      "key": "modality_complexity",
+      "label": "High-complexity modality fit (demand > supply gap)",
+      "org": "BioRender / BCG complex-medicines analysis",
+      "vintage": "2026",
+      "url": "https://www.biorender.com/",
+      "note": "A trigger whose title mentions a high-complexity modality (bispecifics, ADCs, CRISPR/base editors, CAR-T, PROTACs/radiopharmaceuticals) is boosted — off-the-shelf icons fail there, so Full-Serve bespoke figure work is most needed."
+    },
+    {
+      "key": "budget_model",
+      "label": "Budget / ability to pay (incl. companies)",
+      "org": "Derived: NIH RePORTER $ + publication & patent scale",
+      "vintage": "2023-12-06 to 2026-12-04",
+      "url": "https://api.reporter.nih.gov/",
+      "note": "Blends NIH grant $ (where visible) with publication volume and patent activity so well-funded biotech/pharma companies (no NIH $) still score as high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."
+    },
+    {
+      "key": "ror",
+      "label": "Institution identity & geolocation",
+      "org": "Research Organization Registry (ROR)",
+      "vintage": "ROR v2 API (live)",
+      "url": "https://ror.org",
+      "note": "Turns a messy affiliation / applicant string into a canonical institution with a country, city and lat/long for the map."
+    }
+  ],
+  "signal_labels": {
+    "figure_corrections": "Figure/visual corrections (figure-weighted)",
+    "retractions": "Retractions (stronger trigger)",
+    "in_press": "Just-accepted papers (visual-delivery window)",
+    "patent_drawings": "USPTO drawing objections (37 CFR 1.84)",
+    "trigger_recency": "How fresh their freshest trigger is",
+    "modality_fit": "Triggers touch high-complexity modalities (demand>supply gap)",
+    "budget": "Budget / ability to pay (NIH $ + company scale)",
+    "funding": "NIH funding $ (ability to pay)",
+    "publication_volume": "Publication volume (deal size)",
+    "not_served": "Little/no existing BioRender use (net-new upside)"
+  },
+  "layer_labels": {
+    "figure_corrections": "Figure corrections",
+    "retractions": "Retractions",
+    "in_press": "In-press papers",
+    "patent_drawings": "Patent drawings"
+  },
+  "methodology": "Each institution's signals are converted to a percentile rank across all institutions, blended with the weights above into a 0-100 opportunity score, and tiered Hot/Warm/Cold. The layer signals are RECENCY-DECAYED (a trigger 270 days old counts half as much as a fresh one), so the whole candidate universe is surfaced but the freshest pain ranks highest. Every figure traces to a public record (Europe PMC corrections, Crossref retractions & accepted-date, USPTO file wrappers), a geolocation (ROR), funding (NIH RePORTER), or an editable assumption (economics). Figure-relevance is MEASURED where a correction's indexed text mentions a figure/schematic/diagram and ESTIMATED otherwise. Triggers without a usable affiliation/applicant are counted but not attributed.",
+  "honest_limits": [
+    "A correction/retraction is NOT fraud — language stays at 'recently corrected a figure'.",
+    "1022 of 4752 triggers lacked a usable affiliation and are unattributed.",
+    "Figure-relevance is metadata-only; it does not confirm the correction was visual.",
+    "USPTO 'drawing objection' is inferred from file-wrapper events (corrected/replacement drawings), not the full 37 CFR 1.84 office-action text.",
+    "In-press papers are attributed only where Crossref carries a first-author affiliation.",
+    "NIH funding covers US institutions; non-US orgs show $0 funding here.",
+    "Publication volume & BioRender usage are enriched only for the busiest institutions."
+  ]
+}

@@ -473,7 +473,7 @@ function computeMedians(){
 function cmpBadge(value, key, unit){
   const med = MEDIANS[key];
   if(med==null) return "";
-  if(!med){ return value>0 ? `<div class="cmp" style="color:var(--good)">only ${value? '':''}above a zero median</div>` : ""; }
+  if(!med){ return value>0 ? `<div class="cmp" style="color:var(--good)">above median · most have none</div>` : ""; }
   const mult = value/med;
   const good = mult>=1;
   const label = good ? `×${mult.toFixed(1)} vs median` : `${(mult*100).toFixed(0)}% of median`;

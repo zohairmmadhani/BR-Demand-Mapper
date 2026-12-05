@@ -342,6 +342,12 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   display:flex;justify-content:space-between;align-items:center}
 .calc .net .lbl{font-size:12px;color:var(--ink-soft)}
 .calc .net .val{font-family:"Space Grotesk";font-size:22px;font-weight:700}
+.ssgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:7px}
+.sscell{background:var(--chip);border:1px solid var(--border);border-radius:10px;padding:8px 9px}
+.ssk{font-size:10px;color:var(--ink-faint);line-height:1.25}
+.ssv{font-family:"Space Grotesk";font-size:16px;font-weight:700;margin-top:3px;line-height:1}
+.sslift{font-size:10px;margin-top:3px;font-weight:700}
+.sslift.up{color:#16a34a}.sslift.down{color:#e0607a}.sslift.flat{color:var(--ink-faint)}
 .oppbox{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 2px;
   padding:13px 15px;border-radius:14px;background:linear-gradient(135deg,rgba(8,145,178,.14),rgba(14,116,144,.07));
   border:1px solid var(--border)}
@@ -396,14 +402,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 
 <!-- LEGEND / layer toggles (draggable) -->
 <div id="legend" class="card">
-  <h3>Demand signal strength</h3>
+  <h3>How to read the map</h3>
   <div class="lg-row"><span>cool</span><div class="lg-ramp"></div><span>hot</span></div>
-  <div class="lg-row" style="margin-top:6px">Colour = strength (for signals you've toggled on)</div>
-  <div class="lg-row">Marker size = opportunity ($/yr)</div>
+  <div class="lg-row" style="margin-top:6px"><b>Colour = demand score</b> (0–100): how many fresh reasons they need figures now, from the signals you've toggled on.</div>
+  <div class="lg-row"><b>Size = deal size</b> ($/yr): their yearly Full-Serve + seats opportunity — papers, patents &amp; in-press figures.</div>
   <div class="rule" style="margin:8px 0"></div>
-  <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot leads</label>
-  <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm leads</label>
-  <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:var(--cold)"></span> Cold leads</label>
+  <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot · score ≥ 75 — act now</label>
+  <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm · 45–74 — real recent reason</label>
+  <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:var(--cold)"></span> Cold · &lt; 45 — low priority</label>
   <div class="rule" style="margin:8px 0"></div>
   <div class="filters">
     <div class="filt"><label>Entity type</label>
@@ -812,6 +818,30 @@ function leadRow(i, maxSig){
 }
 function shortSeg(s){return (s||"").replace("Company (biotech / pharma)","Company").replace("Hospital / medical","Hospital").replace("Research institute","Institute").replace("Government lab","Gov lab");}
 function shortNoun(key){return {figure:"fig. corr.",preprint:"preprints",retract:"retract.",inpress:"in-press",patent:"patents",clinical:"trials",modality:"complex"}[key]||"signals";}
+// "How this entity class behaves vs. every account" strip — peer-group context, computed
+// in build.py (summary.segment_stats). Each cell shows the class value + a lift vs. base.
+function segStrip(i){
+  const S=(SUM.segment_stats)||{}, seg=S[i.segment], all=S._all;
+  if(!seg||!all||!seg.n||!all.n) return "";
+  const pct=v=>Math.round(v)+"%", usd=v=>"$"+shortUSD(v), one=v=>Math.round(v*10)/10;
+  const rows=[
+    ["Hot-lead rate",     seg.hot_rate,         all.hot_rate,         pct],
+    ["Median deal",       seg.median_deal_usd,  all.median_deal_usd,  usd],
+    ["Well-funded",       seg.pct_funded,       all.pct_funded,       pct],
+    ["Accelerating",      seg.pct_accelerating, all.pct_accelerating, pct],
+    ["Complex-modality",  seg.pct_modality,     all.pct_modality,     pct],
+    ["Avg preprints",     seg.mean_preprints,   all.mean_preprints,   one],
+  ];
+  const cells=rows.map(([lab,sv,av,fmt])=>{
+    const lift=av?sv/av:(sv?2:1);
+    const cls=lift>=1.15?"up":(lift<=0.85?"down":"flat");
+    const lt=(lift>=10?Math.round(lift):lift.toFixed(1))+"×";
+    return `<div class="sscell"><div class="ssk">${lab}</div><div class="ssv">${fmt(sv)}</div><div class="sslift ${cls}">${lt} vs all</div></div>`;
+  }).join("");
+  return `<div class="sec"><h4>How ${esc(i.segment)} accounts behave · n=${seg.n}</h4>
+    <div class="ssgrid">${cells}</div>
+    <div class="srcnote">Profile of this entity class across the whole map; “×” compares the class to all ${all.n.toLocaleString()} accounts. It describes the peer group — this specific account may run higher or lower.</div></div>`;
+}
 
 function renderList(){
   // the lead list was removed from the left panel — accounts live on the map +
@@ -1215,6 +1245,8 @@ function drawDrawer(i){
     <div class="dw-name">${esc(i.name)}</div>
     <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
     <div class="badges">${scoreChip}${flagChips}</div>
+
+    ${segStrip(i)}
 
     ${signalHtml}
 

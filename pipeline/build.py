@@ -801,6 +801,31 @@ def main():
     layer_totals = {k: sum(i["layers"][k] for i in institutions)
                     for k in ("corrections", "figure", "retractions", "in_press", "patents")}
     countries = sorted({i["country"] for i in institutions if i.get("country")})
+
+    # ---- per-segment behaviour profile (drawer "this class vs. everyone" strip) ----
+    # Every metric is a plain aggregate over the orgs in that segment, plus the same
+    # over ALL orgs ("_all") so the frontend can show each as a lift vs. the base.
+    def _seg_profile(pool):
+        n = len(pool)
+        if not n:
+            return {"n": 0}
+        def _rate(pred):   return round(100.0 * sum(1 for i in pool if pred(i)) / n, 1)
+        def _mean(f):      return round(sum(f(i) for i in pool) / n, 2)
+        deals = sorted(i["opportunity_size_usd"] for i in pool)
+        return {
+            "n": n,
+            "hot_rate": _rate(lambda i: i["tier"] == "Hot"),
+            "median_deal_usd": deals[n // 2],
+            "mean_nih_usd": round(sum((i.get("nih_funding_usd") or 0) for i in pool) / n),
+            "pct_funded": _rate(lambda i: i.get("funded")),
+            "pct_accelerating": _rate(lambda i: i.get("accelerating")),
+            "pct_modality": _rate(lambda i: (i.get("n_modality_triggers") or 0) > 0),
+            "mean_preprints": _mean(lambda i: (i["layers"].get("preprints") or 0)),
+        }
+    segment_stats = {"_all": _seg_profile(institutions)}
+    for seg in C.SEGMENTS:
+        segment_stats[seg] = _seg_profile([i for i in institutions if i["segment"] == seg])
+
     summary = {
         "generated_at": _dt.datetime.now().isoformat(timespec="seconds"),
         "window": {"start": C.WINDOW_START, "end": C.WINDOW_END, "months": C.WINDOW_MONTHS},
@@ -814,6 +839,7 @@ def main():
                    "count": tier_counts[t["name"]],
                    "opportunity_size_usd": sum(i["opportunity_size_usd"] for i in institutions
                                                if i["tier"] == t["name"])} for t in C.TIERS],
+        "segment_stats": segment_stats,
         "weights": C.WEIGHTS, "segments": C.SEGMENTS, "economics": C.ECONOMICS,
         "supply": C.SUPPLY, "supply_demand": supply_demand,
         "grant_intel": load("grant_intel.json", required=False) or {},

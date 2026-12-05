@@ -723,7 +723,7 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .card{background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--border);
   border-radius:16px;box-shadow:var(--shadow)}
 
-/* left rail — a CRM lead queue, not a graphics tool */
+/* left rail — region scope + demand-signal controls */
 #rail{position:fixed;top:64px;left:14px;bottom:14px;width:384px;max-width:92vw;z-index:420;
   display:flex;flex-direction:column;overflow:hidden}
 #rail .inner{padding:15px 15px 16px;overflow-y:auto}
@@ -740,6 +740,8 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .rule{height:1px;background:var(--border);margin:14px 0}
 
 /* filter row (region / entity dropdowns) */
+.scopebar{margin-bottom:13px}
+.scopebar .msbtn{font-weight:700}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .filt label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-faint);font-weight:700;margin-bottom:4px}
 .sel{width:100%;appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--panel-solid);
@@ -1080,8 +1082,10 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <!-- LEFT RAIL -->
 <div id="rail" class="card">
   <div class="inner">
-    <div class="step">Demand queue</div>
-    <div class="steplead">Accounts flagged by a live, public <b>visual-bottleneck</b> signal — ranked, batched by region, ready to work.</div>
+    <div class="filt scopebar"><label>Region scope — map &amp; stats below</label>
+      <div class="ms" id="regionMS"></div></div>
+    <div class="step">Demand signals</div>
+    <div class="steplead">Accounts flagged by a live, public <b>visual-bottleneck</b> signal. Set the region scope above, then tap a bracket below to hunt a signal — the map re-ranks live.</div>
 
     <div class="q">Signals to act on <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-faint)">· tap a bracket to filter (bar = how common · number = orgs matched)</span></div>
     <div class="sigrows" id="sigRows"></div>
@@ -2056,11 +2060,13 @@ function clampHurdle(sg, h){ const n=sg.brackets.length; return (typeof h==="num
    - median / max over orgs that HAVE the signal, so the user gets the spread.
    This is the "statistical significance" inference, done for the user.          */
 let SIG_STATS = {};
+function regionBase(){ return selRegions.size ? INST.filter(i=>selRegions.has(i.region||"Other")) : INST; }
 function computeSignalStats(){
-  const T = INST.length;
+  const base = regionBase();            // stats reflect the region scope, if any
+  const T = base.length;
   SIG_STATS = {};
   SIGNALS.forEach(sg=>{
-    const vals = INST.map(i=>rawSignal(i, sg.key));
+    const vals = base.map(i=>rawSignal(i, sg.key));
     const nz = vals.filter(v=>v>0).sort((a,b)=>a-b);
     const n = nz.length;
     const br = sg.brackets;
@@ -2254,6 +2260,11 @@ function buildMultiSelect(elId, options, selSet, allLabel, onChange){
   paint();
 }
 function initFilters(){
+  const regionsPresent=REGION_ORDER.filter(r=>INST.some(i=>(i.region||"Other")===r))
+    .map(r=>({value:r,label:r,count:INST.filter(i=>(i.region||"Other")===r).length}));
+  buildMultiSelect("regionMS", regionsPresent, selRegions, "All regions",
+    ()=>{ LS.set("regions",[...selRegions]); shownN=6;
+          computeSignalStats(); renderSignals(); refresh(); });
   buildMultiSelect("entityMS", SUM.segments.map(s=>({value:s,label:s,
     count:INST.filter(i=>i.segment===s).length})), selEntities, "All entity types",
     ()=>{ LS.set("entities",[...selEntities]); shownN=6; refresh(); });
@@ -2793,10 +2804,8 @@ function downloadColumn(col){
 /* ------- editable ROI calculator ------- */
 function buildCalc(i){
   const roi=i.roi, a=roi.assumptions;
-  const seatMo = i.segment.indexOf("Company")===0 ? a.industry_seat_usd_mo : a.academic_seat_usd_mo;
-  // Full-Serve scope only: figures in -> captured at the capture rate -> BioRender
-  // Full-Serve revenue + the team seats that come with it. (The in-house-cost /
-  // correction-avoided "value unlocked" model was removed per the reframe.)
+  // Full-Serve scope only: figures in -> captured at the capture rate -> per-figure
+  // fee. (Seat/subscription revenue and the old "value unlocked" model were removed.)
   const fields=[
     ["annual_papers","Papers / year", roi.annual_papers],
     ["figures_per_paper","Figures per paper", a.figures_per_paper],
@@ -2978,8 +2987,8 @@ function initResizer(id,panel,side){
     const s=savedSig[sg.key]||{};
     signalState[sg.key]={ on:!!s.on, hurdle:clampHurdle(sg, s.hurdle) };
   });
-  // restore entity multi-select (empty = all); region filter retired, clear any stale value
-  LS.set("regions",[]);
+  // restore region + entity multi-selects (empty = all)
+  (LS.get("regions",[])||[]).forEach(r=>selRegions.add(r));
   (LS.get("entities",[])||[]).forEach(e=>selEntities.add(e));
 
   initMap(); setTiles();

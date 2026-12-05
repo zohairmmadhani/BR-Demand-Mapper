@@ -1200,7 +1200,7 @@ function drawDrawer(i){
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
       <div class="oppsub">${nf(capFigs)} figures/yr captured (${Math.round(capRate*100)}%) &times; $${nf(fee)}/figure</div>
     </div>
-    <div class="modnote" style="margin-top:9px">Their output implies <b>~${nf(figsYr)} complex figures/yr</b> (papers &times; figures + patents + in-press). Three ways to produce that load:</div>
+    <div class="modnote" style="margin-top:9px">How we get to <b>~${nf(figsYr)} complex figures/yr</b>: ${nf(roi.annual_papers||0)} papers/yr &times; ${(roi.assumptions||{}).figures_per_paper||'—'} figures${(roi.annual_patent_figs||0)?` + ${nf(roi.annual_patent_figs)} patent figures`:""}${(roi.annual_inpress_figs||0)?` + ${nf(roi.annual_inpress_figs)} in-press figures`:""}. Three ways to produce that load:</div>
     <div class="pathrow">
       <div class="pathcell"><div class="pk">By hand</div><div class="pv">${handYrs>=1?handYrs.toFixed(1)+" illustrator-yrs":nf(handHrs)+" hrs"}</div><div class="pc">trained medical illustrator, ~${HRS.hand}h/figure &mdash; that workforce is tiny and flat</div></div>
       <div class="pathcell"><div class="pk">BioRender tools</div><div class="pv">~${nf(toolHrs)} hrs</div><div class="pc">their scientists self-serve, ~${HRS.tool}h/figure &mdash; faster, but still their time</div></div>

@@ -406,8 +406,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:var(--cold)"></span> Cold leads</label>
   <div class="rule" style="margin:8px 0"></div>
   <div class="filters">
-    <div class="filt"><label>Region</label>
-      <div class="ms" id="regionMS"></div></div>
     <div class="filt"><label>Entity type</label>
       <div class="ms" id="entityMS"></div></div>
   </div>
@@ -778,14 +776,12 @@ function buildMultiSelect(elId, options, selSet, allLabel, onChange){
     if(inp.checked) selSet.add(inp.value); else selSet.delete(inp.value);
     paint(); onChange();
   });
+  // keep the panel open while ticking options (close only via the button or an outside click)
+  panel.addEventListener("click", e=>e.stopPropagation());
   btn.onclick=(e)=>{ e.stopPropagation(); document.querySelectorAll(".mspanel.open").forEach(p=>{if(p!==panel)p.classList.remove("open");}); panel.classList.toggle("open"); };
   paint();
 }
 function initFilters(){
-  const regionsPresent=REGION_ORDER.filter(r=>INST.some(i=>(i.region||"Other")===r))
-    .map(r=>({value:r,label:r,count:INST.filter(i=>(i.region||"Other")===r).length}));
-  buildMultiSelect("regionMS", regionsPresent, selRegions, "All regions",
-    ()=>{ LS.set("regions",[...selRegions]); shownN=6; refresh(); });
   buildMultiSelect("entityMS", SUM.segments.map(s=>({value:s,label:s,
     count:INST.filter(i=>i.segment===s).length})), selEntities, "All entity types",
     ()=>{ LS.set("entities",[...selEntities]); shownN=6; refresh(); });
@@ -1489,8 +1485,8 @@ function initResizer(id,panel,side){
     const s=savedSig[sg.key]||{};
     signalState[sg.key]={ on:!!s.on, hurdle:clampHurdle(sg, s.hurdle) };
   });
-  // restore region / entity multi-selects (empty = all)
-  (LS.get("regions",[])||[]).forEach(r=>selRegions.add(r));
+  // restore entity multi-select (empty = all); region filter retired, clear any stale value
+  LS.set("regions",[]);
   (LS.get("entities",[])||[]).forEach(e=>selEntities.add(e));
 
   initMap(); setTiles();

@@ -60,7 +60,7 @@ header .spacer{flex:1}
 /* data view — Excel-style table of every entity */
 #dataView{position:fixed;top:52px;left:0;right:0;bottom:0;z-index:420;background:var(--bg);display:none;flex-direction:column}
 #dataView.on{display:flex}
-body.datamode #rail,body.datamode #legend,body.datamode #drawer{display:none!important}
+body.datamode #legend,body.datamode #drawer{display:none!important}
 .dv-head{padding:14px 18px 10px;border-bottom:1px solid var(--border);background:var(--panel)}
 .dv-title{font-family:"Space Grotesk";font-size:15px;font-weight:700}
 .dv-eq{font-size:11.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5}
@@ -248,12 +248,21 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .lg-pin{width:10px;height:10px;border-radius:50%}
 
 /* right drawer */
-#drawer{position:fixed;top:64px;right:14px;bottom:14px;width:430px;max-width:94vw;z-index:440;
-  transform:translateX(calc(100% + 24px));transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+#drawer{position:fixed;left:10px;right:10px;bottom:10px;top:auto;height:46vh;min-height:240px;max-height:88vh;z-index:440;
+  transform:translateY(calc(100% + 24px));transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
 #drawer.open{transform:none}
-#drawer .inner{padding:18px;overflow-y:auto}
-.dw-close{position:absolute;top:12px;right:12px;border:none;background:var(--chip);color:var(--ink);
-  width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1}
+/* a LONG HORIZONTAL BAR: the account identity sits left, every section flows to
+   the right as its own column; the whole bar scrolls sideways. */
+#drawer .inner{padding:14px 16px 16px;flex:1;display:flex;flex-direction:row;gap:16px;
+  align-items:stretch;overflow-x:auto;overflow-y:hidden}
+#drawerInner>div{flex:0 0 clamp(250px,78vw,310px);overflow-y:auto;overflow-x:hidden;max-height:100%;padding-right:2px}
+#drawerInner>.dwhead{flex:0 0 clamp(230px,80vw,290px);border-right:1px solid var(--border)}
+#drawerInner .sec{margin:0}
+#drawerInner::-webkit-scrollbar{height:10px}
+.dw-close{position:absolute;top:10px;right:10px;border:1px solid var(--border);background:var(--panel-solid);color:var(--ink);
+  width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px;line-height:1;z-index:6;
+  box-shadow:0 2px 10px rgba(15,23,42,.18)}
+.dw-close:hover{background:var(--chip)}
 .dw-seg{font-size:11px;font-family:"Space Grotesk";letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint)}
 .dw-name{font-size:19px;font-weight:700;margin:3px 0 2px;line-height:1.2;padding-right:30px}
 .dw-where{font-size:12.5px;color:var(--ink-soft)}
@@ -419,9 +428,11 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   #drawer{width:94vw}
   #legend{display:none}
 }
-.resizer{position:absolute;top:0;bottom:0;width:7px;cursor:col-resize;z-index:5}
-#rail .resizer{right:-3px}
-#drawer .resizer{left:-3px}
+.resizer{position:absolute;z-index:5}
+/* bottom-bar drawer: a top-edge handle that resizes HEIGHT */
+#drawer .resizer{left:0;right:0;top:-3px;height:9px;cursor:row-resize}
+#drawer .resizer::before{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);
+  width:48px;height:4px;border-radius:3px;background:var(--border)}
 
 /* ---- drawer v2 ---- */
 .whynow{display:flex;gap:10px;margin:12px 0 4px;padding:11px 13px;border-radius:12px;
@@ -480,7 +491,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <div id="map"></div>
 
 <header>
-  <button class="iconbtn hamburger" id="burger" title="Menu">☰</button>
   <div class="logo">◆</div>
   <h1>Demand Mapper <span class="tag">· Full-Serve Radar</span></h1>
   <nav class="tabs" id="viewTabs">
@@ -498,8 +508,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <div id="legend" class="card">
   <h3>How to read the map</h3>
   <div class="lg-row"><span>cool</span><div class="lg-ramp"></div><span>hot</span></div>
-  <div class="lg-row" style="margin-top:6px"><b>Colour = demand score</b> (0–100): how many fresh reasons they need figures now, from the signals you've toggled on — <b>ranked within your current scope</b> (All / Commercial / Academic + region), so the hottest in that group stand out.</div>
-  <div class="lg-row"><b>Size = deal size</b> ($/yr): their yearly Full-Serve figure opportunity — papers, patents &amp; in-press figures. (Absolute, not scoped.)</div>
+  <div class="lg-row" style="margin-top:6px"><b>Colour = demand score</b> (0–100): how many fresh, public reasons they need bespoke figures now. Click any dot for the full breakdown; the <b>Data</b> tab ranks, filters and explains every account.</div>
+  <div class="lg-row"><b>Size = deal size</b> ($/yr): their yearly Full-Serve figure opportunity — papers, patents &amp; in-press figures.</div>
   <div class="rule" style="margin:8px 0"></div>
   <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot · score ≥ 75 — act now</label>
   <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm · 45–74 — real recent reason</label>
@@ -511,36 +521,9 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   </div>
 </div>
 
-<!-- LEFT RAIL -->
-<div id="rail" class="card">
-  <div class="inner">
-    <div class="filt scopebar"><label>Who are you selling to? — scopes &amp; re-ranks the map</label>
-      <div class="segtoggle" id="segToggle">
-        <button data-seg="all" class="on">All</button>
-        <button data-seg="commercial">Commercial</button>
-        <button data-seg="academic">Academic</button>
-      </div>
-      <div class="seghint" id="segHint">Ranking is relative to who you pick — scope to <b>Commercial</b> and the strongest biotech/pharma accounts rise to Hot among their peers. Companies publish fewer corrections (they patent &amp; run trials instead), so the commercial view leans on patents, trials and R&amp;D.</div>
-    </div>
-    <div class="filt scopebar"><label>Region scope — map &amp; stats below</label>
-      <div class="ms" id="regionMS"></div></div>
-    <div class="step">Demand signals</div>
-    <div class="steplead">Accounts flagged by a live, public <b>visual-bottleneck</b> signal. Set the region scope above, then tap a bracket below to hunt a signal — the map re-ranks live.</div>
-
-    <div class="q">Signals to act on <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-faint)">· tap a bracket to filter (bar = how common · number = orgs matched)</span></div>
-    <div class="sigrows" id="sigRows"></div>
-    <div class="hint">Tap a bracket to hunt that signal; pick a tighter bracket to keep only the strongest. The map updates live and the ranking tilts toward whatever's on. All off = the full ranked universe.<br><b>Data window:</b> journal &amp; patent signals span the last 36 months (recency-weighted, ~9-month half-life); preprints are the last 120 days; NIH funding is fiscal years 2024–26.</div>
-
-    <div class="rule"></div>
-
-    <div class="srcnote" id="genNote"></div>
-  </div>
-  <div class="resizer" id="railResizer"></div>
-</div>
-
-<!-- RIGHT DRAWER -->
+<!-- BOTTOM DRAWER (opens when a dot is selected) -->
 <div id="drawer" class="card">
-  <div class="resizer" id="drawerResizer"></div>
+  <div class="resizer" id="drawerResizer" title="Drag to resize"></div>
   <button class="dw-close" id="dwClose">✕</button>
   <div class="inner" id="drawerInner"></div>
 </div>
@@ -833,6 +816,7 @@ function tierOn(t){ return document.getElementById("tg"+t).checked; }
    interaction repaints the panel + the map. */
 function renderSignals(){
   const box=document.getElementById("sigRows");
+  if(!box) return;                       // left rail removed — no signal pills to render
   box.innerHTML="";
   SIG_GROUPS.forEach(grp=>{
     const members=SIGNALS.filter(s=>s.group===grp.id);
@@ -936,12 +920,17 @@ function setSegScope(kind){
   rebuildEntityMS(); paintSegToggle(); shownN=6; refresh();
 }
 function initFilters(){
-  const regionsPresent=REGION_ORDER.filter(r=>INST.some(i=>(i.region||"Other")===r))
-    .map(r=>({value:r,label:r,count:INST.filter(i=>(i.region||"Other")===r).length}));
-  buildMultiSelect("regionMS", regionsPresent, selRegions, "All regions",
-    ()=>{ LS.set("regions",[...selRegions]); shownN=6;
-          computeSignalStats(); renderSignals(); refresh(); });
-  rebuildEntityMS();
+  // left rail removed: region scope + commercial/academic lens are gone. The
+  // entity-type multiselect still lives in the legend card, so keep it; the
+  // Data tab carries its own per-column filters.
+  if(document.getElementById("regionMS")){
+    const regionsPresent=REGION_ORDER.filter(r=>INST.some(i=>(i.region||"Other")===r))
+      .map(r=>({value:r,label:r,count:INST.filter(i=>(i.region||"Other")===r).length}));
+    buildMultiSelect("regionMS", regionsPresent, selRegions, "All regions",
+      ()=>{ LS.set("regions",[...selRegions]); shownN=6;
+            computeSignalStats(); renderSignals(); refresh(); });
+  }
+  if(document.getElementById("entityMS")) rebuildEntityMS();
   document.querySelectorAll("#segToggle button").forEach(b=>b.onclick=()=>setSegScope(b.dataset.seg));
   paintSegToggle();
   document.addEventListener("click",()=>document.querySelectorAll(".mspanel.open").forEach(p=>p.classList.remove("open")));
@@ -1349,11 +1338,13 @@ function drawDrawer(i){
   /* ---------- assemble ---------- */
   const d=document.getElementById("drawerInner");
   d.innerHTML=`
-    <div class="dw-seg">${esc(i.segment)} &middot; ${esc(i.region||i.country||"")} &middot; rank #${i.rank}</div>
-    <div class="dw-name">${esc(i.name)}</div>
-    <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
-    <div class="badges">${scoreChip}${flagChips}</div>
-    ${whyNow}
+    <div class="dwhead">
+      <div class="dw-seg">${esc(i.segment)} &middot; ${esc(i.region||i.country||"")} &middot; rank #${i.rank}</div>
+      <div class="dw-name">${esc(i.name)}</div>
+      <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
+      <div class="badges">${scoreChip}${flagChips}</div>
+      ${whyNow}
+    </div>
     ${bottleneckHtml}
     ${provHtml}
     ${modHtml}
@@ -1587,13 +1578,19 @@ function initLegendDrag(){
 
 /* panel resizers */
 function initResizer(id,panel,side){
-  const h=document.getElementById(id);let drag=false;
+  const h=document.getElementById(id);if(!h)return;let drag=false;
   h.addEventListener("pointerdown",e=>{drag=true;h.setPointerCapture(e.pointerId);e.preventDefault();});
   window.addEventListener("pointermove",e=>{
     if(!drag)return;
     const p=document.getElementById(panel);const r=p.getBoundingClientRect();
-    let w = side==="left" ? (e.clientX-r.left) : (r.right-e.clientX);
-    w=Math.max(300,Math.min(640,w));p.style.width=w+"px";
+    if(side==="top"){                                   // bottom-anchored bar: drag top edge to set HEIGHT
+      let hgt=(window.innerHeight-e.clientY)-10;
+      hgt=Math.max(200,Math.min(window.innerHeight*0.9,hgt));
+      p.style.height=hgt+"px";
+    }else{
+      let w = side==="left" ? (e.clientX-r.left) : (r.right-e.clientX);
+      w=Math.max(300,Math.min(640,w));p.style.width=w+"px";
+    }
   });
   window.addEventListener("pointerup",()=>drag=false);
 }
@@ -1621,12 +1618,14 @@ function initResizer(id,panel,side){
 
   initMap(); setTiles();
   fillModal();
-  document.getElementById("genNote").innerHTML =
+  const _gn=document.getElementById("genNote");
+  if(_gn){ _gn.innerHTML =
     `Data as of ${esc(SUM.generated_at.slice(0,10))} · ${SUM.totals.institutions} orgs · `+
     `${SUM.totals.attributed} triggers mapped · ${SUM.totals.countries} countries · `+
     `$${shortUSD(SUM.totals.opportunity_size_usd)} total opportunity. `+
     `<a href="#" id="srcLink" style="color:var(--accent)">Methodology ↗</a>`;
-  document.getElementById("srcLink").onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
+    document.getElementById("srcLink").onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
+  }
 
   computeSignalStats();  // per-signal distribution + significance (for the pills)
   renderSignals();   // left-rail grouped bracket-pill signal rows
@@ -1646,12 +1645,10 @@ function initResizer(id,panel,side){
   document.querySelectorAll(".vtab").forEach(b=>b.onclick=()=>switchView(b.dataset.view));
   document.getElementById("dvSearch").addEventListener("input",()=>{ if(dvBuilt) paintDataTable(); });
   document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderList();};
-  document.getElementById("burger").onclick=()=>document.getElementById("rail").classList.toggle("open");
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
 
   initLegendDrag();
-  initResizer("railResizer","rail","left");
-  initResizer("drawerResizer","drawer","right");
+  initResizer("drawerResizer","drawer","top");
 })();
 </script>
 </body>

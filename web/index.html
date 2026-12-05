@@ -20,7 +20,7 @@
   --bg:#eaf0f6; --ink:#0b1220; --ink-soft:#334155; --ink-faint:#5a6b80;
   --panel:rgba(255,255,255,.90); --panel-solid:#ffffff; --border:rgba(15,23,42,.09);
   --accent:#0d9488; --accent-2:#0f766e; --shadow:0 8px 32px rgba(15,23,42,.13);
-  --hot:#dc2626; --warm:#f97316; --cold:#f59e0b;
+  --hot:#dc2626; --warm:#8b83a6; --cold:#2563eb;
   --good:#0d9488; --bad:#dc2626; --chip:rgba(15,23,42,.045);
   --map-filter:saturate(.95) hue-rotate(-8deg) brightness(1.02);
   --grid:rgba(15,23,42,.03);
@@ -29,7 +29,7 @@ html[data-theme="dark"]{
   --bg:#08090b; --ink:#e5edf7; --ink-soft:#9fb3c8; --ink-faint:#5b708a;
   --panel:rgba(12,13,16,.82); --panel-solid:#0a0b0d; --border:rgba(148,197,255,.14);
   --accent:#2dd4bf; --accent-2:#5eead4; --shadow:0 12px 44px rgba(0,0,0,.5);
-  --hot:#f87171; --warm:#fb923c; --cold:#fbbf24;
+  --hot:#f87171; --warm:#a99fc0; --cold:#60a5fa;
   --good:#2dd4bf; --bad:#f87171; --chip:rgba(148,197,255,.08);
   --map-filter:saturate(.9) brightness(.9) contrast(1.02);
   --grid:rgba(148,197,255,.05);
@@ -38,6 +38,9 @@ html[data-theme="dark"]{
 html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
 .num{font-family:"Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
 #map{position:fixed;inset:0;z-index:0;background:var(--bg)}
+.mkwrap{background:none;border:none}
+.mk svg{display:block;filter:drop-shadow(0 1px 2px rgba(15,23,42,.35))}
+.mk.sel svg{filter:drop-shadow(0 0 0 2px var(--ink)) drop-shadow(0 2px 6px rgba(15,23,42,.5))}
 #map .leaflet-tile-pane{filter:var(--map-filter)}
 #map::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
@@ -90,6 +93,9 @@ body.datamode #legend,body.datamode #drawer{display:none!important}
 .dvfilt.on{color:#fff;background:var(--accent)}
 #dvTable tbody tr:hover{background:var(--chip)}
 #dvTable tbody tr{cursor:pointer}
+#dvTable tbody tr.dvrow-sel{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+#dvTable tbody tr.dvrow-sel:hover{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+#dvTable tbody tr.dvrow-sel td.nm{box-shadow:inset 3px 0 0 var(--accent)}
 #dvTable td.nm{font-weight:600}
 #dvTable td.num{font-family:"Space Grotesk"}
 #dvTable td.dvscore{cursor:pointer;color:var(--accent);font-weight:700;text-decoration:underline dotted}
@@ -269,28 +275,25 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .morebtn:hover{border-color:var(--accent);color:var(--ink)}
 
 /* legend */
-#legend{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:430;padding:10px 14px;
-  font-size:11.5px;cursor:grab;min-width:230px}
+#legend{position:fixed;top:60px;left:12px;z-index:430;padding:9px 11px;cursor:grab;width:184px}
 #legend.drag{cursor:grabbing}
-#legend h3{margin:0 0 7px;font-size:11px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft)}
-.lg-row{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--ink-soft)}
-.lg-ramp{height:9px;border-radius:5px;flex:1;background:linear-gradient(90deg,var(--cold),var(--warm),var(--hot))}
-.lg-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;margin:5px 0}
-.lg-toggle input{accent-color:var(--accent)}
-.lg-pin{width:10px;height:10px;border-radius:50%}
+.lg-ramp{height:8px;border-radius:5px;background:linear-gradient(90deg,#2563eb,#b0aaba,#dc2626)}
+.lg-rowx{display:flex;justify-content:space-between;font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-faint);margin:3px 1px 8px}
+.lg-shapes{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:10.5px;color:var(--ink-soft)}
+.lg-shapes span{display:flex;align-items:center;gap:5px}
+.lg-shapes svg{flex:none}
+.lg-size{font-size:9.5px;color:var(--ink-faint);margin:8px 0 2px}
+.lg-rule{height:1px;background:var(--border);margin:8px 0 6px}
+.lg-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;margin:3px 0;font-size:11px;color:var(--ink-soft)}
+.lg-toggle input{accent-color:var(--accent);margin:0}
+.lg-pin{width:9px;height:9px;border-radius:50%;flex:none}
 
 /* right drawer */
-#drawer{position:fixed;left:10px;right:10px;bottom:10px;top:auto;height:46vh;min-height:240px;max-height:88vh;z-index:440;
-  transform:translateY(calc(100% + 24px));transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+#drawer{position:fixed;top:64px;right:12px;bottom:12px;width:412px;max-width:94vw;z-index:440;
+  transform:translateX(calc(100% + 24px));transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
 #drawer.open{transform:none}
-/* a LONG HORIZONTAL BAR: the account identity sits left, every section flows to
-   the right as its own column; the whole bar scrolls sideways. */
-#drawer .inner{padding:14px 16px 16px;flex:1;display:flex;flex-direction:row;gap:16px;
-  align-items:stretch;overflow-x:auto;overflow-y:hidden}
-#drawerInner>div{flex:0 0 clamp(250px,78vw,310px);overflow-y:auto;overflow-x:hidden;max-height:100%;padding-right:2px}
-#drawerInner>.dwhead{flex:0 0 clamp(230px,80vw,290px);border-right:1px solid var(--border)}
-#drawerInner .sec{margin:0}
-#drawerInner::-webkit-scrollbar{height:10px}
+#drawer .inner{padding:16px 16px 18px;flex:1;overflow-y:auto;overflow-x:hidden}
+#drawerInner>.dwhead{border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:4px}
 .dw-close{position:absolute;top:10px;right:10px;border:1px solid var(--border);background:var(--panel-solid);color:var(--ink);
   width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px;line-height:1;z-index:6;
   box-shadow:0 2px 10px rgba(15,23,42,.18)}
@@ -461,10 +464,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   #legend{display:none}
 }
 .resizer{position:absolute;z-index:5}
-/* bottom-bar drawer: a top-edge handle that resizes HEIGHT */
-#drawer .resizer{left:0;right:0;top:-3px;height:9px;cursor:row-resize}
-#drawer .resizer::before{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);
-  width:48px;height:4px;border-radius:3px;background:var(--border)}
+#drawer .resizer{top:0;bottom:0;left:-3px;width:8px;cursor:col-resize}
 
 /* ---- drawer v2 ---- */
 .whynow{display:flex;gap:10px;margin:12px 0 4px;padding:11px 13px;border-radius:12px;
@@ -538,19 +538,19 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 
 <!-- LEGEND / layer toggles (draggable) -->
 <div id="legend" class="card">
-  <h3>How to read the map</h3>
-  <div class="lg-row"><span>cool</span><div class="lg-ramp"></div><span>hot</span></div>
-  <div class="lg-row" style="margin-top:6px"><b>Colour = demand score</b> (0–100): how many fresh, public reasons they need bespoke figures now. Click any dot for the full breakdown; the <b>Data</b> tab ranks, filters and explains every account.</div>
-  <div class="lg-row"><b>Size = deal size</b> ($/yr): their yearly Full-Serve figure opportunity — papers, patents &amp; in-press figures.</div>
-  <div class="rule" style="margin:8px 0"></div>
-  <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot · score ≥ 75 — act now</label>
-  <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm · 45–74 — real recent reason</label>
-  <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:var(--cold)"></span> Cold · &lt; 45 — low priority</label>
-  <div class="rule" style="margin:8px 0"></div>
-  <div class="filters">
-    <div class="filt"><label>Entity type</label>
-      <div class="ms" id="entityMS"></div></div>
+  <div class="lg-ramp"></div>
+  <div class="lg-rowx"><span>cool</span><span>demand</span><span>hot</span></div>
+  <div class="lg-shapes">
+    <span><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><circle cx="6.5" cy="6.5" r="5"/></svg>Academic</span>
+    <span><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><rect x="2" y="2" width="9" height="9" rx="1"/></svg>Company</span>
+    <span><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 11 L1 11 Z"/></svg>Hospital</span>
+    <span><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 6.5 L6.5 12 L1 6.5 Z"/></svg>Gov / Inst</span>
   </div>
+  <div class="lg-size">size = deal $/yr · click a dot for detail</div>
+  <div class="lg-rule"></div>
+  <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:#dc2626"></span> Hot ≥ 75</label>
+  <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:#8b83a6"></span> Warm 45–74</label>
+  <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:#2563eb"></span> Cold &lt; 45</label>
 </div>
 
 <!-- BOTTOM DRAWER (opens when a dot is selected) -->
@@ -1059,20 +1059,18 @@ function renderList(){
   document.getElementById("oppTotal").textContent = "$"+shortUSD(oppSum)+"/yr";
 }
 
+let _sizeMax=null;
+function sizeMaxUSD(){ if(_sizeMax==null){const v=INST.map(i=>i.opportunity_size_usd||0).sort((a,b)=>a-b);_sizeMax=v[Math.floor(v.length*0.94)]||1;} return _sizeMax; }
+function markerSize(i){ const n=Math.min(1,(i.opportunity_size_usd||0)/sizeMaxUSD()); return 11+Math.round(33*Math.sqrt(n)); } // diameter 11–44, wider spread
 function renderMarkers(){
   markerLayer.clearLayers();
   markers.clear();
+  // SHAPE = entity type · COLOUR = demand score (blue→red) · SIZE = deal size.
   ranked.filter(i=>tierOn(i._tier)).forEach(i=>{
-    // size = opportunity ($/yr), colour = demand-signal strength (tilted by the
-    // active signal chip) — so toggling signal/region/entity reshapes the map.
-    const r = 4 + Math.min(18, Math.sqrt((i.opportunity_size_usd||0)/40000));
-    const m = L.circleMarker([i.lat,i.lng],{
-      renderer:canvasRenderer, radius:r, weight:1.2,
-      color:"rgba(255,255,255,.75)", fillColor:rampColor(i._fit), fillOpacity:.82
-    });
-    const rl=rowLayer();
-    const sig=signalCount(i,rl);
-    m.bindTooltip(`<b>${esc(i.name)}</b><br>~$${shortUSD(i.opportunity_size_usd)}/yr · ${sig} ${shortNoun(rl)} · ${i._tier}`,{direction:"top"});
+    const d=markerSize(i), shape=shapeFor(i.segment), sel=(selected===i.ror_id);
+    const html=`<div class="mk${sel?' sel':''}">${shapeSVG(shape,d,rampColor(i._fit),sel?'#0b1220':'rgba(255,255,255,.9)')}</div>`;
+    const m=L.marker([i.lat,i.lng],{icon:L.divIcon({html,className:"mkwrap",iconSize:[d,d],iconAnchor:[d/2,d/2]}),keyboard:false});
+    m.bindTooltip(`<b>${esc(i.name)}</b><br>$${shortUSD(i.opportunity_size_usd)}/yr · ${i._tier}`,{direction:"top"});
     m.on("click",()=>select(i.ror_id,false));
     m.addTo(markerLayer);
     markers.set(i.ror_id,m);
@@ -1163,7 +1161,7 @@ function drawDrawer(i){
   const freshBit=i.recency_human?`freshest public record <b>${esc(i.recency_human)} ago</b>${i.latest_venue?` &mdash; <i>${esc(i.latest_venue)}</i>`:""}`:"";
   const whyNow=`<div class="whynow">
     <div class="wn-k">Why now</div>
-    <div class="wn-b">${leadLine}${i.accelerating?`, and the rate is <b>speeding up</b>`:""}. ${freshBit}. Assume they&rsquo;ve been contacted before &mdash; the point here is the <b>timing</b>.</div>
+    <div class="wn-b">${leadLine}${i.accelerating?`, <b>accelerating</b>`:""}. ${freshBit}.</div>
   </div>`;
 
   /* ---------- the bottleneck: what public records flagged ---------- */
@@ -1197,9 +1195,9 @@ function drawDrawer(i){
   });
   const trigTop=trigCards.slice(0,3).join("");
   const trigRest=trigCards.slice(3).join("");
-  const risingNote=i.rising_demand?`<b>No published correction yet</b> &mdash; this account is flagged by a live clinical pipeline, so the records below are trial-driven. `:"";
-  const bottleneckHtml=`<div class="sec"><h4>The bottleneck &mdash; what public records flagged</h4>
-    <div class="modnote">${risingNote}Every count is a real, dated public record. Percentiles compare this account to all ${(INST.length||0).toLocaleString()} mapped orgs, so you can see how unusual their figure workload is.</div>
+  const risingNote=i.rising_demand?`<b>No correction yet</b> &mdash; trial-driven. `:"";
+  const bottleneckHtml=`<div class="sec"><h4>What flagged them</h4>
+    <div class="modnote">${risingNote}Every count is a real, dated public record. Percentiles rank them against all ${(INST.length||0).toLocaleString()} mapped orgs.</div>
     ${sigCells?`<div class="bgrid">${sigCells}</div>`:""}
     ${trigTop?`<div class="trigwrap">${trigTop}</div>`:""}
     ${trigRest?`<details class="collapse"><summary>&#9656; ${trigCards.length-3} more record${trigCards.length-3!==1?'s':''} (DOIs, patents, dates)</summary><div class="trigwrap" style="margin-top:4px">${trigRest}</div></details>`:""}
@@ -1221,8 +1219,8 @@ function drawDrawer(i){
         <span>${esc(e.affiliation||"")}</span>${e.figure?'<span class="flag fig">FIGURE</span>':''}${link}</div>
     </div>`;
   }).join("");
-  const provHtml=coErrs.length?`<div class="sec"><h4>Papers their own scientists co-authored &mdash; that needed fixing</h4>
-    <div class="modnote">These error records file under the <b>corresponding author&rsquo;s</b> (academic) lab, so they never show against ${esc(i.name.split(" (")[0])} in a normal search. But their people <b>co-authored ${i.n_coauthored_errors} published paper${i.n_coauthored_errors!==1?'s':''}</b> that later needed a correction &mdash; a concrete, dated opening: the figures on work <i>their team</i> put its name to didn&rsquo;t hold up. The affiliation printed on each is shown so you can see it&rsquo;s really them.</div>
+  const provHtml=coErrs.length?`<div class="sec"><h4>Papers their scientists co-authored &mdash; that needed fixing</h4>
+    <div class="modnote">Errors file under the academic corresponding author, so these never show against ${esc(i.name.split(" (")[0])} in a normal search. Their people co-authored <b>${i.n_coauthored_errors} corrected paper${i.n_coauthored_errors!==1?'s':''}</b> &mdash; the printed affiliation proves it&rsquo;s them.</div>
     ${provRows}</div>`:"";
 
   /* ---------- per-modality visual-error + investment breakdown ---------- */
@@ -1248,8 +1246,8 @@ function drawDrawer(i){
       ${dem?`<div class="udem" title="Map-wide bespoke-figure demand in this modality. No usable stock icons exist here, so ~100% is Full-Serve territory.">${shortUSD(dem)}<small>figs/yr</small></div>`:""}
     </div>`;
   }).join("");
-  const modHtml=md.length?`<div class="sec"><h4>Where the hardest-to-draw science is &mdash; per modality</h4>
-    <div class="modnote">We can&rsquo;t see their figures, so modality complexity is our honest proxy for Full-Serve need. Per modality: <b class="err-k">where they&rsquo;ve already had a visual error</b> and <b class="inv-k">where they&rsquo;re investing</b>. Stock icons fail here &mdash; these are the figures Full-Serve draws from scratch.</div>
+  const modHtml=md.length?`<div class="sec"><h4>Hardest-to-draw science, per modality</h4>
+    <div class="modnote">Modality complexity is our proxy for Full-Serve need: <b class="err-k">where they&rsquo;ve had a visual error</b> and <b class="inv-k">where they&rsquo;re investing</b>. Stock icons fail here.</div>
     <div class="utable">${modRows}</div></div>`:"";
 
   /* ---------- field risk: "get ahead of it" — map-wide error load in the fields
@@ -1277,12 +1275,12 @@ function drawDrawer(i){
     if(f.retractions) fb.push(`${f.retractions} retraction${f.retractions!==1?'s':''}`);
     return `<div class="frrow">
       <div class="frtop"><span class="uname modterm" title="${esc(modTip(m.field))}">${esc(m.field.split(" (")[0])}</span>${badge}</div>
-      <div class="frmeta">They&rsquo;re investing: <b class="inv-k">${inv.join(" &middot; ")}</b></div>
-      <div class="frfield">Field-wide across ${(INST.length||0).toLocaleString()} orgs: <b class="err-k">${fb.join(" &middot; ")}</b> in ${f.orgs_with_error||0} org${(f.orgs_with_error||0)!==1?'s':''} &mdash; the same pitfalls are coming for them.</div>
+      <div class="frmeta">Investing: <b class="inv-k">${inv.join(" &middot; ")}</b></div>
+      <div class="frfield">Field-wide: <b class="err-k">${fb.join(" &middot; ")}</b> across ${f.orgs_with_error||0} org${(f.orgs_with_error||0)!==1?'s':''}.</div>
     </div>`;
   }).join("");
   const fieldRiskHtml=invMods.length?`<div class="sec"><h4>Field risk &mdash; get ahead of it</h4>
-    <div class="modnote">Errors concentrate by field. These are complex areas <b>they&rsquo;re investing in</b>; alongside, how often figures in that field have <b>already needed fixing across the whole map</b> &mdash; the pitfalls heading their way. A Full-Serve conversation <i>before</i> they slip, not after.</div>
+    <div class="modnote">Fields <b>they invest in</b>, and how often figures there have <b>needed fixing across the map</b>. Reach them <i>before</i> they slip.</div>
     ${frRows}</div>`:"";
 
   /* ---------- their figure workload -> Full-Serve opportunity (hero $ + 3 paths) ---------- */
@@ -1327,8 +1325,8 @@ function drawDrawer(i){
     (i.n_ct_trials||0)?`<div class="tile sm"><div class="k">Trials sponsored</div><div class="v">${nf(i.n_ct_trials)}</div></div>`:"",
   ].filter(Boolean).join("");
   const payNote=payTiles
-    ? `Direct budget evidence &mdash; public grant records and, for public companies, SEC 10-K R&amp;D spend.${i.sec_ticker?` Ticker <b>${esc(i.sec_ticker)}</b>.`:""}`
-    : `No public grant or SEC budget record for this org &mdash; a privately-held sponsor funds trials off its balance sheet. Size from the segment norms below, and qualify budget on the call.`;
+    ? `Public grant records${i.sec_rd_usd||i.sec_raised_usd?` and SEC 10-K spend`:""}.${i.sec_ticker?` Ticker <b>${esc(i.sec_ticker)}</b>.`:""}`
+    : `No public grant or SEC record &mdash; likely privately held. Size from the segment norms below.`;
   const payHtml=`<div class="sec"><h4>Ability to pay</h4>
     <div class="modnote">${payNote}</div>
     ${payTiles?`<div class="tiles sm">${payTiles}</div>`:""}</div>`;
@@ -1342,8 +1340,8 @@ function drawDrawer(i){
     const rows=list.map(g=>`<div class="grow"><div class="gline"><span class="gprog">${esc(g.program||"NIH award")}</span><span class="gamt">$${shortUSD(g.amount)}</span><span class="gfy">FY${esc(String(g.fy||""))}</span></div><div class="gwin">${esc(g.org)}</div><div class="gtit">${esc((g.title||"").slice(0,90))}${(g.title||"").length>90?"&hellip;":""}</div></div>`).join("");
     return `<div class="gmodblk"><div class="gmod modterm" title="${esc(modTip(m.field))}">${esc(m.field.split(" (")[0])}</div>${rows}</div>`;
   }).join("");
-  const grantHtml=giBlocks?`<div class="sec"><h4>Grants peers are winning &mdash; in their own modalities</h4>
-    <div class="modnote">Biggest recent <b>NIH awards in this account&rsquo;s modalities, won by other orgs</b> &mdash; proof their peers are funding exactly the work where stock icons fail.</div>
+  const grantHtml=giBlocks?`<div class="sec"><h4>Grants peers are winning &mdash; in their modalities</h4>
+    <div class="modnote">Recent <b>NIH awards to other orgs</b> in this account&rsquo;s modalities &mdash; their peers are funding this work.</div>
     <div class="gwrap">${giBlocks}</div>
     <div class="gsize">Source: NIH RePORTER &middot; recent fiscal years &middot; top award per winning org.</div></div>`:"";
 
@@ -1376,12 +1374,12 @@ function drawDrawer(i){
   const thin=contacts.length<3;
   const pullBlock=(thin&&pullList)?`<div class="cxmore">
       <div class="cxmore-h">Pull more from the source papers</div>
-      <div class="srcnote" style="margin:3px 0 7px">Few named authors were machine-readable here &mdash; open a recent flagged paper and the corresponding author + email are on the first page.</div>
+      <div class="srcnote" style="margin:3px 0 7px">Few names were machine-readable &mdash; the corresponding author + email are on each paper&rsquo;s first page.</div>
       ${pullList}
       ${targetDepts?`<div class="cxdepts"><span class="cxdepts-k">Target departments</span>${targetDepts}</div>`:""}
     </div>`:"";
   const contactHtml=(contacts.length||pullList)?`<div class="sec"><h4>Who to contact${contacts.length?` &mdash; ${contacts.length} name${contacts.length!==1?'s':''}`:""}</h4>
-    ${contacts.length?`<div class="modnote">Authors printed in this account&rsquo;s own flagged papers (public publication metadata) &mdash; ranked toward whoever owns the figure budget: <b style="color:var(--accent-2)">corresponding author</b> and <b style="color:#f59e0b">senior author (the PI)</b> first. Assume they&rsquo;ve been contacted; the hook is the fresh bottleneck above.</div>
+    ${contacts.length?`<div class="modnote">Authors from their own flagged papers, ranked toward the figure-budget owner: <b style="color:var(--accent-2)">corresponding author</b> and <b style="color:#f59e0b">senior author (PI)</b> first.</div>
     <div class="cxwrap">${contactRows}</div>`:""}
     ${pullBlock}</div>`:"";
 
@@ -1486,7 +1484,7 @@ const DV_COLS=[
   ["coaff_err","Co-auth. error papers","num",i=>i.n_coauthored_errors||0,i=>i.n_coauthored_errors||0],
   ["contacts","Named contacts","num",i=>(i.contacts||[]).length,i=>(i.contacts||[]).length],
 ];
-let dvSort={key:"score",dir:-1}, dvBuilt=false;
+let dvSort={key:"score",dir:-1}, dvBuilt=false, dvRowSel=null;
 const WLABEL={deal_size:"deal-size",figure_corrections:"fig-corrections",retractions:"retractions",preprints:"preprints",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",clinical_demand:"clinical",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"untapped"};
 const DV_FILTERABLE=new Set(["segment","region","country","tier"]);
 let dvScoreMode=LS.get("dvScoreMode","percentile");   // "percentile" | "raw"
@@ -1606,9 +1604,15 @@ function paintDataTable(){
   }).join("")+"</tr>").join("");
   document.getElementById("dvBody").innerHTML=body;
   document.getElementById("dvCount").textContent=rows.length.toLocaleString()+" of "+INST.length.toLocaleString()+" accounts";
-  document.getElementById("dvBody").querySelectorAll("tr").forEach(tr=>tr.onclick=(e)=>{
-    if(e.target.classList.contains("dvscore")){ e.stopPropagation(); openCalcPop(e.target, tr.dataset.ror); return; }
-    switchView("map"); select(tr.dataset.ror,true);
+  const tbody=document.getElementById("dvBody");
+  tbody.querySelectorAll("tr").forEach(tr=>{
+    if(tr.dataset.ror===dvRowSel) tr.classList.add("dvrow-sel");
+    tr.onclick=(e)=>{
+      if(e.target.classList.contains("dvscore")){ e.stopPropagation(); openCalcPop(e.target, tr.dataset.ror); return; }
+      dvRowSel=tr.dataset.ror;
+      tbody.querySelectorAll("tr.dvrow-sel").forEach(r=>r.classList.remove("dvrow-sel"));
+      tr.classList.add("dvrow-sel");
+    };
   });
 }
 
@@ -1835,7 +1839,7 @@ function initResizer(id,panel,side){
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
 
   initLegendDrag();
-  initResizer("drawerResizer","drawer","top");
+  initResizer("drawerResizer","drawer","right");
 })();
 </script>
 </body>

@@ -405,7 +405,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <h3>How to read the map</h3>
   <div class="lg-row"><span>cool</span><div class="lg-ramp"></div><span>hot</span></div>
   <div class="lg-row" style="margin-top:6px"><b>Colour = demand score</b> (0–100): how many fresh reasons they need figures now, from the signals you've toggled on.</div>
-  <div class="lg-row"><b>Size = deal size</b> ($/yr): their yearly Full-Serve + seats opportunity — papers, patents &amp; in-press figures.</div>
+  <div class="lg-row"><b>Size = deal size</b> ($/yr): their yearly Full-Serve figure opportunity — papers, patents &amp; in-press figures.</div>
   <div class="rule" style="margin:8px 0"></div>
   <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot · score ≥ 75 — act now</label>
   <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm · 45–74 — real recent reason</label>
@@ -1222,10 +1222,9 @@ function drawDrawer(i){
     <div><div class="k">Full-Serve opportunity <span style="font-weight:400;color:var(--ink-faint)">· est. annual</span></div>
       <div class="oppv num">$${nf(i.opportunity_size_usd)}<span class="oppyr">/yr</span></div></div>
     <div class="oppsplit">
-      <div><span class="num">$${nf(money.fullserve_opportunity_usd)}</span><br>Full-Serve figures</div>
-      <div><span class="num">$${nf(money.subscription_opportunity_usd)}</span><br>${money.estimated_seats||i.roi.assumptions.estimated_seats} seats</div>
+      <div><span class="num">${nf(capturedFigs)}</span><br>figures/yr captured</div>
     </div></div>
-    <div style="font-size:11px;color:var(--ink-faint);margin-top:7px">≈ ${nf(capturedFigs)} figures/yr captured at a ${capPct}% capture rate (editable below). Deal = captured figures × per-figure fee + team seats — a credible annual number, not a TAM ceiling.</div>`;
+    <div style="font-size:11px;color:var(--ink-faint);margin-top:7px">≈ ${nf(capturedFigs)} figures/yr captured at a ${capPct}% capture rate (editable below). Deal = captured figures × per-figure fee — done-for-you figures only, a credible annual number (not a TAM ceiling, and no seat revenue).</div>`;
 
   // ability to pay — concrete dollars (no score abstraction)
   const budgetHtml=`<div class="sec"><h4>Ability to pay — the hard numbers</h4>
@@ -1333,17 +1332,13 @@ function buildCalc(i){
     ["inpress_figs","In-press figure-sets / yr", Math.round((i.layers.in_press||0)*12/SUM.window.months)],
     ["fullserve_capture_rate","Capture rate (share done-for-you, 0–1)", (roi.capture_rate!=null?roi.capture_rate:a.fullserve_capture_rate)],
     ["fullserve_fee_per_figure_usd","Full-Serve fee / figure ($)", roi.effective_fee_per_figure_usd||a.fullserve_fee_per_figure_usd],
-    ["estimated_seats","Team seats", a.estimated_seats],
-    ["seat_price_mo","Seat price / mo ($)", seatMo],
   ];
   const calc=document.getElementById("calc");
   calc.innerHTML = fields.map(f=>`<div class="fld"><label>${f[1]}</label>
       <input type="number" step="any" id="f_${f[0]}" value="${f[2]}"></div>`).join("")+
     `<div class="out"><span>Figures / year (papers + patents + in-press)</span><b id="o_fig">—</b></div>
      <div class="out"><span>Figures captured by Full-Serve (× capture rate)</span><b id="o_cap">—</b></div>
-     <div class="out"><span>Full-Serve figure revenue</span><b id="o_fs">—</b></div>
-     <div class="out"><span>Team-seat subscription</span><b id="o_sub">—</b></div>
-     <div class="net"><div class="lbl">Full-Serve deal size / year<br><span style="font-size:10px">(captured figures × fee + team seats)</span></div>
+     <div class="net"><div class="lbl">Full-Serve deal size / year<br><span style="font-size:10px">(captured figures × fee — done-for-you only)</span></div>
         <div class="val" id="o_opp">—</div></div>`;
   const get=id=>parseFloat(document.getElementById("f_"+id).value)||0;
   function run(){
@@ -1351,12 +1346,10 @@ function buildCalc(i){
     const cap=get("fullserve_capture_rate");
     const captured=figs*cap;
     const fs=captured*get("fullserve_fee_per_figure_usd");
-    const sub=get("estimated_seats")*get("seat_price_mo")*12;
-    const opp=fs+sub;
+    const opp=fs;
     const $=id=>document.getElementById(id), m=v=>"$"+Math.round(v).toLocaleString();
     $("o_fig").textContent=Math.round(figs).toLocaleString();
     $("o_cap").textContent=Math.round(captured).toLocaleString()+" ("+Math.round(cap*100)+"%)";
-    $("o_fs").textContent=m(fs); $("o_sub").textContent=m(sub);
     $("o_opp").textContent=m(opp); $("o_opp").style.color="var(--accent-2)";
   }
   fields.forEach(f=>document.getElementById("f_"+f[0]).addEventListener("input",run));

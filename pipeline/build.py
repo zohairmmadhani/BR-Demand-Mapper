@@ -408,16 +408,16 @@ def roi_sample(i):
     fullserve = captured_figures * eff_fee
     ann_corr = (i["n_corrections"] + i["layers"]["retractions"]) * 12.0 / C.WINDOW_MONTHS
     correction_cost = ann_corr * e["correction_soft_cost_usd"]
-    # OPPORTUNITY SIZE = Full-Serve (done-for-you figures) + subscription seats.
-    #  - Full-Serve: figures/yr x per-figure fee, floored so a correction/patent-
-    #    only lead (no pub volume) still carries at least one project of value.
-    #  - Subscription: estimated seats x the right list price (industry for
-    #    companies, academic otherwise), annualised. Real BioRender pricing.
+    # OPPORTUNITY SIZE = Full-Serve (done-for-you figures) ONLY.
+    #  - figures/yr x per-figure fee, floored so a correction/patent-only lead
+    #    (no pub volume) still carries at least one project of value.
+    # (Seat/subscription revenue was deliberately dropped from the headline so the
+    # opportunity stays scoped to high-margin Full-Serve work.)
     seat_mo = e["industry_seat_usd_mo"] if i["segment"].startswith("Company") else e["academic_seat_usd_mo"]
-    subscription = e["estimated_seats"] * seat_mo * 12
+    subscription = e["estimated_seats"] * seat_mo * 12  # retained for reference only, not in deal_value
     trigger_floor = i["total_triggers"] * e["figures_per_paper"] * eff_fee
     fullserve_opp = max(fullserve, trigger_floor)
-    deal_value = round(fullserve_opp + subscription)
+    deal_value = round(fullserve_opp)
     # SUPPLY SIDE: how much of the scarce specialist workforce this one org's annual
     # figure load would consume. There aren't enough illustrators to go around, which
     # is exactly why orgs self-serve (BioRender) or outsource (Full-Serve). No black box.
@@ -459,10 +459,10 @@ def br_usage(pub, br, served_ratio):
     if served_ratio >= BR_ESTABLISHED_RATIO:
         return {"tag": "upsell", "intensity": "established",
                 "label": f"Established BioRender user — acknowledged in ~{br:,} papers ({pct}% of output). "
-                         f"UPSELL: Full-Serve figures + team-seat expansion."}
+                         f"UPSELL: Full-Serve on their hardest, highest-stakes figures."}
     return {"tag": "upsell", "intensity": "light",
             "label": f"Light BioRender use — ~{br:,} papers ({pct}% of output). "
-                     f"UPSELL: convert ad-hoc use into seats / done-for-you work."}
+                     f"UPSELL: convert ad-hoc use into done-for-you Full-Serve work."}
 
 
 def main():

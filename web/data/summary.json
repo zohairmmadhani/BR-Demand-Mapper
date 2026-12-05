@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:24:35",
+  "generated_at": "2026-12-05T01:28:19",
   "window": {
     "start": "2023-12-07",
     "end": "2026-12-05",
@@ -18,7 +18,7 @@
       "in_press": 942,
       "patents": 869
     },
-    "opportunity_size_usd": 205145750
+    "opportunity_size_usd": 200664650
   },
   "tiers": [
     {
@@ -26,28 +26,28 @@
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
       "count": 414,
-      "opportunity_size_usd": 155600111
+      "opportunity_size_usd": 154698311
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
       "count": 500,
-      "opportunity_size_usd": 33916263
+      "opportunity_size_usd": 32639463
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
       "count": 745,
-      "opportunity_size_usd": 15629376
+      "opportunity_size_usd": 13326876
     }
   ],
   "segment_stats": {
     "_all": {
       "n": 1659,
       "hot_rate": 25.0,
-      "median_deal_usd": 23700,
+      "median_deal_usd": 21600,
       "mean_nih_usd": 10067465,
       "pct_funded": 6.9,
       "pct_accelerating": 48.8,
@@ -57,7 +57,7 @@
     "University": {
       "n": 770,
       "hot_rate": 37.7,
-      "median_deal_usd": 71760,
+      "median_deal_usd": 69660,
       "mean_nih_usd": 13942499,
       "pct_funded": 11.2,
       "pct_accelerating": 60.5,
@@ -67,7 +67,7 @@
     "Hospital / medical": {
       "n": 245,
       "hot_rate": 23.7,
-      "median_deal_usd": 18300,
+      "median_deal_usd": 16200,
       "mean_nih_usd": 9606279,
       "pct_funded": 4.5,
       "pct_accelerating": 52.7,
@@ -77,7 +77,7 @@
     "Research institute": {
       "n": 278,
       "hot_rate": 17.3,
-      "median_deal_usd": 18300,
+      "median_deal_usd": 16200,
       "mean_nih_usd": 12284734,
       "pct_funded": 5.4,
       "pct_accelerating": 50.4,
@@ -87,7 +87,7 @@
     "Government lab": {
       "n": 72,
       "hot_rate": 12.5,
-      "median_deal_usd": 12900,
+      "median_deal_usd": 10800,
       "mean_nih_usd": 2709223,
       "pct_funded": 2.8,
       "pct_accelerating": 34.7,
@@ -97,7 +97,7 @@
     "Company (biotech / pharma)": {
       "n": 277,
       "hot_rate": 3.2,
-      "median_deal_usd": 11100,
+      "median_deal_usd": 5400,
       "mean_nih_usd": 8816,
       "pct_funded": 0.4,
       "pct_accelerating": 16.2,
@@ -107,7 +107,7 @@
     "Other": {
       "n": 17,
       "hot_rate": 0.0,
-      "median_deal_usd": 7500,
+      "median_deal_usd": 5400,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
       "pct_accelerating": 29.4,

@@ -1453,7 +1453,7 @@ function applyTheme(t){
 function initMap(){
   const saved=LS.get("view",null);
   canvasRenderer=L.canvas({padding:.5});
-  MAP=L.map("map",{preferCanvas:true,zoomControl:true,worldCopyJump:true})
+  MAP=L.map("map",{preferCanvas:true,zoomControl:false,attributionControl:false,worldCopyJump:true})
        .setView(saved?saved.c:[30,5], saved?saved.z:2);
   setTiles();
   markerLayer=L.layerGroup().addTo(MAP);

@@ -22,6 +22,7 @@ import csv
 import datetime as _dt
 import json
 import os
+import re
 from collections import Counter, defaultdict
 
 import config as C
@@ -526,6 +527,100 @@ def aggregate_contacts(trs, cbd):
     return ppl[:12]
 
 
+# words that never, on their own, identify a company — guards against matching a
+# map node on a single generic token.
+_CO_STOP = {"the", "group", "holdings", "life", "sciences", "bio", "biosciences",
+            "technology", "technologies", "research", "institute", "medicines",
+            "health", "medical", "science", "international", "global", "and", "of"}
+
+
+def _norm_company(s):
+    """Normalise a company name / affiliation to a comparable brand string."""
+    s = re.sub(r"\(.*?\)", " ", s or "")          # drop "(Country)" and parentheticals
+    s = s.lower()
+    s = re.sub(r"[.,]", " ", s)
+    s = re.sub(r"\b(inc|llc|l l c|ltd|gmbh|corp|corporation|co|company|plc|ag|sa|"
+               r"nv|kk|k k|pte|pty|srl|spa|bv|oyj|ab)\b", " ", s)
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _brand_key(name):
+    """A distinctive brand key for a company org, or None if too generic to match
+    safely (single generic token, or under 4 chars)."""
+    n = _norm_company(name)
+    toks = [t for t in n.split() if t not in _CO_STOP]
+    if not toks:
+        return None
+    # need either 2+ distinctive tokens, or one solid token of >=5 chars
+    if len(toks) >= 2:
+        return " ".join(toks[:3])
+    return toks[0] if len(toks[0]) >= 5 else None
+
+
+def aggregate_coaff(institutions, coaff, err_meta):
+    """Attribute academic ERROR papers to the COMPANIES that co-authored them.
+    Error records are normally credited only to the corresponding author's org
+    (an academic PI), so a company that co-authored a corrected paper is otherwise
+    invisible. Match is by distinctive brand name appearing in the author's own
+    printed affiliation string — no name-guessing, no cross-institution identity.
+    Each paper is attached to at most one map node per brand (prefer a country
+    match) so a multinational isn't credited N times for one paper."""
+    companies = [i for i in institutions if str(i.get("segment", "")).startswith("Company")]
+    brands = {}
+    for o in companies:
+        k = _brand_key(o.get("name", ""))
+        if k:
+            brands.setdefault(k, []).append(o)
+    if not brands:
+        return 0
+    attached = 0
+    for doi, row in coaff.items():
+        if row.get("corr_is_company") or not row.get("companies"):
+            continue
+        meta = err_meta.get(doi, {})
+        for aff in row["companies"]:
+            na = _norm_company(aff)
+            aff_l = (aff or "").lower()
+            for k, orgs in brands.items():
+                if re.search(r"\b" + re.escape(k) + r"\b", na):
+                    # pick one node: prefer the brand node whose country shows in the aff string
+                    pick = None
+                    for o in orgs:
+                        ctry = (re.search(r"\(([^)]+)\)\s*$", o.get("name", "")) or [None, ""])[1].lower()
+                        if ctry and ctry in aff_l:
+                            pick = o
+                            break
+                    pick = pick or orgs[0]
+                    lst = pick.setdefault("coauthored_errors", [])
+                    if any(e["doi"] == doi for e in lst):
+                        break
+                    lst.append({
+                        "doi": row_doi_orig(doi, err_meta),
+                        "title": re.sub(r"^(Author |Publisher )?Correction:\s*", "", row.get("title") or "").strip()[:150],
+                        "affiliation": aff[:120],
+                        "figure": bool(meta.get("fig")),
+                        "kind": meta.get("kind", "correction"),
+                    })
+                    attached += 1
+                    break   # one brand per affiliation string
+    n_orgs = 0
+    for o in companies:
+        ce = o.get("coauthored_errors")
+        if ce:
+            ce.sort(key=lambda e: (not e["figure"], e["title"]))
+            o["coauthored_errors"] = ce[:6]
+            o["n_coauthored_errors"] = len(ce)
+            n_orgs += 1
+    print(f"  provenance: {attached} company co-authorships of error papers across {n_orgs} companies")
+    return n_orgs
+
+
+def row_doi_orig(doi_lower, err_meta):
+    m = err_meta.get(doi_lower) or {}
+    return m.get("ref") or doi_lower
+
+
 def main():
     geo = load("geocode.json")
     enrich = load("enrich.json", required=False) or {}
@@ -533,6 +628,10 @@ def main():
     if contacts_by_doi:
         _wc = sum(1 for v in contacts_by_doi.values() if v)
         print(f"  contact enrichment: {len(contacts_by_doi)} DOIs, {_wc} with a named contact")
+    coaff_by_doi = load("coaff_by_doi.json", required=False) or {}
+    if coaff_by_doi:
+        _cc = sum(1 for v in coaff_by_doi.values() if v.get("companies"))
+        print(f"  co-affiliation enrichment: {len(coaff_by_doi)} error DOIs, {_cc} with a company co-author")
 
     # gather all trigger layers
     triggers = []
@@ -775,6 +874,16 @@ def main():
     for i in institutions:
         i["budget_raw"], i["budget_basis"] = budget_raw(i)
 
+    # PROVENANCE: credit companies that co-authored academic error papers.
+    if coaff_by_doi:
+        err_meta = {}
+        for _fn, _kind in (("corrections.json", "correction"), ("retractions.json", "retraction")):
+            for _r in (load(_fn, required=False) or []):
+                if _r.get("ref_kind") == "doi" and _r.get("ref"):
+                    err_meta[_r["ref"].lower()] = {"ref": _r["ref"], "kind": _kind,
+                                                   "fig": bool(_r.get("figure_measured"))}
+        aggregate_coaff(institutions, coaff_by_doi, err_meta)
+
     # ---- transparent signals -> percentile ranks -------------------------
     raw = {
         # layer signals use the RECENCY-DECAYED strength, not a flat count
@@ -1007,6 +1116,12 @@ def main():
             "and CORDIS covers EU-programme funding only, not national funders (e.g. DFG, UKRI, CIHR) — those remain future layers.",
             "BioRender-usage tags (net-new vs upsell) are measured from BioRender acknowledgements in an org's "
             "recent papers; an org not yet enriched shows 'usage not measured' rather than a guess.",
+            "Company 'co-authored error paper' provenance matches a distinctive company brand name printed in an "
+            "author's OWN affiliation string on an academic error paper — it is co-authorship on the same record, "
+            "NOT alumni tracking or any cross-institution person identity (which we do not attempt, to avoid "
+            "name-collision fabrication). Attribution is brand-level: a multinational's corrected paper is shown "
+            "against that brand even if the specific country office differs, so the printed affiliation is always "
+            "displayed for the rep to verify. Generic single-word names are skipped to avoid false matches.",
             "The demand>supply figure gap counts only orgs on this map (those with a visible trigger), and assumes "
             "every active medical illustrator works full-time on figures — so it UNDERstates demand and OVERstates supply; the real gap is larger.",
             "Publication volume & BioRender usage are enriched for the top ~1,000 institutions by trigger activity.",

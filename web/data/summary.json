@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T22:10:43",
+  "generated_at": "2026-12-05T22:20:39",
   "window": {
     "start": "2023-12-07",
     "end": "2026-12-05",
@@ -841,6 +841,7 @@
     "NIH funding covers US institutions only. Non-US orgs get an EU-funding signal instead, from CORDIS (Horizon Europe/ERC EC contribution, dataset dated 2026-11), matched by exact normalised name — so EU orgs under native-language legal names can be missed (an undercount, never an overcount).",
     "CORDIS euros are converted to USD at a fixed, editable rate (config.CORDIS_EUR_USD), not live FX; and CORDIS covers EU-programme funding only, not national funders (e.g. DFG, UKRI, CIHR) — those remain future layers.",
     "BioRender-usage tags (net-new vs upsell) are measured from BioRender acknowledgements in an org's recent papers; an org not yet enriched shows 'usage not measured' rather than a guess.",
+    "Company 'co-authored error paper' provenance matches a distinctive company brand name printed in an author's OWN affiliation string on an academic error paper — it is co-authorship on the same record, NOT alumni tracking or any cross-institution person identity (which we do not attempt, to avoid name-collision fabrication). Attribution is brand-level: a multinational's corrected paper is shown against that brand even if the specific country office differs, so the printed affiliation is always displayed for the rep to verify. Generic single-word names are skipped to avoid false matches.",
     "The demand>supply figure gap counts only orgs on this map (those with a visible trigger), and assumes every active medical illustrator works full-time on figures — so it UNDERstates demand and OVERstates supply; the real gap is larger.",
     "Publication volume & BioRender usage are enriched for the top ~1,000 institutions by trigger activity."
   ]

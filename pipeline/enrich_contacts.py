@@ -28,7 +28,9 @@ import fetch_sources as fs
 
 EPMC = fs.EPMC
 CACHE = os.path.join(C.CACHE_DIR, "contacts_by_doi.json")
+COAFF_CACHE = os.path.join(C.CACHE_DIR, "coaff_by_doi.json")
 SRC_FILES = ["corrections.json", "retractions.json", "inpress.json"]
+ERROR_FILES = ["corrections.json", "retractions.json"]   # provenance: errors only
 PREPRINT_FILE = "preprints.json"
 BATCH = 30                      # DOIs per core query (x~2 versions < pageSize 100)
 SAVE_EVERY = 15                 # save cache every N batches
@@ -141,7 +143,113 @@ def _query_batch(dois_original):
     return by_doi
 
 
+# ---------------------------------------------------------------------------
+# PROVENANCE / CO-AFFILIATION: which COMPANIES co-authored an academic error
+# paper (but were NOT the corresponding author). Error papers are attributed to
+# the corresponding author's org (usually an academic PI), so a company that
+# co-authored a corrected paper is invisible in the normal attribution. This
+# surfaces that link — the user's "a paper we co-authored needed fixing" pitch —
+# with zero name-guessing: it only reads affiliation strings off the record.
+# Narrow, suffix-based company detector; academic strings are excluded so a
+# "Department of Biosciences, University of X" never counts as a company.
+_COMPANY = re.compile(
+    r"\b(Inc\.?|LLC|L\.L\.C|Ltd\.?|GmbH|Corp\.?|Co\.,? ?Ltd|Pharmaceutical|Pharma\b|"
+    r"Therapeutics|Biopharm|Biosciences Inc|Genentech|Pfizer|Novartis|Roche\b|"
+    r"AstraZeneca|Merck|Amgen|Gilead|Regeneron|Moderna|BioNTech|Sanofi|AbbVie|"
+    r"Bristol[- ]Myers|GSK|GlaxoSmithKline|Eli Lilly|Boehringer|Takeda|Bayer|"
+    r"Vertex|Biogen|Illumina|Sinovac|Janssen|Genmab|BeiGene|WuXi)\b")
+_ACADEMIC = re.compile(
+    r"Universit|College|\bInstitut|Hospital|School of|Academ|\bCentre\b|\bCenter\b|"
+    r"\bNIH\b|CNRS|Max Planck|Faculty|Klinik|Ospedale|Universidad|Université",
+    re.I)
+
+
+def _company_affils(rec):
+    """Distinct company affiliation strings among the authors of one record,
+    returned only when the CORRESPONDING author is not themselves at a company
+    (so we surface companies that co-authored, not company-led papers)."""
+    rec_aff = rec.get("affiliation") or ""
+    corr_is_company = bool(_COMPANY.search(rec_aff) and not _ACADEMIC.search(rec_aff))
+    if corr_is_company:
+        return [], True
+    out = []
+    seen = set()
+    for a in ((rec.get("authorList") or {}).get("author") or []):
+        s = _author_aff(a)
+        if not s:
+            continue
+        # consider each comma-free institution chunk so a mixed string is judged fairly
+        for chunk in re.split(r";|†|\|", s):
+            chunk = chunk.strip()
+            if _COMPANY.search(chunk) and not _ACADEMIC.search(chunk):
+                key = chunk.lower()[:80]
+                if key not in seen:
+                    seen.add(key)
+                    out.append(chunk[:160])
+    return out, False
+
+
+def _coaff_batch(dois_original):
+    q = " OR ".join('DOI:"%s"' % d for d in dois_original)
+    data = fs._get(EPMC, {"query": q, "resultType": "core", "format": "json", "pageSize": 100},
+                   "europepmc", tries=4, hard=40, sock=35)
+    if isinstance(data, (bytes, bytearray)):
+        data = json.loads(data.decode("utf-8", "replace"))
+    res = (data.get("resultList") or {}).get("result") or []
+    by_doi = {}
+    for rec in res:
+        d = (rec.get("doi") or "").lower()
+        if not d:
+            continue
+        comps, corr_co = _company_affils(rec)
+        prev = by_doi.get(d)
+        rowc = {"companies": comps, "title": (rec.get("title") or "")[:200],
+                "corr_is_company": corr_co}
+        if prev is None or len(comps) > len(prev.get("companies", [])):
+            by_doi[d] = rowc
+    return by_doi
+
+
+def run_coaff(limit=0):
+    """Resumable pass over ERROR DOIs capturing company co-affiliations."""
+    dois = _collect_dois(ERROR_FILES)
+    cache = {}
+    if os.path.exists(COAFF_CACHE):
+        cache = json.load(open(COAFF_CACHE, encoding="utf-8"))
+    todo = [(lo, o) for lo, o in dois.items() if lo not in cache]
+    if limit:
+        todo = todo[:limit]
+    print(f"co-aff: {len(dois)} error DOIs | cached {len(dois)-len([1 for lo in dois if lo not in cache])} | to fetch {len(todo)}", flush=True)
+    start = time.time()
+    batches = [todo[i:i+BATCH] for i in range(0, len(todo), BATCH)]
+    done = 0
+    for bi, batch in enumerate(batches):
+        if time.time() - start > TIME_BUDGET_S:
+            print(f"  time budget hit after {done} — saving", flush=True)
+            break
+        try:
+            got = _coaff_batch([o for _, o in batch])
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! batch {bi} failed: {e}", flush=True)
+            got = {}
+        for lo, orig in batch:
+            cache[lo] = got.get(lo, {"companies": [], "title": "", "corr_is_company": False})
+            done += 1
+        if (bi + 1) % SAVE_EVERY == 0:
+            json.dump(cache, open(COAFF_CACHE, "w", encoding="utf-8"), ensure_ascii=False)
+            withco = sum(1 for v in cache.values() if v.get("companies"))
+            print(f"  …{done}/{len(todo)} · {withco} papers with a company co-author · saved", flush=True)
+    json.dump(cache, open(COAFF_CACHE, "w", encoding="utf-8"), ensure_ascii=False)
+    withco = sum(1 for v in cache.values() if v.get("companies"))
+    print(f"co-aff done. {len(cache)} error DOIs cached · {withco} with a company co-author", flush=True)
+    return 0
+
+
 def main():
+    if "--coaff" in sys.argv:
+        i = sys.argv.index("--coaff")
+        lim = int(sys.argv[i + 1]) if i + 1 < len(sys.argv) and sys.argv[i + 1].isdigit() else 0
+        return run_coaff(lim)
     test_n = 0
     if "--test" in sys.argv:
         i = sys.argv.index("--test")

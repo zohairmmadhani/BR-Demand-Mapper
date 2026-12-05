@@ -1166,6 +1166,26 @@ function drawDrawer(i){
     ${trigRest?`<details class="collapse"><summary>&#9656; ${trigCards.length-3} more record${trigCards.length-3!==1?'s':''} (DOIs, patents, dates)</summary><div class="trigwrap" style="margin-top:4px">${trigRest}</div></details>`:""}
   </div>`;
 
+  /* ---------- provenance: error papers THIS company co-authored ----------
+     Error records file under the corresponding author's (academic) lab, so a
+     company that co-authored a corrected paper is invisible in normal
+     attribution. This is a commercial account's one piece of DIRECT, dated
+     error evidence - the user's "a paper we co-authored needed fixing" pitch. */
+  const coErrs=i.coauthored_errors||[];
+  const provRows=coErrs.map(e=>{
+    const kind=e.figure?"Figure correction":(e.kind==="retraction"?"Retraction":"Correction");
+    const col=e.kind==="retraction"?"#b91c1c":"#b45309";
+    const link=e.doi?`<a class="dl" href="https://doi.org/${encodeURIComponent(e.doi)}" target="_blank" rel="noopener">DOI &#8599;</a>`:"";
+    return `<div class="corr" style="border-left-color:${col}">
+      <div class="ct">${esc(e.title||"Corrected paper")}</div>
+      <div class="cm"><span style="color:${col};font-weight:600">${kind}</span>
+        <span>${esc(e.affiliation||"")}</span>${e.figure?'<span class="flag fig">FIGURE</span>':''}${link}</div>
+    </div>`;
+  }).join("");
+  const provHtml=coErrs.length?`<div class="sec"><h4>Papers their own scientists co-authored &mdash; that needed fixing</h4>
+    <div class="modnote">These error records file under the <b>corresponding author&rsquo;s</b> (academic) lab, so they never show against ${esc(i.name.split(" (")[0])} in a normal search. But their people <b>co-authored ${i.n_coauthored_errors} published paper${i.n_coauthored_errors!==1?'s':''}</b> that later needed a correction &mdash; a concrete, dated opening: the figures on work <i>their team</i> put its name to didn&rsquo;t hold up. The affiliation printed on each is shown so you can see it&rsquo;s really them.</div>
+    ${provRows}</div>`:"";
+
   /* ---------- per-modality visual-error + investment breakdown ---------- */
   const bm=(SUM.supply_demand&&SUM.supply_demand.by_modality)||[];
   const marketDem={}; bm.forEach(m=>marketDem[m.field]=m.demand_figures_per_year);
@@ -1335,6 +1355,7 @@ function drawDrawer(i){
     <div class="badges">${scoreChip}${flagChips}</div>
     ${whyNow}
     ${bottleneckHtml}
+    ${provHtml}
     ${modHtml}
     ${fieldRiskHtml}
     ${oppHtml}

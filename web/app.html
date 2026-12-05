@@ -527,20 +527,14 @@ const SIG_GROUPS = [
 ];
 const SIGNALS = [
   {key:"figure_corrections", label:"Figure corrections", layer:"figure",   dir:"gte", group:"errors", fmt:"int",
-   desc:"Figure / visual corrections & errata in peer-reviewed JOURNAL articles, from Europe PubMed Central (Europe PMC). The clearest 'we'd have caught this' story. Window: the last 36 months, weighted toward the most recent (about a 9-month half-life). Patent-drawing fixes are a separate signal.",
+   desc:"Figure / visual corrections & errata in peer-reviewed JOURNAL articles, from Europe PubMed Central (Europe PMC). The clearest 'we'd have caught this' story. Window: the last 36 months, weighted toward the most recent (about a 9-month half-life). (Patent-drawing fixes and in-press papers no longer filter demand here — they showed little lift on real need — but they still size the deal in the Full-Serve ROI panel.)",
    brackets:[{t:1,label:"≥ 1 journal correction"},{t:2,label:"≥ 2 journal corrections"},{t:4,label:"≥ 4 journal corrections"},{t:9,label:"≥ 9 journal corrections"}]},
   {key:"retractions",        label:"Retractions",        layer:"retract",  dir:"gte", group:"errors", fmt:"int",
    desc:"Retracted JOURNAL articles over the last 36 months, from Crossref and Retraction Watch — a strong, sensitive trigger (handle with care).",
    brackets:[{t:1,label:"≥ 1 journal retraction"},{t:2,label:"≥ 2 journal retractions"},{t:3,label:"≥ 3 journal retractions"}]},
-  {key:"patent_drawings",    label:"Patent drawings",    layer:"patent",   dir:"gte", group:"errors", fmt:"int",
-   desc:"Biotech PATENT applications that filed corrected / replacement drawings, from the United States Patent and Trademark Office (USPTO), examining group Technology Center 1600. A formal-figure fix window under the US patent drawing rule (37 CFR 1.84). Last 36 months. The patent counterpart to journal corrections.",
-   brackets:[{t:1,label:"≥ 1 patent-drawing fix"},{t:2,label:"≥ 2 patent-drawing fixes"},{t:5,label:"≥ 5 patent-drawing fixes"},{t:10,label:"≥ 10 patent-drawing fixes"}]},
   {key:"preprints",          label:"Preprints",          layer:"preprint", dir:"gte", group:"fresh", fmt:"int",
    desc:"Preprints posted to bioRxiv / medRxiv (the main biology & medicine preprint servers) in the last 120 days (about 4 months), attributed to the corresponding-author's institution via the servers' public API (application programming interface). Preprints usually appear months before the journal version and already carry the figures — and most are later published — so a burst is a leading indicator of imminent figure demand. Kept to a tight recent window because a preprint only signals FRESH demand.",
    brackets:[{t:1,label:"≥ 1 preprint"},{t:5,label:"≥ 5 preprints"},{t:25,label:"≥ 25 preprints"},{t:50,label:"≥ 50 preprints"}]},
-  {key:"in_press",           label:"In-press papers",    layer:"inpress",  dir:"gte", group:"fresh", fmt:"int",
-   desc:"Just-accepted JOURNAL papers (from Crossref's accepted-date, within the last 36 months) — a live 7–14 day window to deliver a graphical abstract or cover art.",
-   brackets:[{t:1,label:"≥ 1 in-press paper"},{t:2,label:"≥ 2 in-press papers"},{t:5,label:"≥ 5 in-press papers"},{t:10,label:"≥ 10 in-press papers"}]},
   {key:"modality_fit",       label:"Complex modality",   layer:"modality", dir:"gte", group:"modality", fmt:"int",
    desc:"How many of their triggers (journal + preprint + patent, any source, last 36 months) touch high-complexity modalities — antibody-drug conjugates (ADCs), CAR-T (chimeric antigen receptor T-cell therapy), CRISPR gene editing, bispecific antibodies, PROTACs (proteolysis-targeting chimeras) — where off-the-shelf icons fail.",
    brackets:[{t:1,label:"≥ 1 modality trigger"},{t:2,label:"≥ 2 modality triggers"},{t:5,label:"≥ 5 modality triggers"},{t:10,label:"≥ 10 modality triggers"}]},
@@ -1256,6 +1250,7 @@ function drawDrawer(i){
     </div>
 
     <div class="sec"><h4>Full-Serve ROI — editable</h4>
+      <div class="srcnote" style="margin-bottom:8px">Patent-drawing fixes and in-press papers don't filter demand (they barely move real need) — but each is a figure-set a converted account would want done, so they're folded in here as <b>deal size</b>, not as a lead filter.</div>
       <div class="calc" id="calc"></div>
       <div class="srcnote">Every field is an editable assumption from <code>pipeline/config.py</code>, seeded from this account's own numbers. No black box — change any value and the maths updates live.</div>
     </div>
@@ -1303,6 +1298,7 @@ function buildCalc(i){
     ["annual_papers","Papers / year", roi.annual_papers],
     ["figures_per_paper","Figures per paper", a.figures_per_paper],
     ["patent_figs","Patent figure-sets / yr", Math.round(i.layers.patents*12/SUM.window.months)],
+    ["inpress_figs","In-press figure-sets / yr", Math.round((i.layers.in_press||0)*12/SUM.window.months)],
     ["fullserve_capture_rate","Capture rate (share done-for-you, 0–1)", (roi.capture_rate!=null?roi.capture_rate:a.fullserve_capture_rate)],
     ["fullserve_fee_per_figure_usd","Full-Serve fee / figure ($)", roi.effective_fee_per_figure_usd||a.fullserve_fee_per_figure_usd],
     ["estimated_seats","Team seats", a.estimated_seats],
@@ -1311,7 +1307,7 @@ function buildCalc(i){
   const calc=document.getElementById("calc");
   calc.innerHTML = fields.map(f=>`<div class="fld"><label>${f[1]}</label>
       <input type="number" step="any" id="f_${f[0]}" value="${f[2]}"></div>`).join("")+
-    `<div class="out"><span>Figures / year (papers + patents)</span><b id="o_fig">—</b></div>
+    `<div class="out"><span>Figures / year (papers + patents + in-press)</span><b id="o_fig">—</b></div>
      <div class="out"><span>Figures captured by Full-Serve (× capture rate)</span><b id="o_cap">—</b></div>
      <div class="out"><span>Full-Serve figure revenue</span><b id="o_fs">—</b></div>
      <div class="out"><span>Team-seat subscription</span><b id="o_sub">—</b></div>
@@ -1319,7 +1315,7 @@ function buildCalc(i){
         <div class="val" id="o_opp">—</div></div>`;
   const get=id=>parseFloat(document.getElementById("f_"+id).value)||0;
   function run(){
-    const figs=get("annual_papers")*get("figures_per_paper") + get("patent_figs")*get("figures_per_paper");
+    const figs=(get("annual_papers")+get("patent_figs")+get("inpress_figs"))*get("figures_per_paper");
     const cap=get("fullserve_capture_rate");
     const captured=figs*cap;
     const fs=captured*get("fullserve_fee_per_figure_usd");

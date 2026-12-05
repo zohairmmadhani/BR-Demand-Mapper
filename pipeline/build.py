@@ -389,8 +389,12 @@ def write_pitch(i):
 def roi_sample(i):
     e = {k: v["value"] for k, v in C.ECONOMICS.items()}
     ann_papers = round((i["pub_volume"] or 0) * 12.0 / C.WINDOW_MONTHS)
+    # patent drawings & in-press papers don't signal NEED (near-zero lift), so they're not
+    # demand-score signals — but each still implies a figure-set a converted account would
+    # want done, so they size the DEAL here. Patent fixes + just-accepted papers -> figures.
     ann_patent_fig = round(i["layers"]["patents"] * 12.0 / C.WINDOW_MONTHS) * e["figures_per_paper"]
-    figures_yr = ann_papers * e["figures_per_paper"] + ann_patent_fig
+    ann_inpress_fig = round(i["layers"]["in_press"] * 12.0 / C.WINDOW_MONTHS) * e["figures_per_paper"]
+    figures_yr = ann_papers * e["figures_per_paper"] + ann_patent_fig + ann_inpress_fig
     inhouse = figures_yr * e["inhouse_redraw_hours_per_figure"] * e["loaded_hourly_cost_usd"]
     # complex-modality figures command the top of the comp range: lift the fee by
     # the modality-linked share of their trigger activity (0 = none, 1 = all).
@@ -420,6 +424,7 @@ def roi_sample(i):
     fpi = C.SUPPLY["figures_per_illustrator_per_year"]["value"] or 1
     illustrator_years = figures_yr / fpi
     return {"annual_papers": ann_papers, "figures_per_year": figures_yr,
+            "annual_patent_figs": ann_patent_fig, "annual_inpress_figs": ann_inpress_fig,
             "capture_rate": capture, "captured_figures_per_year": round(captured_figures, 1),
             "illustrator_years_required": round(illustrator_years, 2),
             "annual_corrections": round(ann_corr, 1),

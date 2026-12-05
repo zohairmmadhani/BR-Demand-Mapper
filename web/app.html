@@ -457,7 +457,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <table><thead><tr><th>Signal / layer</th><th>Source</th><th>Vintage</th></tr></thead><tbody id="srcRows"></tbody></table>
     <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-top:18px">Honest limits</h4>
     <ul class="limits" id="limitRows"></ul>
-    <div class="srcnote" style="margin-top:14px"><b>Scoring weights</b> (editable in <code>pipeline/config.py</code>): <span id="weightLine"></span></div>
+    <div class="srcnote" style="margin-top:14px"><b>Scoring weights:</b> <span id="weightLine"></span></div>
   </div>
 </div>
 
@@ -531,13 +531,13 @@ function signalNoun(key){
 // organised into GROUPS so the panel reads as a map of signal types. `group` ties
 // a signal to its group; `fmt` formats its unit for ticks/captions.
 const SIG_GROUPS = [
-  {id:"errors",   label:"Published visual errors",     blurb:"They already shipped a figure that needed fixing — the clearest 'we'd have caught this' case."},
+  {id:"errors",   label:"Published visual errors",     blurb:"Published work where a figure already needed fixing — a clear sign they produce complex visuals."},
   {id:"fresh",    label:"Fresh output · earliest demand", blurb:"New work whose figures are needed now — often before the journal version even runs."},
   {id:"modality", label:"Complex-modality investment", blurb:"Where off-the-shelf icons fail, so bespoke Full-Serve figures are the only option."},
 ];
 const SIGNALS = [
   {key:"figure_corrections", label:"Figure corrections", layer:"figure",   dir:"gte", group:"errors", fmt:"int",
-   desc:"Figure / visual corrections & errata in peer-reviewed JOURNAL articles, from Europe PubMed Central (Europe PMC). The clearest 'we'd have caught this' story. Window: the last 36 months, weighted toward the most recent (about a 9-month half-life). (Patent-drawing fixes and in-press papers no longer filter demand here — they showed little lift on real need — but they still size the deal in the Full-Serve ROI panel.)",
+   desc:"Figure and visual corrections or errata in peer-reviewed journal articles, from Europe PubMed Central (Europe PMC) — published work where a figure already needed fixing. Covers the last 36 months, weighted toward the most recent (about a 9-month half-life).",
    brackets:[{t:1,label:"≥ 1 journal correction"},{t:2,label:"≥ 2 journal corrections"},{t:4,label:"≥ 4 journal corrections"},{t:9,label:"≥ 9 journal corrections"}]},
   {key:"retractions",        label:"Retractions",        layer:"retract",  dir:"gte", group:"errors", fmt:"int",
    desc:"Retracted JOURNAL articles over the last 36 months, from Crossref and Retraction Watch — a strong, sensitive trigger (handle with care).",
@@ -1235,7 +1235,7 @@ function drawDrawer(i){
     <div class="oppsplit">
       <div><span class="num">${nf(capturedFigs)}</span><br>figures/yr captured</div>
     </div></div>
-    <div style="font-size:11px;color:var(--ink-faint);margin-top:7px">≈ ${nf(capturedFigs)} figures/yr captured at a ${capPct}% capture rate (editable below). Deal = captured figures × per-figure fee — done-for-you figures only, a credible annual number (not a TAM ceiling, and no seat revenue).</div>`;
+    <div style="font-size:11px;color:var(--ink-faint);margin-top:7px">≈ ${nf(capturedFigs)} figures/yr captured at a ${capPct}% capture rate (editable below). Deal size = captured figures × per-figure fee.</div>`;
 
   // ability to pay — concrete dollars (no score abstraction)
   const budgetHtml=`<div class="sec"><h4>Ability to pay — the hard numbers</h4>
@@ -1292,9 +1292,9 @@ function drawDrawer(i){
     </div>
 
     <div class="sec"><h4>Full-Serve ROI — editable</h4>
-      <div class="srcnote" style="margin-bottom:8px">Patent-drawing fixes and in-press papers don't filter demand (they barely move real need) — but each is a figure-set a converted account would want done, so they're folded in here as <b>deal size</b>, not as a lead filter.</div>
+      <div class="srcnote" style="margin-bottom:8px">Patent drawings and in-press papers each add figure work a Full-Serve engagement would cover, so they're included in the deal-size estimate below.</div>
       <div class="calc" id="calc"></div>
-      <div class="srcnote">Every field is an editable assumption from <code>pipeline/config.py</code>, seeded from this account's own numbers. No black box — change any value and the maths updates live.</div>
+      <div class="srcnote">Every field is an editable assumption, seeded from this account's own numbers — change any value and the estimate updates live.</div>
     </div>
 
     <details class="collapse"><summary>▸ Show the ${i.total_triggers} underlying source record${i.total_triggers!==1?'s':''} (DOIs, patents, dates)</summary>
@@ -1347,7 +1347,7 @@ function buildCalc(i){
       <input type="number" step="any" id="f_${f[0]}" value="${f[2]}"></div>`).join("")+
     `<div class="out"><span>Figures / year (papers + patents + in-press)</span><b id="o_fig">—</b></div>
      <div class="out"><span>Figures captured by Full-Serve (× capture rate)</span><b id="o_cap">—</b></div>
-     <div class="net"><div class="lbl">Full-Serve deal size / year<br><span style="font-size:10px">(captured figures × fee — done-for-you only)</span></div>
+     <div class="net"><div class="lbl">Full-Serve deal size / year<br><span style="font-size:10px">(captured figures × per-figure fee)</span></div>
         <div class="val" id="o_opp">—</div></div>`;
   const get=id=>parseFloat(document.getElementById("f_"+id).value)||0;
   function run(){

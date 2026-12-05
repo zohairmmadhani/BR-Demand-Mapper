@@ -713,6 +713,35 @@ header{position:fixed;top:0;left:0;right:0;height:52px;z-index:500;display:flex;
 header h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px}
 header .tag{font-size:11px;color:var(--ink-faint);font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1px}
 header .spacer{flex:1}
+.tabs{display:flex;gap:2px;margin-left:14px;background:var(--chip);border:1px solid var(--border);border-radius:9px;padding:2px}
+.vtab{border:none;background:transparent;color:var(--ink-soft);font:600 12px/1 inherit;padding:6px 14px;border-radius:7px;cursor:pointer}
+.vtab.on{background:var(--accent);color:#fff}
+
+/* data view — Excel-style table of every entity */
+#dataView{position:fixed;top:52px;left:0;right:0;bottom:0;z-index:420;background:var(--bg);display:none;flex-direction:column}
+#dataView.on{display:flex}
+body.datamode #rail,body.datamode #legend,body.datamode #drawer{display:none!important}
+.dv-head{padding:14px 18px 10px;border-bottom:1px solid var(--border);background:var(--panel)}
+.dv-title{font-family:"Space Grotesk";font-size:15px;font-weight:700}
+.dv-eq{font-size:11.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5}
+.dv-eq code{background:var(--chip);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:11px}
+.dv-controls{display:flex;align-items:center;gap:10px;margin-top:10px}
+#dvSearch{flex:0 0 340px;max-width:50%;border:1px solid var(--border);background:var(--panel-solid);color:var(--ink);border-radius:9px;padding:8px 11px;font-size:12.5px}
+.dv-count{font-size:11.5px;color:var(--ink-faint)}
+.dv-wrap{flex:1;overflow:auto}
+#dvTable{border-collapse:separate;border-spacing:0;font-size:12px;width:max-content;min-width:100%}
+#dvTable th,#dvTable td{padding:7px 11px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border)}
+#dvTable th:first-child,#dvTable td:first-child,#dvTable th.l,#dvTable td.l{text-align:left}
+#dvTable thead th{position:sticky;top:0;background:var(--panel-solid);z-index:2;cursor:pointer;user-select:none;
+  font-family:"Space Grotesk";font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft);border-bottom:2px solid var(--border)}
+#dvTable thead th:hover{color:var(--accent)}
+#dvTable thead th.sorted::after{content:" ▾";color:var(--accent)}
+#dvTable thead th.sorted.asc::after{content:" ▴"}
+#dvTable tbody tr:hover{background:var(--chip)}
+#dvTable tbody tr{cursor:pointer}
+#dvTable td.nm{font-weight:600;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+#dvTable td.num{font-family:"Space Grotesk"}
+.dv-tier{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
 header .count{font-size:12px;color:var(--ink-soft)}
 header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .iconbtn{border:1px solid var(--border);background:var(--chip);color:var(--ink);border-radius:9px;
@@ -1054,9 +1083,13 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <header>
   <button class="iconbtn hamburger" id="burger" title="Menu">☰</button>
   <div class="logo">◆</div>
-  <h1>Demand Mapper <span class="tag">· Visual Bottleneck Radar</span></h1>
+  <h1>Demand Mapper <span class="tag">· Full-Serve Radar</span></h1>
+  <nav class="tabs" id="viewTabs">
+    <button class="vtab on" id="tabMap" data-view="map">Map</button>
+    <button class="vtab" id="tabData" data-view="data">Data</button>
+  </nav>
   <div class="spacer"></div>
-  <div class="count" title="Organizations flagged by at least one live, public demand signal (figure corrections, preprints, retractions, in-press, patents, or a complex-modality clinical pipeline), that pass your current filters."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> demand</div>
+  <div class="count" title="Organizations flagged by at least one live, public demand signal (figure corrections, preprints, patents, or a complex-modality pipeline), that pass your current filters."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> Full-Serve demand</div>
   <button class="iconbtn" id="themeBtn" title="Toggle dark / light">◐</button>
   <button class="iconbtn" id="exportBtn" title="Export the ranked lead list as CSV">↓ CSV</button>
   <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ Sources</button>
@@ -1103,6 +1136,20 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="resizer" id="drawerResizer"></div>
   <button class="dw-close" id="dwClose">✕</button>
   <div class="inner" id="drawerInner"></div>
+</div>
+
+<!-- DATA VIEW (Excel-style table of every entity) -->
+<div id="dataView">
+  <div class="dv-head">
+    <div class="dv-title">Every flagged account · raw data</div>
+    <div class="dv-eq" id="dvEq"></div>
+    <div class="dv-controls">
+      <input type="search" id="dvSearch" placeholder="Search institution, country, segment…">
+      <span class="dv-count" id="dvCount"></span>
+      <button class="iconbtn" id="dvCSV" title="Download this table as CSV">↓ CSV</button>
+    </div>
+  </div>
+  <div class="dv-wrap"><table id="dvTable"><thead id="dvHead"></thead><tbody id="dvBody"></tbody></table></div>
 </div>
 
 <!-- SOURCES MODAL -->
@@ -2870,6 +2917,83 @@ function esc(s){return (s==null?"":""+s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':
 function shortUSD(n){n=n||0;if(n>=1e9)return (n/1e9).toFixed(1)+"B";if(n>=1e6)return (n/1e6).toFixed(1)+"M";if(n>=1e3)return Math.round(n/1e3)+"K";return ""+Math.round(n);}
 
 /* ===================================================================
+   DATA VIEW — sortable/searchable table of every entity + the equation
+=================================================================== */
+const DV_COLS=[
+  ["rank","#","num",i=>i.rank,i=>i.rank],
+  ["name","Institution","str",i=>i.name,i=>i.name.toLowerCase()],
+  ["segment","Type","str",i=>shortSeg(i.segment),i=>i.segment],
+  ["region","Region","str",i=>i.region||"",i=>i.region||""],
+  ["country","Country","str",i=>i.country||"",i=>i.country||""],
+  ["score","Score","num",i=>Math.round(i.fit),i=>i.fit],
+  ["tier","Tier","tier",i=>i.tier,i=>({Hot:3,Warm:2,Cold:1}[i.tier]||0)],
+  ["deal","Full-Serve $/yr","usd",i=>i.opportunity_size_usd,i=>i.opportunity_size_usd],
+  ["corrections","Fig. corrections","num",i=>(i.layers||{}).corrections||0,i=>(i.layers||{}).corrections||0],
+  ["retractions","Retractions","num",i=>(i.layers||{}).retractions||0,i=>(i.layers||{}).retractions||0],
+  ["preprints","Preprints","num",i=>(i.layers||{}).preprints||0,i=>(i.layers||{}).preprints||0],
+  ["in_press","In-press","num",i=>(i.layers||{}).in_press||0,i=>(i.layers||{}).in_press||0],
+  ["patents","Patent fixes","num",i=>(i.layers||{}).patents||0,i=>(i.layers||{}).patents||0],
+  ["modality","Modality triggers","num",i=>i.n_modality_triggers||0,i=>i.n_modality_triggers||0],
+  ["trials","Clinical trials","num",i=>i.n_ct_trials||0,i=>i.n_ct_trials||0],
+  ["recency","Days since signal","num",i=>i.recency_days,i=>i.recency_days==null?1e9:i.recency_days],
+  ["nih","NIH $","usd",i=>i.nih_funding_usd||0,i=>i.nih_funding_usd||0],
+  ["rd","SEC R&D $","usd",i=>i.sec_rd_usd||0,i=>i.sec_rd_usd||0],
+  ["pub","Pub volume","num",i=>i.pub_volume||0,i=>i.pub_volume||0],
+  ["br","BioRender mentions","num",i=>i.biorender_mentions||0,i=>i.biorender_mentions||0],
+];
+let dvSort={key:"score",dir:-1}, dvBuilt=false;
+const WLABEL={figure_corrections:"fig-corrections",retractions:"retractions",preprints:"preprints",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",clinical_demand:"clinical",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"net-new"};
+function buildDataTable(){
+  const eq=Object.entries(SUM.weights||{}).sort((a,b)=>b[1]-a[1])
+    .map(([k,v])=>`${v.toFixed(2)}·${WLABEL[k]||k}`).join(" + ");
+  document.getElementById("dvEq").innerHTML =
+    `<b>Score</b> = rank of each account's weighted signal blend → <code>${eq}</code>. `+
+    `Every factor is that account's <b>percentile</b> vs. all ${INST.length} accounts, recency-decayed (~9-month half-life), then ranked 0–100. `+
+    `Tiers: <b>Hot ≥75 · Warm 45–74 · Cold &lt;45</b>. `+
+    `<b>Full-Serve $/yr</b> is separate from the score: (papers + patents + in-press figures) × capture rate × per-figure fee.`;
+  const head=DV_COLS.map(c=>`<th data-k="${c[0]}" class="${c[2]==='str'||c[2]==='tier'?'l':''}">${c[1]}</th>`).join("");
+  document.getElementById("dvHead").innerHTML="<tr>"+head+"</tr>";
+  document.getElementById("dvHead").querySelectorAll("th").forEach(th=>th.onclick=()=>{
+    const k=th.dataset.k;
+    if(dvSort.key===k) dvSort.dir*=-1; else dvSort={key:k,dir:(DV_COLS.find(c=>c[0]===k)[2]==='str'?1:-1)};
+    paintDataTable();
+  });
+  dvBuilt=true; paintDataTable();
+}
+function paintDataTable(){
+  const q=(document.getElementById("dvSearch").value||"").toLowerCase().trim();
+  const col=DV_COLS.find(c=>c[0]===dvSort.key);
+  let rows=INST.slice();
+  if(q) rows=rows.filter(i=>(i.name+" "+(i.country||"")+" "+(i.segment||"")+" "+(i.region||"")).toLowerCase().includes(q));
+  rows.sort((a,b)=>{const va=col[4](a),vb=col[4](b);return (va<vb?-1:va>vb?1:0)*dvSort.dir;});
+  const tierColor={Hot:"var(--hot)",Warm:"var(--warm)",Cold:"var(--cold)"};
+  const body=rows.map(i=>"<tr data-ror=\""+esc(i.ror_id)+"\">"+DV_COLS.map(c=>{
+    const v=c[3](i), t=c[2];
+    if(c[0]==="name") return `<td class="l nm">${esc(v)}</td>`;
+    if(t==="tier") return `<td class="l"><span class="dv-tier" style="background:${tierColor[v]||'#888'}"></span>${esc(v)}</td>`;
+    if(t==="str") return `<td class="l">${esc(v)}</td>`;
+    if(t==="usd") return `<td class="num">${v?'$'+shortUSD(v):'—'}</td>`;
+    return `<td class="num">${v!=null?Number(v).toLocaleString():'—'}</td>`;
+  }).join("")+"</tr>").join("");
+  document.getElementById("dvBody").innerHTML=body;
+  document.getElementById("dvCount").textContent=rows.length.toLocaleString()+" of "+INST.length.toLocaleString()+" accounts";
+  document.getElementById("dvHead").querySelectorAll("th").forEach(th=>{
+    th.classList.toggle("sorted",th.dataset.k===dvSort.key);
+    th.classList.toggle("asc",th.dataset.k===dvSort.key&&dvSort.dir===1);
+  });
+  document.getElementById("dvBody").querySelectorAll("tr").forEach(tr=>tr.onclick=()=>{
+    switchView("map"); select(tr.dataset.ror,true);
+  });
+}
+function switchView(v){
+  const data=v==="data";
+  document.body.classList.toggle("datamode",data);
+  document.getElementById("dataView").classList.toggle("on",data);
+  document.querySelectorAll(".vtab").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+  if(data&&!dvBuilt) buildDataTable();
+}
+
+/* ===================================================================
    Sources modal
 =================================================================== */
 function fillModal(){
@@ -3014,6 +3138,9 @@ function initResizer(id,panel,side){
   document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
   document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};
   document.getElementById("exportBtn").onclick=exportCSV;
+  document.getElementById("dvCSV").onclick=exportCSV;
+  document.querySelectorAll(".vtab").forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+  document.getElementById("dvSearch").addEventListener("input",()=>{ if(dvBuilt) paintDataTable(); });
   document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderList();};
   document.getElementById("burger").onclick=()=>document.getElementById("rail").classList.toggle("open");
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});

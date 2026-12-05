@@ -421,7 +421,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 
     <div class="q">Signals to act on <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-faint)">· tap a bracket to filter (bar = how common · number = orgs matched)</span></div>
     <div class="sigrows" id="sigRows"></div>
-    <div class="hint">Tap a bracket to hunt that signal; pick a tighter bracket to keep only the strongest. The map updates live and the ranking tilts toward whatever's on. All off = the full ranked universe.</div>
+    <div class="hint">Tap a bracket to hunt that signal; pick a tighter bracket to keep only the strongest. The map updates live and the ranking tilts toward whatever's on. All off = the full ranked universe.<br><b>Data window:</b> journal &amp; patent signals span the last 36 months (recency-weighted, ~9-month half-life); preprints are the last 120 days; NIH funding is fiscal years 2024–26.</div>
 
     <div class="rule"></div>
 
@@ -529,33 +529,33 @@ const SIG_GROUPS = [
 ];
 const SIGNALS = [
   {key:"figure_corrections", label:"Figure corrections", layer:"figure",   dir:"gte", group:"errors", fmt:"int",
-   desc:"Figure/visual corrections & errata in peer-reviewed JOURNAL articles (Europe PMC) — the clearest 'we'd have caught this' story. (Patent-drawing fixes are a separate signal.)",
+   desc:"Figure / visual corrections & errata in peer-reviewed JOURNAL articles, from Europe PubMed Central (Europe PMC). The clearest 'we'd have caught this' story. Window: the last 36 months, weighted toward the most recent (about a 9-month half-life). Patent-drawing fixes are a separate signal.",
    brackets:[{t:1,label:"≥ 1 journal correction"},{t:2,label:"≥ 2 journal corrections"},{t:4,label:"≥ 4 journal corrections"},{t:9,label:"≥ 9 journal corrections"}]},
   {key:"retractions",        label:"Retractions",        layer:"retract",  dir:"gte", group:"errors", fmt:"int",
-   desc:"Retracted JOURNAL articles (Crossref / Retraction Watch) — a strong, sensitive trigger (handle with care).",
+   desc:"Retracted JOURNAL articles over the last 36 months, from Crossref and Retraction Watch — a strong, sensitive trigger (handle with care).",
    brackets:[{t:1,label:"≥ 1 journal retraction"},{t:2,label:"≥ 2 journal retractions"},{t:3,label:"≥ 3 journal retractions"}]},
   {key:"patent_drawings",    label:"Patent drawings",    layer:"patent",   dir:"gte", group:"errors", fmt:"int",
-   desc:"USPTO PATENT applications that filed corrected/replacement drawings (TC 1600 biotech) — a 37 CFR 1.84 formal-figure window. The patent counterpart to journal corrections.",
+   desc:"Biotech PATENT applications that filed corrected / replacement drawings, from the United States Patent and Trademark Office (USPTO), examining group Technology Center 1600. A formal-figure fix window under the US patent drawing rule (37 CFR 1.84). Last 36 months. The patent counterpart to journal corrections.",
    brackets:[{t:1,label:"≥ 1 patent-drawing fix"},{t:2,label:"≥ 2 patent-drawing fixes"},{t:5,label:"≥ 5 patent-drawing fixes"},{t:10,label:"≥ 10 patent-drawing fixes"}]},
   {key:"preprints",          label:"Preprints",          layer:"preprint", dir:"gte", group:"fresh", fmt:"int",
-   desc:"Preprints posted to bioRxiv / medRxiv (the main biology & medicine preprint servers), attributed to the corresponding-author's institution from the servers' public API. Preprints typically appear months before the journal version and already carry the figures — and studies show most are later published, so a burst of them is a leading indicator of imminent figure demand.",
+   desc:"Preprints posted to bioRxiv / medRxiv (the main biology & medicine preprint servers) in the last 120 days (about 4 months), attributed to the corresponding-author's institution via the servers' public API (application programming interface). Preprints usually appear months before the journal version and already carry the figures — and most are later published — so a burst is a leading indicator of imminent figure demand. Kept to a tight recent window because a preprint only signals FRESH demand.",
    brackets:[{t:1,label:"≥ 1 preprint"},{t:5,label:"≥ 5 preprints"},{t:25,label:"≥ 25 preprints"},{t:50,label:"≥ 50 preprints"}]},
   {key:"in_press",           label:"In-press papers",    layer:"inpress",  dir:"gte", group:"fresh", fmt:"int",
-   desc:"Just-accepted JOURNAL papers (Crossref accepted-date) — a live 7–14 day graphical-abstract / cover-art window.",
+   desc:"Just-accepted JOURNAL papers (from Crossref's accepted-date, within the last 36 months) — a live 7–14 day window to deliver a graphical abstract or cover art.",
    brackets:[{t:1,label:"≥ 1 in-press paper"},{t:2,label:"≥ 2 in-press papers"},{t:5,label:"≥ 5 in-press papers"},{t:10,label:"≥ 10 in-press papers"}]},
   {key:"modality_fit",       label:"Complex modality",   layer:"modality", dir:"gte", group:"modality", fmt:"int",
-   desc:"How many of their triggers (journal + preprint + patent, any source) touch high-complexity modalities — ADCs, CAR-T, CRISPR, bispecifics, PROTACs — where stock icons fail.",
+   desc:"How many of their triggers (journal + preprint + patent, any source, last 36 months) touch high-complexity modalities — antibody-drug conjugates (ADCs), CAR-T (chimeric antigen receptor T-cell therapy), CRISPR gene editing, bispecific antibodies, PROTACs (proteolysis-targeting chimeras) — where off-the-shelf icons fail.",
    brackets:[{t:1,label:"≥ 1 modality trigger"},{t:2,label:"≥ 2 modality triggers"},{t:5,label:"≥ 5 modality triggers"},{t:10,label:"≥ 10 modality triggers"}]},
   {key:"clinical_demand",    label:"Clinical pipeline",  layer:"clinical", dir:"gte", group:"modality", fmt:"int",
-   desc:"Complex-modality CLINICAL TRIALS they sponsor (ClinicalTrials.gov) — rising demand where bespoke figures are coming.",
+   desc:"Complex-modality CLINICAL TRIALS they sponsor, from ClinicalTrials.gov (recent pipeline; momentum compares the last 12 months) — rising demand where bespoke figures are coming.",
    brackets:[{t:1,label:"≥ 1 clinical trial"},{t:2,label:"≥ 2 clinical trials"},{t:5,label:"≥ 5 clinical trials"},{t:10,label:"≥ 10 clinical trials"}]},
 ];
 // Baked-in QUALIFIERS — always part of the opportunity score & dot colour (via the
 // scoring weights), never a slider. These say "can they pay / is this net-new",
 // not "do they need a figure now", so they shape the ranking rather than filter it.
 const BAKED = [
-  {key:"budget",     label:"Ability to pay",   note:"composite 0–100 index — NIH + EU grant $, company R&D, journal/patent scale"},
-  {key:"funding",    label:"NIH funding $",    note:"recent NIH grant dollars (table-stakes academic budget)"},
+  {key:"budget",     label:"Ability to pay",   note:"composite 0–100 index — National Institutes of Health (NIH) + European Union (EU) grant $, company R&D (research & development), journal/patent scale"},
+  {key:"funding",    label:"NIH funding $",    note:"recent National Institutes of Health (NIH) grant dollars — table-stakes academic budget"},
   {key:"not_served", label:"Net-new vs established", note:"share of their papers already citing BioRender"},
 ];
 function enabledSignals(){ return SIGNALS.filter(s=>signalState[s.key] && signalState[s.key].on); }
@@ -1181,8 +1181,8 @@ function drawDrawer(i){
         ? `Already on BioRender — deepen into <b>Full-Serve: bespoke illustration of their proprietary modalities</b> (above), the figures that go into FDA filings, investor & board decks and patents. ${effort}`
         : `<b>Full-Serve custom illustration of their proprietary modalities</b> — the figures bound for FDA filings, investor decks and patents — plus a team BioRender plan. ${effort}`)
     : (isEstablished
-        ? `Already on BioRender lab-by-lab — the play is a <b>campus-wide site licence (SSO)</b> that consolidates that fragmented spend, plus Full-Serve for their hardest modalities (above). ${effort}`
-        : `A <b>campus-wide BioRender site licence (SSO)</b> consolidating scattered per-lab spend, plus Full-Serve for their complex figures. ${effort}`);
+        ? `Already on BioRender lab-by-lab — the play is a <b>campus-wide site licence with single sign-on (SSO)</b> that consolidates that fragmented spend, plus Full-Serve for their hardest modalities (above). ${effort}`
+        : `A <b>campus-wide BioRender site licence with single sign-on (SSO)</b> consolidating scattered per-lab spend, plus Full-Serve for their complex figures. ${effort}`);
   const whereNow=(modNames.length?`High-complexity modalities (${modNames.slice(0,3).join(", ")}) where stock icons fail`
     :(topFieldNames.length?`Their core fields: ${topFieldNames.join(", ")}`:`Across their published + patent output`))
     +(isIndustry?` — into regulatory, investor & patent visuals.`:` — across labs, consolidated under one site licence.`);

@@ -14,7 +14,7 @@
    BioRender Demand Mapper — frosted-glass skin over a full-bleed map.
    Plain HTML + CSS + vanilla JS + Leaflet. No framework, no build step.
    "No black box": every number on screen traces to a public record or an
-   editable assumption (see the ⓘ sources panel and the ROI calculator).
+   editable assumption (see the ⓘ sources panel for provenance and dates).
 ---------------------------------------------------------------------- */
 :root{
   --bg:#eaf0f6; --ink:#0b1220; --ink-soft:#334155; --ink-faint:#5a6b80;
@@ -1227,40 +1227,52 @@ function drawDrawer(i){
     ${frRows}</div>`:"";
 
   /* ---------- their figure workload -> Full-Serve opportunity (hero $ + 3 paths) ---------- */
-  const figsYr=Math.round(roi.figures_per_year||0);
+  const figsYr=Math.round(roi.figures_per_year||0);          // recurring annual workload
   const capRate=roi.capture_rate!=null?roi.capture_rate:0;
-  const capFigs=Math.round(roi.captured_figures_per_year!=null?roi.captured_figures_per_year:figsYr*capRate);
   const fee=Math.round(roi.effective_fee_per_figure_usd||((roi.assumptions||{}).fullserve_fee_per_figure_usd)||0);
+  const fpp=(roi.assumptions||{}).figures_per_paper||6;
+  const basis=roi.deal_basis||"capture";
+  // figures the HEADLINE actually bills for — always reconciles with the hero $ (deal = billFigs x fee)
+  const billFigs=roi.billable_figures_per_year!=null?roi.billable_figures_per_year:(fee?Math.round((i.opportunity_size_usd||0)/fee):figsYr);
+  const nTrig=Math.round((roi.trigger_floor_figures||0)/fpp);
   const HRS={hand:8, tool:2, full:0.5};   // documented per-figure person-hours
   const WORKYR=1700;                       // paid hours per illustrator-year
-  const handHrs=figsYr*HRS.hand, handYrs=handHrs/WORKYR;
-  const toolHrs=Math.round(figsYr*HRS.tool);
-  const briefHrs=Math.round(figsYr*HRS.full);
+  const handHrs=billFigs*HRS.hand, handYrs=handHrs/WORKYR;
+  const toolHrs=Math.round(billFigs*HRS.tool);
+  const briefHrs=Math.round(billFigs*HRS.full);
+  // explain the ACTUAL basis that set the headline, so the sub-numbers never contradict it
+  const basisLine=(basis==="floor")
+    ? `Baselined on their <b>${nf(nTrig)} public record${nTrig!==1?'s':''}</b> &times; ${fpp} figures each = <b>~${nf(billFigs)} figures/yr</b>. Little recent paper volume, so we floor the deal at one figure-set per flagged record rather than inflate it.`
+    : `Their recurring load is <b>~${nf(figsYr)} complex figures/yr</b> (${nf(roi.annual_papers||0)} papers/yr &times; ${fpp}${(roi.annual_patent_figs||0)?` + ${nf(roi.annual_patent_figs)} patent figures`:""}${(roi.annual_inpress_figs||0)?` + ${nf(roi.annual_inpress_figs)} in-press figures`:""}); we assume Full-Serve wins <b>~${Math.round(capRate*100)}%</b> &rarr; <b>~${nf(billFigs)} figures/yr</b>.`;
   const oppHtml=`<div class="sec"><h4>Their figure workload &rarr; Full-Serve opportunity</h4>
     <div class="opphero">
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
-      <div class="oppsub">${nf(capFigs)} figures/yr captured (${Math.round(capRate*100)}%) &times; $${nf(fee)}/figure</div>
+      <div class="oppsub">~${nf(billFigs)} Full-Serve figure${billFigs!==1?'s':''}/yr &times; $${nf(fee)}/figure</div>
     </div>
-    <div class="modnote" style="margin-top:9px">How we get to <b>~${nf(figsYr)} complex figures/yr</b>: ${nf(roi.annual_papers||0)} papers/yr &times; ${(roi.assumptions||{}).figures_per_paper||'—'} figures${(roi.annual_patent_figs||0)?` + ${nf(roi.annual_patent_figs)} patent figures`:""}${(roi.annual_inpress_figs||0)?` + ${nf(roi.annual_inpress_figs)} in-press figures`:""}. Three ways to produce that load:</div>
+    <div class="modnote" style="margin-top:9px">${basisLine} Three ways to produce that load:</div>
     <div class="pathrow">
       <div class="pathcell"><div class="pk">By hand</div><div class="pv">${handYrs>=1?handYrs.toFixed(1)+" illustrator-yrs":nf(handHrs)+" hrs"}</div><div class="pc">trained medical illustrator, ~${HRS.hand}h/figure &mdash; that workforce is tiny and flat</div></div>
       <div class="pathcell"><div class="pk">BioRender tools</div><div class="pv">~${nf(toolHrs)} hrs</div><div class="pc">their scientists self-serve, ~${HRS.tool}h/figure &mdash; faster, but still their time</div></div>
       <div class="pathcell best"><div class="pk">Full-Serve</div><div class="pv">~${nf(briefHrs)} hrs</div><div class="pc">done-for-you: they brief (~${Math.round(HRS.full*60)}min/figure), we draw. Zero drafting on their side.</div></div>
     </div>
-    <div class="srcnote">Deal size = captured figures &times; per-figure fee. Per-figure times are documented planning assumptions, not a quote.</div></div>`;
+    <div class="srcnote">Deal size = Full-Serve figures &times; per-figure fee &mdash; it reconciles exactly with the headline. Per-figure times are documented planning assumptions, not a quote.</div></div>`;
 
   /* ---------- ability to pay (compact) ---------- */
   const ann=annPapers(i);
   const payTiles=[
-    `<div class="tile sm"><div class="k">Papers/yr</div><div class="v">${ann?nf(ann):"&mdash;"}</div></div>`,
+    ann?`<div class="tile sm"><div class="k">Papers/yr</div><div class="v">${nf(ann)}</div></div>`:"",
     i.nih_funding_usd?`<div class="tile sm"><div class="k">NIH (recent)</div><div class="v">$${shortUSD(i.nih_funding_usd)}</div></div>`:"",
     i.cordis_usd?`<div class="tile sm"><div class="k">EU Horizon/ERC</div><div class="v">$${shortUSD(i.cordis_usd)}</div></div>`:"",
     i.sec_rd_usd?`<div class="tile sm"><div class="k">R&amp;D/yr (10-K)</div><div class="v">$${shortUSD(i.sec_rd_usd)}</div></div>`:"",
     i.sec_raised_usd?`<div class="tile sm"><div class="k">Capital raised</div><div class="v">$${shortUSD(i.sec_raised_usd)}</div></div>`:"",
+    (i.n_ct_trials||0)?`<div class="tile sm"><div class="k">Trials sponsored</div><div class="v">${nf(i.n_ct_trials)}</div></div>`:"",
   ].filter(Boolean).join("");
+  const payNote=payTiles
+    ? `Direct budget evidence &mdash; public grant records and, for public companies, SEC 10-K R&amp;D spend.${i.sec_ticker?` Ticker <b>${esc(i.sec_ticker)}</b>.`:""}`
+    : `No public grant or SEC budget record for this org &mdash; a privately-held sponsor funds trials off its balance sheet. Size from the segment norms below, and qualify budget on the call.`;
   const payHtml=`<div class="sec"><h4>Ability to pay</h4>
-    <div class="modnote">Direct budget evidence &mdash; public grant records and, for public companies, SEC 10-K R&amp;D spend.${i.sec_ticker?` Ticker <b>${esc(i.sec_ticker)}</b>.`:""}</div>
-    <div class="tiles sm">${payTiles}</div></div>`;
+    <div class="modnote">${payNote}</div>
+    ${payTiles?`<div class="tiles sm">${payTiles}</div>`:""}</div>`;
 
   /* ---------- grants peers are winning (cross-customer intel) ---------- */
   const gi=SUM.grant_intel||{};

@@ -415,9 +415,17 @@ def roi_sample(i):
     # opportunity stays scoped to high-margin Full-Serve work.)
     seat_mo = e["industry_seat_usd_mo"] if i["segment"].startswith("Company") else e["academic_seat_usd_mo"]
     subscription = e["estimated_seats"] * seat_mo * 12  # retained for reference only, not in deal_value
-    trigger_floor = i["total_triggers"] * e["figures_per_paper"] * eff_fee
+    trigger_floor_figs = i["total_triggers"] * e["figures_per_paper"]
+    trigger_floor = trigger_floor_figs * eff_fee
     fullserve_opp = max(fullserve, trigger_floor)
     deal_value = round(fullserve_opp)
+    # which branch set the headline, so the UI can explain the ACTUAL math (no black box):
+    #  - "floor": a low-paper-volume account (often a company) whose deal is baselined at
+    #    one figure-set per public record it has triggered.
+    #  - "capture": a paper-driven account whose deal is a realistic share of its annual load.
+    deal_basis = "floor" if trigger_floor > fullserve else "capture"
+    # figures the headline actually bills for (reconciles exactly with deal_value / fee):
+    billable_figures = round(deal_value / eff_fee) if eff_fee else 0
     # SUPPLY SIDE: how much of the scarce specialist workforce this one org's annual
     # figure load would consume. There aren't enough illustrators to go around, which
     # is exactly why orgs self-serve (BioRender) or outsource (Full-Serve). No black box.
@@ -435,6 +443,9 @@ def roi_sample(i):
             "effective_fee_per_figure_usd": round(eff_fee),
             "modality_share": round(mod_share, 2),
             "seat_price_mo_usd": seat_mo,
+            "deal_basis": deal_basis,
+            "trigger_floor_figures": trigger_floor_figs,
+            "billable_figures_per_year": billable_figures,
             "deal_value_usd": deal_value, "assumptions": e}
 
 

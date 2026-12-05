@@ -2287,14 +2287,31 @@ function lerp(a,b,t){return a+(b-a)*t}
 function hex(c){return "#"+c.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,"0")).join("")}
 function rampColor(score){
   const dark = document.documentElement.getAttribute("data-theme")==="dark";
-  // stops: cold(amber) -> warm(orange) -> hot(red)
+  // diverging COLD→HOT: blue (cool, low demand) -> neutral -> red (hot, act now)
   const stops = dark
-    ? [[251,191,36],[251,146,60],[248,113,113]]
-    : [[245,158,11],[249,115,22],[220,38,38]];
+    ? [[96,165,250],[158,166,185],[248,113,113]]   // blue -> slate -> red
+    : [[37,99,235],[176,170,186],[220,38,38]];      // blue -> lavender-grey -> red
   const t = Math.max(0,Math.min(1,score/100));
   const seg = t<0.5 ? 0 : 1, lt = t<0.5 ? t/0.5 : (t-0.5)/0.5;
   const a=stops[seg], b=stops[seg+1];
   return hex([lerp(a[0],b[0],lt),lerp(a[1],b[1],lt),lerp(a[2],b[2],lt)]);
+}
+// entity type -> marker SHAPE, so you can read the mix at a glance
+function shapeFor(seg){
+  seg=seg||"";
+  if(/compan|pharma|biotech|industry|corp/i.test(seg)) return "square";
+  if(/hospital|clinic|medical cent/i.test(seg)) return "triangle";
+  if(/gov|institut|research|national lab|agency|found/i.test(seg)) return "diamond";
+  return "circle";                                   // university / college / academic
+}
+function shapeSVG(shape,d,fill,stroke){
+  const c=d/2, s=`stroke="${stroke}" stroke-width="1.3"`;
+  let body;
+  if(shape==="square"){ const p=d*0.16; body=`<rect x="${p}" y="${p}" width="${d-2*p}" height="${d-2*p}" rx="${d*0.12}" fill="${fill}" ${s}/>`; }
+  else if(shape==="triangle"){ const m=d*0.12; body=`<polygon points="${c},${m} ${d-m},${d-m} ${m},${d-m}" fill="${fill}" ${s} stroke-linejoin="round"/>`; }
+  else if(shape==="diamond"){ const m=d*0.08; body=`<polygon points="${c},${m} ${d-m},${c} ${c},${d-m} ${m},${c}" fill="${fill}" ${s} stroke-linejoin="round"/>`; }
+  else { body=`<circle cx="${c}" cy="${c}" r="${c-d*0.12}" fill="${fill}" ${s}/>`; }
+  return `<svg width="${d}" height="${d}" viewBox="0 0 ${d} ${d}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 }
 function tierOf(fit){ return fit>=75?"Hot":fit>=45?"Warm":"Cold"; }
 function tierColor(t){ return t==="Hot"?getCSS("--hot"):t==="Warm"?getCSS("--warm"):getCSS("--cold"); }

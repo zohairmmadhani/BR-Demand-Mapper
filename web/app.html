@@ -17,7 +17,7 @@
    editable assumption (see the ⓘ sources panel and the ROI calculator).
 ---------------------------------------------------------------------- */
 :root{
-  --bg:#eaf0f6; --ink:#0f172a; --ink-soft:#475569; --ink-faint:#94a3b8;
+  --bg:#eaf0f6; --ink:#0b1220; --ink-soft:#334155; --ink-faint:#5a6b80;
   --panel:rgba(255,255,255,.90); --panel-solid:#ffffff; --border:rgba(15,23,42,.09);
   --accent:#0d9488; --accent-2:#0f766e; --shadow:0 8px 32px rgba(15,23,42,.13);
   --hot:#dc2626; --warm:#f97316; --cold:#f59e0b;
@@ -90,13 +90,41 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 
 /* signal slider rows (toggle + hurdle) */
 .sigrows{display:flex;flex-direction:column;gap:8px}
-.sigrow2{border:1px solid var(--border);border-radius:11px;padding:9px 11px;background:var(--chip);opacity:.6;transition:.15s}
+.sigrow2{border:1px solid var(--border);border-radius:11px;padding:9px 11px;background:var(--chip);opacity:.82;transition:.15s}
 .sigrow2.on{opacity:1;border-color:var(--accent);background:var(--panel-solid)}
 .sigtop{display:flex;align-items:center;gap:9px}
-.sigttl{font-size:12.5px;font-weight:700;flex:1}
-.sigval{font-family:"Space Grotesk";font-size:11px;font-weight:700;color:var(--ink-faint)}
-.sigrow2.on .sigval{color:var(--accent-2)}
-.sigdesc{font-size:10.5px;color:var(--ink-faint);line-height:1.4;margin:5px 0 8px}
+.sigttl{font-size:12.5px;font-weight:700;flex:1;color:var(--ink)}
+.impact{display:flex;gap:2px;align-items:center}
+.impact .idot{width:5px;height:5px;border-radius:50%;background:var(--border)}
+.impact .idot.on{background:var(--accent)}
+.sigrow2.on .impact .idot.on{background:var(--accent-2)}
+.sigdesc{font-size:10.5px;color:var(--ink-soft);line-height:1.4;margin:5px 0 8px}
+.siggrp{margin:14px 0 4px}
+.siggrp-h{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-2)}
+.siggrp-b{font-size:10px;color:var(--ink-soft);line-height:1.35;margin-top:2px}
+.pills{display:flex;gap:4px;align-items:flex-end;margin-top:2px}
+.pill{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;
+  border:1px solid var(--border);border-radius:8px;background:var(--panel-solid);padding:4px 3px 5px;
+  cursor:pointer;transition:.12s;min-width:0}
+.pill:hover{border-color:var(--accent)}
+.pill .pbar{width:70%;max-width:26px;background:var(--border);border-radius:3px 3px 1px 1px;transition:.12s}
+.pill .pv{font-family:"Space Grotesk";font-size:10.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+.pill .pn{font-size:8.5px;color:var(--ink-faint);font-family:"Space Grotesk"}
+.sigrow2.on .pill.sel{border-color:var(--accent);background:rgba(13,148,136,.09)}
+.sigrow2.on .pill.sel .pbar{background:var(--accent)}
+.sigrow2.on .pill.sel .pv{color:var(--accent-2)}
+.sigrow2.on .pill.sel .pn{color:var(--accent-2);font-weight:700}
+.sigstat{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:10px;color:var(--ink-faint);flex-wrap:wrap}
+.sigstat .ss1{color:var(--ink-soft)}
+.sigrow2.on .sigstat .ss1 b{color:var(--accent-2)}
+.bakedbox{margin-top:16px;border:1px dashed var(--border);border-radius:11px;padding:10px 11px;background:var(--chip)}
+.baked-h{font-size:11px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px}
+.baked-h span{font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink-faint)}
+.bakedrow{display:flex;align-items:baseline;gap:7px;margin-top:7px}
+.bakedrow .bk{font-size:11px;font-weight:700;color:var(--ink);flex:none;min-width:92px}
+.bakedrow .bn{font-size:9.5px;color:var(--ink-faint);line-height:1.3;flex:1}
+.bakedrow .bw{font-family:"Space Grotesk";font-size:11px;font-weight:700;color:var(--accent-2)}
+.baked-f{font-size:9.5px;color:var(--ink-soft);line-height:1.4;margin-top:8px;border-top:1px solid var(--border);padding-top:7px}
 .sw{position:relative;display:inline-block;width:30px;height:17px;flex:none;cursor:pointer}
 .sw input{opacity:0;width:0;height:0;position:absolute}
 .sw .track{position:absolute;inset:0;background:var(--border);border-radius:999px;transition:.15s}
@@ -383,7 +411,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="step">Demand queue</div>
     <div class="steplead">Accounts flagged by a live, public <b>visual-bottleneck</b> signal — ranked, batched by region, ready to work.</div>
 
-    <div class="q">Signals to act on <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-faint)">· toggle + set a strength hurdle</span></div>
+    <div class="q">Signals to act on <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-faint)">· tap a bracket to filter (bar = how common · number = orgs matched)</span></div>
     <div class="sigrows" id="sigRows"></div>
     <div class="hint">Turn a signal on to hunt it; drag its hurdle up to keep only the strongest. Map + queue update live, and the ranking tilts toward whatever's on. All off = the full ranked universe.</div>
 
@@ -497,37 +525,46 @@ function signalNoun(key){
 // (not a percentile) against that bracket's threshold `t`. `dir` is "gte" for
 // "at least this much" signals and "lte" for the net-new signal (small footprint
 // is the signal). Every bracket label carries its unit so it reads unambiguously.
+// The hurdle sliders are the DEMAND signals only — the differentiated reasons a
+// figure is needed. Qualifier factors (ability-to-pay, NIH funding, net-new) are
+// baked into the score/map (see BAKED below), not exposed as filters. Signals are
+// organised into GROUPS so the panel reads as a map of signal types. `group` ties
+// a signal to its group; `fmt` formats its unit for ticks/captions.
+const SIG_GROUPS = [
+  {id:"errors",   label:"Published visual errors",     blurb:"They already shipped a figure that needed fixing — the clearest 'we'd have caught this' case."},
+  {id:"fresh",    label:"Fresh output · earliest demand", blurb:"New work whose figures are needed now — often before the journal version even runs."},
+  {id:"modality", label:"Complex-modality investment", blurb:"Where off-the-shelf icons fail, so bespoke Full-Serve figures are the only option."},
+];
 const SIGNALS = [
-  {key:"figure_corrections", label:"Figure corrections", layer:"figure",   dir:"gte",
-   desc:"Published figure/visual corrections — the clearest 'we'd have caught this' story.",
-   brackets:[{t:1,label:"≥ 1 correction"},{t:2,label:"≥ 2 corrections"},{t:4,label:"≥ 4 corrections"},{t:9,label:"≥ 9 corrections"}]},
-  {key:"preprints",          label:"Preprints",          layer:"preprint", dir:"gte",
-   desc:"Just-posted bioRxiv/medRxiv — the earliest demand: a figure is needed within weeks.",
-   brackets:[{t:1,label:"≥ 1 preprint"},{t:5,label:"≥ 5 preprints"},{t:25,label:"≥ 25 preprints"},{t:50,label:"≥ 50 preprints"}]},
-  {key:"retractions",        label:"Retractions",        layer:"retract",  dir:"gte",
-   desc:"Recent retractions — a strong, sensitive trigger (handle with care).",
-   brackets:[{t:1,label:"≥ 1 retraction"},{t:2,label:"≥ 2 retractions"},{t:3,label:"≥ 3 retractions"}]},
-  {key:"in_press",           label:"In-press papers",    layer:"inpress",  dir:"gte",
-   desc:"Just-accepted papers — a live 7–14 day graphical-abstract / cover-art window.",
-   brackets:[{t:1,label:"≥ 1 in-press paper"},{t:2,label:"≥ 2 in-press papers"},{t:5,label:"≥ 5 in-press papers"},{t:10,label:"≥ 10 in-press papers"}]},
-  {key:"patent_drawings",    label:"Patent drawings",    layer:"patent",   dir:"gte",
-   desc:"USPTO corrected/replacement drawings — a 37 CFR 1.84 formal-figure window.",
+  {key:"figure_corrections", label:"Figure corrections", layer:"figure",   dir:"gte", group:"errors", fmt:"int",
+   desc:"Figure/visual corrections & errata in peer-reviewed JOURNAL articles (Europe PMC) — the clearest 'we'd have caught this' story. (Patent-drawing fixes are a separate signal.)",
+   brackets:[{t:1,label:"≥ 1 journal correction"},{t:2,label:"≥ 2 journal corrections"},{t:4,label:"≥ 4 journal corrections"},{t:9,label:"≥ 9 journal corrections"}]},
+  {key:"retractions",        label:"Retractions",        layer:"retract",  dir:"gte", group:"errors", fmt:"int",
+   desc:"Retracted JOURNAL articles (Crossref / Retraction Watch) — a strong, sensitive trigger (handle with care).",
+   brackets:[{t:1,label:"≥ 1 journal retraction"},{t:2,label:"≥ 2 journal retractions"},{t:3,label:"≥ 3 journal retractions"}]},
+  {key:"patent_drawings",    label:"Patent drawings",    layer:"patent",   dir:"gte", group:"errors", fmt:"int",
+   desc:"USPTO PATENT applications that filed corrected/replacement drawings (TC 1600 biotech) — a 37 CFR 1.84 formal-figure window. The patent counterpart to journal corrections.",
    brackets:[{t:1,label:"≥ 1 patent-drawing fix"},{t:2,label:"≥ 2 patent-drawing fixes"},{t:5,label:"≥ 5 patent-drawing fixes"},{t:10,label:"≥ 10 patent-drawing fixes"}]},
-  {key:"modality_fit",       label:"Complex modality",   layer:"modality", dir:"gte",
-   desc:"Triggers touch high-complexity modalities (ADCs, CAR-T, CRISPR) where stock icons fail.",
+  {key:"preprints",          label:"Preprints",          layer:"preprint", dir:"gte", group:"fresh", fmt:"int",
+   desc:"Preprints posted to bioRxiv / medRxiv (the main biology & medicine preprint servers), attributed to the corresponding-author's institution from the servers' public API. Preprints typically appear months before the journal version and already carry the figures — and studies show most are later published, so a burst of them is a leading indicator of imminent figure demand.",
+   brackets:[{t:1,label:"≥ 1 preprint"},{t:5,label:"≥ 5 preprints"},{t:25,label:"≥ 25 preprints"},{t:50,label:"≥ 50 preprints"}]},
+  {key:"in_press",           label:"In-press papers",    layer:"inpress",  dir:"gte", group:"fresh", fmt:"int",
+   desc:"Just-accepted JOURNAL papers (Crossref accepted-date) — a live 7–14 day graphical-abstract / cover-art window.",
+   brackets:[{t:1,label:"≥ 1 in-press paper"},{t:2,label:"≥ 2 in-press papers"},{t:5,label:"≥ 5 in-press papers"},{t:10,label:"≥ 10 in-press papers"}]},
+  {key:"modality_fit",       label:"Complex modality",   layer:"modality", dir:"gte", group:"modality", fmt:"int",
+   desc:"How many of their triggers (journal + preprint + patent, any source) touch high-complexity modalities — ADCs, CAR-T, CRISPR, bispecifics, PROTACs — where stock icons fail.",
    brackets:[{t:1,label:"≥ 1 modality trigger"},{t:2,label:"≥ 2 modality triggers"},{t:5,label:"≥ 5 modality triggers"},{t:10,label:"≥ 10 modality triggers"}]},
-  {key:"clinical_demand",    label:"Clinical pipeline",  layer:"clinical", dir:"gte",
-   desc:"Complex-modality clinical trials — rising demand where bespoke figures are coming.",
+  {key:"clinical_demand",    label:"Clinical pipeline",  layer:"clinical", dir:"gte", group:"modality", fmt:"int",
+   desc:"Complex-modality CLINICAL TRIALS they sponsor (ClinicalTrials.gov) — rising demand where bespoke figures are coming.",
    brackets:[{t:1,label:"≥ 1 clinical trial"},{t:2,label:"≥ 2 clinical trials"},{t:5,label:"≥ 5 clinical trials"},{t:10,label:"≥ 10 clinical trials"}]},
-  {key:"budget",             label:"Ability to pay",     layer:null,       dir:"gte",
-   desc:"Composite 0–100 pay-ability index (blends NIH + EU $, company R&D, publishing/patent scale) — not dollars.",
-   brackets:[{t:10,label:"≥ 10 / 100 pay-ability"},{t:20,label:"≥ 20 / 100 pay-ability"},{t:40,label:"≥ 40 / 100 pay-ability"}]},
-  {key:"funding",            label:"NIH-funded",         layer:null,       dir:"gte",
-   desc:"Recent NIH grant $ — table-stakes budget signal (include it, but the demand signals above are what differentiate a lead).",
-   brackets:[{t:1e6,label:"≥ $1M NIH"},{t:1e7,label:"≥ $10M NIH"},{t:1e8,label:"≥ $100M NIH"}]},
-  {key:"not_served",         label:"Net-new (not on BioRender)", layer:null, dir:"lte",
-   desc:"Small/no existing BioRender footprint — net-new territory. Tighter = fewer of their papers cite BioRender.",
-   brackets:[{t:0.10,label:"≤ 10% of papers on BioRender"},{t:0.03,label:"≤ 3% of papers on BioRender"},{t:0.01,label:"≤ 1% of papers on BioRender"},{t:0,label:"0% — pure net-new"}]},
+];
+// Baked-in QUALIFIERS — always part of the opportunity score & dot colour (via the
+// scoring weights), never a slider. These say "can they pay / is this net-new",
+// not "do they need a figure now", so they shape the ranking rather than filter it.
+const BAKED = [
+  {key:"budget",     label:"Ability to pay",   note:"composite 0–100 index — NIH + EU grant $, company R&D, journal/patent scale"},
+  {key:"funding",    label:"NIH funding $",    note:"recent NIH grant dollars (table-stakes academic budget)"},
+  {key:"not_served", label:"Net-new vs established", note:"share of their papers already citing BioRender"},
 ];
 function enabledSignals(){ return SIGNALS.filter(s=>signalState[s.key] && signalState[s.key].on); }
 // the account's RAW number for a signal (what the hurdle brackets compare against)
@@ -549,6 +586,52 @@ function rawSignal(i, key){
 }
 // clamp a saved hurdle index into a signal's bracket range
 function clampHurdle(sg, h){ const n=sg.brackets.length; return (typeof h==="number" && h>=0 && h<n) ? h : 0; }
+
+/* ---- signal statistics (computed once at boot) -------------------------------
+   For each demand signal we pre-compute, across all mapped orgs:
+   - cumCounts[idx] : how many orgs clear brackets[idx] (what the pill selects)
+   - bandCounts[idx]: how many orgs fall in [bracket idx, idx+1) — the histogram
+   - median / max over orgs that HAVE the signal, so the user gets the spread.
+   This is the "statistical significance" inference, done for the user.          */
+let SIG_STATS = {};
+function computeSignalStats(){
+  const T = INST.length;
+  SIG_STATS = {};
+  SIGNALS.forEach(sg=>{
+    const vals = INST.map(i=>rawSignal(i, sg.key));
+    const nz = vals.filter(v=>v>0).sort((a,b)=>a-b);
+    const n = nz.length;
+    const br = sg.brackets;
+    const cum = br.map(b=>vals.filter(v=>v>=b.t).length);
+    const band = br.map((b,idx)=>{
+      const hi = idx+1<br.length ? br[idx+1].t : Infinity;
+      return vals.filter(v=>v>=b.t && v<hi).length;
+    });
+    SIG_STATS[sg.key] = {
+      T, n, cum, band, maxBand: Math.max(1, ...band),
+      median: n ? nz[Math.floor(n/2)] : 0, max: n ? nz[n-1] : 0,
+    };
+  });
+}
+// format a raw value for this signal's unit (ticks / captions)
+function fmtSig(sg, v){
+  if(sg.fmt==="usd") return "$"+shortUSD(v);
+  if(sg.fmt==="pct") return Math.round(v*100)+"%";
+  return Math.round(v).toLocaleString();
+}
+// plain-language selectivity for a share of the universe
+function selectivity(pct){
+  if(pct<=0.01) return "top ~1% · very selective";
+  if(pct<=0.05) return "top ~"+Math.ceil(pct*100)+"% · highly selective";
+  if(pct<=0.15) return "top ~"+Math.round(pct*100)+"% · selective";
+  if(pct<=0.35) return "~"+Math.round(pct*100)+"% of orgs · moderate";
+  return "~"+Math.round(pct*100)+"% of orgs · broad";
+}
+// scoring weight -> 1..3 impact level (which vectors matter most)
+function impactLevel(key){
+  const w=(SUM.weights||{})[key]||0;
+  return w>=0.12?3:(w>=0.08?2:1);
+}
 // the single enabled signal's layer drives the per-row intensity bars; if 0 or
 // many are on, bars show total triggers.
 function rowLayer(){ const en=enabledSignals(); return (en.length===1 && en[0].layer) ? en[0].layer : "any"; }
@@ -625,37 +708,63 @@ function tierOn(t){ return document.getElementById("tg"+t).checked; }
 /* ===================================================================
    Rendering
 =================================================================== */
-/* signal slider rows — built once; toggles + hurdles mutate signalState live */
+/* signal rows — grouped; each signal is a compact row of "bracket pills" that
+   double as a mini-histogram (bar height = how common that bracket is) and show
+   how many orgs each threshold matches. Clicking a pill enables the signal AND
+   sets its hurdle; the toggle switches the whole signal on/off. Built once; each
+   interaction repaints the panel + the map. */
 function renderSignals(){
   const box=document.getElementById("sigRows");
   box.innerHTML="";
-  SIGNALS.forEach(sg=>{
-    const st=signalState[sg.key];
-    st.hurdle=clampHurdle(sg, st.hurdle);
-    const br=sg.brackets;
-    const row=document.createElement("div");
-    row.className="sigrow2"+(st.on?" on":"");
-    row.innerHTML=`
-      <div class="sigtop">
-        <label class="sw"><input type="checkbox" ${st.on?"checked":""}><span class="track"></span></label>
-        <div class="sigttl">${esc(sg.label)}</div>
-        <div class="sigval">${st.on?"ON":"off"}</div>
-      </div>
-      <div class="sigdesc">${esc(sg.desc)}</div>
-      <div class="hurdlerow"><span class="hm">looser</span>
-        <input type="range" class="hurdle" min="0" max="${br.length-1}" step="1" value="${st.hurdle}" ${st.on?"":"disabled"}>
-        <span class="hm">tighter</span></div>
-      <div class="hurdleval">show <b>${br[st.hurdle].label}</b></div>`;
-    const cb=row.querySelector(".sw input");
-    const rng=row.querySelector(".hurdle");
-    const val=row.querySelector(".sigval");
-    const hv=row.querySelector(".hurdleval");
-    cb.onchange=()=>{ st.on=cb.checked; row.classList.toggle("on",st.on); rng.disabled=!st.on;
-      val.textContent=st.on?"ON":"off"; saveSignals(); refresh(); };
-    rng.oninput=()=>{ st.hurdle=+rng.value; hv.innerHTML="show <b>"+br[st.hurdle].label+"</b>"; };
-    rng.onchange=()=>{ st.hurdle=+rng.value; saveSignals(); refresh(); };
-    box.appendChild(row);
+  SIG_GROUPS.forEach(grp=>{
+    const members=SIGNALS.filter(s=>s.group===grp.id);
+    if(!members.length) return;
+    const gh=document.createElement("div"); gh.className="siggrp";
+    gh.innerHTML=`<div class="siggrp-h">${esc(grp.label)}</div><div class="siggrp-b">${esc(grp.blurb)}</div>`;
+    box.appendChild(gh);
+    members.forEach(sg=>{
+      const st=signalState[sg.key]; st.hurdle=clampHurdle(sg, st.hurdle);
+      const S=SIG_STATS[sg.key]||{cum:[],band:[],maxBand:1,T:INST.length,median:0,max:0,n:0};
+      const imp=impactLevel(sg.key);
+      const dots=[1,2,3].map(d=>`<span class="idot${d<=imp?' on':''}"></span>`).join("");
+      const pills=sg.brackets.map((b,idx)=>{
+        const h=Math.round(8+30*Math.sqrt((S.band[idx]||0)/S.maxBand));   // mini-histogram bar
+        const sel=st.on && st.hurdle===idx;
+        return `<button class="pill${sel?' sel':''}" data-k="${sg.key}" data-i="${idx}" title="${esc(b.label)} — matches ${(S.cum[idx]||0).toLocaleString()} orgs">
+            <span class="pbar" style="height:${h}px"></span>
+            <span class="pv">${esc(fmtSig(sg,b.t))}${sg.dir==="lte"?"":"+"}</span>
+            <span class="pn">${(S.cum[idx]||0).toLocaleString()}</span>
+          </button>`;
+      }).join("");
+      const cum=S.cum[st.hurdle]||0, pct=cum/(S.T||1);
+      const ratio=S.median>0?Math.round(S.max/S.median):null;
+      const sigline=st.on
+        ? `<b>${selectivity(pct)}</b> · ${cum.toLocaleString()} of ${(S.T||0).toLocaleString()} orgs`
+        : `off · ${S.n.toLocaleString()} orgs have this signal`;
+      const spread=`spread: median ${fmtSig(sg,S.median)} · max ${fmtSig(sg,S.max)}${ratio?` (${ratio}× median)`:''}`;
+      const row=document.createElement("div");
+      row.className="sigrow2"+(st.on?" on":"");
+      row.innerHTML=`
+        <div class="sigtop">
+          <label class="sw"><input type="checkbox" ${st.on?"checked":""}><span class="track"></span></label>
+          <div class="sigttl">${esc(sg.label)}</div>
+          <div class="impact" title="Impact = this signal's weight in the opportunity score">${dots}</div>
+        </div>
+        <div class="sigdesc">${esc(sg.desc)}</div>
+        <div class="pills">${pills}</div>
+        <div class="sigstat"><span class="ss1">${sigline}</span><span class="ss2">${spread}</span></div>`;
+      row.querySelector(".sw input").onchange=(e)=>{ st.on=e.target.checked; saveSignals(); renderSignals(); refresh(); };
+      row.querySelectorAll(".pill").forEach(p=>p.onclick=()=>{
+        st.on=true; st.hurdle=+p.dataset.i; saveSignals(); renderSignals(); refresh(); });
+      box.appendChild(row);
+    });
   });
+  // baked-in qualifiers — in the score, not filters
+  const baked=document.createElement("div"); baked.className="bakedbox";
+  baked.innerHTML=`<div class="baked-h">Baked into every score &amp; dot colour <span>(not filters)</span></div>`
+    + BAKED.map(b=>`<div class="bakedrow"><span class="bk">${esc(b.label)}</span><span class="bn">${esc(b.note)}</span><span class="bw">${Math.round(((SUM.weights||{})[b.key]||0)*100)}%</span></div>`).join("")
+    + `<div class="baked-f">These qualify <i>who can pay</i> and <i>how net-new</i> — they tilt the ranking and colour so you don't have to filter on them.</div>`;
+  box.appendChild(baked);
 }
 function saveSignals(){ LS.set("signals", signalState); }
 
@@ -1423,7 +1532,8 @@ function initResizer(id,panel,side){
     `<a href="#" id="srcLink" style="color:var(--accent)">Methodology ↗</a>`;
   document.getElementById("srcLink").onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
 
-  renderSignals();   // left-rail signal slider rows (toggle + hurdle), built once
+  computeSignalStats();  // per-signal distribution + significance (for the pills)
+  renderSignals();   // left-rail grouped bracket-pill signal rows
   initFilters();     // region / entity multi-select dropdowns, built once
   refresh();
 

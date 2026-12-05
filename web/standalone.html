@@ -2954,6 +2954,7 @@ const DV_COLS=[
   ["rd","SEC R&D $","usd",i=>i.sec_rd_usd||0,i=>i.sec_rd_usd||0],
   ["pub","Pub volume","num",i=>i.pub_volume||0,i=>i.pub_volume||0],
   ["br","BioRender mentions","num",i=>i.biorender_mentions||0,i=>i.biorender_mentions||0],
+  ["coaff_err","Co-auth. error papers","num",i=>i.n_coauthored_errors||0,i=>i.n_coauthored_errors||0],
   ["contacts","Named contacts","num",i=>(i.contacts||[]).length,i=>(i.contacts||[]).length],
 ];
 let dvSort={key:"score",dir:-1}, dvBuilt=false;
@@ -2965,7 +2966,7 @@ function buildDataTable(){
     `<b>Score</b> = rank of each account's weighted signal blend → <code>${eq}</code>. `+
     `Every factor is that account's <b>percentile</b> vs. all ${INST.length} accounts, recency-decayed (~9-month half-life), then ranked 0–100. `+
     `Tiers: <b>Hot ≥75 · Warm 45–74 · Cold &lt;45</b>. `+
-    `Deal size is <b>baked into the score</b> (the <code>deal-size</code> term above), and also shown in full as <b>Full-Serve $/yr</b> = (papers + patents + in-press figures) × capture rate × per-figure fee.`;
+    `Deal size is <b>baked into the score</b> (the <code>deal-size</code> term above), and also shown in full as <b>Full-Serve $/yr</b> = billable figures × per-figure fee — billable figures being the larger of (annual figure load × capture rate) or a one-figure-set-per-public-record floor, so low-paper-volume accounts still carry real value.`;
   const head=DV_COLS.map(c=>`<th data-k="${c[0]}" class="${c[2]==='str'||c[2]==='tier'?'l':''}">${c[1]}</th>`).join("");
   document.getElementById("dvHead").innerHTML="<tr>"+head+"</tr>";
   document.getElementById("dvHead").querySelectorAll("th").forEach(th=>th.onclick=()=>{

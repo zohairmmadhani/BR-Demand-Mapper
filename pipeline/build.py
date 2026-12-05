@@ -826,15 +826,36 @@ def main():
     # fail, all drawing on the SAME flat specialist pool — so the biggest-demand
     # modalities are the widest gaps. Quantitative, not a score.
     fpp = C.ECONOMICS["figures_per_paper"]["value"]
+
+    def _mod0(field):
+        return {"field": field, "orgs": 0, "triggers": 0, "trials": 0,
+                "figure_corrections": 0, "corrections": 0, "retractions": 0,
+                "patents": 0, "preprints": 0, "orgs_with_error": 0, "orgs_investing": 0}
     by_mod = {}
     for i in institutions:
         for m in (i.get("modalities") or []):
-            d = by_mod.setdefault(m["field"], {"field": m["field"], "orgs": 0, "triggers": 0, "trials": 0})
+            d = by_mod.setdefault(m["field"], _mod0(m["field"]))
             d["orgs"] += 1
             d["triggers"] += m.get("count", 0)
         for cm in (i.get("ct_modalities") or []):
-            d = by_mod.setdefault(cm["field"], {"field": cm["field"], "orgs": 0, "triggers": 0, "trials": 0})
+            d = by_mod.setdefault(cm["field"], _mod0(cm["field"]))
             d["trials"] += cm.get("count", 0)
+        # map-wide ERROR + INVESTMENT load per modality (powers the "get ahead of
+        # it" field-risk pitch: errors concentrate in a field, so an org investing
+        # there is exposed even if it hasn't slipped yet).
+        for md in (i.get("modality_demand") or []):
+            d = by_mod.setdefault(md["field"], _mod0(md["field"]))
+            fc = md.get("figure_corrections", 0); co = md.get("corrections", 0)
+            rt = md.get("retractions", 0); pt = md.get("patents", 0); pp = md.get("preprints", 0)
+            d["figure_corrections"] += fc
+            d["corrections"] += co
+            d["retractions"] += rt
+            d["patents"] += pt
+            d["preprints"] += pp
+            if co or rt:
+                d["orgs_with_error"] += 1
+            if md.get("trials", 0) or pt:
+                d["orgs_investing"] += 1
     for d in by_mod.values():
         d["demand_figures_per_year"] = round(d["triggers"] * fpp)
     by_modality = sorted(by_mod.values(), key=lambda d: d["demand_figures_per_year"], reverse=True)

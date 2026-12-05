@@ -436,6 +436,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .bcell .bpct.dim{color:var(--ink-faint);font-weight:600}
 .trigwrap{display:flex;flex-direction:column;gap:7px;margin-top:4px}
 .err-k{color:var(--bad)}.inv-k{color:var(--accent-2)}
+.frrow{padding:9px 11px;border-radius:11px;background:var(--chip);border:1px solid var(--border);margin-bottom:7px}
+.frtop{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.frtop .uname{font-size:13px;font-weight:700;color:var(--ink)}
+.frbadge{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.frbadge.ahead{background:rgba(13,148,136,.16);color:var(--accent-2)}
+.frbadge.slipped{background:rgba(220,38,38,.14);color:var(--bad)}
+.frmeta{font-size:11px;color:var(--ink-soft);margin-top:4px}
+.frfield{font-size:11px;color:var(--ink-soft);margin-top:3px;line-height:1.5}
 .opphero{display:flex;flex-direction:column;gap:2px;margin:11px 0 2px;padding:14px 16px;border-radius:14px;
   background:linear-gradient(135deg,rgba(8,145,178,.16),rgba(14,116,144,.06));border:1px solid var(--border)}
 .opphero .oppnum{font-family:"Space Grotesk";font-size:29px;font-weight:700;color:var(--accent-2);line-height:1}
@@ -1185,6 +1193,39 @@ function drawDrawer(i){
     <div class="modnote">We can&rsquo;t see their figures, so modality complexity is our honest proxy for Full-Serve need. Per modality: <b class="err-k">where they&rsquo;ve already had a visual error</b> and <b class="inv-k">where they&rsquo;re investing</b>. Stock icons fail here &mdash; these are the figures Full-Serve draws from scratch.</div>
     <div class="utable">${modRows}</div></div>`:"";
 
+  /* ---------- field risk: "get ahead of it" — map-wide error load in the fields
+     THEY invest in, even if they haven't slipped yet. The pre-emptive pitch,
+     strongest for commercial accounts that invest (trials/patents) but publish
+     few corrections of their own. ---------- */
+  const fieldRisk={}; bm.forEach(m=>fieldRisk[m.field]=m);
+  const invMods=(i.modality_demand||[]).filter(m=>((m.trials||0)+(m.patents||0)+(m.preprints||0))>0)
+    .filter(m=>{const f=fieldRisk[m.field]||{}; return ((f.corrections||0)+(f.retractions||0))>0;})
+    .sort((a,b)=>{const fa=fieldRisk[a.field]||{},fb=fieldRisk[b.field]||{};
+      return ((fb.corrections||0)+(fb.retractions||0))-((fa.corrections||0)+(fa.retractions||0));}).slice(0,4);
+  const frRows=invMods.map(m=>{
+    const f=fieldRisk[m.field]||{};
+    const own=(m.corrections||0)+(m.retractions||0);
+    const inv=[];
+    if(m.trials) inv.push(`${m.trials} trial${m.trials!==1?'s':''}`);
+    if(m.patents) inv.push(`${m.patents} patent${m.patents!==1?'s':''}`);
+    if(m.preprints) inv.push(`${m.preprints} preprint${m.preprints!==1?'s':''}`);
+    const badge=own===0?`<span class="frbadge ahead">no error yet &mdash; get ahead</span>`
+                       :`<span class="frbadge slipped">already slipped ${own}&times;</span>`;
+    const fb=[];
+    if(f.figure_corrections) fb.push(`${f.figure_corrections} figure correction${f.figure_corrections!==1?'s':''}`);
+    const nonFig=(f.corrections||0)-(f.figure_corrections||0);
+    if(nonFig>0) fb.push(`${nonFig} other correction${nonFig!==1?'s':''}`);
+    if(f.retractions) fb.push(`${f.retractions} retraction${f.retractions!==1?'s':''}`);
+    return `<div class="frrow">
+      <div class="frtop"><span class="uname modterm" title="${esc(modTip(m.field))}">${esc(m.field.split(" (")[0])}</span>${badge}</div>
+      <div class="frmeta">They&rsquo;re investing: <b class="inv-k">${inv.join(" &middot; ")}</b></div>
+      <div class="frfield">Field-wide across ${(INST.length||0).toLocaleString()} orgs: <b class="err-k">${fb.join(" &middot; ")}</b> in ${f.orgs_with_error||0} org${(f.orgs_with_error||0)!==1?'s':''} &mdash; the same pitfalls are coming for them.</div>
+    </div>`;
+  }).join("");
+  const fieldRiskHtml=invMods.length?`<div class="sec"><h4>Field risk &mdash; get ahead of it</h4>
+    <div class="modnote">Errors concentrate by field. These are complex areas <b>they&rsquo;re investing in</b>; alongside, how often figures in that field have <b>already needed fixing across the whole map</b> &mdash; the pitfalls heading their way. A Full-Serve conversation <i>before</i> they slip, not after.</div>
+    ${frRows}</div>`:"";
+
   /* ---------- their figure workload -> Full-Serve opportunity (hero $ + 3 paths) ---------- */
   const figsYr=Math.round(roi.figures_per_year||0);
   const capRate=roi.capture_rate!=null?roi.capture_rate:0;
@@ -1283,6 +1324,7 @@ function drawDrawer(i){
     ${whyNow}
     ${bottleneckHtml}
     ${modHtml}
+    ${fieldRiskHtml}
     ${oppHtml}
     ${payHtml}
     ${segStrip(i)}

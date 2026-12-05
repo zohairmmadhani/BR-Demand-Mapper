@@ -29,17 +29,18 @@ import fetch_sources as fs
 EPMC = fs.EPMC
 CACHE = os.path.join(C.CACHE_DIR, "contacts_by_doi.json")
 SRC_FILES = ["corrections.json", "retractions.json", "inpress.json"]
-BATCH = 20                      # DOIs per core query
+PREPRINT_FILE = "preprints.json"
+BATCH = 30                      # DOIs per core query (x~2 versions < pageSize 100)
 SAVE_EVERY = 15                 # save cache every N batches
-TIME_BUDGET_S = 1500            # ~25 min hard wall-clock cap, then save + exit
+TIME_BUDGET_S = 2400            # ~40 min hard wall-clock cap, then save + exit
 
 _EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 
 
-def _collect_dois():
-    """Unique DOIs across the bottleneck records, original case preserved."""
+def _collect_dois(src_files=None):
+    """Unique DOIs across the given records, original case preserved."""
     seen = {}
-    for fn in SRC_FILES:
+    for fn in (src_files or SRC_FILES):
         path = os.path.join(C.CACHE_DIR, fn)
         if not os.path.exists(path):
             continue
@@ -146,7 +147,27 @@ def main():
         i = sys.argv.index("--test")
         test_n = int(sys.argv[i + 1]) if i + 1 < len(sys.argv) else 6
 
-    dois = _collect_dois()
+    # --probe <file> <n>: sample n DOIs from one cache file and show extraction
+    if "--probe" in sys.argv:
+        i = sys.argv.index("--probe")
+        fn = sys.argv[i + 1]
+        n = int(sys.argv[i + 2]) if i + 2 < len(sys.argv) else 8
+        pool = list(_collect_dois([fn]).items())
+        sample = pool[:n]
+        got = _query_batch([o for _, o in sample])
+        hit = sum(1 for lo, _ in sample if got.get(lo))
+        print(f"probe {fn}: {len(pool)} unique DOIs; sampled {len(sample)}, {hit} returned a contact", flush=True)
+        for lo, orig in sample:
+            cs = got.get(lo, [])
+            print(f"\n{orig}  ->  {len(cs)} contacts")
+            for c in cs:
+                print(f"   - {c['name']:<26} email={c['email'] or '-'}  corr={c['corr']}  pos={c['pos']}")
+        return 0
+
+    src = list(SRC_FILES)
+    if "--with-preprints" in sys.argv:
+        src.append(PREPRINT_FILE)
+    dois = _collect_dois(src)
     cache = {}
     if os.path.exists(CACHE):
         cache = json.load(open(CACHE, encoding="utf-8"))

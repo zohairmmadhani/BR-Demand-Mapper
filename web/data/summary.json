@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T21:36:32",
+  "generated_at": "2026-12-05T21:59:28",
   "window": {
     "start": "2023-12-07",
     "end": "2026-12-05",
@@ -214,6 +214,13 @@
         "orgs": 109,
         "triggers": 222,
         "trials": 570,
+        "figure_corrections": 6,
+        "corrections": 17,
+        "retractions": 0,
+        "patents": 19,
+        "preprints": 66,
+        "orgs_with_error": 17,
+        "orgs_investing": 194,
         "demand_figures_per_year": 1332
       },
       {
@@ -221,6 +228,13 @@
         "orgs": 126,
         "triggers": 181,
         "trials": 102,
+        "figure_corrections": 5,
+        "corrections": 24,
+        "retractions": 0,
+        "patents": 28,
+        "preprints": 125,
+        "orgs_with_error": 20,
+        "orgs_investing": 75,
         "demand_figures_per_year": 1086
       },
       {
@@ -228,6 +242,13 @@
         "orgs": 67,
         "triggers": 115,
         "trials": 385,
+        "figure_corrections": 0,
+        "corrections": 5,
+        "retractions": 0,
+        "patents": 19,
+        "preprints": 17,
+        "orgs_with_error": 5,
+        "orgs_investing": 159,
         "demand_figures_per_year": 690
       },
       {
@@ -235,6 +256,13 @@
         "orgs": 49,
         "triggers": 107,
         "trials": 344,
+        "figure_corrections": 0,
+        "corrections": 2,
+        "retractions": 0,
+        "patents": 11,
+        "preprints": 7,
+        "orgs_with_error": 2,
+        "orgs_investing": 137,
         "demand_figures_per_year": 642
       },
       {
@@ -242,6 +270,13 @@
         "orgs": 67,
         "triggers": 93,
         "trials": 122,
+        "figure_corrections": 4,
+        "corrections": 11,
+        "retractions": 0,
+        "patents": 7,
+        "preprints": 46,
+        "orgs_with_error": 11,
+        "orgs_investing": 85,
         "demand_figures_per_year": 558
       }
     ],

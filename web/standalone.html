@@ -937,7 +937,7 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 /* legend */
 #legend{position:fixed;top:60px;left:12px;z-index:430;padding:9px 11px;cursor:grab;width:184px}
 #legend.drag{cursor:grabbing}
-.lg-ramp{height:8px;border-radius:5px;background:linear-gradient(90deg,#2563eb,#b0aaba,#dc2626)}
+.lg-ramp{height:8px;border-radius:5px;background:linear-gradient(90deg,#dc2626,#b0aaba,#2563eb)}
 .lg-rowx{display:flex;justify-content:space-between;font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-faint);margin:3px 1px 8px}
 .lg-shapes{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:10.5px;color:var(--ink-soft)}
 .lg-shapes span{display:flex;align-items:center;gap:5px}
@@ -969,6 +969,12 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .scorechip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff}
 .scorechip .n{font-family:"Space Grotesk";opacity:.85;font-weight:600}
+.scorebig{display:flex;align-items:center;gap:12px;margin:12px 0 2px;cursor:help}
+.sb-num{font:800 44px/1 "Space Grotesk";letter-spacing:-1px}
+.sb-num span{font-size:17px;font-weight:600;color:var(--ink-faint);margin-left:2px;letter-spacing:0}
+.sb-meta{display:flex;flex-direction:column;gap:4px}
+.sb-tier{display:inline-block;width:max-content;font-size:11.5px;font-weight:800;color:#fff;padding:2px 11px;border-radius:999px}
+.sb-cap{font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.6px}
 .flagchip{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.3px;padding:3px 9px;border-radius:999px}
 
 /* "why now" — the demand signal, quantitative, the hero of the sheet */
@@ -1199,7 +1205,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <!-- LEGEND / layer toggles (draggable) -->
 <div id="legend" class="card">
   <div class="lg-ramp"></div>
-  <div class="lg-rowx"><span>cool</span><span>demand</span><span>hot</span></div>
+  <div class="lg-rowx"><span>hot · high</span><span>demand</span><span>cool · low</span></div>
   <div class="lg-shapes">
     <span><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><circle cx="6.5" cy="6.5" r="5"/></svg>Academic</span>
     <span><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><rect x="2" y="2" width="9" height="9" rx="1"/></svg>Company</span>
@@ -2582,7 +2588,7 @@ function renderMarkers(){
     const d=markerSize(i), shape=shapeFor(i.segment), sel=(selected===i.ror_id);
     const html=`<div class="mk${sel?' sel':''}">${shapeSVG(shape,d,rampColor(i._fit),sel?'#0b1220':'rgba(255,255,255,.9)')}</div>`;
     const m=L.marker([i.lat,i.lng],{icon:L.divIcon({html,className:"mkwrap",iconSize:[d,d],iconAnchor:[d/2,d/2]}),keyboard:false});
-    m.bindTooltip(`<b>${esc(i.name)}</b><br>$${shortUSD(i.opportunity_size_usd)}/yr · ${i._tier}`,{direction:"top"});
+    m.bindTooltip(`<b>${esc(i.name)}</b><br>Demand ${i._fit}/100 · ${i._tier}<br>$${shortUSD(i.opportunity_size_usd)}/yr Full-Serve figure demand`,{direction:"top"});
     m.on("click",()=>select(i.ror_id,false));
     m.addTo(markerLayer);
     markers.set(i.ror_id,m);
@@ -2650,7 +2656,10 @@ function drawDrawer(i){
     return top<=50?`top ${top}% of all orgs`:(p>=50?"above median":"below median"); };
 
   /* ---------- header ---------- */
-  const scoreChip=`<span class="scorechip" style="background:${tierColor(i._tier)}">${i._tier} <span class="n">fit ${i._fit}</span></span>`;
+  const scoreBig=`<div class="scorebig" title="Demand score, 0–100: how many fresh, public reasons this account needs bespoke Full-Serve figures right now. The map dot's colour and this tier both follow this number.">
+    <div class="sb-num" style="color:${tierColor(i._tier)}">${i._fit}<span>/100</span></div>
+    <div class="sb-meta"><span class="sb-tier" style="background:${tierColor(i._tier)}">${i._tier}</span><span class="sb-cap">demand score</span></div>
+  </div>`;
   const onBR=(i.biorender_mentions||0)>0;
   const flagChips=[
     i.accelerating?`<span class="flagchip" style="background:rgba(13,148,136,.15);color:var(--accent-2)" title="Their signal rate is speeding up vs a year ago">&#9650; ACCELERATING</span>`:"",
@@ -2902,7 +2911,8 @@ function drawDrawer(i){
       <div class="dw-seg">${esc(i.segment)} &middot; ${esc(i.region||i.country||"")} &middot; rank #${i.rank}</div>
       <div class="dw-name">${esc(i.name)}</div>
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
-      <div class="badges">${scoreChip}${flagChips}</div>
+      ${scoreBig}
+      ${flagChips?`<div class="badges">${flagChips}</div>`:""}
       ${whyNow}
     </div>
     ${bottleneckHtml}
@@ -2999,7 +3009,7 @@ const DV_COLS=[
 let dvSort={key:"score",dir:-1}, dvBuilt=false, dvRowSel=null;
 const WLABEL={deal_size:"deal-size",figure_corrections:"fig-corrections",retractions:"retractions",preprints:"preprints",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",clinical_demand:"clinical",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"untapped"};
 const DV_FILTERABLE=new Set(["segment","region","country","tier"]);
-let dvScoreMode=LS.get("dvScoreMode","percentile");   // "percentile" | "raw"
+let dvScoreMode=LS.get("dvScoreMode2","raw");         // "percentile" | "raw" (raw default)
 let dvColOrder=LS.get("dvColOrder",null);             // array of keys, or null = default
 let dvColW=LS.get("dvColW",{});                       // key -> px
 let dvColFilters={};                                  // key -> Set(allowed display values)
@@ -3108,8 +3118,11 @@ function paintDataTable(){
     return c||((a.rank||1e9)-(b.rank||1e9));});
   const tierColor={Hot:"var(--hot)",Warm:"var(--warm)",Cold:"var(--cold)"};
   const cols=dvOrdered();
-  const body=rows.map(i=>"<tr data-ror=\""+esc(i.ror_id)+"\">"+cols.map(c=>{
+  const body=rows.map((i,ix)=>"<tr data-ror=\""+esc(i.ror_id)+"\">"+cols.map(c=>{
     const t=c[2];
+    // "#" is the row's position in the current list — always 1,2,3,… top to
+    // bottom, whatever column the table is sorted by.
+    if(c[0]==="rank") return `<td class="num">${ix+1}</td>`;
     if(c[0]==="name") return `<td class="l nm">${esc(c[3](i))}</td>`;
     if(c[0]==="score"){ const sv=dvScore(i); return `<td class="num dvscore" data-ror="${esc(i.ror_id)}" title="Click for the score math">${Math.round(sv)}</td>`; }
     const v=c[3](i);
@@ -3151,7 +3164,7 @@ function openScorePop(anchor){
     </div>
     <div class="popnote"><b>Percentile</b> spreads accounts evenly 0–100 — best for ranking. <b>Raw</b> is the weighted blend stretched 0–100: it keeps the real clustering, so differences between similar accounts show up.</div>`, anchor);
   document.querySelectorAll("#dvPop .popseg button").forEach(b=>b.onclick=(e)=>{
-    e.stopPropagation(); dvScoreMode=b.dataset.mode; LS.set("dvScoreMode",dvScoreMode);
+    e.stopPropagation(); dvScoreMode=b.dataset.mode; LS.set("dvScoreMode2",dvScoreMode);
     closePop(); renderDvHead(); paintDataTable();
   });
 }

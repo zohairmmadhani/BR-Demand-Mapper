@@ -1121,7 +1121,10 @@ def main():
             "NOT alumni tracking or any cross-institution person identity (which we do not attempt, to avoid "
             "name-collision fabrication). Attribution is brand-level: a multinational's corrected paper is shown "
             "against that brand even if the specific country office differs, so the printed affiliation is always "
-            "displayed for the rep to verify. Generic single-word names are skipped to avoid false matches.",
+            "displayed for the rep to verify. Generic single-word names are skipped to avoid false matches. It "
+            "only credits companies ALREADY on the map (those with a trigger of their own), so an error paper "
+            "co-authored by an unmapped company — e.g. a small biotech, or a pharma with no own-trigger — is "
+            "missed; an undercount, never an over-credit.",
             "The demand>supply figure gap counts only orgs on this map (those with a visible trigger), and assumes "
             "every active medical illustrator works full-time on figures — so it UNDERstates demand and OVERstates supply; the real gap is larger.",
             "Publication volume & BioRender usage are enriched for the top ~1,000 institutions by trigger activity.",

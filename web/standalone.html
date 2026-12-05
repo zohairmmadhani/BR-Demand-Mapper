@@ -2571,9 +2571,9 @@ function renderList(){
   document.getElementById("oppTotal").textContent = "$"+shortUSD(oppSum)+"/yr";
 }
 
-let _sizeMax=null;
-function sizeMaxUSD(){ if(_sizeMax==null){const v=INST.map(i=>i.opportunity_size_usd||0).sort((a,b)=>a-b);_sizeMax=v[Math.floor(v.length*0.94)]||1;} return _sizeMax; }
-function markerSize(i){ const n=Math.min(1,(i.opportunity_size_usd||0)/sizeMaxUSD()); return 11+Math.round(33*Math.sqrt(n)); } // diameter 11–44, wider spread
+// previous sizing curve: keeps most dots small, only true giants grow.
+// old circleMarker radius = 4 + min(18, sqrt(opp/40000)); box diameter = 2·r.
+function markerSize(i){ const r=4+Math.min(18,Math.sqrt((i.opportunity_size_usd||0)/40000)); return Math.max(12,Math.round(2*r)); } // diameter 12–44
 function renderMarkers(){
   markerLayer.clearLayers();
   markers.clear();

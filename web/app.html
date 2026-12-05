@@ -448,7 +448,9 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .tile.sm .v{font-family:"Space Grotesk";font-size:15px;font-weight:700;color:var(--ink);margin-top:2px}
 .cxwrap{display:flex;flex-direction:column;gap:6px;margin-top:4px}
 .cxrow{padding:8px 10px;border-radius:10px;background:var(--chip);border:1px solid var(--border)}
+.cxtop{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .cxname{font-size:13px;font-weight:700;color:var(--ink)}
+.cxrole{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;padding:1px 6px;border-radius:999px;border:1px solid currentColor;opacity:.9}
 .cxmeta{font-size:10.5px;color:var(--ink-faint);margin-top:2px;line-height:1.5}
 .cxmore{margin-top:10px;padding:10px 12px;border-radius:11px;border:1px dashed var(--border);background:var(--chip)}
 .cxmore-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)}
@@ -1185,38 +1187,41 @@ function drawDrawer(i){
     <div class="gwrap">${giBlocks}</div>
     <div class="gsize">Source: NIH RePORTER &middot; recent fiscal years &middot; top award per winning org.</div></div>`:"";
 
-  /* ---------- who to contact (ranked, harvested from the records themselves) ---------- */
-  const cmap=new Map();
-  (i.triggers||[]).forEach(c=>{
-    const name=c.contact_name||"", email=c.contact_email||"";
-    if(!name&&!email) return;
-    const key=(email||name).toLowerCase(), d=(c.date||"");
-    if(!cmap.has(key)) cmap.set(key,{name,email,count:0,last:d,venue:c.venue||""});
-    const o=cmap.get(key); o.count++; if(d>o.last){o.last=d;o.venue=c.venue||o.venue;} if(!o.email&&email) o.email=email;
-  });
-  const contacts=[...cmap.values()].sort((a,b)=>(b.last||"").localeCompare(a.last||"")||b.count-a.count).slice(0,8);
+  /* ---------- who to contact (ranked toward the figure-budget owner) ---------- */
+  // i.contacts is harvested in build.py from the authors printed in this org's
+  // own flagged papers (Europe PMC): corresponding author + senior/last (PI) +
+  // lead author, ranked. Falls back to per-trigger metadata for older data.
+  let contacts=(i.contacts||[]).slice(0,10);
+  if(!contacts.length){
+    const cmap=new Map();
+    (i.triggers||[]).forEach(c=>{ const name=c.contact_name||"",email=c.contact_email||""; if(!name&&!email)return;
+      const key=(email||name).toLowerCase(); if(!cmap.has(key)) cmap.set(key,{name,email,corr:true,role_label:"Corresponding author",n:0,last:c.date||"",venue:c.venue||""});
+      const o=cmap.get(key); o.n++; if((c.date||"")>o.last){o.last=c.date||"";o.venue=c.venue||o.venue;} if(!o.email&&email)o.email=email; });
+    contacts=[...cmap.values()].sort((a,b)=>(b.last||"").localeCompare(a.last||"")).slice(0,10);
+  }
+  const roleColor=r=>r==="Corresponding author"?"var(--accent-2)":(r==="Senior author (PI)"?"#f59e0b":(r==="Lead author"?"#60a5fa":"var(--ink-faint)"));
   const contactRows=contacts.map(c=>{
-    const mail=c.email?`<a class="dl" href="mailto:${encodeURIComponent(c.email)}">${esc(c.email)}</a>`:`<span style="color:var(--ink-faint)">no email printed</span>`;
+    const mail=c.email?`<a class="dl" href="mailto:${encodeURIComponent(c.email)}">${esc(c.email)}</a>`:`<span style="color:var(--ink-faint)">email on the paper</span>`;
+    const role=c.role_label||"";
     return `<div class="cxrow">
-      <div class="cxname">${esc(c.name||c.email)}</div>
-      <div class="cxmeta">${mail} &middot; ${c.count} record${c.count!==1?'s':''} &middot; latest ${esc((c.last||"").slice(0,10))}${c.venue?` &middot; <i>${esc(c.venue)}</i>`:""}</div>
+      <div class="cxtop"><span class="cxname">${esc(c.name||c.email)}</span>${role?`<span class="cxrole" style="color:${roleColor(role)};border-color:${roleColor(role)}">${esc(role)}</span>`:""}</div>
+      <div class="cxmeta">${mail} &middot; ${c.n||1} record${(c.n||1)!==1?'s':''} &middot; latest ${esc((c.last||"").slice(0,10))}${c.venue?` &middot; <i>${esc(c.venue)}</i>`:""}</div>
     </div>`;
   }).join("");
-  // fallback: most papers carry a corresponding author + email on the page even
-  // when it isn't in machine-readable metadata. Give the AE the recent flagged
-  // papers to pull those from, plus the departments their work clusters in.
+  // fallback helper: the recent flagged papers to pull more names/emails from.
   const pullList=(i.triggers||[]).filter(c=>c.ref&&c.ref_kind==="doi")
-    .sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5)
-    .map(c=>`<div class="cxpull"><a class="dl" href="https://doi.org/${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">${esc((c.title||c.venue||c.ref)).slice(0,66)} &#8599;</a><span>${esc((c.date||"").slice(0,10))}${c.venue?` &middot; ${esc(c.venue)}`:""}</span></div>`).join("");
+    .sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,4)
+    .map(c=>`<div class="cxpull"><a class="dl" href="https://doi.org/${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">${esc((c.title||c.venue||c.ref)).slice(0,60)} &#8599;</a><span>${esc((c.date||"").slice(0,10))}</span></div>`).join("");
   const targetDepts=(i.fields||[]).slice(0,4).map(f=>`<span class="dept">${esc(f.field)}</span>`).join("");
-  const pullBlock=pullList?`<div class="cxmore">
-      <div class="cxmore-h">Pull more names from the source papers</div>
-      <div class="srcnote" style="margin:3px 0 7px">Only ${contacts.length} corresponding author${contacts.length!==1?'s were':' was'} printed in machine-readable metadata. The rest sit on the papers themselves &mdash; open a recent flagged one and the corresponding author + email are on the first page.</div>
+  const thin=contacts.length<3;
+  const pullBlock=(thin&&pullList)?`<div class="cxmore">
+      <div class="cxmore-h">Pull more from the source papers</div>
+      <div class="srcnote" style="margin:3px 0 7px">Few named authors were machine-readable here &mdash; open a recent flagged paper and the corresponding author + email are on the first page.</div>
       ${pullList}
       ${targetDepts?`<div class="cxdepts"><span class="cxdepts-k">Target departments</span>${targetDepts}</div>`:""}
     </div>`:"";
   const contactHtml=(contacts.length||pullList)?`<div class="sec"><h4>Who to contact${contacts.length?` &mdash; ${contacts.length} name${contacts.length!==1?'s':''}`:""}</h4>
-    ${contacts.length?`<div class="modnote">Corresponding authors printed in these very records (public publication metadata, not private data) &mdash; usually the senior author / lab PI, i.e. whoever owns the figure budget. Ranked most-recent first.</div>
+    ${contacts.length?`<div class="modnote">Authors printed in this account&rsquo;s own flagged papers (public publication metadata) &mdash; ranked toward whoever owns the figure budget: <b style="color:var(--accent-2)">corresponding author</b> and <b style="color:#f59e0b">senior author (the PI)</b> first. Assume they&rsquo;ve been contacted; the hook is the fresh bottleneck above.</div>
     <div class="cxwrap">${contactRows}</div>`:""}
     ${pullBlock}</div>`:"";
 
@@ -1314,6 +1319,7 @@ const DV_COLS=[
   ["rd","SEC R&D $","usd",i=>i.sec_rd_usd||0,i=>i.sec_rd_usd||0],
   ["pub","Pub volume","num",i=>i.pub_volume||0,i=>i.pub_volume||0],
   ["br","BioRender mentions","num",i=>i.biorender_mentions||0,i=>i.biorender_mentions||0],
+  ["contacts","Named contacts","num",i=>(i.contacts||[]).length,i=>(i.contacts||[]).length],
 ];
 let dvSort={key:"score",dir:-1}, dvBuilt=false;
 const WLABEL={deal_size:"deal-size",figure_corrections:"fig-corrections",retractions:"retractions",preprints:"preprints",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",clinical_demand:"clinical",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"untapped"};

@@ -98,8 +98,9 @@ any static host, or open the self-contained `standalone.html` by double-click.
 |---|---|
 | `config.py` | **The single control panel.** Sources, the figure vocabulary, the USPTO art units + drawing-objection event codes, scoring weights, the recency half-life, tier cut-offs, and every editable economic assumption (incl. real BioRender pricing) with a plain-English "basis". |
 | `geo.py` | Dependency-free map maths (haversine, centroid, bounding box, point-in-polygon). |
-| `fetch_sources.py` | **The downloader.** Modular layers (corrections, retractions, in-press, patents) + ROR geocoding + enrichment (pub volume, BioRender usage, NIH $). Everything cached in `pipeline/cache/`; the USPTO scan is throttled and **resumable**. |
-| `build.py` | **The brain.** Groups triggers by organization, applies the recency decay, turns each signal into a **percentile rank**, blends them into a 0–100 opportunity score + Hot/Warm/Cold tier, recommends a Full-Serve "play", auto-writes the pitch, and computes the opportunity size + ROI. |
+| `fetch_sources.py` | **The downloader.** Modular layers (corrections, retractions, in-press, patents, preprints) + ROR geocoding + enrichment (pub volume, BioRender usage, NIH $). Everything cached in `pipeline/cache/`; the USPTO scan is throttled and **resumable**. |
+| `enrich_contacts.py` | **The contact harvester.** Re-reads the correction / retraction / in-press DOIs and pulls the **ranked contact list** for each paper from Europe PMC — the corresponding author, the senior (last = PI) and lead (first) author, with the public emails the authors themselves printed. Cached in `cache/contacts_by_doi.json`; batched, resumable, time-boxed. Nothing invented. |
+| `build.py` | **The brain.** Groups triggers by organization, applies the recency decay, turns each signal into a **percentile rank** (deal size included), blends them into a 0–100 opportunity score + Hot/Warm/Cold tier, aggregates a per-org ranked contact list, and computes the Full-Serve opportunity size. |
 | `build_web.py` | **The packager.** Produces `index.html` (reads `data/`) and `standalone.html` (data embedded, Leaflet inlined, double-clickable). |
 
 ### API keys
@@ -113,28 +114,28 @@ is present, the pipeline simply skips the patent layer and still builds.
 ## The frontend — `web/app.html`
 
 One file: plain HTML + CSS + vanilla JS + [Leaflet](https://leafletjs.com/).
-A full-bleed world map with frosted-glass panels:
+A full-bleed world map with frosted-glass panels. The whole tool scores **one
+thing — the Full-Serve (done-for-you illustration) opportunity** — so the copy
+stays on that, with no net-new-vs-upsell framing.
 
-- **Left rail — "Target your outreach":** two questions (*which trigger?* /
-  *who are you selling to?*) that re-tilt the ranking live, plus a ranked lead
-  list showing triggers, recency and deal size.
-- **Segment-aware Full-Serve pitch:** the drawer's "what we do" adapts to who
-  you're selling to — **academic** orgs get the campus-wide **site-licence (SSO)
-  consolidation** play (pull fragmented per-lab spend into one licence + Full-Serve
-  for their hardest figures); **industry** (biotech/pharma) gets **custom
-  illustration of their proprietary modalities** for FDA filings, investor/board
-  decks and patents.
-- **Right drawer:** the fit score, the **opportunity-size box** (Full-Serve +
-  seats), a **radar-layer breakdown**, a **"why Full-Serve fits — complex-modality
-  gap"** panel listing the high-complexity modalities their triggers touch, the
-  actual trigger notices (each tagged with its modality and linking to its public
-  DOI or patent), who the organization is (papers/yr, NIH $, a **budget/ability-
-  to-pay** tile that shows its NIH/output/patent components, BioRender usage) —
-  each stat carries a **"× median" badge** and a per-stat **↓ download** — the
-  auto-written pitch, watch-outs, and an **editable ROI / opportunity calculator**.
+- **Map (default):** every flagged account, worldwide. Dot **colour = demand
+  score**, dot **size = Full-Serve deal size**. A region scope sits at the top of
+  the left rail (scopes the map + the peer stats), and demand-signal brackets
+  below re-rank the map live.
+- **Right drawer (per account) — demand-first, "why now":** a one-line timing
+  hook; **the bottleneck** (the real, dated public records, each with a *"top X%
+  of all orgs"* distribution percentile, the most recent shown inline with DOIs);
+  a **per-modality** breakdown of where they've already had a visual error and
+  where they're investing; **their figure workload → Full-Serve $**, with a
+  three-way time comparison (by hand vs BioRender tools vs Full-Serve); a small
+  ability-to-pay block; a peer-segment profile (every metric explained on hover);
+  the **grants peers are winning** in their own modalities; and a **ranked contact
+  list** — corresponding author and senior (PI) first — harvested from their own
+  flagged papers.
+- **Data tab:** an Excel-style sortable table of every account and every pulled
+  signal, with the **scoring equation** shown in full.
 - **ⓘ Sources** modal: every source, the methodology, the honest limits, weights.
-- Per-view **CSV export**, draggable legend / layer toggles, dark & light themes,
-  saved map state.
+- Per-view **CSV export**, dark & light themes, saved map state.
 
 ---
 
@@ -143,6 +144,7 @@ A full-bleed world map with frosted-glass panels:
 ```bash
 cd pipeline
 python3 fetch_sources.py   # downloads public data into cache/ (batches ~30-60 min; cached after)
+python3 enrich_contacts.py # ranked contacts per paper from Europe PMC (resumable; optional)
 python3 build.py           # scores everything, writes web/data/*
 python3 build_web.py       # packages web/index.html + web/standalone.html
 ```
@@ -190,6 +192,14 @@ Then serve the `web/` folder (`python3 -m http.server -d web`) or open
   and non-US grants aren't shown. The program label is parsed from the NIH
   application id (activity code + institute); a few ids that don't parse show as a
   generic "NIH award".
-- The **corresponding-author contact** is public metadata the authors printed in
-  the paper; it's shown with the source DOI and meant for internal GTM use.
+- **Contacts** are the corresponding, senior (last = PI) and lead (first) authors
+  printed in an account's own correction / retraction / in-press records (Europe
+  PMC), ranked toward the figure-budget owner. Role is inferred from **authorship
+  position** (a standard convention), not a verified job title; emails are the
+  public addresses the authors themselves printed. Preprint-only accounts show
+  fewer machine-readable names, so the drawer points to the source papers.
+- **Scope is complex drug/biologic science** (ADCs, CAR-T, bispecifics, CRISPR,
+  PROTACs/radiopharma) — the modalities where stock icons fail. **Medical devices,
+  diagnostics and surgical fields are not a tracked modality**, so a device-heavy
+  org is scored only on its footprint in these modalities.
 - Economic figures are **editable** — swap in BioRender's real rate card.

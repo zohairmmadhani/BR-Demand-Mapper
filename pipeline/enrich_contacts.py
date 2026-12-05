@@ -1,0 +1,195 @@
+"""
+enrich_contacts.py — DEEPER, RANKED CONTACTS (offline-cached, resumable).
+
+The main fetch keeps only ONE corresponding author per record. Account teams
+asked for a longer list, ranked toward the people who actually own the figure
+budget (the corresponding author and the senior / last author = lab PI).
+
+This script re-reads the trigger DOIs we already collected, queries Europe PMC
+"core" records (which carry the full author list + public emails the authors
+themselves printed), and extracts a ranked contact list per DOI into
+  cache/contacts_by_doi.json   { doi: [ {name,email,corr,pos}, ... ] }
+
+Nothing is invented: every name/email comes straight from the published record.
+Resumable and time-boxed, so it is safe to stop and re-run.
+
+  python3 enrich_contacts.py            # full resumable pass
+  python3 enrich_contacts.py --test 6   # validate shape on a few DOIs
+"""
+from __future__ import annotations
+import json
+import os
+import re
+import sys
+import time
+
+import config as C
+import fetch_sources as fs
+
+EPMC = fs.EPMC
+CACHE = os.path.join(C.CACHE_DIR, "contacts_by_doi.json")
+SRC_FILES = ["corrections.json", "retractions.json", "inpress.json"]
+BATCH = 20                      # DOIs per core query
+SAVE_EVERY = 15                 # save cache every N batches
+TIME_BUDGET_S = 1500            # ~25 min hard wall-clock cap, then save + exit
+
+_EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+
+
+def _collect_dois():
+    """Unique DOIs across the bottleneck records, original case preserved."""
+    seen = {}
+    for fn in SRC_FILES:
+        path = os.path.join(C.CACHE_DIR, fn)
+        if not os.path.exists(path):
+            continue
+        for r in json.load(open(path, encoding="utf-8")):
+            if r.get("ref_kind") == "doi" and r.get("ref"):
+                seen.setdefault(r["ref"].lower(), r["ref"])
+    return seen  # {lower: original}
+
+
+def _clean_email(s):
+    m = _EMAIL.search(s or "")
+    return m.group(0).lower().rstrip(".,;)") if m else None
+
+
+def _author_aff(a):
+    """Flatten an author's affiliation text (EPMC nests it a few ways)."""
+    parts = []
+    det = (a.get("authorAffiliationDetailsList") or {}).get("authorAffiliation") or []
+    for d in det:
+        if d.get("affiliation"):
+            parts.append(d["affiliation"])
+    if a.get("affiliation"):
+        parts.append(a["affiliation"])
+    return " ".join(parts)
+
+
+def _contacts_from_record(rec):
+    """Ranked contacts from one EPMC core record. Keep only people worth a
+    note: the corresponding author, anyone with a public email, and the
+    first/last author (lead + senior/PI). Nothing fabricated — every name and
+    email is copied straight from the published record."""
+    authors = ((rec.get("authorList") or {}).get("author")) or []
+    n = len(authors)
+
+    # the corresponding author's email is usually printed in the record-level
+    # affiliation string; attach it to the author whose surname it matches,
+    # else to the first author (EPMC lists the corresponding author first).
+    rec_email = _clean_email(rec.get("affiliation"))
+    rec_email_owner = None
+    if rec_email:
+        local = rec_email.split("@")[0]
+        for idx, a in enumerate(authors):
+            ln = (a.get("lastName") or "").lower()
+            if len(ln) >= 3 and ln in local:
+                rec_email_owner = idx
+                break
+        if rec_email_owner is None and authors:
+            rec_email_owner = 0
+
+    out = []
+    for idx, a in enumerate(authors):
+        name = (a.get("fullName") or "").strip()
+        if not name:
+            continue
+        email = _clean_email(_author_aff(a)) or (a.get("email") or None)
+        corr = False
+        flag = str(a.get("authorCorrespondenceStatus") or a.get("corresponding") or "").lower()
+        if flag in ("y", "yes", "true", "1"):
+            corr = True
+        if idx == rec_email_owner:
+            email = email or rec_email
+            corr = True
+        pos = "first" if idx == 0 else ("last" if idx == n - 1 else "mid")
+        if not (corr or email or pos in ("first", "last")):
+            continue
+        out.append({"name": name, "email": email, "corr": corr, "pos": pos})
+    # rank: corresponding+email, then any email, then senior(last)=PI, then lead(first)
+    def key(c):
+        return (
+            0 if (c["corr"] and c["email"]) else 1,
+            0 if c["email"] else 1,
+            0 if c["corr"] else 1,
+            {"last": 0, "first": 1, "mid": 2}[c["pos"]],
+        )
+    out.sort(key=key)
+    return out[:6]
+
+
+def _query_batch(dois_original):
+    q = " OR ".join('DOI:"%s"' % d for d in dois_original)
+    data = fs._get(
+        EPMC,
+        {"query": q, "resultType": "core", "format": "json", "pageSize": 100},
+        "europepmc", tries=4, hard=40, sock=35,
+    )
+    if isinstance(data, (bytes, bytearray)):
+        data = json.loads(data.decode("utf-8", "replace"))
+    res = (data.get("resultList") or {}).get("result") or []
+    by_doi = {}
+    for rec in res:
+        d = (rec.get("doi") or "").lower()
+        if not d:
+            continue
+        # keep the record with the most authors if a DOI appears twice
+        c = _contacts_from_record(rec)
+        if d not in by_doi or len(c) > len(by_doi[d]):
+            by_doi[d] = c
+    return by_doi
+
+
+def main():
+    test_n = 0
+    if "--test" in sys.argv:
+        i = sys.argv.index("--test")
+        test_n = int(sys.argv[i + 1]) if i + 1 < len(sys.argv) else 6
+
+    dois = _collect_dois()
+    cache = {}
+    if os.path.exists(CACHE):
+        cache = json.load(open(CACHE, encoding="utf-8"))
+
+    todo = [(lo, orig) for lo, orig in dois.items() if lo not in cache]
+    print(f"unique DOIs: {len(dois)} | already cached: {len(dois) - len(todo)} | to fetch: {len(todo)}", flush=True)
+
+    if test_n:
+        sample = todo[:test_n] or list(dois.items())[:test_n]
+        got = _query_batch([o for _, o in sample])
+        for lo, orig in sample:
+            cs = got.get(lo, [])
+            print(f"\n{orig}  ->  {len(cs)} contacts")
+            for c in cs:
+                print(f"   - {c['name']:<28} email={c['email'] or '-'}  corr={c['corr']}  pos={c['pos']}")
+        return 0
+
+    start = time.time()
+    batches = [todo[i:i + BATCH] for i in range(0, len(todo), BATCH)]
+    done = 0
+    for bi, batch in enumerate(batches):
+        if time.time() - start > TIME_BUDGET_S:
+            print(f"  time budget hit after {done} DOIs — saving and exiting (resumable)", flush=True)
+            break
+        try:
+            got = _query_batch([o for _, o in batch])
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! batch {bi} failed: {e}", flush=True)
+            got = {}
+        for lo, orig in batch:
+            cache[lo] = got.get(lo, [])   # [] marks "looked, none found" so we don't re-query
+            done += 1
+        if (bi + 1) % SAVE_EVERY == 0:
+            json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)
+            withc = sum(1 for v in cache.values() if v)
+            print(f"  …{done}/{len(todo)} fetched · {withc} DOIs with a contact · saved", flush=True)
+
+    json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)
+    withc = sum(1 for v in cache.values() if v)
+    names = sum(len(v) for v in cache.values())
+    print(f"done. {len(cache)} DOIs cached · {withc} with >=1 contact · {names} contact rows total", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

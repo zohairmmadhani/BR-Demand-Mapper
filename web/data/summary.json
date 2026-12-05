@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T20:51:36",
+  "generated_at": "2026-12-05T21:36:32",
   "window": {
     "start": "2023-12-07",
     "end": "2026-12-05",
@@ -794,6 +794,8 @@
     "A correction/retraction is NOT fraud — language stays at 'recently corrected a figure'.",
     "1280 of 21419 triggers lacked a usable affiliation and are unattributed.",
     "Figure-relevance is metadata-only; it does not confirm the correction was visual.",
+    "Scope is complex drug/biologic science (ADCs, CAR-T, bispecifics, CRISPR, PROTACs/radiopharma) — the modalities where stock icons fail and bespoke figures are needed. Medical devices, diagnostics and surgical fields are NOT a tracked modality here, so a device-heavy org is scored only on its publishing/patent/trial footprint in these modalities, not on device work.",
+    "Contacts are the corresponding, senior (last = PI) and lead (first) authors printed in an account's own correction / retraction / in-press records (Europe PMC). Role is inferred from authorship position (a standard convention), not a verified job title; emails are the public addresses the authors themselves printed — no private data. Preprint-only accounts show fewer machine-readable names, so the drawer points to the source papers to pull the rest from.",
     "USPTO 'drawing objection' is inferred from file-wrapper events (corrected/replacement drawings), not the full 37 CFR 1.84 office-action text.",
     "In-press papers are attributed only where Crossref carries a first-author affiliation.",
     "Preprints (bioRxiv/medRxiv) are attributed by matching the corresponding-author institution the API prints to an org already on the map (exact/normalised name), so preprints from orgs not otherwise mapped, under acronyms, or in non-English names are missed — an undercount, not a mis-attribution. A preprint is an early demand signal (a figure is coming), not a visual error.",

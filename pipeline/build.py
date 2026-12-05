@@ -465,9 +465,63 @@ def br_usage(pub, br, served_ratio):
                      f"UPSELL: convert ad-hoc use into done-for-you Full-Serve work."}
 
 
+def aggregate_contacts(trs, cbd):
+    """Build a ranked, deduped contact list for one org from the corresponding
+    authors / senior (PI) / lead authors printed in its own flagged papers
+    (cache/contacts_by_doi.json, harvested from Europe PMC). Ranked toward the
+    people who own the figure budget: corresponding author and senior/last
+    author first. Every name + email is public publication metadata — nothing
+    invented. Returns up to 12 people."""
+    if not cbd:
+        return []
+    _rolerank = {"last": 0, "first": 1, "mid": 2}
+    people = {}
+    for t in trs:
+        if t.get("ref_kind") != "doi" or not t.get("ref"):
+            continue
+        for c in (cbd.get(t["ref"].lower()) or []):
+            name = (c.get("name") or "").strip()
+            email = (c.get("email") or "") or None
+            key = (email or name).lower().strip()
+            if not key:
+                continue
+            p = people.get(key)
+            if not p:
+                p = {"name": name, "email": email, "corr": False,
+                     "role": "mid", "n": 0, "last": "", "venue": None}
+                people[key] = p
+            p["n"] += 1
+            if email and not p["email"]:
+                p["email"] = email
+            if c.get("corr"):
+                p["corr"] = True
+            if _rolerank.get(c.get("pos", "mid"), 2) < _rolerank.get(p["role"], 2):
+                p["role"] = c.get("pos", "mid")
+            d = (t.get("date") or "")[:10]
+            if d > p["last"]:
+                p["last"], p["venue"] = d, t.get("venue")
+    ppl = list(people.values())
+    ppl.sort(key=lambda p: p["last"], reverse=True)         # recency tie-breaker
+    ppl.sort(key=lambda p: (                                # primary ranking
+        0 if (p["corr"] and p["email"]) else 1,
+        0 if p["email"] else 1,
+        0 if p["corr"] else 1,
+        _rolerank.get(p["role"], 2),
+    ))
+    for p in ppl:
+        p["role_label"] = ("Corresponding author" if p["corr"] else
+                           {"last": "Senior author (PI)", "first": "Lead author",
+                            "mid": "Co-author"}[p["role"]])
+    return ppl[:12]
+
+
 def main():
     geo = load("geocode.json")
     enrich = load("enrich.json", required=False) or {}
+    contacts_by_doi = load("contacts_by_doi.json", required=False) or {}
+    if contacts_by_doi:
+        _wc = sum(1 for v in contacts_by_doi.values() if v)
+        print(f"  contact enrichment: {len(contacts_by_doi)} DOIs, {_wc} with a named contact")
 
     # gather all trigger layers
     triggers = []
@@ -599,6 +653,7 @@ def main():
             "modality_demand": modality_breakdown(trs, ctm["modalities"]),
             "n_modality_triggers": sum(1 for t in trs if t.get("_modalities")),
             "contact": org_contact,
+            "contacts": aggregate_contacts(trs, contacts_by_doi),
             "momentum": momentum,
             "accelerating": momentum["_all"]["accelerating"],
             "n_ct_trials": ctm["n"], "ct_strength": ctm["strength"],
@@ -651,7 +706,7 @@ def main():
             "br_usage": br_usage(pub, br, br / max(pub, 1)),
             "modality_strength": ctm["strength"], "modalities": ctm["modalities"],
             "modality_demand": modality_breakdown([], ctm["modalities"]),
-            "n_modality_triggers": ctm["n"], "contact": None,
+            "n_modality_triggers": ctm["n"], "contact": None, "contacts": [],
             "momentum": momentum, "accelerating": ctm["momentum"]["accelerating"],
             "n_ct_trials": ctm["n"], "ct_strength": ctm["strength"],
             "ct_recent": ctm["recent"], "ct_modalities": ctm["modalities"],
@@ -887,6 +942,15 @@ def main():
             "A correction/retraction is NOT fraud — language stays at 'recently corrected a figure'.",
             f"{unattributed} of {len(triggers)} triggers lacked a usable affiliation and are unattributed.",
             "Figure-relevance is metadata-only; it does not confirm the correction was visual.",
+            "Scope is complex drug/biologic science (ADCs, CAR-T, bispecifics, CRISPR, PROTACs/radiopharma) "
+            "— the modalities where stock icons fail and bespoke figures are needed. Medical devices, "
+            "diagnostics and surgical fields are NOT a tracked modality here, so a device-heavy org is scored "
+            "only on its publishing/patent/trial footprint in these modalities, not on device work.",
+            "Contacts are the corresponding, senior (last = PI) and lead (first) authors printed in an "
+            "account's own correction / retraction / in-press records (Europe PMC). Role is inferred from "
+            "authorship position (a standard convention), not a verified job title; emails are the public "
+            "addresses the authors themselves printed — no private data. Preprint-only accounts show fewer "
+            "machine-readable names, so the drawer points to the source papers to pull the rest from.",
             "USPTO 'drawing objection' is inferred from file-wrapper events (corrected/replacement "
             "drawings), not the full 37 CFR 1.84 office-action text.",
             "In-press papers are attributed only where Crossref carries a first-author affiliation.",

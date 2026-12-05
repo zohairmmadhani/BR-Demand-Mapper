@@ -729,18 +729,50 @@ body.datamode #legend,body.datamode #drawer{display:none!important}
 #dvSearch{flex:0 0 340px;max-width:50%;border:1px solid var(--border);background:var(--panel-solid);color:var(--ink);border-radius:9px;padding:8px 11px;font-size:12.5px}
 .dv-count{font-size:11.5px;color:var(--ink-faint)}
 .dv-wrap{flex:1;overflow:auto}
-#dvTable{border-collapse:separate;border-spacing:0;font-size:12px;width:max-content;min-width:100%}
-#dvTable th,#dvTable td{padding:7px 11px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border)}
+#dvTable{border-collapse:separate;border-spacing:0;font-size:12px;table-layout:fixed;min-width:100%}
+#dvTable th,#dvTable td{padding:7px 11px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border);overflow:hidden;text-overflow:ellipsis}
 #dvTable th:first-child,#dvTable td:first-child,#dvTable th.l,#dvTable td.l{text-align:left}
-#dvTable thead th{position:sticky;top:0;background:var(--panel-solid);z-index:2;cursor:pointer;user-select:none;
+#dvTable thead th{position:sticky;top:0;background:var(--panel-solid);z-index:2;user-select:none;position:sticky;
   font-family:"Space Grotesk";font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft);border-bottom:2px solid var(--border)}
-#dvTable thead th:hover{color:var(--accent)}
-#dvTable thead th.sorted::after{content:" ▾";color:var(--accent)}
-#dvTable thead th.sorted.asc::after{content:" ▴"}
+#dvTable thead th{position:sticky}
+#dvTable thead th .thlabel{cursor:pointer}
+#dvTable thead th:hover .thlabel{color:var(--accent)}
+#dvTable thead th.sorted .thlabel::after{content:" ▾";color:var(--accent)}
+#dvTable thead th.sorted.asc .thlabel::after{content:" ▴"}
+#dvTable thead th.dragging{opacity:.4}
+#dvTable thead th.dragover{box-shadow:inset 2px 0 0 var(--accent)}
+.thresize{position:absolute;top:0;right:0;width:8px;height:100%;cursor:col-resize;z-index:3}
+.thresize:hover{background:linear-gradient(90deg,transparent,rgba(13,148,136,.4))}
+.dvfx,.dvfilt{display:inline-block;margin-left:5px;cursor:pointer;font-weight:700;color:var(--ink-faint);
+  padding:0 3px;border-radius:4px;font-size:10px;vertical-align:middle}
+.dvfx{font-style:italic;color:var(--accent)}
+.dvfx:hover,.dvfilt:hover{background:var(--chip);color:var(--accent)}
+.dvfilt.on{color:#fff;background:var(--accent)}
 #dvTable tbody tr:hover{background:var(--chip)}
 #dvTable tbody tr{cursor:pointer}
-#dvTable td.nm{font-weight:600;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+#dvTable td.nm{font-weight:600}
 #dvTable td.num{font-family:"Space Grotesk"}
+#dvTable td.dvscore{cursor:pointer;color:var(--accent);font-weight:700;text-decoration:underline dotted}
+.dvpop{position:fixed;z-index:600;display:none;background:var(--panel-solid);border:1px solid var(--border);
+  border-radius:12px;box-shadow:0 12px 40px rgba(15,23,42,.28);padding:12px 13px;max-width:340px;font-size:12px;color:var(--ink)}
+.dvpop.open{display:block}
+.dvpop .poptitle{font-family:"Space Grotesk";font-weight:700;font-size:12.5px;margin-bottom:7px}
+.dvpop .popnote{font-size:11px;color:var(--ink-soft);line-height:1.5;margin-top:8px}
+.dvpop .poptab{width:100%;border-collapse:collapse;font-size:11px}
+.dvpop .poptab th,.dvpop .poptab td{padding:2px 6px;text-align:right}
+.dvpop .poptab th.l,.dvpop .poptab td.l{text-align:left}
+.dvpop .poptab tfoot td{border-top:1px solid var(--border);padding-top:4px}
+.dvpop .popseg{display:flex;gap:6px;margin-top:9px}
+.dvpop .popseg button{flex:1;padding:7px 8px;border:1px solid var(--border);background:var(--chip);border-radius:8px;
+  cursor:pointer;font-size:11px;font-weight:600;color:var(--ink-soft)}
+.dvpop .popseg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dvpop .popactions{display:flex;gap:6px;margin-bottom:7px}
+.dvpop .popactions button{flex:1;padding:4px;border:1px solid var(--border);background:var(--chip);border-radius:6px;cursor:pointer;font-size:10.5px}
+.dvpop .poplist{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:1px}
+.dvpop .poprow{display:flex;align-items:center;gap:7px;padding:3px 4px;border-radius:6px;cursor:pointer}
+.dvpop .poprow:hover{background:var(--chip)}
+.dvpop .poprow span:first-of-type{flex:1}
+.dvpop .popn{color:var(--ink-faint);font-size:10.5px}
 .dv-tier{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .modterm{cursor:help;border-bottom:1px dotted currentColor}
 header .count{font-size:12px;color:var(--ink-soft)}
@@ -1192,15 +1224,16 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <div id="dataView">
   <div class="dv-head">
     <div class="dv-title">Every flagged account · raw data</div>
-    <div class="dv-eq" id="dvEq"></div>
+    <div class="dv-eq" id="dvEq">Drag column headers to reorder · drag an edge to resize · <b>▾</b> filters a column · click the <b>Score</b>’s <b>ƒx</b> for the equation &amp; percentile/raw toggle · click any score for its math.</div>
     <div class="dv-controls">
       <input type="search" id="dvSearch" placeholder="Search institution, country, segment…">
       <span class="dv-count" id="dvCount"></span>
       <button class="iconbtn" id="dvCSV" title="Download this table as CSV">↓ CSV</button>
     </div>
   </div>
-  <div class="dv-wrap"><table id="dvTable"><thead id="dvHead"></thead><tbody id="dvBody"></tbody></table></div>
+  <div class="dv-wrap"><table id="dvTable"><colgroup id="dvColgroup"></colgroup><thead id="dvHead"></thead><tbody id="dvBody"></tbody></table></div>
 </div>
+<div id="dvPop" class="dvpop"></div>
 
 <!-- SOURCES MODAL -->
 <div id="modal">
@@ -2950,33 +2983,117 @@ const DV_COLS=[
 ];
 let dvSort={key:"score",dir:-1}, dvBuilt=false;
 const WLABEL={deal_size:"deal-size",figure_corrections:"fig-corrections",retractions:"retractions",preprints:"preprints",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",clinical_demand:"clinical",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"untapped"};
-function buildDataTable(){
-  const eq=Object.entries(SUM.weights||{}).sort((a,b)=>b[1]-a[1])
-    .map(([k,v])=>`${v.toFixed(2)}·${WLABEL[k]||k}`).join(" + ");
-  document.getElementById("dvEq").innerHTML =
-    `<b>Score</b> = rank of each account's weighted signal blend → <code>${eq}</code>. `+
-    `Every factor is that account's <b>percentile</b> vs. all ${INST.length} accounts, recency-decayed (~9-month half-life), then ranked 0–100. `+
-    `Tiers: <b>Hot ≥75 · Warm 45–74 · Cold &lt;45</b>. `+
-    `Deal size is <b>baked into the score</b> (the <code>deal-size</code> term above), and also shown in full as <b>Full-Serve $/yr</b> = billable figures × per-figure fee — billable figures being the larger of (annual figure load × capture rate) or a one-figure-set-per-public-record floor, so low-paper-volume accounts still carry real value.`;
-  const head=DV_COLS.map(c=>`<th data-k="${c[0]}" class="${c[2]==='str'||c[2]==='tier'?'l':''}">${c[1]}</th>`).join("");
-  document.getElementById("dvHead").innerHTML="<tr>"+head+"</tr>";
-  document.getElementById("dvHead").querySelectorAll("th").forEach(th=>th.onclick=()=>{
-    const k=th.dataset.k;
-    if(dvSort.key===k) dvSort.dir*=-1; else dvSort={key:k,dir:(DV_COLS.find(c=>c[0]===k)[2]==='str'?1:-1)};
-    paintDataTable();
-  });
-  dvBuilt=true; paintDataTable();
+const DV_FILTERABLE=new Set(["segment","region","country","tier"]);
+let dvScoreMode=LS.get("dvScoreMode","percentile");   // "percentile" | "raw"
+let dvColOrder=LS.get("dvColOrder",null);             // array of keys, or null = default
+let dvColW=LS.get("dvColW",{});                       // key -> px
+let dvColFilters={};                                  // key -> Set(allowed display values)
+let _oppMin=null,_oppMax=null, dvResizing=false;
+
+function dvCol(k){ return DV_COLS.find(c=>c[0]===k); }
+function dvOrderedKeys(){
+  const all=DV_COLS.map(c=>c[0]);
+  if(!dvColOrder) return all;
+  const keep=dvColOrder.filter(k=>all.includes(k));
+  const seen=new Set(keep);
+  return [...keep, ...all.filter(k=>!seen.has(k))];
 }
+function dvOrdered(){ return dvOrderedKeys().map(dvCol); }
+function defColW(c){ if(c[0]==="name")return 230; if(c[0]==="score")return 118; const t=c[2]; if(t==="usd")return 116; if(t==="str"||t==="tier")return 124; return 96; }
+function colWidth(k){ return dvColW[k]||defColW(dvCol(k)); }
+// DYNAMIC score: percentile rank (uniform) OR raw weighted blend stretched 0–100 (more variance)
+function dvScoreStretch(i){
+  if(_oppMin==null){const o=INST.map(x=>x.opportunity||0);_oppMin=Math.min(...o);_oppMax=Math.max(...o);}
+  const span=(_oppMax-_oppMin)||1;
+  return Math.round(((( i.opportunity||0)-_oppMin)/span)*1000)/10;
+}
+function dvScore(i){ return dvScoreMode==="raw" ? dvScoreStretch(i) : (i.fit||0); }
+function dvGetSort(c,i){ return c[0]==="score" ? dvScore(i) : c[4](i); }
+
+function buildDataTable(){ renderDvHead(); dvBuilt=true; paintDataTable(); }
+
+function renderDvHead(){
+  const cols=dvOrdered();
+  document.getElementById("dvColgroup").innerHTML =
+    cols.map(c=>`<col style="width:${colWidth(c[0])}px">`).join("");
+  const ths=cols.map(c=>{
+    const k=c[0], isL=(c[2]==="str"||c[2]==="tier");
+    const sortCls=dvSort.key===k?(" sorted"+(dvSort.dir===1?" asc":"")):"";
+    const fx=k==="score"?`<span class="dvfx" data-fx="1" title="How the score works — click to see the equation and switch percentile / raw">ƒx</span>`:"";
+    const filt=DV_FILTERABLE.has(k)?`<span class="dvfilt${(dvColFilters[k]&&dvColFilters[k].size)?" on":""}" data-f="${k}" title="Filter this column">▾</span>`:"";
+    return `<th data-k="${k}" draggable="true" class="${isL?"l":""}${sortCls}"><span class="thlabel">${esc(c[1])}${k==="score"?` · ${dvScoreMode==="raw"?"raw":"pctile"}`:""}</span>${fx}${filt}<span class="thresize" data-rz="${k}"></span></th>`;
+  }).join("");
+  document.getElementById("dvHead").innerHTML="<tr>"+ths+"</tr>";
+  const tbl=document.getElementById("dvTable");
+  tbl.style.width=cols.reduce((s,c)=>s+colWidth(c[0]),0)+"px";
+  wireDvHead();
+}
+
+function wireDvHead(){
+  const head=document.getElementById("dvHead");
+  head.querySelectorAll("th").forEach(th=>{
+    const k=th.dataset.k;
+    th.onclick=(e)=>{
+      if(dvResizing||e.target.classList.contains("thresize")||e.target.classList.contains("dvfilt")||e.target.classList.contains("dvfx")) return;
+      if(dvSort.key===k) dvSort.dir*=-1; else dvSort={key:k,dir:(dvCol(k)[2]==="str"?1:-1)};
+      renderDvHead(); paintDataTable();
+    };
+    // DRAG to reorder
+    th.addEventListener("dragstart",e=>{ if(dvResizing){e.preventDefault();return;} e.dataTransfer.setData("text/plain",k); e.dataTransfer.effectAllowed="move"; th.classList.add("dragging"); });
+    th.addEventListener("dragend",()=>th.classList.remove("dragging"));
+    th.addEventListener("dragover",e=>{e.preventDefault();e.dataTransfer.dropEffect="move";th.classList.add("dragover");});
+    th.addEventListener("dragleave",()=>th.classList.remove("dragover"));
+    th.addEventListener("drop",e=>{
+      e.preventDefault();th.classList.remove("dragover");
+      const from=e.dataTransfer.getData("text/plain"), to=k; if(from===to) return;
+      let order=dvOrderedKeys(); order=order.filter(x=>x!==from);
+      order.splice(order.indexOf(to),0,from);
+      dvColOrder=order; LS.set("dvColOrder",order);
+      renderDvHead(); paintDataTable();
+    });
+    // RESIZE handle
+    const rz=th.querySelector(".thresize");
+    if(rz) rz.addEventListener("pointerdown",e=>{
+      e.preventDefault();e.stopPropagation();dvResizing=true;
+      const startX=e.clientX, startW=colWidth(k);
+      const move=ev=>{ let w=Math.max(60,Math.min(520,startW+(ev.clientX-startX))); dvColW[k]=w;
+        const idx=dvOrderedKeys().indexOf(k);
+        const col=document.getElementById("dvColgroup").children[idx]; if(col) col.style.width=w+"px";
+        document.getElementById("dvTable").style.width=dvOrderedKeys().reduce((s,kk)=>s+colWidth(kk),0)+"px"; };
+      const up=()=>{ LS.set("dvColW",dvColW); window.removeEventListener("pointermove",move); window.removeEventListener("pointerup",up); setTimeout(()=>dvResizing=false,0); };
+      window.addEventListener("pointermove",move); window.addEventListener("pointerup",up);
+    });
+    // FILTER popover
+    const fb=th.querySelector(".dvfilt");
+    if(fb) fb.addEventListener("click",e=>{ e.stopPropagation(); openFilterPop(k,fb); });
+    // SCORE equation + mode popover
+    const fx=th.querySelector(".dvfx");
+    if(fx) fx.addEventListener("click",e=>{ e.stopPropagation(); openScorePop(fx); });
+  });
+}
+
+function dvPassFilters(i){
+  for(const k in dvColFilters){
+    const set=dvColFilters[k]; if(!set||!set.size) continue;
+    if(!set.has(String(dvCol(k)[3](i)))) return false;
+  }
+  return true;
+}
+
 function paintDataTable(){
   const q=(document.getElementById("dvSearch").value||"").toLowerCase().trim();
-  const col=DV_COLS.find(c=>c[0]===dvSort.key);
+  const col=dvCol(dvSort.key)||dvCol("score");
   let rows=INST.slice();
   if(q) rows=rows.filter(i=>(i.name+" "+(i.country||"")+" "+(i.segment||"")+" "+(i.region||"")).toLowerCase().includes(q));
-  rows.sort((a,b)=>{const va=col[4](a),vb=col[4](b);return (va<vb?-1:va>vb?1:0)*dvSort.dir;});
+  rows=rows.filter(dvPassFilters);
+  rows.sort((a,b)=>{const va=dvGetSort(col,a),vb=dvGetSort(col,b);return (va<vb?-1:va>vb?1:0)*dvSort.dir;});
   const tierColor={Hot:"var(--hot)",Warm:"var(--warm)",Cold:"var(--cold)"};
-  const body=rows.map(i=>"<tr data-ror=\""+esc(i.ror_id)+"\">"+DV_COLS.map(c=>{
-    const v=c[3](i), t=c[2];
-    if(c[0]==="name") return `<td class="l nm">${esc(v)}</td>`;
+  const cols=dvOrdered();
+  const body=rows.map(i=>"<tr data-ror=\""+esc(i.ror_id)+"\">"+cols.map(c=>{
+    const t=c[2];
+    if(c[0]==="name") return `<td class="l nm">${esc(c[3](i))}</td>`;
+    if(c[0]==="score"){ const sv=dvScore(i); return `<td class="num dvscore" data-ror="${esc(i.ror_id)}" title="Click for the score math">${Math.round(sv)}</td>`; }
+    const v=c[3](i);
     if(t==="tier") return `<td class="l"><span class="dv-tier" style="background:${tierColor[v]||'#888'}"></span>${esc(v)}</td>`;
     if(t==="str") return `<td class="l">${esc(v)}</td>`;
     if(t==="usd") return `<td class="num">${v?'$'+shortUSD(v):'—'}</td>`;
@@ -2984,14 +3101,67 @@ function paintDataTable(){
   }).join("")+"</tr>").join("");
   document.getElementById("dvBody").innerHTML=body;
   document.getElementById("dvCount").textContent=rows.length.toLocaleString()+" of "+INST.length.toLocaleString()+" accounts";
-  document.getElementById("dvHead").querySelectorAll("th").forEach(th=>{
-    th.classList.toggle("sorted",th.dataset.k===dvSort.key);
-    th.classList.toggle("asc",th.dataset.k===dvSort.key&&dvSort.dir===1);
-  });
-  document.getElementById("dvBody").querySelectorAll("tr").forEach(tr=>tr.onclick=()=>{
+  document.getElementById("dvBody").querySelectorAll("tr").forEach(tr=>tr.onclick=(e)=>{
+    if(e.target.classList.contains("dvscore")){ e.stopPropagation(); openCalcPop(e.target, tr.dataset.ror); return; }
     switchView("map"); select(tr.dataset.ror,true);
   });
 }
+
+/* ---- popovers: score equation / mode, score calc, column filter ---- */
+function closePop(){ const p=document.getElementById("dvPop"); p.classList.remove("open"); p.innerHTML=""; }
+function openPop(html,anchor){
+  const p=document.getElementById("dvPop"); p.innerHTML=html; p.classList.add("open");
+  const r=anchor.getBoundingClientRect(), pw=p.offsetWidth, ph=p.offsetHeight;
+  let x=Math.min(r.left, window.innerWidth-pw-10), y=r.bottom+6;
+  if(y+ph>window.innerHeight-8) y=Math.max(8,r.top-ph-6);
+  p.style.left=Math.max(8,x)+"px"; p.style.top=y+"px";
+}
+function openScorePop(anchor){
+  const eq=Object.entries(SUM.weights||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${v.toFixed(2)}·${WLABEL[k]||k}`).join(" + ");
+  openPop(`<div class="poptitle">How the Score works</div>
+    <div class="popnote"><b>Weighted blend</b> = ${eq}.<br>Each factor is the account's percentile (0–100) vs all ${INST.length.toLocaleString()} orgs, recency-decayed (~9-mo half-life).</div>
+    <div class="popseg">
+      <button data-mode="percentile" class="${dvScoreMode==="percentile"?"on":""}">Percentile rank</button>
+      <button data-mode="raw" class="${dvScoreMode==="raw"?"on":""}">Raw score · more variance</button>
+    </div>
+    <div class="popnote"><b>Percentile</b> spreads accounts evenly 0–100 — best for ranking. <b>Raw</b> is the weighted blend stretched 0–100: it keeps the real clustering, so differences between similar accounts show up.</div>`, anchor);
+  document.querySelectorAll("#dvPop .popseg button").forEach(b=>b.onclick=(e)=>{
+    e.stopPropagation(); dvScoreMode=b.dataset.mode; LS.set("dvScoreMode",dvScoreMode);
+    closePop(); renderDvHead(); paintDataTable();
+  });
+}
+function openCalcPop(anchor,ror){
+  const i=INST.find(x=>x.ror_id===ror); if(!i) return;
+  const w=SUM.weights||{};
+  const parts=Object.keys(w).map(k=>({k,w:w[k],s:(i.signals||{})[k]||0,c:w[k]*((i.signals||{})[k]||0)})).sort((a,b)=>b.c-a.c);
+  const rows=parts.map(p=>`<tr><td class="l">${WLABEL[p.k]||p.k}</td><td>${p.w.toFixed(2)}</td><td>${p.s.toFixed(0)}</td><td><b>${p.c.toFixed(1)}</b></td></tr>`).join("");
+  openPop(`<div class="poptitle">${esc(i.name)} — score math</div>
+    <table class="poptab"><thead><tr><th class="l">Signal</th><th>Wt</th><th>Pctile</th><th>= pts</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td class="l">Weighted blend (raw)</td><td></td><td></td><td><b>${(i.opportunity||0).toFixed(1)}</b></td></tr></tfoot></table>
+    <div class="popnote">Percentile score: <b>${(i.fit||0).toFixed(1)}</b> · Raw (stretched 0–100): <b>${dvScoreStretch(i).toFixed(1)}</b>. Column shows <b>${dvScoreMode}</b>.</div>`, anchor);
+}
+function openFilterPop(k,anchor){
+  const c=dvCol(k);
+  const counts={}; INST.forEach(i=>{const v=String(c[3](i));counts[v]=(counts[v]||0)+1;});
+  const vals=Object.keys(counts).sort((a,b)=>a.localeCompare(b));
+  const set=dvColFilters[k]||new Set();
+  const list=vals.map(v=>`<label class="poprow"><input type="checkbox" value="${esc(v)}"${set.size&&set.has(v)?" checked":""}><span>${esc(v||"—")}</span><span class="popn">${counts[v]}</span></label>`).join("");
+  openPop(`<div class="poptitle">Filter · ${esc(c[1])}</div>
+    <div class="popactions"><button data-all="1">All</button><button data-none="1">None</button></div>
+    <div class="poplist">${list}</div>`, anchor);
+  const pop=document.getElementById("dvPop");
+  function apply(){
+    const checked=[...pop.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value);
+    if(checked.length===vals.length||checked.length===0){ delete dvColFilters[k]; }
+    else dvColFilters[k]=new Set(checked);
+    renderDvHead(); paintDataTable();
+  }
+  pop.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.onchange=apply);
+  pop.querySelector('[data-all]').onclick=(e)=>{e.stopPropagation();pop.querySelectorAll('input').forEach(c=>c.checked=true);apply();};
+  pop.querySelector('[data-none]').onclick=(e)=>{e.stopPropagation();pop.querySelectorAll('input').forEach(c=>c.checked=false);apply();};
+}
+document.addEventListener("click",e=>{ const p=document.getElementById("dvPop"); if(p&&p.classList.contains("open")&&!p.contains(e.target)&&!e.target.classList.contains("dvfilt")&&!e.target.classList.contains("dvfx")&&!e.target.classList.contains("dvscore")) closePop(); });
 function switchView(v){
   const data=v==="data";
   document.body.classList.toggle("datamode",data);

@@ -772,6 +772,12 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 /* filter row (region / entity dropdowns) */
 .scopebar{margin-bottom:13px}
 .scopebar .msbtn{font-weight:700}
+.segtoggle{display:flex;gap:4px;background:var(--chip);border:1px solid var(--border);border-radius:10px;padding:3px}
+.segtoggle button{flex:1;border:none;background:transparent;color:var(--ink-soft);font-size:12px;font-weight:700;
+  padding:7px 6px;border-radius:7px;cursor:pointer;font-family:inherit;transition:background .12s}
+.segtoggle button:hover{color:var(--ink)}
+.segtoggle button.on{background:var(--accent);color:#fff}
+.seghint{font-size:10.5px;color:var(--ink-faint);line-height:1.5;margin-top:6px}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .filt label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-faint);font-weight:700;margin-bottom:4px}
 .sel{width:100%;appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--panel-solid);
@@ -1144,8 +1150,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <div id="legend" class="card">
   <h3>How to read the map</h3>
   <div class="lg-row"><span>cool</span><div class="lg-ramp"></div><span>hot</span></div>
-  <div class="lg-row" style="margin-top:6px"><b>Colour = demand score</b> (0–100): how many fresh reasons they need figures now, from the signals you've toggled on.</div>
-  <div class="lg-row"><b>Size = deal size</b> ($/yr): their yearly Full-Serve figure opportunity — papers, patents &amp; in-press figures.</div>
+  <div class="lg-row" style="margin-top:6px"><b>Colour = demand score</b> (0–100): how many fresh reasons they need figures now, from the signals you've toggled on — <b>ranked within your current scope</b> (All / Commercial / Academic + region), so the hottest in that group stand out.</div>
+  <div class="lg-row"><b>Size = deal size</b> ($/yr): their yearly Full-Serve figure opportunity — papers, patents &amp; in-press figures. (Absolute, not scoped.)</div>
   <div class="rule" style="margin:8px 0"></div>
   <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:var(--hot)"></span> Hot · score ≥ 75 — act now</label>
   <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:var(--warm)"></span> Warm · 45–74 — real recent reason</label>
@@ -1160,6 +1166,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <!-- LEFT RAIL -->
 <div id="rail" class="card">
   <div class="inner">
+    <div class="filt scopebar"><label>Who are you selling to? — scopes &amp; re-ranks the map</label>
+      <div class="segtoggle" id="segToggle">
+        <button data-seg="all" class="on">All</button>
+        <button data-seg="commercial">Commercial</button>
+        <button data-seg="academic">Academic</button>
+      </div>
+      <div class="seghint" id="segHint">Ranking is relative to who you pick — scope to <b>Commercial</b> and the strongest biotech/pharma accounts rise to Hot among their peers. Companies publish fewer corrections (they patent &amp; run trials instead), so the commercial view leans on patents, trials and R&amp;D.</div>
+    </div>
     <div class="filt scopebar"><label>Region scope — map &amp; stats below</label>
       <div class="ms" id="regionMS"></div></div>
     <div class="step">Demand signals</div>
@@ -2241,22 +2255,30 @@ function recompute(){
   INST.forEach(i=>{
     i._live = Object.keys(w).reduce((acc,k)=>acc + w[k]*(i.signals[k]||0), 0);
   });
-  // percentile-rank the live scores so colour + tiers spread evenly
-  const vals = INST.map(i=>i._live).sort((a,b)=>a-b);
+  // percentile base = the current entity/region SCOPE (not the signal hurdle), so
+  // colour + tiers mean "hottest within what you're looking at". Scope to Company
+  // and the strongest biotech/pharma accounts rise to Hot among their own peers,
+  // instead of staying buried under correction-heavy universities. With no scope
+  // selected this is the whole map, exactly as before.
+  const scope = INST.filter(inScope);
+  const vals = (scope.length ? scope : INST).map(i=>i._live).sort((a,b)=>a-b);
   const n = vals.length;
   INST.forEach(i=>{
-    let lo=0,hi=n;
-    // binary search bounds
-    let a=0,b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<i._live)a=m+1;else b=m;} lo=a;
-    a=0;b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<=i._live)a=m+1;else b=m;} hi=a;
+    let a=0,b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<i._live)a=m+1;else b=m;} const lo=a;
+    a=0;b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<=i._live)a=m+1;else b=m;} const hi=a;
     i._fit = Math.round(1000*((lo+hi)/2)/n)/10;
     i._tier = tierOf(i._fit);
   });
   ranked = INST.filter(passFilters).sort((a,b)=>b._fit-a._fit);
 }
-function passFilters(i){
+// entity + region scope — defines the peer group the demand score is ranked within
+function inScope(i){
   if(selEntities.size && !selEntities.has(i.segment)) return false;
   if(selRegions.size  && !selRegions.has(i.region||"Other")) return false;
+  return true;
+}
+function passFilters(i){
+  if(!inScope(i)) return false;
   // signal hurdle gate: an org passes if it clears the hurdle on AT LEAST ONE
   // enabled signal (union). No signal on = no signal gate (whole universe).
   const en=enabledSignals();
@@ -2355,15 +2377,41 @@ function buildMultiSelect(elId, options, selSet, allLabel, onChange){
   btn.onclick=(e)=>{ e.stopPropagation(); document.querySelectorAll(".mspanel.open").forEach(p=>{if(p!==panel)p.classList.remove("open");}); panel.classList.toggle("open"); };
   paint();
 }
+function commercialSegs(){ return new Set((SUM.segments||[]).filter(s=>/^Company/.test(s))); }
+function rebuildEntityMS(){
+  buildMultiSelect("entityMS", SUM.segments.map(s=>({value:s,label:s,
+    count:INST.filter(i=>i.segment===s).length})), selEntities, "All entity types",
+    ()=>{ LS.set("entities",[...selEntities]); shownN=6; paintSegToggle(); refresh(); });
+}
+function segStateNow(){
+  if(!selEntities.size) return "all";
+  const com=commercialSegs();
+  const acad=(SUM.segments||[]).filter(s=>!com.has(s));
+  const allCom=selEntities.size===com.size && [...com].every(s=>selEntities.has(s));
+  const allAcad=selEntities.size===acad.length && acad.every(s=>selEntities.has(s));
+  return allCom?"commercial":(allAcad?"academic":"custom");
+}
+function paintSegToggle(){
+  const st=segStateNow();
+  document.querySelectorAll("#segToggle button").forEach(b=>b.classList.toggle("on", b.dataset.seg===st));
+}
+function setSegScope(kind){
+  const com=commercialSegs();
+  selEntities.clear();
+  if(kind==="commercial") com.forEach(s=>selEntities.add(s));
+  else if(kind==="academic") (SUM.segments||[]).filter(s=>!com.has(s)).forEach(s=>selEntities.add(s));
+  LS.set("entities",[...selEntities]);
+  rebuildEntityMS(); paintSegToggle(); shownN=6; refresh();
+}
 function initFilters(){
   const regionsPresent=REGION_ORDER.filter(r=>INST.some(i=>(i.region||"Other")===r))
     .map(r=>({value:r,label:r,count:INST.filter(i=>(i.region||"Other")===r).length}));
   buildMultiSelect("regionMS", regionsPresent, selRegions, "All regions",
     ()=>{ LS.set("regions",[...selRegions]); shownN=6;
           computeSignalStats(); renderSignals(); refresh(); });
-  buildMultiSelect("entityMS", SUM.segments.map(s=>({value:s,label:s,
-    count:INST.filter(i=>i.segment===s).length})), selEntities, "All entity types",
-    ()=>{ LS.set("entities",[...selEntities]); shownN=6; refresh(); });
+  rebuildEntityMS();
+  document.querySelectorAll("#segToggle button").forEach(b=>b.onclick=()=>setSegScope(b.dataset.seg));
+  paintSegToggle();
   document.addEventListener("click",()=>document.querySelectorAll(".mspanel.open").forEach(p=>p.classList.remove("open")));
 }
 

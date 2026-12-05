@@ -57,14 +57,22 @@ organization whose pain is freshest ranks highest — those buyers have the
 highest intent and willingness to pay.
 
 ### Opportunity sizing
-Each organization gets an estimated **annual deal value** = Full-Serve figure
-work + subscription seats (using BioRender's real list pricing). The Full-Serve
-line is **figures/yr × a capture rate × per-figure fee** — the capture rate
-(default **2%**, editable) is the realistic share of an org's output that would
-actually go to done-for-you figures, so the headline reads as a **credible annual
-deal, not a TAM ceiling**. It's the single biggest lever on deal size, and it's
-written in the open in `config.ECONOMICS`. The header shows a live **total mapped
-opportunity** across everything in view.
+Each organization gets an estimated **annual deal value** for **Full-Serve figure
+work** (done-for-you illustration only — subscription seats are deliberately left
+out of the headline so it stays scoped to high-margin work). It's the larger of
+two honest bases, and the drawer always says which one it used:
+- **Capture** — **figures/yr × a capture rate × per-figure fee**. The capture rate
+  (default **2%**, editable in `config.ECONOMICS`) is the realistic share of a
+  paper-driven org's output that would actually go to done-for-you figures.
+- **Trigger floor** — for a low-paper-volume account (most companies), the deal is
+  floored at **one figure-set per public record it has triggered** (records × 6
+  figures × fee), so a correction/patent/trial-only lead still carries real value.
+
+Whichever wins, the drawer's sub-numbers all reconcile to the headline (**billable
+figures × fee = the hero $**, verified across the map), and the three production
+paths (by hand / BioRender tools / Full-Serve) are costed off that same figure
+count. No black box. The header shows a live **total mapped opportunity** across
+everything in view.
 
 ### Demand &gt; supply (the thesis, as a number)
 The whole case for BioRender is a structural **demand &gt; supply** gap: figure
@@ -99,8 +107,8 @@ any static host, or open the self-contained `standalone.html` by double-click.
 | `config.py` | **The single control panel.** Sources, the figure vocabulary, the USPTO art units + drawing-objection event codes, scoring weights, the recency half-life, tier cut-offs, and every editable economic assumption (incl. real BioRender pricing) with a plain-English "basis". |
 | `geo.py` | Dependency-free map maths (haversine, centroid, bounding box, point-in-polygon). |
 | `fetch_sources.py` | **The downloader.** Modular layers (corrections, retractions, in-press, patents, preprints) + ROR geocoding + enrichment (pub volume, BioRender usage, NIH $). Everything cached in `pipeline/cache/`; the USPTO scan is throttled and **resumable**. |
-| `enrich_contacts.py` | **The contact harvester.** Re-reads the correction / retraction / in-press DOIs and pulls the **ranked contact list** for each paper from Europe PMC — the corresponding author, the senior (last = PI) and lead (first) author, with the public emails the authors themselves printed. Cached in `cache/contacts_by_doi.json`; batched, resumable, time-boxed. Nothing invented. |
-| `build.py` | **The brain.** Groups triggers by organization, applies the recency decay, turns each signal into a **percentile rank** (deal size included), blends them into a 0–100 opportunity score + Hot/Warm/Cold tier, aggregates a per-org ranked contact list, and computes the Full-Serve opportunity size. |
+| `enrich_contacts.py` | **The contact harvester.** Re-reads the correction / retraction / in-press (and, with `--with-preprints`, preprint) DOIs and pulls the **ranked contact list** for each paper from Europe PMC — the corresponding author, the senior (last = PI) and lead (first) author, with the public emails the authors themselves printed. Its `--coaff` mode makes a second pass over the error DOIs and records the **company affiliation strings** printed on any co-author, for commercial provenance (below). Cached in `cache/contacts_by_doi.json` / `cache/coaff_by_doi.json`; batched, resumable, time-boxed. Nothing invented. |
+| `build.py` | **The brain.** Groups triggers by organization, applies the recency decay, turns each signal into a **percentile rank** (deal size included), blends them into a 0–100 opportunity score + Hot/Warm/Cold tier, aggregates a per-org ranked contact list, matches co-authored error papers to the companies on them (**provenance**), and computes the Full-Serve opportunity size. |
 | `build_web.py` | **The packager.** Produces `index.html` (reads `data/`) and `standalone.html` (data embedded, Leaflet inlined, double-clickable). |
 
 ### API keys
@@ -125,13 +133,22 @@ stays on that, with no net-new-vs-upsell framing.
 - **Right drawer (per account) — demand-first, "why now":** a one-line timing
   hook; **the bottleneck** (the real, dated public records, each with a *"top X%
   of all orgs"* distribution percentile, the most recent shown inline with DOIs);
-  a **per-modality** breakdown of where they've already had a visual error and
-  where they're investing; **their figure workload → Full-Serve $**, with a
-  three-way time comparison (by hand vs BioRender tools vs Full-Serve); a small
-  ability-to-pay block; a peer-segment profile (every metric explained on hover);
-  the **grants peers are winning** in their own modalities; and a **ranked contact
-  list** — corresponding author and senior (PI) first — harvested from their own
-  flagged papers.
+  for a company, **papers their own scientists co-authored that needed fixing**
+  (provenance — error records file under the academic corresponding author, so
+  this is a company's one piece of direct, dated error evidence, with the printed
+  affiliation shown to verify); a **per-modality** breakdown of where they've
+  already had a visual error and where they're investing; **field risk — "get
+  ahead of it"** (how often figures in the fields they're investing in have
+  already needed fixing map-wide, even when *they* haven't slipped yet); **their
+  figure workload → Full-Serve $**, with a three-way time comparison (by hand vs
+  BioRender tools vs Full-Serve) and every sub-number reconciled to the headline;
+  a small ability-to-pay block; a peer-segment profile (every metric explained on
+  hover); the **grants peers are winning** in their own modalities; and a **ranked
+  contact list** — corresponding author and senior (PI) first — harvested from
+  their own flagged papers.
+- **Commercial / Academic lens** (top of the rail): one tap re-ranks every demand
+  score *within* the chosen cohort, so biotech/pharma accounts rank among their
+  peers instead of being flattened by the academic long tail.
 - **Data tab:** an Excel-style sortable table of every account and every pulled
   signal, with the **scoring equation** shown in full.
 - **ⓘ Sources** modal: every source, the methodology, the honest limits, weights.
@@ -143,10 +160,11 @@ stays on that, with no net-new-vs-upsell framing.
 
 ```bash
 cd pipeline
-python3 fetch_sources.py   # downloads public data into cache/ (batches ~30-60 min; cached after)
-python3 enrich_contacts.py # ranked contacts per paper from Europe PMC (resumable; optional)
-python3 build.py           # scores everything, writes web/data/*
-python3 build_web.py       # packages web/index.html + web/standalone.html
+python3 fetch_sources.py                 # downloads public data into cache/ (batches ~30-60 min; cached after)
+python3 enrich_contacts.py --with-preprints  # ranked contacts per paper from Europe PMC (resumable; optional)
+python3 enrich_contacts.py --coaff           # company co-affiliations on error papers → provenance (resumable; optional)
+python3 build.py                         # scores everything, writes web/data/*
+python3 build_web.py                     # packages web/index.html + web/standalone.html
 ```
 
 Then serve the `web/` folder (`python3 -m http.server -d web`) or open

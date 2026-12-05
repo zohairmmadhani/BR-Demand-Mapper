@@ -389,6 +389,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <h1>Demand Mapper <span class="tag">· Visual Bottleneck Radar</span></h1>
   <div class="spacer"></div>
   <div class="count" title="Organizations flagged by at least one live, public demand signal (figure corrections, preprints, retractions, in-press, patents, or a complex-modality clinical pipeline), that pass your current filters."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> demand</div>
+  <button class="iconbtn" id="themeBtn" title="Toggle dark / light">◐</button>
   <button class="iconbtn" id="exportBtn" title="Export the ranked lead list as CSV">↓ CSV</button>
   <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ Sources</button>
 </header>
@@ -425,13 +426,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     </div>
 
     <div class="rule"></div>
-
-    <div class="listhead">
-      <h2>Flagged accounts</h2>
-      <span class="sub" id="listSub"></span>
-    </div>
-    <div id="leadList"></div>
-    <button class="morebtn" id="moreBtn">Show more</button>
 
     <div class="srcnote" id="genNote"></div>
   </div>
@@ -832,31 +826,9 @@ function shortSeg(s){return (s||"").replace("Company (biotech / pharma)","Compan
 function shortNoun(key){return {figure:"fig. corr.",preprint:"preprints",retract:"retract.",inpress:"in-press",patent:"patents",clinical:"trials",modality:"complex"}[key]||"signals";}
 
 function renderList(){
-  const list=document.getElementById("leadList");
-  list.innerHTML="";
+  // the lead list was removed from the left panel — accounts live on the map +
+  // in the drawer. We still keep the header count/opportunity total in sync.
   const vis = ranked.filter(i=>tierOn(i._tier));
-  const rl=rowLayer();
-  const maxSig = vis.reduce((m,i)=>Math.max(m,signalCount(i,rl)),0);
-
-  // region batches in a fixed geography order (US first), honouring the region
-  // multi-select; when some regions are picked, show only those.
-  const regionsToShow = selRegions.size ? REGION_ORDER.filter(r=>selRegions.has(r)) : REGION_ORDER;
-  const groups = regionsToShow.map(r=>[r, vis.filter(i=>(i.region||"Other")===r)]).filter(g=>g[1].length);
-
-  groups.forEach(([region,orgs])=>{
-    const opp=orgs.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
-    const batch=document.createElement("div"); batch.className="batch";
-    const head=document.createElement("div"); head.className="batchhead";
-    head.innerHTML=`<span class="rg">${esc(region)}</span><span class="ct">${orgs.length} account${orgs.length!==1?'s':''}</span><span class="op">$${shortUSD(opp)}/yr</span>`;
-    batch.appendChild(head);
-    orgs.slice(0,shownN).forEach(i=>batch.appendChild(leadRow(i,maxSig)));
-    list.appendChild(batch);
-  });
-
-  const over = groups.some(g=>g[1].length>shownN);
-  document.getElementById("moreBtn").style.display = over?"block":"none";
-  document.getElementById("moreBtn").textContent = over?`Show more per region`:"";
-  document.getElementById("listSub").textContent = `${vis.length} flagged`;
   document.getElementById("shownCount").textContent = vis.length.toLocaleString();
   const oppSum = vis.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
   document.getElementById("oppTotal").textContent = "$"+shortUSD(oppSum)+"/yr";
@@ -1506,8 +1478,8 @@ function initResizer(id,panel,side){
    Boot
 =================================================================== */
 (async function(){
-  // light mode is the only theme (toggle removed)
-  document.documentElement.setAttribute("data-theme","light");
+  // theme: default light, but remember the user's choice (toggle in header)
+  document.documentElement.setAttribute("data-theme", LS.get("theme","light"));
 
   DATA=await loadData(); INST=DATA.institutions; SUM=DATA.summary;
   computeMedians();
@@ -1541,12 +1513,12 @@ function initResizer(id,panel,side){
   if(ranked.length && !LS.get("seen",false)){ select(ranked[0].ror_id,true); LS.set("seen",true); }
 
   // wiring
+  document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
   document.getElementById("srcBtn").onclick=()=>document.getElementById("modal").classList.add("open");
   document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
   document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};
   document.getElementById("exportBtn").onclick=exportCSV;
   document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderList();};
-  document.getElementById("moreBtn").onclick=()=>{shownN+=6;renderList();};
   document.getElementById("burger").onclick=()=>document.getElementById("rail").classList.toggle("open");
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
 

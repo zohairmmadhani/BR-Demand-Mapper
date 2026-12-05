@@ -82,6 +82,7 @@ body.datamode #rail,body.datamode #legend,body.datamode #drawer{display:none!imp
 #dvTable td.nm{font-weight:600;max-width:280px;overflow:hidden;text-overflow:ellipsis}
 #dvTable td.num{font-family:"Space Grotesk"}
 .dv-tier{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.modterm{cursor:help;border-bottom:1px dotted currentColor}
 header .count{font-size:12px;color:var(--ink-soft)}
 header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .iconbtn{border:1px solid var(--border);background:var(--chip);color:var(--ink);border-radius:9px;
@@ -876,6 +877,16 @@ function leadRow(i, maxSig){
 }
 function shortSeg(s){return (s||"").replace("Company (biotech / pharma)","Company").replace("Hospital / medical","Hospital").replace("Research institute","Institute").replace("Government lab","Gov lab");}
 function shortNoun(key){return {figure:"fig. corr.",preprint:"preprints",retract:"retract.",inpress:"in-press",patent:"patents",clinical:"trials",modality:"complex"}[key]||"signals";}
+// plain-English, hover-on-demand explanation of each complex modality (why stock icons fail)
+function modTip(field){
+  const f=(field||"").toLowerCase();
+  if(f.includes("antibody-drug")||f.includes("adc")) return "Antibody-drug conjugate (ADC): an antibody that homes in on a target cell with a toxic drug bolted on — a guided missile. Three parts to draw: antibody, linker, payload.";
+  if(f.includes("multispecific")||f.includes("bispecific")) return "Bispecific antibody: one engineered molecule that grabs two targets at once — e.g. holding a cancer cell and an immune cell together so the immune cell kills it.";
+  if(f.includes("crispr")||f.includes("gene editing")||f.includes("base edit")) return "CRISPR gene editing: molecular find-and-replace for DNA — a guide finds the spot and an enzyme cuts it so a faulty gene can be fixed or switched off.";
+  if(f.includes("car-t")||f.includes("cell therap")||f.includes("tcr")||f.includes("car t")) return "CAR-T / cell therapy: a patient's own immune cells are removed, reprogrammed in a lab to recognise their cancer, multiplied, and put back — a 'living drug'.";
+  if(f.includes("protac")||f.includes("degrader")||f.includes("radiopharm")||f.includes("radio")) return "PROTACs / protein degraders: a two-ended molecule that grabs a disease protein and drags it to the cell's garbage disposal to be destroyed (not just blocked). Includes targeted radioactive drugs.";
+  return "High-complexity modality — off-the-shelf icons fail, so bespoke Full-Serve figures are needed.";
+}
 // "How this entity class behaves vs. every account" strip — peer-group context, computed
 // in build.py (summary.segment_stats). Each cell shows the class value + a lift vs. base.
 function segStrip(i){
@@ -1002,7 +1013,7 @@ function drawDrawer(i){
     if(c.ref && c.ref_kind==="doi") link=`<a class="dl" href="https://doi.org/${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">DOI ↗</a>`;
     else if(c.ref && c.ref_kind==="appnum") link=`<a class="dl" href="https://patents.google.com/?q=${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">App ${esc(c.ref)} ↗</a>`;
     const ev=(c.extra&&c.extra.event_desc)?` · ${esc(c.extra.event_desc)}`:"";
-    const mod=(c.modalities||[]).map(f=>`<span class="flag mod" title="High-complexity modality — Full-Serve fits best here">${esc(f.split(" (")[0])}</span>`).join("");
+    const mod=(c.modalities||[]).map(f=>`<span class="flag mod modterm" title="${esc(modTip(f))}">${esc(f.split(" (")[0])}</span>`).join("");
     const who=c.contact_email
       ? `<a class="dl" href="mailto:${encodeURIComponent(c.contact_email)}" title="Corresponding author printed in this paper">✉ ${esc(c.contact_name||c.contact_email)}</a>`
       : (c.contact_name?`<span style="color:var(--ink-faint)" title="Corresponding author (no email printed)">${esc(c.contact_name)}</span>`:"");
@@ -1035,7 +1046,7 @@ function drawDrawer(i){
     <div class="sec"><h4>Why Full-Serve fits — complex-modality gap</h4>
       <div class="modnote">${i.n_modality_triggers} of their ${i.total_triggers} trigger${i.total_triggers!==1?'s':''} touch high-complexity modalities, where off-the-shelf icons fail and bespoke figure work is needed.</div>
       <div class="drivers" style="margin-top:8px">
-        ${mods.map(m=>`<span class="drv" style="background:var(--accent);color:#fff">${esc(m.field)} · ${m.count}</span>`).join("")}
+        ${mods.map(m=>`<span class="drv modterm" style="background:var(--accent);color:#fff" title="${esc(modTip(m.field))}">${esc(m.field)} · ${m.count}</span>`).join("")}
       </div>
     </div>` : "";
 
@@ -1101,7 +1112,7 @@ function drawDrawer(i){
         <div class="tile"><div class="k">Complex-modality trials</div><div class="v">${i.n_ct_trials}</div><div class="cmp">${i.ct_recent||0} in last 12 mo</div></div>
         <div class="tile"><div class="k">Pipeline momentum</div><div class="v" style="font-size:14px">${cm.accelerating?'Accelerating':(i.ct_recent?'Active':'—')}</div><div class="cmp">${cm.recent||0} recent vs ${cm.prior||0} prior</div></div>
       </div>
-      ${ctMods.length?`<div class="drivers" style="margin-top:9px">${ctMods.map(m=>`<span class="drv" style="background:var(--chip);color:var(--ink-soft)">${esc(m.field.split(" (")[0])} · ${m.count}</span>`).join("")}${trend}</div>`:""}
+      ${ctMods.length?`<div class="drivers" style="margin-top:9px">${ctMods.map(m=>`<span class="drv modterm" style="background:var(--chip);color:var(--ink-soft)" title="${esc(modTip(m.field))}">${esc(m.field.split(" (")[0])} · ${m.count}</span>`).join("")}${trend}</div>`:""}
       <div class="statdl" style="position:static;margin-top:8px;display:inline-block" data-col="n_ct_trials">↓ clinical-trial counts, all orgs</div>
     </div>`;
   }
@@ -1189,7 +1200,7 @@ function drawDrawer(i){
     if(m.in_press) inv.push(`<span class="udot inv">${m.in_press} in-press</span>`);
     const dem=marketDem[m.field];
     return `<div class="urow">
-      <div class="uname">${name}</div>
+      <div class="uname modterm" title="${esc(modTip(m.field))}">${name}</div>
       <div class="ubits">${err.join("")||'<span class="udot none">no published error yet</span>'}${inv.join("")}</div>
       ${dem?`<div class="udem" title="Map-wide figure demand in this modality. These are complex visuals with no usable off-the-shelf icons — so ~100% is bespoke, i.e. Full-Serve territory.">${shortUSD(dem)}<small>figs/yr demand</small></div>`:""}
     </div>`;
@@ -1219,7 +1230,7 @@ function drawDrawer(i){
       <div class="gwin">${esc(g.org)}</div>
       <div class="gtit">${esc((g.title||"").slice(0,90))}${(g.title||"").length>90?"…":""}</div>
     </div>`).join("");
-    return `<div class="gmodblk"><div class="gmod">${esc(m.field.split(" (")[0])}</div>${rows}</div>`;
+    return `<div class="gmodblk"><div class="gmod modterm" title="${esc(modTip(m.field))}">${esc(m.field.split(" (")[0])}</div>${rows}</div>`;
   }).join("");
   const grantHtml=giBlocks?`<div class="sec"><h4>Grants peers are winning — cross-customer intel</h4>
     <div class="modnote">The funding space is fragmented. These are the biggest recent <b>NIH awards in this account's own modalities</b>, won by <b>other</b> orgs — the specific programs (activity code · institute) to point them toward, and proof their peers are investing where off-the-shelf icons fail.</div>

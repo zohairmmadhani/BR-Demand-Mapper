@@ -728,6 +728,13 @@ def main():
         "publication_volume": [i["pub_volume"] for i in institutions],
         "not_served": [1.0 - i["served_ratio"] for i in institutions],
     }
+    # Deal size feeds the score now, so compute the ROI (Full-Serve $/yr) FIRST — it does
+    # not depend on the score — then add it as a scored factor alongside the demand signals.
+    for i in institutions:
+        i["roi"] = roi_sample(i)
+        i["opportunity_size_usd"] = i["roi"]["deal_value_usd"]
+    raw["deal_size"] = [i["opportunity_size_usd"] for i in institutions]
+
     pr = {k: percentile_ranks(v) for k, v in raw.items()}
     for idx, i in enumerate(institutions):
         i["signals"] = {k: round(pr[k][idx], 1) for k in C.WEIGHTS}
@@ -739,8 +746,6 @@ def main():
         i["tier"] = next(t["name"] for t in C.TIERS if i["fit"] >= t["min"])
         i["play"], i["play_why"] = recommend_play(i)
         i["pitch"] = write_pitch(i)
-        i["roi"] = roi_sample(i)
-        i["opportunity_size_usd"] = i["roi"]["deal_value_usd"]
 
     institutions.sort(key=lambda i: i["fit"], reverse=True)
     for rank, i in enumerate(institutions, 1):
@@ -846,6 +851,7 @@ def main():
         "proof_points": C.PROOF_POINTS, "regions": list(C.REGIONS.keys()),
         "sources": C.SOURCES,
         "signal_labels": {
+            "deal_size": "Full-Serve $/yr opportunity size (figures/yr × capture × fee)",
             "figure_corrections": "Figure/visual corrections (figure-weighted)",
             "retractions": "Retractions (stronger trigger)",
             "preprints": "Preprints (bioRxiv/medRxiv) — earliest demand",

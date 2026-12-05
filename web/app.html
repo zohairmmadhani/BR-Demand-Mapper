@@ -1470,7 +1470,7 @@ const DV_COLS=[
   ["br","BioRender mentions","num",i=>i.biorender_mentions||0,i=>i.biorender_mentions||0],
 ];
 let dvSort={key:"score",dir:-1}, dvBuilt=false;
-const WLABEL={figure_corrections:"fig-corrections",retractions:"retractions",preprints:"preprints",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",clinical_demand:"clinical",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"net-new"};
+const WLABEL={deal_size:"deal-size",figure_corrections:"fig-corrections",retractions:"retractions",preprints:"preprints",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",clinical_demand:"clinical",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"net-new"};
 function buildDataTable(){
   const eq=Object.entries(SUM.weights||{}).sort((a,b)=>b[1]-a[1])
     .map(([k,v])=>`${v.toFixed(2)}·${WLABEL[k]||k}`).join(" + ");

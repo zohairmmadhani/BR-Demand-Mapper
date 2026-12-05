@@ -3101,7 +3101,11 @@ function paintDataTable(){
   let rows=INST.slice();
   if(q) rows=rows.filter(i=>(i.name+" "+(i.country||"")+" "+(i.segment||"")+" "+(i.region||"")).toLowerCase().includes(q));
   rows=rows.filter(dvPassFilters);
-  rows.sort((a,b)=>{const va=dvGetSort(col,a),vb=dvGetSort(col,b);return (va<vb?-1:va>vb?1:0)*dvSort.dir;});
+  // primary = chosen column; ties always break by global rank ascending so the
+  // "#" column never reads out of order (many top accounts tie at score 100).
+  rows.sort((a,b)=>{const va=dvGetSort(col,a),vb=dvGetSort(col,b);
+    const c=(va<vb?-1:va>vb?1:0)*dvSort.dir;
+    return c||((a.rank||1e9)-(b.rank||1e9));});
   const tierColor={Hot:"var(--hot)",Warm:"var(--warm)",Cold:"var(--cold)"};
   const cols=dvOrdered();
   const body=rows.map(i=>"<tr data-ror=\""+esc(i.ror_id)+"\">"+cols.map(c=>{

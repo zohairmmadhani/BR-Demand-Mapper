@@ -1099,7 +1099,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .accel{display:inline-block;margin-left:5px;color:var(--accent);font-weight:800;font-size:11px;vertical-align:1px}
 .corr{border-left:3px solid var(--border);padding:7px 0 7px 11px;margin:9px 0}
 .corr .ct{font-size:12.5px;font-weight:500;line-height:1.4}
+.corr .ct-sm{font-size:11.5px;font-weight:500;color:var(--ink-soft);margin-top:3px;line-height:1.35}
 .corr .cm{font-size:11px;color:var(--ink-faint);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.worksec{margin:12px 0 2px}
+.work-k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft);margin-bottom:7px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--border);color:var(--ink-soft)}
+.fchip b{color:var(--ink);font-family:"Space Grotesk";margin-left:2px}
+.work-note{font-size:11.5px;color:var(--ink-soft);line-height:1.5;margin-top:8px}
 .flag{font-size:9.5px;padding:1px 6px;border-radius:5px;font-weight:700;letter-spacing:.3px}
 .flag.fig{background:rgba(8,145,178,.16);color:var(--accent-2)}
 .flag.oa{background:rgba(5,150,105,.14);color:var(--good)}
@@ -1191,6 +1198,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .opphero .oppnum{font-family:"Space Grotesk";font-size:29px;font-weight:700;color:var(--accent-2);line-height:1}
 .opphero .oppnum span{font-size:14px;color:var(--ink-faint);font-weight:500}
 .opphero .oppsub{font-size:11.5px;color:var(--ink-soft)}
+.oppbul{margin:10px 0 2px;padding-left:18px;font-size:12px;color:var(--ink-soft);line-height:1.55}
+.oppbul li{margin:4px 0}
+.oppbul b{color:var(--ink)}
+.cmpbul{margin:8px 0 6px;padding-left:18px;font-size:12px;color:var(--ink-soft);line-height:1.6}
+.cmpbul li{margin:3px 0}
+.cmpbul b{color:var(--ink)}
+.cmp-up{color:var(--good);font-weight:600}
+.cmp-dn{color:var(--ink-faint);font-weight:600}
 .pathrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .pathcell{background:var(--chip);border:1px solid var(--border);border-radius:11px;padding:10px}
 .pathcell.best{border-color:var(--accent);background:linear-gradient(135deg,rgba(13,148,136,.14),transparent)}
@@ -1208,6 +1223,10 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .cxname{font-size:13px;font-weight:700;color:var(--ink)}
 .cxrole{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;padding:1px 6px;border-radius:999px;border:1px solid currentColor;opacity:.9}
 .cxmeta{font-size:10.5px;color:var(--ink-faint);margin-top:2px;line-height:1.5}
+.cxmeta2{opacity:.9}
+.cxmail{font-size:11.5px;font-weight:600;color:var(--accent);text-decoration:none;word-break:break-all}
+.cxmail:hover{text-decoration:underline}
+.cxnomail{font-size:10.5px;color:var(--ink-faint);font-style:italic}
 .cxmore{margin-top:10px;padding:10px 12px;border-radius:11px;border:1px dashed var(--border);background:var(--chip)}
 .cxmore-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)}
 .cxpull{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:4px 0;border-top:1px solid var(--border);font-size:11px}
@@ -2606,27 +2625,48 @@ function modTip(field){
 }
 // "How this entity class behaves vs. every account" strip — peer-group context, computed
 // in build.py (summary.segment_stats). Each cell shows the class value + a lift vs. base.
+// plain singular noun for a segment, used in "vs a typical university" copy
+function segNoun(s){ s=s||"";
+  if(/compan|pharma|biotech|industry/i.test(s)) return "company";
+  if(/hospital|medical/i.test(s)) return "hospital";
+  if(/governen|gov/i.test(s)) return "government lab";
+  if(/institut|research/i.test(s)) return "research institute";
+  if(/universi|college|academ/i.test(s)) return "university";
+  return "peer account";
+}
+/* THIS account measured against its own peer class — only the comparisons that
+   are specific to this org (deal size vs the class median, figure volume vs the
+   class norm, where its budget sits). The old generic class profile was dropped
+   because it repeated identically for every account in the segment. */
 function segStrip(i){
-  const S=(SUM.segment_stats)||{}, seg=S[i.segment], all=S._all;
-  if(!seg||!all||!seg.n||!all.n) return "";
-  const pct=v=>Math.round(v)+"%", usd=v=>"$"+shortUSD(v), one=v=>Math.round(v*10)/10;
-  const rows=[
-    ["Hot-lead rate",     seg.hot_rate,         all.hot_rate,         pct, "Share of accounts in this class scoring Hot (fit ≥ 75) — how often this segment is a strong opportunity."],
-    ["Median deal",       seg.median_deal_usd,  all.median_deal_usd,  usd, "Middle Full-Serve $/yr opportunity in this class (half are bigger, half smaller) — a typical deal size, not an average skewed by giants."],
-    ["Well-funded",       seg.pct_funded,       all.pct_funded,       pct, "Share with recorded research funding (NIH / EU / SEC R&D) — i.e. money to spend."],
-    ["Accelerating",      seg.pct_accelerating, all.pct_accelerating, pct, "Share whose signal rate is speeding up vs a year ago — pain growing, not static."],
-    ["Complex-modality",  seg.pct_modality,     all.pct_modality,     pct, "Share working in hard-to-draw modalities where stock icons fail — Full-Serve territory."],
-    ["Avg preprints",     seg.mean_preprints,   all.mean_preprints,   one, "Mean preprints per account — early figure-making volume before the journal version."],
-  ];
-  const cells=rows.map(([lab,sv,av,fmt,tip])=>{
-    const lift=av?sv/av:(sv?2:1);
-    const cls=lift>=1.15?"up":(lift<=0.85?"down":"flat");
-    const lt=(lift>=10?Math.round(lift):lift.toFixed(1))+"×";
-    return `<div class="sscell" title="${esc(tip)}"><div class="ssk">${lab}</div><div class="ssv">${fmt(sv)}</div><div class="sslift ${cls}">${lt} vs all</div></div>`;
-  }).join("");
-  return `<div class="sec"><h4>How ${esc(i.segment)} accounts behave · n=${seg.n}</h4>
-    <div class="ssgrid">${cells}</div>
-    <div class="srcnote">Profile of this entity class across the whole map; “×” compares the class to all ${all.n.toLocaleString()} accounts. It describes the peer group — this specific account may run higher or lower.</div></div>`;
+  const S=(SUM.segment_stats)||{}, seg=S[i.segment];
+  if(!seg||!seg.n) return "";
+  const noun=segNoun(i.segment);
+  const usd=v=>"$"+shortUSD(v), nf=v=>Math.round(v||0).toLocaleString();
+  const rows=[];
+  if(seg.median_deal_usd){
+    const r=(i.opportunity_size_usd||0)/seg.median_deal_usd;
+    const rl=r>=1?`<span class="cmp-up">${r>=10?Math.round(r):r.toFixed(1)}× the typical ${noun}</span>`
+                 :`<span class="cmp-dn">${Math.round(r*100)}% of the typical ${noun}</span>`;
+    rows.push(`<li><b>${usd(i.opportunity_size_usd)}/yr</b> deal &mdash; ${rl} (median ${usd(seg.median_deal_usd)})</li>`);
+  }
+  if(seg.mean_preprints && (i.layers&&i.layers.preprints)){
+    const r=i.layers.preprints/seg.mean_preprints;
+    const tag=r>=1.25?`<span class="cmp-up">above</span>`:(r<=0.75?`<span class="cmp-dn">below</span>`:`in line with`);
+    rows.push(`<li><b>${nf(i.layers.preprints)} preprints</b> &mdash; ${tag} the ~${Math.round(seg.mean_preprints)} a typical ${noun} posts</li>`);
+  }
+  const fp=i.signals&&i.signals.funding;
+  if(fp!=null){
+    const top=Math.max(1,Math.round(100-fp));
+    const lab=top<=25?`<span class="cmp-up">well funded</span> &mdash; top ${top}% of all flagged orgs for recorded grants`
+             :(fp>=50?`funded &mdash; above the median flagged org`
+                     :`<span class="cmp-dn">modest funding</span> &mdash; below the median flagged org`);
+    rows.push(`<li><b>Budget:</b> ${lab}</li>`);
+  }
+  if(!rows.length) return "";
+  return `<div class="sec"><h4>How ${esc(i.name.split(" (")[0])} compares</h4>
+    <ul class="cmpbul">${rows.join("")}</ul>
+    <div class="srcnote">Measured against the ${seg.n.toLocaleString()} ${noun} accounts on this map.</div></div>`;
 }
 
 function renderList(){
@@ -2752,11 +2792,21 @@ function drawDrawer(i){
   ].filter(c=>(c[1]||0)>0 && rankPct(c[0])!=null)
    .sort((a,b)=>rankPct(b[0])-rankPct(a[0]));
   const lead=distCands[0];
-  const leadLine=lead?`<b>${topLabel(lead[0])}</b> on ${lead[2]}`:`flagged by a <b>live complex-modality pipeline</b>`;
-  const freshBit=i.recency_human?`freshest public record <b>${esc(i.recency_human)} ago</b>${i.latest_venue?` &mdash; <i>${esc(i.latest_venue)}</i>`:""}`:"";
+  const leadLine=lead?`<b>${topLabel(lead[0])}</b> on ${lead[2]}`:`Flagged by a <b>live complex-modality pipeline</b>`;
+  // name the freshest record by type, so "7 days ago" isn't ambiguous.
+  const RECNOUN={preprint:"preprint",correction:"figure correction",patent_drawing:"patent figure",in_press:"in-press paper",ct_trial:"clinical trial",retraction:"retraction"};
+  const freshType=RECNOUN[i.latest_trigger_type]||"public record";
+  const freshBit=i.recency_human?`Freshest: a <b>${freshType}</b> ${esc(i.recency_human)} ago${i.latest_venue?` on <i>${esc(i.latest_venue)}</i>`:""}.`:"";
+  // "accelerating" with the actual rate behind it (recent vs prior half-window).
+  const mom=(i.momentum&&i.momentum._all)||{};
+  const accelBit=i.accelerating
+    ? (mom.recent!=null&&mom.prior!=null
+        ? ` Picking up: <b>${nf(mom.recent)}</b> signal${mom.recent!==1?"s":""} in the last 18 months vs <b>${nf(mom.prior)}</b> the 18 before.`
+        : ` Signal rate is <b>accelerating</b>.`)
+    : "";
   const whyNow=`<div class="whynow">
     <div class="wn-k">Why now</div>
-    <div class="wn-b">${leadLine}${i.accelerating?`, <b>accelerating</b>`:""}. ${freshBit}.</div>
+    <div class="wn-b">${leadLine}.${accelBit} ${freshBit}</div>
   </div>`;
 
   /* ---------- the bottleneck: what public records flagged ---------- */
@@ -2770,32 +2820,48 @@ function drawDrawer(i){
   ].filter(s=>(s.n||0)>0);
   const sigCells=sigDefs.map(s=>{
     const tl=s.k?topLabel(s.k):"";
+    const lbl=s.n===1?s.lbl.replace(/s$/,""):s.lbl;   // "1 figure correction", not "corrections"
     return `<div class="bcell" title="${esc(s.tip)}">
-      <div class="bn">${nf(s.n)}</div><div class="bl">${s.lbl}</div>
+      <div class="bn">${nf(s.n)}</div><div class="bl">${lbl}</div>
       ${tl?`<div class="bpct">${tl}</div>`:(s.k?"":`<div class="bpct dim">sizes deal</div>`)}</div>`;
   }).join("");
+
+  /* What they're working on — topic areas their flagged papers cluster in
+     (from i.fields). This replaces the wall of individual paper titles: the
+     category is what tells a Full-Serve rep where they can actually help. */
+  const fieldList=(i.fields||[]).filter(f=>f.field).slice(0,6);
+  const fieldChips=fieldList.map(f=>
+    `<span class="fchip" title="${f.count} flagged paper${f.count!==1?"s":""} in this area">${esc(f.field)} <b>${f.count}</b></span>`).join("");
+  const topF=fieldList.slice(0,2).map(f=>f.field);
+  const workSummary=topF.length
+    ? `Mostly <b>${esc(topF.join(" and "))}</b> — the pathway, mechanism and data figures stock icons can't cover.`
+    : "";
+  const workHtml=fieldChips?`<div class="worksec">
+    <div class="work-k">What they're working on</div>
+    <div class="fchips">${fieldChips}</div>
+    ${workSummary?`<div class="work-note">${workSummary}</div>`:""}
+  </div>`:"";
 
   const trigCards=(i.triggers||[]).map(c=>{
     const m=LAYER_META[c.type]||{label:c.type,color:"#64748b"};
     let link="";
     if(c.ref&&c.ref_kind==="doi") link=`<a class="dl" href="https://doi.org/${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">DOI &#8599;</a>`;
     else if(c.ref&&c.ref_kind==="appnum") link=`<a class="dl" href="https://patents.google.com/?q=${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">App ${esc(c.ref)} &#8599;</a>`;
-    const mod=(c.modalities||[]).map(f=>`<span class="flag mod modterm" title="${esc(modTip(f))}">${esc(f.split(" (")[0])}</span>`).join("");
+    const t=c.title||m.label;
+    const title=t.length>58?esc(t.slice(0,56))+"&hellip;":esc(t);   // terse: it's proof, not reading
     return `<div class="corr" style="border-left-color:${m.color}">
-      <div class="ct">${esc(c.title||m.label)}</div>
       <div class="cm"><span style="color:${m.color};font-weight:600">${m.label}</span>
         <span>${esc(c.venue||"&mdash;")}</span><span>${esc((c.date||"").slice(0,10))}</span>
-        ${c.figure_measured?'<span class="flag fig">FIGURE</span>':''}${mod}${link}</div>
+        ${c.figure_measured?'<span class="flag fig">FIGURE</span>':''}${link}</div>
+      <div class="ct ct-sm">${title}</div>
     </div>`;
   });
-  const trigTop=trigCards.slice(0,3).join("");
-  const trigRest=trigCards.slice(3).join("");
   const risingNote=i.rising_demand?`<b>No correction yet</b> &mdash; trial-driven. `:"";
   const bottleneckHtml=`<div class="sec"><h4>What flagged them</h4>
     <div class="modnote">${risingNote}Every count is a real, dated public record. Percentiles rank them against all ${(INST.length||0).toLocaleString()} mapped orgs.</div>
     ${sigCells?`<div class="bgrid">${sigCells}</div>`:""}
-    ${trigTop?`<div class="trigwrap">${trigTop}</div>`:""}
-    ${trigRest?`<details class="collapse"><summary>&#9656; ${trigCards.length-3} more record${trigCards.length-3!==1?'s':''} (DOIs, patents, dates)</summary><div class="trigwrap" style="margin-top:4px">${trigRest}</div></details>`:""}
+    ${workHtml}
+    ${trigCards.length?`<details class="collapse"><summary>&#9656; See the ${trigCards.length} source record${trigCards.length!==1?"s":""} (titles, dates, DOIs)</summary><div class="trigwrap" style="margin-top:6px">${trigCards.join("")}</div></details>`:""}
   </div>`;
 
   /* ---------- provenance: error papers THIS company co-authored ----------
@@ -2892,28 +2958,31 @@ function drawDrawer(i){
   const handHrs=billFigs*HRS.hand, handYrs=handHrs/WORKYR;
   const toolHrs=Math.round(billFigs*HRS.tool);
   const briefHrs=Math.round(billFigs*HRS.full);
-  // explain the ACTUAL basis that set the headline, so the sub-numbers never contradict it
-  const basisLine=(basis==="floor")
-    ? `Baselined on their <b>${nf(nTrig)} public record${nTrig!==1?'s':''}</b> &times; ${fpp} figures each = <b>~${nf(billFigs)} figures/yr</b>. Little recent paper volume, so we floor the deal at one figure-set per flagged record rather than inflate it.`
-    : `Their recurring load is <b>~${nf(figsYr)} complex figures/yr</b> (${nf(roi.annual_papers||0)} papers/yr &times; ${fpp}${(roi.annual_patent_figs||0)?` + ${nf(roi.annual_patent_figs)} patent figures`:""}${(roi.annual_inpress_figs||0)?` + ${nf(roi.annual_inpress_figs)} in-press figures`:""}); we assume Full-Serve wins <b>~${Math.round(capRate*100)}%</b> &rarr; <b>~${nf(billFigs)} figures/yr</b>.`;
-  const oppHtml=`<div class="sec"><h4>Their figure workload &rarr; Full-Serve opportunity</h4>
+  const capPct=Math.round(capRate*100);
+  const handLabel=handYrs>=1?`~${handYrs.toFixed(1)} illustrator-years`:`~${nf(handHrs)} hours`;
+  // the deal math as bullets — every figure traces back, and the capture rate is
+  // named honestly as an editable assumption, not something derived per account.
+  const oppBullets=(basis==="floor")
+    ? [`<b>~${nf(nTrig)} flagged record${nTrig!==1?"s":""}</b> &times; ${fpp} figures each &asymp; <b>~${nf(billFigs)} figures/yr</b> we'd bill`,
+       `We <b>floor</b> the deal at one figure-set per flagged record &mdash; low recent paper volume, so we don't inflate it`,
+       `&times; <b>$${nf(fee)}</b> per complex Full-Serve figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>`,
+       `Done the specialist way that's <b>${handLabel}</b> of drawing; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)`]
+    : [`<b>~${nf(roi.annual_papers||0)} papers/yr</b> &times; ${fpp} figures${(roi.annual_patent_figs||0)?` + ${nf(roi.annual_patent_figs)} patent figures`:""}${(roi.annual_inpress_figs||0)?` + ${nf(roi.annual_inpress_figs)} in-press`:""} &asymp; <b>~${nf(figsYr)} complex figures/yr</b>`,
+       `Full-Serve is <b>needed on ~${capPct}%</b> of them &mdash; a deliberately conservative assumption for the hardest figures, not their order history (editable in config)`,
+       `&asymp; <b>~${nf(billFigs)} figures/yr</b> &times; <b>$${nf(fee)}</b>/figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>`,
+       `Done the specialist way that's <b>${handLabel}</b> of drawing; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)`];
+  const oppHtml=`<div class="sec"><h4>Full-Serve opportunity</h4>
     <div class="opphero">
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
       <div class="oppsub">~${nf(billFigs)} Full-Serve figure${billFigs!==1?'s':''}/yr &times; $${nf(fee)}/figure</div>
     </div>
-    <div class="modnote" style="margin-top:9px">${basisLine} Three ways to produce that load:</div>
-    <div class="pathrow">
-      <div class="pathcell"><div class="pk">By hand</div><div class="pv">${handYrs>=1?handYrs.toFixed(1)+" illustrator-yrs":nf(handHrs)+" hrs"}</div><div class="pc">trained medical illustrator, ~${HRS.hand}h/figure &mdash; that workforce is tiny and flat</div></div>
-      <div class="pathcell"><div class="pk">BioRender tools</div><div class="pv">~${nf(toolHrs)} hrs</div><div class="pc">their scientists self-serve, ~${HRS.tool}h/figure &mdash; faster, but still their time</div></div>
-      <div class="pathcell best"><div class="pk">Full-Serve</div><div class="pv">~${nf(briefHrs)} hrs</div><div class="pc">done-for-you: they brief (~${Math.round(HRS.full*60)}min/figure), we draw. Zero drafting on their side.</div></div>
-    </div>
-    <div class="srcnote">Deal size = Full-Serve figures &times; per-figure fee &mdash; it reconciles exactly with the headline. Per-figure times are documented planning assumptions, not a quote.</div></div>`;
+    <ul class="oppbul">${oppBullets.map(b=>`<li>${b}</li>`).join("")}</ul></div>`;
 
   /* ---------- ability to pay (compact) ---------- */
   const ann=annPapers(i);
   const payTiles=[
     ann?`<div class="tile sm"><div class="k">Papers/yr</div><div class="v">${nf(ann)}</div></div>`:"",
-    i.nih_funding_usd?`<div class="tile sm"><div class="k">NIH (recent)</div><div class="v">$${shortUSD(i.nih_funding_usd)}</div></div>`:"",
+    i.nih_funding_usd?`<div class="tile sm"><div class="k">NIH (last 3 yrs)</div><div class="v">$${shortUSD(i.nih_funding_usd)}</div></div>`:"",
     i.cordis_usd?`<div class="tile sm"><div class="k">EU Horizon/ERC</div><div class="v">$${shortUSD(i.cordis_usd)}</div></div>`:"",
     i.sec_rd_usd?`<div class="tile sm"><div class="k">R&amp;D/yr (10-K)</div><div class="v">$${shortUSD(i.sec_rd_usd)}</div></div>`:"",
     i.sec_raised_usd?`<div class="tile sm"><div class="k">Capital raised</div><div class="v">$${shortUSD(i.sec_raised_usd)}</div></div>`:"",
@@ -2953,12 +3022,20 @@ function drawDrawer(i){
     contacts=[...cmap.values()].sort((a,b)=>(b.last||"").localeCompare(a.last||"")).slice(0,10);
   }
   const roleColor=r=>r==="Corresponding author"?"var(--accent-2)":(r==="Senior author (PI)"?"#f59e0b":(r==="Lead author"?"#60a5fa":"var(--ink-faint)"));
+  // publication metadata prints "Lastname II" (surname + initials, no given name).
+  // Make it readable — full surname kept, initials spaced — without inventing a first name.
+  const fmtAuthor=nm=>{ nm=(nm||"").trim(); if(!nm) return "";
+    const m=nm.match(/^(.+?)\s+([A-Za-z]{1,4})$/);
+    return m?`${m[1]}, ${m[2].toUpperCase().split("").join(".")}.`:nm; };
   const contactRows=contacts.map(c=>{
-    const mail=c.email?`<a class="dl" href="mailto:${encodeURIComponent(c.email)}">${esc(c.email)}</a>`:`<span style="color:var(--ink-faint)">email on the paper</span>`;
+    const mail=c.email
+      ? `<a class="cxmail" href="mailto:${encodeURIComponent(c.email)}">${esc(c.email)}</a>`
+      : `<span class="cxnomail">no public email &mdash; on the paper&rsquo;s first page</span>`;
     const role=c.role_label||"";
     return `<div class="cxrow">
-      <div class="cxtop"><span class="cxname">${esc(c.name||c.email)}</span>${role?`<span class="cxrole" style="color:${roleColor(role)};border-color:${roleColor(role)}">${esc(role)}</span>`:""}</div>
-      <div class="cxmeta">${mail} &middot; ${c.n||1} record${(c.n||1)!==1?'s':''} &middot; latest ${esc((c.last||"").slice(0,10))}${c.venue?` &middot; <i>${esc(c.venue)}</i>`:""}</div>
+      <div class="cxtop"><span class="cxname">${esc(fmtAuthor(c.name)||c.email)}</span>${role?`<span class="cxrole" style="color:${roleColor(role)};border-color:${roleColor(role)}">${esc(role)}</span>`:""}</div>
+      <div class="cxmeta">${mail}</div>
+      <div class="cxmeta cxmeta2">${c.n||1} flagged record${(c.n||1)!==1?'s':''} &middot; latest ${esc((c.last||"").slice(0,10))}${c.venue?` &middot; <i>${esc(c.venue)}</i>`:""}</div>
     </div>`;
   }).join("");
   // fallback helper: the recent flagged papers to pull more names/emails from.
@@ -2974,7 +3051,7 @@ function drawDrawer(i){
       ${targetDepts?`<div class="cxdepts"><span class="cxdepts-k">Target departments</span>${targetDepts}</div>`:""}
     </div>`:"";
   const contactHtml=(contacts.length||pullList)?`<div class="sec"><h4>Who to contact${contacts.length?` &mdash; ${contacts.length} name${contacts.length!==1?'s':''}`:""}</h4>
-    ${contacts.length?`<div class="modnote">Authors from their own flagged papers, ranked toward the figure-budget owner: <b style="color:var(--accent-2)">corresponding author</b> and <b style="color:#f59e0b">senior author (PI)</b> first.</div>
+    ${contacts.length?`<div class="modnote">Named authors on the records that flagged this account (preprints &amp; papers above) &mdash; not a separate list, and not necessarily error papers. Ranked toward whoever owns the figure budget: <b style="color:var(--accent-2)">corresponding author</b> and <b style="color:#f59e0b">senior author (PI)</b> first. Names come from publication metadata (surname + initials).</div>
     <div class="cxwrap">${contactRows}</div>`:""}
     ${pullBlock}</div>`:"";
 
@@ -2982,7 +3059,7 @@ function drawDrawer(i){
   const d=document.getElementById("drawerInner");
   d.innerHTML=`
     <div class="dwhead">
-      <div class="dw-seg">${esc(i.segment)} &middot; ${esc(i.region||i.country||"")} &middot; rank #${i.rank}</div>
+      <div class="dw-seg">${esc(i.segment)} &middot; ${esc(i.region||i.country||"")}</div>
       <div class="dw-name">${esc(i.name)}</div>
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
       ${scoreBig}

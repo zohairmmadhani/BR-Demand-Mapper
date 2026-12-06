@@ -700,7 +700,10 @@ html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(
 #map{position:fixed;inset:0;z-index:0;background:var(--bg)}
 .mkwrap{background:none;border:none}
 .mk svg{display:block;filter:drop-shadow(0 1px 2px rgba(15,23,42,.35))}
-.mk.sel svg{filter:drop-shadow(0 0 0 2px var(--ink)) drop-shadow(0 2px 6px rgba(15,23,42,.5))}
+/* selected: a bright teal ring (thicker teal stroke in JS) + teal glow — never a dark box.
+   NB: CSS drop-shadow takes only offset-x/y + blur + colour (no spread), so a 4-value
+   drop-shadow is invalid and silently drops the whole filter. */
+.mk.sel svg{filter:drop-shadow(0 0 3px rgba(45,212,191,.9)) drop-shadow(0 0 7px rgba(45,212,191,.55))}
 #map .leaflet-tile-pane{filter:var(--map-filter)}
 #map::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
@@ -937,7 +940,8 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .morebtn:hover{border-color:var(--accent);color:var(--ink)}
 
 /* legend */
-#legend{position:fixed;top:60px;left:12px;z-index:430;padding:9px 11px;cursor:grab;width:184px}
+#legend{position:fixed;top:60px;left:12px;z-index:430;padding:9px 11px;cursor:grab;width:184px;
+  resize:both;overflow:auto;min-width:150px;max-width:460px;min-height:140px;max-height:84vh}
 #legend.drag{cursor:grabbing}
 .lg-ramp{height:8px;border-radius:5px;background:linear-gradient(90deg,#dc2626,#b0aaba,#2563eb)}
 .lg-rowx{display:flex;justify-content:space-between;font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-faint);margin:3px 1px 8px}
@@ -949,6 +953,22 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .lg-method{font-size:10px;line-height:1.5;color:var(--ink-faint)}
 .lg-method b{color:var(--ink-soft)}
 .lg-method a{display:inline-block;margin-top:4px;color:var(--accent);text-decoration:none;font-weight:600}
+/* "How we score" floating explainer */
+#howcard{position:fixed;left:12px;bottom:12px;z-index:430;width:252px;padding:0;overflow:hidden}
+.how-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:none;color:var(--ink);font:700 11px/1.1 "Space Grotesk";letter-spacing:.5px;text-transform:uppercase;padding:11px 12px;cursor:pointer}
+.how-chev{transition:transform .15s;color:var(--ink-faint)}
+#howcard.open .how-chev{transform:rotate(90deg)}
+.how-body{display:none;padding:0 12px 12px;max-height:48vh;overflow:auto}
+#howcard.open .how-body{display:block}
+.how-lead{font-size:11px;color:var(--ink-soft);line-height:1.5;margin-bottom:8px}
+.how-sig{padding:7px 0;border-top:1px solid var(--border)}
+.how-sigtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.how-name{font-size:11.5px;font-weight:700}
+.how-wt{font-size:11px;font-weight:700;color:var(--accent);font-family:"Space Grotesk"}
+.how-why{font-size:10.5px;color:var(--ink-soft);line-height:1.5;margin:3px 0 3px}
+.how-src{font-size:9.5px;color:var(--ink-faint);line-height:1.4}
+.how-foot{margin-top:10px}
+.how-foot a{font-size:10.5px;color:var(--accent);text-decoration:none;font-weight:600}
 .lg-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;margin:3px 0;font-size:11px;color:var(--ink-soft)}
 .lg-toggle input{accent-color:var(--accent);margin:0}
 .lg-pin{width:9px;height:9px;border-radius:50%;flex:none}
@@ -980,6 +1000,7 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .sb-meta{display:flex;flex-direction:column;gap:4px}
 .sb-tier{display:inline-block;width:max-content;font-size:11.5px;font-weight:800;color:#fff;padding:2px 11px;border-radius:999px}
 .sb-cap{font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.6px}
+.sb-rank{font-size:11px;color:var(--ink-soft);cursor:help}
 .flagchip{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.3px;padding:3px 9px;border-radius:999px}
 .brbadge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.2px;padding:3px 10px;border-radius:999px;cursor:help}
 .brbadge.on{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35)}
@@ -1216,7 +1237,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <!-- LEGEND / layer toggles (draggable) -->
 <div id="legend" class="card">
   <div class="lg-ramp"></div>
-  <div class="lg-rowx"><span>hot · high</span><span>demand</span><span>cool · low</span></div>
+  <div class="lg-rowx"><span>high</span><span>low</span></div>
   <div class="lg-shapes">
     <span><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><circle cx="6.5" cy="6.5" r="5"/></svg>Academic</span>
     <span><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><rect x="2" y="2" width="9" height="9" rx="1"/></svg>Company</span>
@@ -1234,6 +1255,12 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     Redder = more unmet figure demand, widening the illustrator supply gap.
     <a href="#" id="lgSrc">How we flag · sources ↗</a>
   </div>
+</div>
+
+<!-- "HOW WE SCORE" floating explainer (collapsible) -->
+<div id="howcard" class="card">
+  <button id="howToggle" class="how-h">How we score demand <span class="how-chev">▸</span></button>
+  <div class="how-body" id="howBody"></div>
 </div>
 
 <!-- BOTTOM DRAWER (opens when a dot is selected) -->
@@ -2344,8 +2371,8 @@ function shapeFor(seg){
   if(/gov|institut|research|national lab|agency|found/i.test(seg)) return "diamond";
   return "circle";                                   // university / college / academic
 }
-function shapeSVG(shape,d,fill,stroke){
-  const c=d/2, s=`stroke="${stroke}" stroke-width="1.3"`;
+function shapeSVG(shape,d,fill,stroke,sw){
+  const c=d/2, s=`stroke="${stroke}" stroke-width="${sw||1.3}"`;
   let body;
   if(shape==="square"){ const p=d*0.16; body=`<rect x="${p}" y="${p}" width="${d-2*p}" height="${d-2*p}" rx="${d*0.12}" fill="${fill}" ${s}/>`; }
   else if(shape==="triangle"){ const m=d*0.12; body=`<polygon points="${c},${m} ${d-m},${d-m} ${m},${d-m}" fill="${fill}" ${s} stroke-linejoin="round"/>`; }
@@ -2620,7 +2647,8 @@ function renderMarkers(){
   // SHAPE = entity type · COLOUR = demand score (blue→red) · SIZE = deal size.
   ranked.filter(i=>tierOn(i._tier)).forEach(i=>{
     const d=markerSize(i), shape=shapeFor(i.segment), sel=(selected===i.ror_id);
-    const html=`<div class="mk${sel?' sel':''}">${shapeSVG(shape,d,rampColor(i._fit),sel?'#0b1220':'rgba(255,255,255,.9)')}</div>`;
+    const strokeCol=sel?"#2dd4bf":"rgba(255,255,255,.95)";   // selected = teal ring, never dark
+    const html=`<div class="mk${sel?' sel':''}">${shapeSVG(shape,d,rampColor(i._fit),strokeCol,sel?2.6:1.3)}</div>`;
     const m=L.marker([i.lat,i.lng],{icon:L.divIcon({html,className:"mkwrap",iconSize:[d,d],iconAnchor:[d/2,d/2]}),keyboard:false});
     m.bindTooltip(`<b>${esc(i.name)}</b><br>Demand ${i._fit}/100 · ${i._tier}<br>$${shortUSD(i.opportunity_size_usd)}/yr Full-Serve figure demand`,{direction:"top"});
     m.on("click",()=>select(i.ror_id,false));
@@ -2693,9 +2721,15 @@ function drawDrawer(i){
     return top<=50?`top ${top}% of all orgs`:(p>=50?"above median":"below median"); };
 
   /* ---------- header ---------- */
+  const N=INST.length||1;
+  const pctl=Math.max(1,Math.round((i.rank/N)*100));   // "top X%" (rank 1 = top 1%)
   const scoreBig=`<div class="scorebig" title="Demand score, 0–100: how many fresh, public reasons this account needs bespoke Full-Serve figures right now. The map dot's colour and this tier both follow this number.">
     <div class="sb-num" style="color:${tierColor(i._tier)}">${i._fit}<span>/100</span></div>
-    <div class="sb-meta"><span class="sb-tier" style="background:${tierColor(i._tier)}">${i._tier}</span><span class="sb-cap">demand score</span></div>
+    <div class="sb-meta">
+      <span class="sb-tier" style="background:${tierColor(i._tier)}">${i._tier}</span>
+      <span class="sb-cap">demand score</span>
+      <span class="sb-rank" title="Where this account ranks among all ${N.toLocaleString()} flagged accounts.">top ${pctl}% &middot; #${i.rank} of ${N.toLocaleString()}</span>
+    </div>
   </div>`;
   const onBR=(i.biorender_mentions||0)>0;
   // explicit BioRender status for EVERY account — ✓ customer or ✗ net-new.
@@ -3283,6 +3317,39 @@ function fillModal(){
     Object.entries(SUM.weights).map(([k,v])=>`${k} ${Math.round(v*100)}%`).join(" · ");
 }
 
+/* The floating "How we score" card: the demand signals grouped into themes,
+   each with its real blended weight (from SUM.weights) and why it's weighted
+   that way, with sources cited. Weights sum live so the copy never drifts. */
+function fillHowCard(){
+  const w=SUM.weights||{}; const pct=k=>Math.round((w[k]||0)*100);
+  const groups=[
+    {name:"Visual errors", keys:["figure_corrections","retractions"],
+     why:"A figure already failed peer review, or the paper was pulled — the hardest proof their visuals aren't holding up. Weighted most because it is demand we can see, not infer.",
+     src:"Crossref · Retraction Watch · Europe PMC"},
+    {name:"Hard-to-draw science", keys:["modality_fit","clinical_demand"],
+     why:"Work in modalities with no usable stock icons — every figure is drawn from scratch, which is exactly what Full-Serve sells.",
+     src:"ClinicalTrials.gov · modality tags on each record"},
+    {name:"Fresh pipeline", keys:["preprints","trigger_recency"],
+     why:"Figures being made right now, before the journal version. We decay older signals so a lab in motion today outranks one that was busy years ago — timing beats cold outreach.",
+     src:"Europe PMC preprints (bioRxiv / medRxiv)"},
+    {name:"Deal size & budget", keys:["deal_size","budget","funding"],
+     why:"Yearly figure volume, plus evidence they can pay. A big need with no budget is not a deal, so size and funding share real weight.",
+     src:"Europe PMC volume · NIH RePORTER · EU CORDIS · SEC 10-K"},
+    {name:"Headroom", keys:["not_served","publication_volume"],
+     why:"Output that figure support hasn't caught up with yet — room to grow the account. A light tie-breaker, not a driver.",
+     src:"Publication volume · served-ratio estimate"},
+  ];
+  const rows=groups.map(g=>{
+    const wt=g.keys.reduce((s,k)=>s+pct(k),0);
+    return `<div class="how-sig"><div class="how-sigtop"><span class="how-name">${g.name}</span><span class="how-wt">${wt}% of score</span></div>
+      <div class="how-why">${g.why}</div><div class="how-src">${g.src}</div></div>`;
+  }).join("");
+  document.getElementById("howBody").innerHTML=
+    `<div class="how-lead">Each account's <b>demand score (0–100)</b> blends live, dated public signals that a lab needs bespoke figures now. Weight = how directly each signal predicts Full-Serve work.</div>
+     ${rows}
+     <div class="how-foot"><a href="#" id="howSrc">Full methodology &amp; sources ↗</a></div>`;
+}
+
 /* ===================================================================
    Map + base layers + theme + persistence
 =================================================================== */
@@ -3320,9 +3387,21 @@ function initLegendDrag(){
   const lg=document.getElementById("legend");
   const pos=LS.get("legend",null);
   if(pos){lg.style.left=pos.x+"px";lg.style.top=pos.y+"px";lg.style.transform="none";}
+  const sz=LS.get("legendSize",null);
+  if(sz){ if(sz.w)lg.style.width=sz.w+"px"; if(sz.h)lg.style.height=sz.h+"px"; }
+  // the box is user-resizable (CSS resize:both); remember the chosen size.
+  let szT=null;
+  new ResizeObserver(()=>{ clearTimeout(szT); szT=setTimeout(()=>{
+    LS.set("legendSize",{w:Math.round(lg.offsetWidth),h:Math.round(lg.offsetHeight)});
+  },250); }).observe(lg);
   let sx,sy,ox,oy,drag=false;
   lg.addEventListener("pointerdown",e=>{
-    if(e.target.tagName==="INPUT"||e.target.tagName==="LABEL"||e.target.closest(".filters")) return;
+    // don't start a drag when the pointer lands on an interactive element —
+    // otherwise pointer-capture swallows the click (the "sources" link did nothing).
+    if(e.target.tagName==="INPUT"||e.target.tagName==="LABEL"||e.target.closest("a")||e.target.closest(".filters")) return;
+    // leave the bottom-right ~20px to the native resize grip, so resizing never drags.
+    const rr=lg.getBoundingClientRect();
+    if(e.clientX>rr.right-20 && e.clientY>rr.bottom-20) return;
     drag=true;lg.classList.add("drag");lg.setPointerCapture(e.pointerId);
     const r=lg.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
     lg.style.transform="none";
@@ -3381,6 +3460,7 @@ function initResizer(id,panel,side){
 
   initMap(); setTiles();
   fillModal();
+  fillHowCard();
   const _gn=document.getElementById("genNote");
   if(_gn){ _gn.innerHTML =
     `Data as of ${esc(SUM.generated_at.slice(0,10))} · ${SUM.totals.institutions} orgs · `+
@@ -3404,6 +3484,12 @@ function initResizer(id,panel,side){
   document.getElementById("countBtn").onclick=()=>document.getElementById("modal").classList.add("open");
   { const ls=document.getElementById("lgSrc"); if(ls) ls.onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");}; }
   { const sd=document.getElementById("srcDownload"); if(sd) sd.onclick=(e)=>{e.stopPropagation();exportCSV();}; }
+  // "How we score" card: open by default, collapsible, state remembered.
+  { const hc=document.getElementById("howcard"), ht=document.getElementById("howToggle");
+    if(LS.get("howOpen",true)) hc.classList.add("open");
+    ht.onclick=()=>{ hc.classList.toggle("open"); LS.set("howOpen",hc.classList.contains("open")); };
+    const hs=document.getElementById("howSrc"); if(hs) hs.onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
+  }
   document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
   document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};
   document.getElementById("exportBtn").onclick=exportCSV;

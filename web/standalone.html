@@ -957,7 +957,8 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .lg-method b{color:var(--ink-soft)}
 .lg-method a{display:inline-block;margin-top:4px;color:var(--accent);text-decoration:none;font-weight:600}
 /* "How we score" floating explainer */
-#howcard{position:fixed;left:12px;bottom:12px;z-index:430;width:252px;padding:0;overflow:hidden}
+#howcard{position:fixed;left:12px;bottom:12px;z-index:430;width:252px;padding:0;overflow:auto;
+  resize:horizontal;min-width:200px;max-width:560px}
 .how-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:none;color:var(--ink);font:700 11px/1.1 "Space Grotesk";letter-spacing:.5px;text-transform:uppercase;padding:11px 12px;cursor:pointer}
 .how-chev{transition:transform .15s;color:var(--ink-faint)}
 #howcard.open .how-chev{transform:rotate(90deg)}
@@ -3599,6 +3600,12 @@ function initResizer(id,panel,side){
     if(LS.get("howOpen",true)) hc.classList.add("open");
     ht.onclick=()=>{ hc.classList.toggle("open"); LS.set("howOpen",hc.classList.contains("open")); };
     const hs=document.getElementById("howSrc"); if(hs) hs.onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
+    // the card is user-resizable by width (CSS resize:horizontal); remember it.
+    const hw=LS.get("howWidth",null); if(hw) hc.style.width=hw+"px";
+    let hwT=null;
+    new ResizeObserver(()=>{ clearTimeout(hwT); hwT=setTimeout(()=>{
+      LS.set("howWidth",Math.round(hc.offsetWidth));
+    },250); }).observe(hc);
   }
   document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
   document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};

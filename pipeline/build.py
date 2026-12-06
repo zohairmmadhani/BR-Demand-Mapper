@@ -694,7 +694,8 @@ def main():
         latest = trs[0]
         # recency-decayed per-layer signal strength (fresh triggers dominate)
         decayed = {"figure_corrections": 0.0, "retractions": 0.0, "preprints": 0.0,
-                   "in_press": 0.0, "patent_drawings": 0.0}
+                   "in_press": 0.0, "patent_drawings": 0.0,
+                   "figure_retractions": 0.0, "modality_preprints": 0.0}
         modality_strength = 0.0          # recency-decayed weight of modality-touching triggers
         modality_counts = defaultdict(int)  # field -> how many triggers touched it
         for t in trs:
@@ -703,6 +704,8 @@ def main():
                 decayed["figure_corrections"] += dw * (1.0 if t.get("figure_measured") else 0.3)
             elif t["type"] == "retraction":
                 decayed["retractions"] += dw
+                if t.get("figure_caused"):          # Retraction Watch image/figure reason
+                    decayed["figure_retractions"] += dw
             elif t["type"] == "preprint":
                 decayed["preprints"] += dw
             elif t["type"] == "in_press":
@@ -713,9 +716,16 @@ def main():
             mhits = detect_modalities(t.get("title"), t.get("venue"))
             if mhits:
                 t["_modalities"] = sorted(mhits)   # carried into the stored trigger for the drawer
-                modality_strength += dw * C.MODALITY_HIT_WEIGHT
                 for f in mhits:
                     modality_counts[f] += 1
+                # modality_fit = PUBLISHED / patented complex-modality work (lagging).
+                # Preprints are the LEADING-edge view and feed their own signal, so a
+                # modality-touching preprint goes to modality_preprints, NOT modality_fit
+                # — the two never count the same paper twice.
+                if t["type"] == "preprint":
+                    decayed["modality_preprints"] += dw * C.MODALITY_HIT_WEIGHT
+                else:
+                    modality_strength += dw * C.MODALITY_HIT_WEIGHT
         modalities = [{"field": f, "count": n}
                       for f, n in sorted(modality_counts.items(), key=lambda kv: -kv[1])]
         # Representative contact: the public corresponding-author of the most
@@ -762,6 +772,8 @@ def main():
             "modalities": modalities,
             "modality_demand": modality_breakdown(trs, ctm["modalities"]),
             "n_modality_triggers": sum(1 for t in trs if t.get("_modalities")),
+            "n_figure_retractions": sum(1 for t in trs if t["type"] == "retraction" and t.get("figure_caused")),
+            "n_modality_preprints": sum(1 for t in trs if t["type"] == "preprint" and t.get("_modalities")),
             "contact": org_contact,
             "contacts": aggregate_contacts(trs, contacts_by_doi),
             "momentum": momentum,
@@ -774,6 +786,7 @@ def main():
                 {"type": t["type"], "title": t.get("title"), "venue": t.get("venue"),
                  "date": (t.get("date") or "")[:10], "ref": t.get("ref"),
                  "ref_kind": t.get("ref_kind"), "figure_measured": t.get("figure_measured"),
+                 "figure_caused": t.get("figure_caused", False), "reasons": t.get("reasons") or [],
                  "modalities": t.get("_modalities") or [],
                  "contact_name": t.get("contact_name"), "contact_email": t.get("contact_email"),
                  "extra": t.get("extra") or {}}
@@ -806,8 +819,10 @@ def main():
             "lat": meta.get("lat"), "lng": meta.get("lng"),
             "segment": segment_of(meta.get("types")),
             "layers": {"corrections": 0, "figure": 0, "retractions": 0, "preprints": 0, "in_press": 0, "patents": 0},
-            "decayed": {"figure_corrections": 0.0, "retractions": 0.0, "preprints": 0.0, "in_press": 0.0, "patent_drawings": 0.0},
+            "decayed": {"figure_corrections": 0.0, "retractions": 0.0, "preprints": 0.0, "in_press": 0.0, "patent_drawings": 0.0,
+                        "figure_retractions": 0.0, "modality_preprints": 0.0},
             "total_triggers": 0, "n_corrections": 0, "n_figure": 0, "figure_share": 0.0,
+            "n_figure_retractions": 0, "n_modality_preprints": 0,
             "recency_days": recency, "recency_human": human_ago(recency),
             "latest_trigger_type": "ct_trial", "latest_venue": None,
             "region": region_of(meta.get("country_code")), "fields": [],
@@ -888,8 +903,13 @@ def main():
     raw = {
         # layer signals use the RECENCY-DECAYED strength, not a flat count
         "figure_corrections": [i["decayed"]["figure_corrections"] for i in institutions],
-        "retractions": [i["decayed"]["retractions"] for i in institutions],
-        "preprints": [i["decayed"]["preprints"] for i in institutions],
+        # retractions now score only FIGURE-CAUSED ones (Retraction Watch image
+        # reasons) — a far higher-precision "their visuals failed" signal than
+        # counting every retraction.
+        "retractions": [i["decayed"]["figure_retractions"] for i in institutions],
+        # preprints now score only COMPLEX-MODALITY ones — the earliest demand in
+        # exactly the drawn-from-scratch science Full-Serve sells, not routine work.
+        "preprints": [i["decayed"]["modality_preprints"] for i in institutions],
         "in_press": [i["decayed"]["in_press"] for i in institutions],
         "patent_drawings": [i["decayed"]["patent_drawings"] for i in institutions],
         "trigger_recency": [decay_weight(i["recency_days"]) for i in institutions],
@@ -1050,8 +1070,8 @@ def main():
         "signal_labels": {
             "deal_size": "Full-Serve $/yr opportunity size (figures/yr × capture × fee)",
             "figure_corrections": "Figure/visual corrections (figure-weighted)",
-            "retractions": "Retractions (stronger trigger)",
-            "preprints": "Preprints (bioRxiv/medRxiv) — earliest demand",
+            "retractions": "Figure-caused retractions (Retraction Watch image reasons)",
+            "preprints": "Complex-modality preprints (bioRxiv/medRxiv) — earliest demand",
             "in_press": "Just-accepted papers (visual-delivery window)",
             "patent_drawings": "USPTO drawing objections (37 CFR 1.84)",
             "trigger_recency": "How fresh their freshest trigger is",
@@ -1138,7 +1158,8 @@ def main():
         w = csv.writer(f)
         w.writerow(["rank", "institution", "city", "country", "region", "segment", "fields", "fit", "tier",
                     "opportunity_size_usd", "total_triggers", "corrections", "figure_corrections",
-                    "retractions", "preprints", "in_press", "patent_drawings", "recency_days", "pub_volume",
+                    "retractions", "figure_retractions", "preprints", "modality_preprints",
+                    "in_press", "patent_drawings", "recency_days", "pub_volume",
                     "biorender_mentions", "br_usage", "top_upsell_modality", "nih_funding_usd", "n_ct_trials", "accelerating",
                     "sec_ticker", "sec_rd_usd", "sec_raised_usd", "recently_raised",
                     "cordis_eu_funding_usd", "cordis_projects", "play",
@@ -1151,7 +1172,8 @@ def main():
                         "; ".join(f["field"] for f in (i.get("fields") or [])),
                         i["fit"], i["tier"], i["opportunity_size_usd"],
                         i["total_triggers"], L["corrections"], L["figure"], L["retractions"],
-                        L.get("preprints", 0), L["in_press"], L["patents"], i["recency_days"], i["pub_volume"],
+                        i.get("n_figure_retractions", 0), L.get("preprints", 0), i.get("n_modality_preprints", 0),
+                        L["in_press"], L["patents"], i["recency_days"], i["pub_volume"],
                         i["biorender_mentions"], (i.get("br_usage") or {}).get("tag", ""),
                         (lambda md: f'{md[0]["field"].split(" (")[0]} (fig_corr:{md[0]["figure_corrections"]}, trials:{md[0]["trials"]})' if md else "")(i.get("modality_demand") or []),
                         i["nih_funding_usd"], i.get("n_ct_trials", 0),

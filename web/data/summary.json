@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T21:23:52",
+  "generated_at": "2026-12-06T23:03:22",
   "window": {
     "start": "2023-12-08",
     "end": "2026-12-06",
@@ -25,28 +25,28 @@
       "name": "Hot",
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
-      "count": 414,
-      "opportunity_size_usd": 154432847
+      "count": 418,
+      "opportunity_size_usd": 150596771
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 501,
-      "opportunity_size_usd": 33021459
+      "count": 495,
+      "opportunity_size_usd": 35786715
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 744,
-      "opportunity_size_usd": 13210344
+      "count": 746,
+      "opportunity_size_usd": 14281164
     }
   ],
   "segment_stats": {
     "_all": {
       "n": 1659,
-      "hot_rate": 25.0,
+      "hot_rate": 25.2,
       "median_deal_usd": 21600,
       "mean_nih_usd": 10067465,
       "pct_funded": 6.9,
@@ -56,7 +56,7 @@
     },
     "University": {
       "n": 770,
-      "hot_rate": 37.4,
+      "hot_rate": 35.1,
       "median_deal_usd": 69660,
       "mean_nih_usd": 13942499,
       "pct_funded": 11.2,
@@ -66,7 +66,7 @@
     },
     "Hospital / medical": {
       "n": 245,
-      "hot_rate": 24.1,
+      "hot_rate": 26.1,
       "median_deal_usd": 16200,
       "mean_nih_usd": 9606279,
       "pct_funded": 4.5,
@@ -76,7 +76,7 @@
     },
     "Research institute": {
       "n": 278,
-      "hot_rate": 17.3,
+      "hot_rate": 19.4,
       "median_deal_usd": 16200,
       "mean_nih_usd": 12284734,
       "pct_funded": 5.4,
@@ -86,7 +86,7 @@
     },
     "Government lab": {
       "n": 72,
-      "hot_rate": 12.5,
+      "hot_rate": 11.1,
       "median_deal_usd": 10800,
       "mean_nih_usd": 2709223,
       "pct_funded": 2.8,
@@ -96,7 +96,7 @@
     },
     "Company (biotech / pharma)": {
       "n": 277,
-      "hot_rate": 3.6,
+      "hot_rate": 7.6,
       "median_deal_usd": 5400,
       "mean_nih_usd": 8816,
       "pct_funded": 0.4,
@@ -106,7 +106,7 @@
     },
     "Other": {
       "n": 17,
-      "hot_rate": 0.0,
+      "hot_rate": 5.9,
       "median_deal_usd": 5400,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
@@ -690,11 +690,11 @@
     },
     {
       "key": "crossref_retractions",
-      "label": "Retractions (Retraction Watch via Crossref)",
-      "org": "Crossref / Retraction Watch",
+      "label": "Figure-caused retractions (Retraction Watch reasons)",
+      "org": "Retraction Watch Database (open via Crossref Labs)",
       "vintage": "2023-12-08 to 2026-12-06",
-      "url": "https://api.crossref.org",
-      "note": "Works with update-type:retraction. A stronger trigger than a correction; attributed to the original paper's institution."
+      "url": "https://api.labs.crossref.org/data/retractionwatch",
+      "note": "Retractions joined by DOI to the Retraction Watch reason taxonomy; the score counts only those with an IMAGE/figure reason (image duplication, manipulation, error/falsification of images, …) — a high-precision 'their visuals failed' signal, not every retraction."
     },
     {
       "key": "biorxiv_preprints",
@@ -702,7 +702,7 @@
       "org": "bioRxiv / medRxiv (Cold Spring Harbor Laboratory)",
       "vintage": "last 120 days",
       "url": "https://api.biorxiv.org/",
-      "note": "Just-posted preprints, attributed to the corresponding-author institution the API prints on every record. A preprint needs publication figures / a graphical abstract within weeks — the earliest public demand signal, before any journal or correction."
+      "note": "Just-posted preprints, attributed to the corresponding-author institution the API prints on every record. The score counts only COMPLEX-MODALITY preprints (title matches the modality vocabulary) — the earliest demand in exactly the drawn-from-scratch science Full-Serve sells, before any journal or correction."
     },
     {
       "key": "crossref_inpress",
@@ -804,8 +804,8 @@
   "signal_labels": {
     "deal_size": "Full-Serve $/yr opportunity size (figures/yr × capture × fee)",
     "figure_corrections": "Figure/visual corrections (figure-weighted)",
-    "retractions": "Retractions (stronger trigger)",
-    "preprints": "Preprints (bioRxiv/medRxiv) — earliest demand",
+    "retractions": "Figure-caused retractions (Retraction Watch image reasons)",
+    "preprints": "Complex-modality preprints (bioRxiv/medRxiv) — earliest demand",
     "in_press": "Just-accepted papers (visual-delivery window)",
     "patent_drawings": "USPTO drawing objections (37 CFR 1.84)",
     "trigger_recency": "How fresh their freshest trigger is",

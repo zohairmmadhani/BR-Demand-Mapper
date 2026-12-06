@@ -1376,10 +1376,13 @@ function drawDrawer(i){
     else if(c.ref&&c.ref_kind==="appnum") link=`<a class="dl" href="https://patents.google.com/?q=${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">App ${esc(c.ref)} &#8599;</a>`;
     const t=c.title||m.label;
     const title=t.length>58?esc(t.slice(0,56))+"&hellip;":esc(t);   // terse: it's proof, not reading
+    const reason=(c.figure_caused&&(c.reasons||[]).length)?c.reasons[0].replace("/in","").replace(" and/or not Available",""):"";
+    const flag=reason?`<span class="flag fig" title="Retraction Watch reason">${esc(reason)}</span>`
+                     :(c.figure_measured?'<span class="flag fig">FIGURE</span>':'');
     return `<div class="corr" style="border-left-color:${m.color}">
       <div class="cm"><span style="color:${m.color};font-weight:600">${m.label}</span>
         <span>${esc(c.venue||"&mdash;")}</span><span>${esc((c.date||"").slice(0,10))}</span>
-        ${c.figure_measured?'<span class="flag fig">FIGURE</span>':''}${link}</div>
+        ${flag}${link}</div>
       <div class="ct ct-sm">${title}</div>
     </div>`;
   });
@@ -1685,7 +1688,7 @@ const DV_COLS=[
   ["contacts","Named contacts","num",i=>(i.contacts||[]).length,i=>(i.contacts||[]).length],
 ];
 let dvSort={key:"score",dir:-1}, dvBuilt=false, dvRowSel=null;
-const WLABEL={deal_size:"deal-size",figure_corrections:"fig-corrections",retractions:"retractions",preprints:"preprints",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",clinical_demand:"clinical",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"untapped"};
+const WLABEL={deal_size:"deal-size",figure_corrections:"fig-corrections",retractions:"fig-retractions",preprints:"mod-preprints",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",clinical_demand:"clinical",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"untapped"};
 const DV_FILTERABLE=new Set(["segment","region","country","tier"]);
 let dvScoreMode=LS.get("dvScoreMode2","raw");         // "percentile" | "raw" (raw default)
 let dvColOrder=LS.get("dvColOrder",null);             // array of keys, or null = default
@@ -1929,14 +1932,14 @@ function fillHowCard(){
   const w=SUM.weights||{}; const pct=k=>Math.round((w[k]||0)*100);
   const groups=[
     {name:"Visual errors", keys:["figure_corrections","retractions"],
-     why:"A figure already failed peer review, or the paper was pulled — the hardest proof their visuals aren't holding up. Weighted most because it is demand we can see, not infer.",
-     src:"Crossref · Retraction Watch · Europe PMC"},
+     why:"A figure was corrected, or the paper was retracted specifically for an image reason (duplication, manipulation, falsified images) — the hardest proof their visuals aren't holding up. Retractions count only when Retraction Watch names a figure/image cause.",
+     src:"Crossref · Europe PMC · Retraction Watch reason codes"},
     {name:"Hard-to-draw science", keys:["modality_fit","clinical_demand"],
-     why:"Work in modalities with no usable stock icons — every figure is drawn from scratch, which is exactly what Full-Serve sells.",
+     why:"Published & patented work in modalities with no usable stock icons (bispecifics, ADCs, CRISPR, CAR-T, radiopharma), plus a matching clinical-trial pipeline — every figure is drawn from scratch, exactly what Full-Serve sells.",
      src:"ClinicalTrials.gov · modality tags on each record"},
     {name:"Fresh pipeline", keys:["preprints","trigger_recency"],
-     why:"Figures being made right now, before the journal version. We decay older signals so a lab in motion today outranks one that was busy years ago — timing beats cold outreach.",
-     src:"Europe PMC preprints (bioRxiv / medRxiv)"},
+     why:"Complex-modality preprints — figures being made right now in exactly that hard-to-draw science, before the journal version. We decay older signals so a lab in motion today outranks one busy years ago.",
+     src:"Europe PMC preprints (bioRxiv / medRxiv) · modality tags"},
     {name:"Ability to pay", keys:["budget","funding"],
      why:"Evidence they can actually fund the work — grant dollars for labs, R&D scale for companies. A real need with no budget isn't a deal. (Deal size itself is shown on each account but is not part of the score.)",
      src:"NIH RePORTER · EU CORDIS · SEC 10-K"},

@@ -111,20 +111,23 @@ SOURCES = [
      "note": "REST search for correction/erratum notices, with the figure-term "
              "subset flagged. The primary TRIGGER layer."},
     {"key": "crossref_retractions",
-     "label": "Retractions (Retraction Watch via Crossref)",
-     "org": "Crossref / Retraction Watch", "vintage": f"{WINDOW_START} to {WINDOW_END}",
-     "url": "https://api.crossref.org",
-     "note": "Works with update-type:retraction. A stronger trigger than a "
-             "correction; attributed to the original paper's institution."},
+     "label": "Figure-caused retractions (Retraction Watch reasons)",
+     "org": "Retraction Watch Database (open via Crossref Labs)", "vintage": f"{WINDOW_START} to {WINDOW_END}",
+     "url": "https://api.labs.crossref.org/data/retractionwatch",
+     "note": "Retractions joined by DOI to the Retraction Watch reason taxonomy; "
+             "the score counts only those with an IMAGE/figure reason (image "
+             "duplication, manipulation, error/falsification of images, …) — a "
+             "high-precision 'their visuals failed' signal, not every retraction."},
     {"key": "biorxiv_preprints",
      "label": "Preprints (bioRxiv / medRxiv) — earliest visual-demand signal",
      "org": "bioRxiv / medRxiv (Cold Spring Harbor Laboratory)",
      "vintage": f"last {PREPRINT_WINDOW_DAYS} days",
      "url": "https://api.biorxiv.org/",
      "note": "Just-posted preprints, attributed to the corresponding-author "
-             "institution the API prints on every record. A preprint needs "
-             "publication figures / a graphical abstract within weeks — the "
-             "earliest public demand signal, before any journal or correction."},
+             "institution the API prints on every record. The score counts only "
+             "COMPLEX-MODALITY preprints (title matches the modality vocabulary) — "
+             "the earliest demand in exactly the drawn-from-scratch science "
+             "Full-Serve sells, before any journal or correction."},
     {"key": "crossref_inpress",
      "label": "Just-accepted / in-press papers (visual-delivery window)",
      "org": "Crossref", "vintage": f"{WINDOW_START} to {WINDOW_END}",

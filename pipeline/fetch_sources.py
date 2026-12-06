@@ -22,6 +22,7 @@ Usage:   python3 fetch_sources.py          (uses cache where present)
 
 from __future__ import annotations
 import csv
+import io
 import json
 import os
 import re
@@ -44,6 +45,13 @@ NIH = "https://api.reporter.nih.gov/v2/projects/search"
 CTGOV = "https://clinicaltrials.gov/api/v2/studies"
 SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
 SEC_FRAMES = "https://data.sec.gov/api/xbrl/frames/us-gaap"
+# Retraction Watch Database, distributed openly by Crossref Labs. Carries a
+# structured reason taxonomy (incl. a family of image/figure reason codes) that
+# the plain Crossref update records do NOT, letting us isolate figure-CAUSED
+# retractions. The endpoint requires any mailto; we send a generic one, never
+# the user's own address.
+RW_DATA = "https://api.labs.crossref.org/data/retractionwatch"
+RW_CONTACT = "demand-mapper@example.com"
 
 FORCE = os.environ.get("FORCE") == "1"
 _CA = "/root/.ccr/ca-bundle.crt"
@@ -330,11 +338,53 @@ def _crossref_cursor(filter_str, select, target, label, rows=100):
 # ==========================================================================
 # LAYER 2 — retractions (Crossref / Retraction Watch)
 # ==========================================================================
+def _norm_doi(d):
+    return (d or "").strip().lower().replace("https://doi.org/", "").replace("http://doi.org/", "")
+
+
+def fetch_retraction_reasons():
+    """Retraction Watch reason taxonomy (open via Crossref Labs). Returns
+    {normalised_doi: [image_reason, ...]} for every record that carries at least
+    one IMAGE/figure reason (duplication of image, manipulation of images, error
+    in image, falsification/fabrication of image, concerns about image, …). Keyed
+    by BOTH the retraction-notice DOI and the original-paper DOI, so a retraction
+    we already have can be matched on either. This is what lets us flag figure-
+    CAUSED retractions — a far more precise 'their visuals failed' signal than a
+    title keyword scan. Cached; downloads the ~66 MB CSV only on a cold run."""
+    cached = _load("rw_figure_reasons.json")
+    if cached is not None:
+        print(f"  [cache] RW figure reasons: {len(cached)} DOIs")
+        return cached
+    print("  retraction reasons: downloading Retraction Watch DB (Crossref Labs)...", flush=True)
+    try:
+        raw = _request_bytes(f"{RW_DATA}?{RW_CONTACT}", "crossref-labs")
+    except Exception as e:  # noqa: BLE001
+        print(f"    ! RW download failed ({e}); figure-caused retractions unavailable")
+        _save("rw_figure_reasons.json", {})
+        return {}
+    out = {}
+    rdr = csv.DictReader(io.StringIO(raw.decode("utf-8", "replace")))
+    for row in rdr:
+        reasons = [x.strip().lstrip("+").strip()
+                   for x in (row.get("Reason") or "").split(";") if x.strip()]
+        img = [r for r in reasons if "image" in r.lower()]
+        if not img:
+            continue
+        for key in (row.get("RetractionDOI"), row.get("OriginalPaperDOI")):
+            k = _norm_doi(key)
+            if k and k != "unavailable":
+                out[k] = img
+    _save("rw_figure_reasons.json", out)
+    print(f"    -> {len(out)} DOIs with an image/figure retraction reason")
+    return out
+
+
 def fetch_retractions():
     cached = _load("retractions.json")
     if cached is not None:
-        print(f"  [cache] retractions: {len(cached)}")
-        return cached
+        out = cached
+        print(f"  [cache] retractions: {len(out)}")
+        return _annotate_figure_caused(out)
     print("  retractions: fetching from Crossref (cursor-paged)...", flush=True)
     out, lookups = [], 0
     items = _crossref_cursor(
@@ -371,7 +421,30 @@ def fetch_retractions():
     _save("doi_affiliation.json", _DOI_AFF)
     _save("retractions.json", out)
     print(f"    -> {len(out)} retractions ({sum(1 for r in out if r['org_key'])} attributed)")
-    return out
+    return _annotate_figure_caused(out)
+
+
+def _annotate_figure_caused(records):
+    """Tag each retraction with whether it was figure-CAUSED, by joining its DOI
+    to the Retraction Watch image/figure reason set. Sets figure_caused (+ the
+    matched reasons) and upgrades figure_measured — the old title keyword scan
+    only caught ~1% of retractions; the reason join catches the real ones."""
+    reasons = fetch_retraction_reasons()
+    if not reasons:
+        for r in records:
+            r.setdefault("figure_caused", False)
+        return records
+    nfig = 0
+    for r in records:
+        img = reasons.get(_norm_doi(r.get("ref")))
+        r["figure_caused"] = bool(img)
+        if img:
+            r["reasons"] = img
+            r["figure_measured"] = True
+            nfig += 1
+    _save("retractions.json", records)
+    print(f"    retractions: {nfig} figure-caused (Retraction Watch image reasons)")
+    return records
 
 
 # ==========================================================================

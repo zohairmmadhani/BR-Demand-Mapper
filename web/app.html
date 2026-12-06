@@ -297,12 +297,19 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .lg-method b{color:var(--ink-soft)}
 .lg-method a{display:inline-block;margin-top:4px;color:var(--accent);text-decoration:none;font-weight:600}
 /* "How we score" floating explainer */
-#howcard{position:fixed;left:12px;bottom:12px;z-index:430;width:252px;padding:0;overflow:auto;
-  resize:horizontal;min-width:200px;max-width:560px}
-.how-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:none;color:var(--ink);font:700 11px/1.1 "Space Grotesk";letter-spacing:.5px;text-transform:uppercase;padding:11px 12px;cursor:pointer}
+#howcard{position:fixed;left:12px;bottom:12px;z-index:430;width:252px;padding:0;overflow:hidden;
+  display:flex;flex-direction:column;min-width:200px;max-width:600px;min-height:40px;max-height:84vh}
+/* bottom-docked, so the resizable edges are the TOP and the RIGHT: a grip lives
+   in the top-right corner. Dragging it up makes the card grow upward (bottom
+   stays pinned) and dragging it right makes it wider (left stays pinned). */
+.how-rz{display:none;position:absolute;top:0;right:0;width:22px;height:22px;z-index:6;cursor:nesw-resize;opacity:.5;
+  background:linear-gradient(225deg,var(--ink-faint) 0 1.5px,transparent 1.5px 4px,var(--ink-faint) 4px 5.5px,transparent 5.5px 8px,var(--ink-faint) 8px 9.5px,transparent 9.5px)}
+.how-rz:hover{opacity:.95}
+#howcard.open .how-rz{display:block}
+.how-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:none;color:var(--ink);font:700 11px/1.1 "Space Grotesk";letter-spacing:.5px;text-transform:uppercase;padding:11px 26px 11px 12px;cursor:pointer}
 .how-chev{transition:transform .15s;color:var(--ink-faint)}
 #howcard.open .how-chev{transform:rotate(90deg)}
-.how-body{display:none;padding:0 12px 12px;max-height:48vh;overflow:auto}
+.how-body{display:none;padding:0 12px 12px;overflow:auto;flex:1 1 auto;min-height:0}
 #howcard.open .how-body{display:block}
 .how-lead{font-size:11px;color:var(--ink-soft);line-height:1.5;margin-bottom:8px}
 .how-sig{padding:7px 0;border-top:1px solid var(--border)}
@@ -2085,15 +2092,35 @@ function initResizer(id,panel,side){
   { const sd=document.getElementById("srcDownload"); if(sd) sd.onclick=(e)=>{e.stopPropagation();exportCSV();}; }
   // "How we score" card: open by default, collapsible, state remembered.
   { const hc=document.getElementById("howcard"), ht=document.getElementById("howToggle");
-    if(LS.get("howOpen",true)) hc.classList.add("open");
-    ht.onclick=()=>{ hc.classList.toggle("open"); LS.set("howOpen",hc.classList.contains("open")); };
+    const sz=LS.get("howSize",null);            // {w,h} the user last dragged to
+    const openByDefault=LS.get("howOpen",true);
+    // compact default so the card doesn't fill the screen; user drags to grow
+    const openHeight=()=>{ const z=LS.get("howSize",null); return (z&&z.h)?z.h:Math.round(window.innerHeight*0.46); };
+    if(sz&&sz.w) hc.style.width=sz.w+"px";       // width persists open or closed
+    if(openByDefault){ hc.classList.add("open"); hc.style.height=openHeight()+"px"; }
+    ht.onclick=()=>{
+      const open=hc.classList.toggle("open"); LS.set("howOpen",open);
+      // keep an explicit height only while open; collapsed, shrink to the header
+      hc.style.height = open ? openHeight()+"px" : "";
+    };
     const hs=document.getElementById("howSrc"); if(hs) hs.onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
-    // the card is user-resizable by width (CSS resize:horizontal); remember it.
-    const hw=LS.get("howWidth",null); if(hw) hc.style.width=hw+"px";
-    let hwT=null;
-    new ResizeObserver(()=>{ clearTimeout(hwT); hwT=setTimeout(()=>{
-      LS.set("howWidth",Math.round(hc.offsetWidth));
-    },250); }).observe(hc);
+    // top-right drag grip: up = taller (bottom pinned), right = wider (left pinned)
+    const grip=document.createElement("div"); grip.className="how-rz"; grip.title="Drag to resize"; hc.appendChild(grip);
+    grip.addEventListener("pointerdown",e=>{
+      e.preventDefault(); e.stopPropagation();
+      const r=hc.getBoundingClientRect(), sw=r.width, sh=r.height, sx=e.clientX, sy=e.clientY;
+      try{grip.setPointerCapture(e.pointerId);}catch(_){}
+      const mm=ev=>{
+        const w=Math.max(200,Math.min(600, sw+(ev.clientX-sx)));
+        const h=Math.max(44,Math.min(window.innerHeight*0.84, sh+(sy-ev.clientY)));
+        hc.style.width=w+"px"; hc.style.height=h+"px";
+      };
+      const mu=()=>{
+        document.removeEventListener("pointermove",mm); document.removeEventListener("pointerup",mu);
+        LS.set("howSize",{w:Math.round(hc.offsetWidth),h:Math.round(hc.offsetHeight)});
+      };
+      document.addEventListener("pointermove",mm); document.addEventListener("pointerup",mu);
+    });
   }
   document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
   document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};

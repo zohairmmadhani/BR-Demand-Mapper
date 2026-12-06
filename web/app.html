@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>BioRender Demand Mapper — Visual Bottleneck Radar</title>
+<title>Demand Signal Mapper — Full-Serve Upsell Radar</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -121,8 +121,10 @@ body.datamode #legend,body.datamode #drawer{display:none!important}
 .dvpop .popn{color:var(--ink-faint);font-size:10.5px}
 .dv-tier{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .modterm{cursor:help;border-bottom:1px dotted currentColor}
-header .count{font-size:12px;color:var(--ink-soft)}
+header .count{font-size:12px;color:var(--ink-soft);background:none;border:none;font-family:inherit;cursor:pointer;padding:6px 8px;border-radius:9px;transition:background .12s}
+header .count:hover{background:var(--chip)}
 header .count b{color:var(--accent);font-family:"Space Grotesk"}
+.count-i{color:var(--ink-faint);margin-left:3px}
 .iconbtn{border:1px solid var(--border);background:var(--chip);color:var(--ink);border-radius:9px;
   height:32px;padding:0 10px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:500}
 .iconbtn:hover{border-color:var(--accent)}
@@ -284,6 +286,9 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .lg-shapes svg{flex:none}
 .lg-size{font-size:9.5px;color:var(--ink-faint);margin:8px 0 2px}
 .lg-rule{height:1px;background:var(--border);margin:8px 0 6px}
+.lg-method{font-size:10px;line-height:1.5;color:var(--ink-faint)}
+.lg-method b{color:var(--ink-soft)}
+.lg-method a{display:inline-block;margin-top:4px;color:var(--accent);text-decoration:none;font-weight:600}
 .lg-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;margin:3px 0;font-size:11px;color:var(--ink-soft)}
 .lg-toggle input{accent-color:var(--accent);margin:0}
 .lg-pin{width:9px;height:9px;border-radius:50%;flex:none}
@@ -316,6 +321,9 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .sb-tier{display:inline-block;width:max-content;font-size:11.5px;font-weight:800;color:#fff;padding:2px 11px;border-radius:999px}
 .sb-cap{font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.6px}
 .flagchip{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.3px;padding:3px 9px;border-radius:999px}
+.brbadge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.2px;padding:3px 10px;border-radius:999px;cursor:help}
+.brbadge.on{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35)}
+.brbadge.off{background:var(--chip);color:var(--ink-faint);border:1px solid var(--border)}
 
 /* "why now" — the demand signal, quantitative, the hero of the sheet */
 .signalbox{margin:15px 0 4px;padding:14px;border-radius:14px;border:1px solid var(--border);
@@ -454,6 +462,10 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 #modal .box{max-width:720px;max-height:84vh;overflow:auto;padding:22px;width:100%}
 #modal h2{margin:0 0 4px;font-size:18px}
 #modal .msub{color:var(--ink-soft);font-size:12.5px;margin-bottom:14px}
+.srch{font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin:18px 0 6px}
+.srch-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mbul{margin:0 0 4px;padding-left:18px;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.mbul li{margin:2px 0}
 #modal table{width:100%;border-collapse:collapse;font-size:12px}
 #modal td,#modal th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
 #modal th{color:var(--ink-faint);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
@@ -530,14 +542,13 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 
 <header>
   <div class="logo">◆</div>
-  <h1>Demand Mapper <span class="tag">· Full-Serve Radar</span></h1>
+  <h1>Demand Signal Mapper <span class="tag">· Full-Serve Upsell Radar</span></h1>
   <nav class="tabs" id="viewTabs">
     <button class="vtab on" id="tabMap" data-view="map">Map</button>
     <button class="vtab" id="tabData" data-view="data">Data</button>
   </nav>
   <div class="spacer"></div>
-  <div class="count" title="Organizations flagged by at least one live, public demand signal (figure corrections, preprints, patents, or a complex-modality pipeline), that pass your current filters."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> Full-Serve demand</div>
-  <button class="iconbtn" id="themeBtn" title="Toggle dark / light">◐</button>
+  <button class="count" id="countBtn" title="Click for full methodology. Flagged = at least one live, dated public demand signal — figure corrections & retractions (Crossref / Retraction Watch), preprints (Europe PMC), patent figures (Google Patents), or a complex-modality trial pipeline (ClinicalTrials.gov). $ = each account's yearly figures × the Full-Serve per-figure fee. Click for the full breakdown."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> Full-Serve demand <span class="count-i">ⓘ</span></button>
   <button class="iconbtn" id="exportBtn" title="Export the ranked lead list as CSV">↓ CSV</button>
   <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ Sources</button>
 </header>
@@ -557,6 +568,12 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:#dc2626"></span> Hot ≥ 75</label>
   <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:#8b83a6"></span> Warm 45–74</label>
   <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:#2563eb"></span> Cold &lt; 45</label>
+  <div class="lg-rule"></div>
+  <div class="lg-method">
+    <b>Score</b> = live public demand signals — paper corrections, preprints, patents, complex trials.<br>
+    Redder = more unmet figure demand, widening the illustrator supply gap.
+    <a href="#" id="lgSrc">How we flag · sources ↗</a>
+  </div>
 </div>
 
 <!-- BOTTOM DRAWER (opens when a dot is selected) -->
@@ -585,13 +602,30 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <div id="modal">
   <div class="box card">
     <button class="dw-close" id="modalClose" style="position:sticky;float:right;top:0">✕</button>
-    <h2>No black box — where every number comes from</h2>
+    <h2>Where every number comes from</h2>
     <div class="msub" id="modalMethod"></div>
-    <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase">The demand &gt; supply gap</h4>
+
+    <h4 class="srch">How we flag an account</h4>
+    <ul class="mbul">
+      <li>It has ≥ 1 <b>live, dated public signal</b> tying figure work to that org.</li>
+      <li>Signals: figure corrections &amp; retractions · preprints · patent figures · complex-modality trials.</li>
+      <li>Each record is matched to the org by institution ID (ROR) — no guessing.</li>
+    </ul>
+
+    <h4 class="srch">How we size the $/yr</h4>
+    <ul class="mbul">
+      <li><b>Figures per year × Full-Serve fee per figure.</b></li>
+      <li>Figures/yr ≈ recent papers × ~6 figures each, plus patent &amp; in-press figures.</li>
+      <li>We floor on flagged records, so a quiet account is never inflated.</li>
+    </ul>
+
+    <h4 class="srch">Demand vs. illustrator supply</h4>
     <div id="demandSupply"></div>
-    <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase">Data sources</h4>
+
+    <h4 class="srch srch-row">Data sources
+      <button class="iconbtn" id="srcDownload" title="Download the full ranked dataset (every account, every column) as CSV">↓ Download data</button></h4>
     <table><thead><tr><th>Signal / layer</th><th>Source</th><th>Vintage</th></tr></thead><tbody id="srcRows"></tbody></table>
-    <h4 style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-top:18px">Honest limits</h4>
+    <h4 class="srch">Honest limits</h4>
     <ul class="limits" id="limitRows"></ul>
     <div class="srcnote" style="margin-top:14px"><b>Scoring weights:</b> <span id="weightLine"></span></div>
   </div>
@@ -1096,7 +1130,10 @@ function select(id, pan){
   const i = INST.find(x=>x.ror_id===id);
   if(!i) return;
   if(pan && i.lat!=null) MAP.setView([i.lat,i.lng], Math.max(MAP.getZoom(),5),{animate:true});
-  const m = markers.get(id); if(m) m.openTooltip();
+  // NB: do not force-open the marker tooltip here — a programmatically opened
+  // tooltip stays stuck on the map after the drawer closes. Tooltips show on
+  // hover only. Re-render so the selected marker gets its ring.
+  renderMarkers();
   drawDrawer(i);
   document.getElementById("drawer").classList.add("open");
   renderList();
@@ -1149,11 +1186,14 @@ function drawDrawer(i){
     <div class="sb-meta"><span class="sb-tier" style="background:${tierColor(i._tier)}">${i._tier}</span><span class="sb-cap">demand score</span></div>
   </div>`;
   const onBR=(i.biorender_mentions||0)>0;
+  // explicit BioRender status for EVERY account — ✓ customer or ✗ net-new.
+  const brBadge=onBR
+    ? `<span class="brbadge on" title="Their papers credit BioRender in the acknowledgements — already a customer, so Full-Serve is an upgrade on their hardest figures.">✓ On BioRender</span>`
+    : `<span class="brbadge off" title="No BioRender credit found in their public papers — a net-new Full-Serve opportunity.">✗ Not on BioRender</span>`;
   const flagChips=[
-    i.accelerating?`<span class="flagchip" style="background:rgba(13,148,136,.15);color:var(--accent-2)" title="Their signal rate is speeding up vs a year ago">&#9650; ACCELERATING</span>`:"",
+    i.accelerating?`<span class="flagchip" style="background:rgba(13,148,136,.15);color:var(--accent-2)" title="Their demand signals are speeding up vs a year ago, while the trained-illustrator pool stays flat — so their supply–demand gap is widening fastest.">&#9650; DEMAND ACCELERATING</span>`:"",
     i.rising_demand?`<span class="flagchip" style="background:rgba(124,58,237,.16);color:#a78bfa" title="A live complex-modality clinical pipeline, no published correction yet - the figure workload is coming">&#9670; PIPELINE BUILDING</span>`:"",
-    i.recently_raised?`<span class="flagchip" style="background:rgba(180,83,9,.16);color:#f59e0b" title="Recently raised equity capital - budget now, about to spend">$ RAISED CAPITAL</span>`:"",
-    onBR?`<span class="flagchip" style="background:rgba(37,99,235,.16);color:#60a5fa" title="Their papers credit BioRender in the acknowledgements - they already draw with us, so Full-Serve is an upgrade on their hardest figures.">&#9670; ALREADY ON BIORENDER</span>`:""
+    i.recently_raised?`<span class="flagchip" style="background:rgba(180,83,9,.16);color:#f59e0b" title="Recently raised equity capital - budget now, about to spend">$ RAISED CAPITAL</span>`:""
   ].join("");
 
   /* ---------- why now (one-line timing hook) ---------- */
@@ -1400,7 +1440,7 @@ function drawDrawer(i){
       <div class="dw-name">${esc(i.name)}</div>
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
       ${scoreBig}
-      ${flagChips?`<div class="badges">${flagChips}</div>`:""}
+      <div class="badges">${brBadge}${flagChips}</div>
       ${whyNow}
     </div>
     ${bottleneckHtml}
@@ -1700,7 +1740,9 @@ function switchView(v){
    Sources modal
 =================================================================== */
 function fillModal(){
-  document.getElementById("modalMethod").textContent = SUM.methodology;
+  // keep this short — the bulleted sections below carry the detail.
+  document.getElementById("modalMethod").textContent =
+    "Every number traces to a dated public record or an editable assumption — no black box.";
   const sd=SUM.supply_demand;
   const dsEl=document.getElementById("demandSupply");
   if(sd && dsEl){
@@ -1807,8 +1849,9 @@ function initResizer(id,panel,side){
    Boot
 =================================================================== */
 (async function(){
-  // theme: default light, but remember the user's choice (toggle in header)
-  document.documentElement.setAttribute("data-theme", LS.get("theme","light"));
+  // single dark theme (toggle removed) — force it so a stale saved "light"
+  // can't strand anyone without a way to switch back.
+  document.documentElement.setAttribute("data-theme","dark"); LS.set("theme","dark");
 
   DATA=await loadData(); INST=DATA.institutions; SUM=DATA.summary;
   computeMedians();
@@ -1840,19 +1883,22 @@ function initResizer(id,panel,side){
   initFilters();     // region / entity multi-select dropdowns, built once
   refresh();
 
-  // auto-open the #1 lead for first-time visitors
-  if(ranked.length && !LS.get("seen",false)){ select(ranked[0].ror_id,true); LS.set("seen",true); }
+  // auto-open the top lead on every load so visitors land on real detail
+  // (no map pan, so the full map stays in view behind the panel).
+  if(ranked.length){ select(ranked[0].ror_id,false); }
 
   // wiring
-  document.getElementById("themeBtn").onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
   document.getElementById("srcBtn").onclick=()=>document.getElementById("modal").classList.add("open");
+  document.getElementById("countBtn").onclick=()=>document.getElementById("modal").classList.add("open");
+  { const ls=document.getElementById("lgSrc"); if(ls) ls.onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");}; }
+  { const sd=document.getElementById("srcDownload"); if(sd) sd.onclick=(e)=>{e.stopPropagation();exportCSV();}; }
   document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
   document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};
   document.getElementById("exportBtn").onclick=exportCSV;
   document.getElementById("dvCSV").onclick=exportCSV;
   document.querySelectorAll(".vtab").forEach(b=>b.onclick=()=>switchView(b.dataset.view));
   document.getElementById("dvSearch").addEventListener("input",()=>{ if(dvBuilt) paintDataTable(); });
-  document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderList();};
+  document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderMarkers();renderList();};
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
 
   initLegendDrag();

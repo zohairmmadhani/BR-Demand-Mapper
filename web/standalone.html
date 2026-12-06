@@ -734,7 +734,7 @@ body.datamode #legend,body.datamode #drawer{display:none!important}
 .dv-controls{display:flex;align-items:center;gap:10px;margin-top:10px}
 #dvSearch{flex:0 0 340px;max-width:50%;border:1px solid var(--border);background:var(--panel-solid);color:var(--ink);border-radius:9px;padding:8px 11px;font-size:12.5px}
 .dv-count{font-size:11.5px;color:var(--ink-faint)}
-.dv-wrap{flex:1;overflow:auto}
+.dv-wrap{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #dvTable{border-collapse:separate;border-spacing:0;font-size:12px;table-layout:fixed;min-width:100%}
 #dvTable th,#dvTable td{padding:7px 11px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border);overflow:hidden;text-overflow:ellipsis}
 #dvTable th:first-child,#dvTable td:first-child,#dvTable th.l,#dvTable td.l{text-align:left}
@@ -1169,6 +1169,34 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   #drawer{width:94vw}
   #legend{display:none}
 }
+/* ---- phones ---- */
+@media (max-width:640px){
+  /* tidy the cramped header: drop the long tagline, flagged-count pill and
+     redundant CSV button; keep logo, short title, Map/Data tabs, Sources */
+  header{gap:8px;padding:0 10px}
+  header h1{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  header .tag{display:none}
+  header .count{display:none}
+  header #exportBtn{display:none}
+  #srcBtn .btn-txt{display:none}
+  .tabs{margin-left:6px}
+  .vtab{padding:6px 12px}
+  #srcBtn{padding:7px 10px;font-size:13px}
+  /* floating "how we score" card gets in the way on a small screen */
+  #howcard{display:none}
+  /* drawer becomes a full-width sheet with a big, obvious close button */
+  #drawer{top:52px;right:0;left:0;bottom:0;width:auto;max-width:none;
+    border-radius:16px 16px 0 0}
+  #drawer .inner{padding:14px 14px 22px}
+  .dw-close{width:36px;height:36px;font-size:18px;top:9px;right:9px}
+  /* data table: let the instruction line collapse and the search fill the row
+     so the grid itself owns the width and pans freely left/right + up/down */
+  #dataView{top:52px}
+  .dv-head{padding:11px 12px 9px}
+  .dv-eq{display:none}
+  .dv-controls{flex-wrap:wrap;gap:8px}
+  #dvSearch{flex:1 1 100%;max-width:none}
+}
 .resizer{position:absolute;z-index:5}
 #drawer .resizer{top:0;bottom:0;left:-3px;width:8px;cursor:col-resize}
 
@@ -1250,7 +1278,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="spacer"></div>
   <button class="count" id="countBtn" title="Click for full methodology. Flagged = at least one live, dated public demand signal — figure corrections & retractions (Crossref / Retraction Watch), preprints (Europe PMC), patent figures (Google Patents), or a complex-modality trial pipeline (ClinicalTrials.gov). $ = each account's yearly figures × the Full-Serve per-figure fee. Click for the full breakdown."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> Full-Serve demand <span class="count-i">ⓘ</span></button>
   <button class="iconbtn" id="exportBtn" title="Export the ranked lead list as CSV">↓ CSV</button>
-  <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ Sources</button>
+  <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ <span class="btn-txt">Sources</span></button>
 </header>
 
 <!-- LEGEND / layer toggles (draggable) -->
@@ -3553,8 +3581,10 @@ function initResizer(id,panel,side){
   refresh();
 
   // auto-open the top lead on every load so visitors land on real detail
-  // (no map pan, so the full map stays in view behind the panel).
-  if(ranked.length){ select(ranked[0].ror_id,false); }
+  // (no map pan, so the full map stays in view behind the panel). On phones
+  // the panel is a full sheet that would hide the map, so there we start on
+  // the map and let a tap on a dot open the sheet.
+  if(ranked.length && window.innerWidth>640){ select(ranked[0].ror_id,false); }
 
   // wiring
   document.getElementById("srcBtn").onclick=()=>document.getElementById("modal").classList.add("open");

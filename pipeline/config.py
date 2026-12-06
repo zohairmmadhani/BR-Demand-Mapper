@@ -339,24 +339,26 @@ SEGMENTS = ["University", "Hospital / medical", "Research institute",
 # "visual bottleneck" opportunity score. Must sum to 1.0.
 # --------------------------------------------------------------------------
 WEIGHTS = {
-    "figure_corrections": 0.18,   # figure/visual corrections — THE cleanest "who could use
+    # The score ranks DEMAND only — how much a lab needs bespoke figures right now.
+    # Deal size ($/yr) is deliberately NOT here: it is a dollar-size fact shown on each
+    # account (drawer + map-dot size + the score popup, labelled "not scored"), not a
+    # demand factor. These demand weights were rescaled to sum to 1.0 when deal_size
+    # (formerly 0.18) was removed, keeping their relative balance.
+    "figure_corrections": 0.22,   # figure/visual corrections — THE cleanest "who could use
                                   #   BioRender" signal, so it's the dominant demand trigger
-    "deal_size":          0.18,   # Full-Serve $/yr opportunity (percentile). This is a
-                                  #   Full-Serve-only tool, so the SIZE of the done-for-you job
-                                  #   is part of the rank, not just the need. Computed in
-                                  #   roi_sample (figures/yr x capture x fee) and folded in here.
-    "modality_fit":       0.13,   # triggers touch high-complexity modalities (structural gap);
+    "modality_fit":       0.16,   # triggers touch high-complexity modalities (structural gap);
                                   #   strongest measured lift on the Hot-rate
-    "preprints":          0.10,   # bioRxiv/medRxiv just-posted papers — EARLIEST demand signal
-    "trigger_recency":    0.09,   # how fresh their freshest trigger is (recency bias)
-    "clinical_demand":    0.09,   # ClinicalTrials.gov complex-modality pipeline (demand momentum)
-    "budget":             0.08,   # ability to pay — NIH $ or company R&D-size proxy
-    "funding":            0.06,   # NIH $ specifically (academic ability to pay)
-    "not_served":         0.05,   # little/no existing BioRender use (net-new headroom)
-    "retractions":        0.02,   # retractions — minor supporting signal (rare, handle with care)
-    "publication_volume": 0.02,   # raw output
-    # patent_drawings & in_press are NOT demand weights (they showed ~zero/negative lift on
-    # real need); they feed the deal_size factor above via roi_sample instead.
+    "preprints":          0.12,   # bioRxiv/medRxiv just-posted papers — EARLIEST demand signal
+    "trigger_recency":    0.11,   # how fresh their freshest trigger is (recency bias)
+    "clinical_demand":    0.11,   # ClinicalTrials.gov complex-modality pipeline (demand momentum)
+    "budget":             0.10,   # ability to pay — NIH $ or company R&D-size proxy
+    "funding":            0.07,   # NIH $ specifically (academic ability to pay)
+    "not_served":         0.06,   # little/no existing BioRender use (net-new headroom)
+    "retractions":        0.025,  # retractions — minor supporting signal (rare, handle with care)
+    "publication_volume": 0.025,  # raw output
+    # deal_size, patent_drawings & in_press are NOT demand weights. Patents/in-press showed
+    # ~zero/negative lift on real need; deal size is a $ fact, not demand. All three feed the
+    # deal-size figure (roi_sample: figures/yr x capture x fee) shown on the account instead.
 }
 assert abs(sum(WEIGHTS.values()) - 1.0) < 1e-9, "WEIGHTS must sum to 1.0"
 

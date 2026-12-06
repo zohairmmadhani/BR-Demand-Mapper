@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-05T22:38:28",
+  "generated_at": "2026-12-06T21:23:52",
   "window": {
-    "start": "2023-12-07",
-    "end": "2026-12-05",
+    "start": "2023-12-08",
+    "end": "2026-12-06",
     "months": 36
   },
   "totals": {
@@ -25,28 +25,28 @@
       "name": "Hot",
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
-      "count": 416,
-      "opportunity_size_usd": 162737615
+      "count": 414,
+      "opportunity_size_usd": 154432847
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 496,
-      "opportunity_size_usd": 29574423
+      "count": 501,
+      "opportunity_size_usd": 33021459
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 747,
-      "opportunity_size_usd": 8352612
+      "count": 744,
+      "opportunity_size_usd": 13210344
     }
   ],
   "segment_stats": {
     "_all": {
       "n": 1659,
-      "hot_rate": 25.1,
+      "hot_rate": 25.0,
       "median_deal_usd": 21600,
       "mean_nih_usd": 10067465,
       "pct_funded": 6.9,
@@ -56,7 +56,7 @@
     },
     "University": {
       "n": 770,
-      "hot_rate": 39.7,
+      "hot_rate": 37.4,
       "median_deal_usd": 69660,
       "mean_nih_usd": 13942499,
       "pct_funded": 11.2,
@@ -66,7 +66,7 @@
     },
     "Hospital / medical": {
       "n": 245,
-      "hot_rate": 23.7,
+      "hot_rate": 24.1,
       "median_deal_usd": 16200,
       "mean_nih_usd": 9606279,
       "pct_funded": 4.5,
@@ -76,7 +76,7 @@
     },
     "Research institute": {
       "n": 278,
-      "hot_rate": 14.0,
+      "hot_rate": 17.3,
       "median_deal_usd": 16200,
       "mean_nih_usd": 12284734,
       "pct_funded": 5.4,
@@ -96,7 +96,7 @@
     },
     "Company (biotech / pharma)": {
       "n": 277,
-      "hot_rate": 1.4,
+      "hot_rate": 3.6,
       "median_deal_usd": 5400,
       "mean_nih_usd": 8816,
       "pct_funded": 0.4,
@@ -116,17 +116,16 @@
     }
   },
   "weights": {
-    "figure_corrections": 0.18,
-    "deal_size": 0.18,
-    "modality_fit": 0.13,
-    "preprints": 0.1,
-    "trigger_recency": 0.09,
-    "clinical_demand": 0.09,
-    "budget": 0.08,
-    "funding": 0.06,
-    "not_served": 0.05,
-    "retractions": 0.02,
-    "publication_volume": 0.02
+    "figure_corrections": 0.22,
+    "modality_fit": 0.16,
+    "preprints": 0.12,
+    "trigger_recency": 0.11,
+    "clinical_demand": 0.11,
+    "budget": 0.1,
+    "funding": 0.07,
+    "not_served": 0.06,
+    "retractions": 0.025,
+    "publication_volume": 0.025
   },
   "segments": [
     "University",
@@ -685,7 +684,7 @@
       "key": "europepmc_corrections",
       "label": "Published corrections & errata (figure/visual triggers)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-07 to 2026-12-05",
+      "vintage": "2023-12-08 to 2026-12-06",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "REST search for correction/erratum notices, with the figure-term subset flagged. The primary TRIGGER layer."
     },
@@ -693,7 +692,7 @@
       "key": "crossref_retractions",
       "label": "Retractions (Retraction Watch via Crossref)",
       "org": "Crossref / Retraction Watch",
-      "vintage": "2023-12-07 to 2026-12-05",
+      "vintage": "2023-12-08 to 2026-12-06",
       "url": "https://api.crossref.org",
       "note": "Works with update-type:retraction. A stronger trigger than a correction; attributed to the original paper's institution."
     },
@@ -709,7 +708,7 @@
       "key": "crossref_inpress",
       "label": "Just-accepted / in-press papers (visual-delivery window)",
       "org": "Crossref",
-      "vintage": "2023-12-07 to 2026-12-05",
+      "vintage": "2023-12-08 to 2026-12-06",
       "url": "https://api.crossref.org",
       "note": "Works filtered by from-accepted-date — labs with a 7-14 day window to deliver a high-impact figure or graphical abstract."
     },
@@ -717,7 +716,7 @@
       "key": "uspto_drawings",
       "label": "USPTO drawing objections (37 CFR 1.84)",
       "org": "USPTO Open Data Portal",
-      "vintage": "2023-12-07 to 2026-12-05",
+      "vintage": "2023-12-08 to 2026-12-06",
       "url": "https://data.uspto.gov/",
       "note": "Biotech applications (TC 1600) whose file wrapper shows corrected / replacement drawings — a statutory window to deliver formal figures. Requires a free USPTO ODP API key."
     },
@@ -733,7 +732,7 @@
       "key": "europepmc_pubvolume",
       "label": "Publication volume per institution (deal size)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-07 to 2026-12-05",
+      "vintage": "2023-12-08 to 2026-12-06",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "hitCount of AFF:\"<institution>\" in the window — how many figures they produce."
     },
@@ -741,7 +740,7 @@
       "key": "europepmc_biorender",
       "label": "Existing BioRender usage (net-new vs. upsell)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-07 to 2026-12-05",
+      "vintage": "2023-12-08 to 2026-12-06",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "hitCount of 'BioRender' AND AFF:\"<institution>\"."
     },
@@ -757,7 +756,7 @@
       "key": "budget_model",
       "label": "Budget / ability to pay (incl. companies)",
       "org": "Derived: NIH RePORTER $ + publication & patent scale",
-      "vintage": "2023-12-07 to 2026-12-05",
+      "vintage": "2023-12-08 to 2026-12-06",
       "url": "https://api.reporter.nih.gov/",
       "note": "Blends NIH grant $ (where visible) with publication volume and patent activity so well-funded biotech/pharma companies (no NIH $) still score as high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."
     },
@@ -765,7 +764,7 @@
       "key": "clinical_demand",
       "label": "Complex-modality clinical pipeline (demand momentum)",
       "org": "ClinicalTrials.gov (v2 API)",
-      "vintage": "2023-12-07 to 2026-12-05 (by trial start date)",
+      "vintage": "2023-12-08 to 2026-12-06 (by trial start date)",
       "url": "https://clinicaltrials.gov/",
       "note": "Trials in the high-complexity modalities (bispecifics, ADCs, CRISPR/base editing, CAR-T/TCR-T, radioligand/PROTAC) credited to their lead sponsor. An org launching these trials NOW is a rising-demand account — recent starts are recency-weighted, and a sponsor with enough recent trials but no publishing/patent trigger still enters the map as a forward-looking lead (how growing companies surface). Also feeds budget."
     },
@@ -789,7 +788,7 @@
       "key": "corresponding_author",
       "label": "Corresponding-author contact (public paper metadata)",
       "org": "Europe PMC author records",
-      "vintage": "2023-12-07 to 2026-12-05",
+      "vintage": "2023-12-08 to 2026-12-06",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "Name + email of the corresponding author, read straight from the correction's own Europe PMC record. These are the contact details the authors themselves printed in the paper so readers can reach them — public publication metadata, not private data. Shown so a rep can reach the actual person behind the trigger, with the source DOI alongside it."
     },

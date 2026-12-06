@@ -903,12 +903,13 @@ def main():
         "publication_volume": [i["pub_volume"] for i in institutions],
         "not_served": [1.0 - i["served_ratio"] for i in institutions],
     }
-    # Deal size feeds the score now, so compute the ROI (Full-Serve $/yr) FIRST — it does
-    # not depend on the score — then add it as a scored factor alongside the demand signals.
+    # Deal size ($/yr) is shown on every account (drawer, map-dot size, and the score
+    # popup as a "not scored" line) but is NOT a demand factor — the score ranks DEMAND
+    # only. Compute the ROI here for display; it is intentionally never added to `raw`,
+    # so it cannot enter the percentile blend, the score, or its breakdown.
     for i in institutions:
         i["roi"] = roi_sample(i)
         i["opportunity_size_usd"] = i["roi"]["deal_value_usd"]
-    raw["deal_size"] = [i["opportunity_size_usd"] for i in institutions]
 
     pr = {k: percentile_ranks(v) for k, v in raw.items()}
     for idx, i in enumerate(institutions):

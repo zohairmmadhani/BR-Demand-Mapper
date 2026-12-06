@@ -1855,7 +1855,8 @@ function openCalcPop(anchor,ror){
     <table class="poptab"><thead><tr><th class="l">Signal</th><th>Wt</th><th>Pctile</th><th>= pts</th></tr></thead>
       <tbody>${rows}</tbody>
       <tfoot><tr><td class="l">Weighted blend (raw)</td><td></td><td></td><td><b>${(i.opportunity||0).toFixed(1)}</b></td></tr></tfoot></table>
-    <div class="popnote">Percentile score: <b>${(i.fit||0).toFixed(1)}</b> · Raw (stretched 0–100): <b>${dvScoreStretch(i).toFixed(1)}</b>. Column shows <b>${dvScoreMode}</b>.</div>`, anchor);
+    <div class="popnote">Percentile score: <b>${(i.fit||0).toFixed(1)}</b> · Raw (stretched 0–100): <b>${dvScoreStretch(i).toFixed(1)}</b>. Column shows <b>${dvScoreMode}</b>.</div>
+    <div class="popnote">Deal size — shown for context, <b>not</b> part of the score: <b>$${shortUSD(i.opportunity_size_usd)}/yr</b> Full-Serve figure demand.</div>`, anchor);
 }
 function openFilterPop(k,anchor){
   const c=dvCol(k);
@@ -1936,9 +1937,9 @@ function fillHowCard(){
     {name:"Fresh pipeline", keys:["preprints","trigger_recency"],
      why:"Figures being made right now, before the journal version. We decay older signals so a lab in motion today outranks one that was busy years ago — timing beats cold outreach.",
      src:"Europe PMC preprints (bioRxiv / medRxiv)"},
-    {name:"Deal size & budget", keys:["deal_size","budget","funding"],
-     why:"Yearly figure volume, plus evidence they can pay. A big need with no budget is not a deal, so size and funding share real weight.",
-     src:"Europe PMC volume · NIH RePORTER · EU CORDIS · SEC 10-K"},
+    {name:"Ability to pay", keys:["budget","funding"],
+     why:"Evidence they can actually fund the work — grant dollars for labs, R&D scale for companies. A real need with no budget isn't a deal. (Deal size itself is shown on each account but is not part of the score.)",
+     src:"NIH RePORTER · EU CORDIS · SEC 10-K"},
     {name:"Headroom", keys:["not_served","publication_volume"],
      why:"Output that figure support hasn't caught up with yet — room to grow the account. A light tie-breaker, not a driver.",
      src:"Publication volume · served-ratio estimate"},

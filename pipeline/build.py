@@ -216,6 +216,34 @@ def compute_momentum(trs):
     return out
 
 
+def trial_moment(phase, sponsor_class, status):
+    """Heuristic lean for WHICH customer moment a trial points to — a labelled hint,
+    not a fact. Industry late-phase / completed -> regulatory & commercial (launch,
+    medical-affairs KOL decks, submission figures); industry early-phase -> investor
+    (data readouts drive the next raise); academic / other -> publication."""
+    p = phase or ""
+    late = ("Phase 3" in p) or ("Phase 4" in p) or (status or "").lower().startswith("completed")
+    industry = (sponsor_class or "") == "INDUSTRY"
+    if industry and late:
+        return "Regulatory / commercial"
+    if industry:
+        return "Investor"
+    return "Publication"
+
+
+def months_until(date_str):
+    """Whole months from today to a YYYY-MM-DD date (negative = already past)."""
+    if not date_str:
+        return None
+    try:
+        import datetime
+        d = datetime.date.fromisoformat(date_str[:10])
+        t = datetime.date.today()
+        return (d.year - t.year) * 12 + (d.month - t.month)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def ct_metrics(ct_list):
     """Summarise an org's complex-modality clinical pipeline (ClinicalTrials.gov).
     Future-dated (planned) starts are clamped to 'today' so they count as current
@@ -788,12 +816,18 @@ def main():
             "modality_demand": modality_breakdown(trs, ctm["modalities"]),
             "n_modality_triggers": sum(1 for t in trs if t.get("_modalities")),
             "n_figure_retractions": sum(1 for t in trs if t["type"] == "retraction" and t.get("figure_caused")),
+            # profile-only context (NOT scored, NOT mapped): public research $ tied to each image-dup retraction
+            "retraction_cost_usd": sum(1 for t in trs if t["type"] == "retraction" and t.get("figure_caused"))
+                                   * C.ECONOMICS["retraction_funded_cost_usd"]["value"],
             "n_modality_preprints": sum(1 for t in trs if t["type"] == "preprint" and t.get("_modalities")),
             "n_biorender_corrections": sum(1 for t in trs if t["type"] == "correction" and t.get("biorender_helpable")),
             "n_visual_errors_in_modality": n_visual_err_mod,   # OVERLAP (shown only when > 0)
             "ct_trials_list": [
                 {"nct": r["nct"], "phase": r.get("phase"), "status": r.get("status"),
                  "condition": r.get("condition"), "date": (r.get("date") or "")[:10],
+                 "readout": (r.get("readout") or "")[:10] or None,
+                 "months_to_readout": months_until(r.get("readout")),
+                 "moment": trial_moment(r.get("phase"), r.get("sponsor_class"), r.get("status")),
                  "modalities": r.get("modalities") or [],
                  "link": f"https://clinicaltrials.gov/study/{r['nct']}"}
                 for r in sorted(ct_by_ror.get(ror_id, []), key=lambda x: (x.get("date") or ""), reverse=True)[:8]
@@ -848,10 +882,13 @@ def main():
                         "figure_retractions": 0.0, "modality_preprints": 0.0},
             "total_triggers": 0, "n_corrections": 0, "n_figure": 0, "figure_share": 0.0,
             "n_figure_retractions": 0, "n_modality_preprints": 0, "n_biorender_corrections": 0,
-            "n_visual_errors_in_modality": 0,
+            "n_visual_errors_in_modality": 0, "retraction_cost_usd": 0,
             "ct_trials_list": [
                 {"nct": r["nct"], "phase": r.get("phase"), "status": r.get("status"),
                  "condition": r.get("condition"), "date": (r.get("date") or "")[:10],
+                 "readout": (r.get("readout") or "")[:10] or None,
+                 "months_to_readout": months_until(r.get("readout")),
+                 "moment": trial_moment(r.get("phase"), r.get("sponsor_class"), r.get("status")),
                  "modalities": r.get("modalities") or [],
                  "link": f"https://clinicaltrials.gov/study/{r['nct']}"}
                 for r in sorted(ct_list, key=lambda x: (x.get("date") or ""), reverse=True)[:8]

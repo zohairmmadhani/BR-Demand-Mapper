@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T06:58:05",
+  "generated_at": "2026-12-07T23:26:39",
   "window": {
     "start": "2023-12-09",
     "end": "2026-12-07",
@@ -25,15 +25,15 @@
       "name": "Hot",
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
-      "count": 291,
-      "opportunity_size_usd": 83204896
+      "count": 290,
+      "opportunity_size_usd": 92939221
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 131,
-      "opportunity_size_usd": 28112814
+      "count": 132,
+      "opportunity_size_usd": 18378489
     },
     {
       "name": "Cold",
@@ -46,7 +46,7 @@
   "segment_stats": {
     "_all": {
       "n": 1160,
-      "hot_rate": 25.1,
+      "hot_rate": 25.0,
       "median_deal_usd": 46440,
       "mean_nih_usd": 14396106,
       "pct_funded": 9.8,
@@ -56,7 +56,7 @@
     },
     "University": {
       "n": 570,
-      "hot_rate": 22.3,
+      "hot_rate": 23.9,
       "median_deal_usd": 145800,
       "mean_nih_usd": 18834604,
       "pct_funded": 15.1,
@@ -66,7 +66,7 @@
     },
     "Hospital / medical": {
       "n": 220,
-      "hot_rate": 31.4,
+      "hot_rate": 28.6,
       "median_deal_usd": 21600,
       "mean_nih_usd": 10697902,
       "pct_funded": 5.0,
@@ -76,7 +76,7 @@
     },
     "Research institute": {
       "n": 236,
-      "hot_rate": 14.8,
+      "hot_rate": 14.0,
       "median_deal_usd": 21600,
       "mean_nih_usd": 14471001,
       "pct_funded": 6.4,
@@ -96,7 +96,7 @@
     },
     "Company (biotech / pharma)": {
       "n": 80,
-      "hot_rate": 66.2,
+      "hot_rate": 63.8,
       "median_deal_usd": 0,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
@@ -116,10 +116,10 @@
     }
   },
   "weights": {
-    "figure_corrections": 0.35,
-    "preprints": 0.25,
-    "clinical_demand": 0.25,
-    "retractions": 0.15
+    "preprints": 0.35,
+    "clinical_demand": 0.3,
+    "figure_corrections": 0.25,
+    "retractions": 0.1
   },
   "segments": [
     "University",
@@ -153,6 +153,10 @@
     "correction_soft_cost_usd": {
       "value": 7500,
       "basis": "ESTIMATE of the hidden cost of a published figure correction/retraction: staff time + reputational drag. Editable."
+    },
+    "retraction_funded_cost_usd": {
+      "value": 400000,
+      "basis": "ESTIMATE of the public research funding tied to ONE retracted paper, shown per account as context (not in the score, not on the map). The misconduct-retraction literature puts direct grant funding per retracted article in the high-six-figures — studies vary widely — so this is a deliberately conservative placeholder. Editable; replace with your own figure or a per-grant lookup."
     },
     "academic_seat_usd_mo": {
       "value": 35,
@@ -248,7 +252,7 @@
         "field": "Multispecific antibodies",
         "orgs": 71,
         "triggers": 154,
-        "trials": 370,
+        "trials": 369,
         "figure_corrections": 0,
         "corrections": 5,
         "retractions": 0,
@@ -262,14 +266,14 @@
         "field": "Radiopharmaceuticals & protein degraders (PROTACs)",
         "orgs": 67,
         "triggers": 96,
-        "trials": 115,
+        "trials": 116,
         "figure_corrections": 4,
         "corrections": 11,
         "retractions": 0,
         "patents": 0,
         "preprints": 46,
         "orgs_with_error": 11,
-        "orgs_investing": 75,
+        "orgs_investing": 76,
         "demand_figures_per_year": 576
       }
     ],

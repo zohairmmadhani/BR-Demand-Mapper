@@ -362,16 +362,18 @@ WEIGHTS = {
     # to a figure BioRender could actually make. Everything else that used to score
     # is now a QUALIFIER (modality, budget/ability-to-pay, headroom, volume) shown
     # on the account but kept out of the demand blend, or was DROPPED for poor lift.
-    "figure_corrections": 0.35,   # figure corrections that are BioRender-ADDRESSABLE (schematic/
-                                  #   diagram/pathway/graphical-abstract) — the cleanest, highest-
-                                  #   volume "a figure we could have made needed fixing" signal.
-    "preprints":          0.25,   # COMPLEX-MODALITY preprints (bioRxiv/medRxiv) — earliest demand,
-                                  #   caught before the journal figures are finalised.
-    "clinical_demand":    0.25,   # COMPLEX-MODALITY clinical pipeline (CT.gov) — forward-looking,
-                                  #   big programs that will need mechanism/trial figures.
-    "retractions":        0.15,   # IMAGE-DUPLICATION retractions (Retraction Watch) only — highest-
-                                  #   precision "their figure workflow failed" proof; rare, and framed
-                                  #   as sensitive supporting evidence, so weighted modestly.
+    "preprints":          0.35,   # COMPLEX-MODALITY preprints (bioRxiv/medRxiv) — the earliest,
+                                  #   highest-intent demand: a paper whose figures are being made
+                                  #   RIGHT NOW, before the journal version is finalised. Lead signal.
+    "clinical_demand":    0.30,   # COMPLEX-MODALITY clinical pipeline (CT.gov) — forward-looking
+                                  #   programs heading for a data readout, which drives the investor,
+                                  #   regulatory AND publication figure crunch at once. Co-lead signal.
+    "figure_corrections": 0.25,   # figure corrections that are BioRender-ADDRESSABLE (schematic/
+                                  #   diagram/pathway/graphical-abstract) — solid "a figure we could
+                                  #   have made needed fixing" proof, but backward-looking, so moderate.
+    "retractions":        0.10,   # IMAGE-DUPLICATION retractions (Retraction Watch) only — highest-
+                                  #   precision but rare and sensitive; kept as light supporting
+                                  #   evidence, deliberately the smallest weight.
     # NOT scored (measured LIFT vs Hot-rate on real data, 1.0 = no signal):
     #   USPTO drawing objections  0.75x  -> adjacent/FUTURE opportunity (needs a patent-compliant
     #                                        export feature before BioRender can address it), not demand.
@@ -418,6 +420,11 @@ ECONOMICS = {
         "basis": "Loaded hourly cost of a postdoc/scientist's time (salary + overhead). Editable."},
     "correction_soft_cost_usd": {"value": 7500,
         "basis": "ESTIMATE of the hidden cost of a published figure correction/retraction: staff time + reputational drag. Editable."},
+    "retraction_funded_cost_usd": {"value": 400000,
+        "basis": "ESTIMATE of the public research funding tied to ONE retracted paper, shown per account as context "
+                 "(not in the score, not on the map). The misconduct-retraction literature puts direct grant funding "
+                 "per retracted article in the high-six-figures — studies vary widely — so this is a deliberately "
+                 "conservative placeholder. Editable; replace with your own figure or a per-grant lookup."},
     # Real BioRender subscription pricing (from the published tiers) — used to
     # estimate the seat-expansion opportunity alongside the Full-Serve line.
     "academic_seat_usd_mo": {"value": 35,

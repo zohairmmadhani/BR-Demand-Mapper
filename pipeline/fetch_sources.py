@@ -844,7 +844,7 @@ def _ct_pages(term, target):
     while got < target:
         params = {
             "query.term": f"{term} AND AREA[StartDate]RANGE[{C.WINDOW_START},MAX]",
-            "fields": "NCTId|LeadSponsorName|LeadSponsorClass|StartDate|Phase|OverallStatus|Condition",
+            "fields": "NCTId|LeadSponsorName|LeadSponsorClass|StartDate|PrimaryCompletionDate|Phase|OverallStatus|Condition",
             "pageSize": C.FETCH["ct_page_size"], "sort": "StartDate:desc",
         }
         if token:
@@ -871,6 +871,9 @@ def _ct_pages(term, target):
                                   for p in phases) or None,
                 "status": (sm.get("overallStatus") or "").replace("_", " ").title() or None,
                 "condition": cond[0] if cond else None,
+                # readout = primary-completion date: the data-readout moment that
+                # drives the investor / regulatory / publication figure crunch.
+                "readout": (sm.get("primaryCompletionDateStruct") or {}).get("date"),
             }
             yield idm.get("nctId"), sp.get("name"), sp.get("class"), st.get("date"), meta
             got += 1
@@ -898,7 +901,7 @@ def fetch_ct_trials():
                     rec = {"type": "ct_trial", "nct": nct, "org_key": sponsor,
                            "sponsor_class": cls, "date": start, "modalities": [],
                            "phase": meta["phase"], "status": meta["status"],
-                           "condition": meta["condition"]}
+                           "condition": meta["condition"], "readout": meta["readout"]}
                     by_nct[nct] = rec
                 if field not in rec["modalities"]:
                     rec["modalities"].append(field)
@@ -906,9 +909,10 @@ def fetch_ct_trials():
             _save("ct_trials.json", list(by_nct.values()))
     out = list(by_nct.values())
     for r in out:                      # normalise YYYY-MM -> YYYY-MM-01 so dates parse
-        d = r.get("date") or ""
-        if len(d) == 7:
-            r["date"] = d + "-01"
+        for k in ("date", "readout"):
+            d = r.get(k) or ""
+            if len(d) == 7:
+                r[k] = d + "-01"
     _save("ct_trials.json", out)
     classes = Counter(r.get("sponsor_class") for r in out)
     print(f"    -> {len(out)} unique modality trials  (sponsor classes: {dict(classes)})")

@@ -126,7 +126,7 @@ body.datamode #legend,body.datamode #drawer{display:none!important}
 .dvpop .poprow span:first-of-type{flex:1}
 .dvpop .popn{color:var(--ink-faint);font-size:12px}
 .dv-tier{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
-.modterm{cursor:help;border-bottom:1px dotted currentColor}
+.modterm{cursor:default;border-bottom:1px dotted currentColor}
 header .count{font-size:14px;color:var(--ink-soft);background:none;border:none;font-family:inherit;cursor:pointer;padding:6px 8px;border-radius:9px;transition:background .12s}
 header .count:hover{background:var(--chip)}
 header .count b{color:var(--accent);font-family:"Space Grotesk"}
@@ -348,15 +348,15 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .scorechip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff}
 .scorechip .n{font-family:"Space Grotesk";opacity:.85;font-weight:600}
-.scorebig{display:flex;align-items:center;gap:12px;margin:12px 0 2px;cursor:help}
+.scorebig{display:flex;align-items:center;gap:12px;margin:12px 0 2px;cursor:default}
 .sb-num{font:800 44px/1 "Space Grotesk";letter-spacing:-1px}
 .sb-num span{font-size:19.5px;font-weight:600;color:var(--ink-faint);margin-left:2px;letter-spacing:0}
 .sb-meta{display:flex;flex-direction:column;gap:4px}
 .sb-tier{display:inline-block;width:max-content;font-size:13px;font-weight:800;color:#fff;padding:2px 11px;border-radius:999px}
 .sb-cap{font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.6px}
-.sb-rank{font-size:12.5px;color:var(--ink-soft);cursor:help}
+.sb-rank{font-size:12.5px;color:var(--ink-soft);cursor:default}
 .flagchip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:.3px;padding:3px 9px;border-radius:999px}
-.brbadge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;letter-spacing:.2px;padding:3px 10px;border-radius:999px;cursor:help}
+.brbadge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;letter-spacing:.2px;padding:3px 10px;border-radius:999px;cursor:default}
 .brbadge.on{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35)}
 .brbadge.off{background:var(--chip);color:var(--ink-faint);border:1px solid var(--border)}
 
@@ -504,21 +504,27 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .dl{cursor:pointer;color:var(--ink-faint);font-size:12.5px;text-decoration:none;margin-left:5px}
 .dl:hover{color:var(--accent)}
 
-/* sources modal */
-#modal{position:fixed;inset:0;z-index:900;background:rgba(5,10,20,.55);display:none;align-items:center;justify-content:center;padding:20px}
-#modal.open{display:flex}
-#modal .box{max-width:720px;max-height:84vh;overflow:auto;padding:22px;width:100%}
-#modal h2{margin:0 0 4px;font-size:20.5px}
-#modal .msub{color:var(--ink-soft);font-size:14.5px;margin-bottom:14px}
+/* popups: accounts/revenue (#modal) + data sources (#srcModal) share styling */
+#modal,#srcModal{position:fixed;inset:0;z-index:900;background:rgba(5,10,20,.55);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.open,#srcModal.open{display:flex}
+#modal .box,#srcModal .box{max-width:720px;max-height:84vh;overflow:auto;padding:22px;width:100%}
+#modal h2,#srcModal h2{margin:0 0 4px;font-size:20.5px}
+#modal .msub,#srcModal .msub{color:var(--ink-soft);font-size:14.5px;margin-bottom:14px}
 .srch{font-size:14px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin:18px 0 6px}
 .srch-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .mbul{margin:0 0 4px;padding-left:18px;font-size:14.5px;color:var(--ink-soft);line-height:1.6}
 .mbul li{margin:2px 0}
-#modal table{width:100%;border-collapse:collapse;font-size:14px}
-#modal td,#modal th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
-#modal th{color:var(--ink-faint);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
-#modal .limits li{font-size:14px;color:var(--ink-soft);margin:5px 0}
-#modal a{color:var(--accent)}
+#modal table,#srcModal table{width:100%;border-collapse:collapse;font-size:14px}
+#modal td,#modal th,#srcModal td,#srcModal th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+#modal th,#srcModal th{color:var(--ink-faint);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
+#modal .limits li,#srcModal .limits li{font-size:14px;color:var(--ink-soft);margin:5px 0}
+#modal a,#srcModal a{color:var(--accent)}
+
+/* instant styled hover tooltip (replaces the slow, question-mark native title box) */
+#htip{position:fixed;z-index:1200;max-width:300px;background:var(--panel-solid,#11151f);color:var(--ink,#e8edf5);
+  border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:13px;line-height:1.5;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:none;opacity:0;display:none}
+#htip.on{display:block;opacity:1}
 .hamburger{display:none}
 
 /* mobile */
@@ -561,7 +567,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .wn-k{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-2);white-space:nowrap;padding-top:1px}
 .wn-b{font-size:14.5px;line-height:1.5;color:var(--ink)}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:11px 0}
-.bcell{background:var(--chip);border:1px solid var(--border);border-radius:11px;padding:10px;text-align:center;cursor:help}
+.bcell{background:var(--chip);border:1px solid var(--border);border-radius:11px;padding:10px;text-align:center;cursor:default}
 .bcell .bn{font-family:"Space Grotesk";font-size:22px;font-weight:700;color:var(--ink);line-height:1}
 .bcell .bl{font-size:12px;color:var(--ink-soft);margin-top:3px;line-height:1.3}
 .bcell .bpct{font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--accent-2);margin-top:5px;text-transform:uppercase}
@@ -681,21 +687,21 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 </div>
 
 
-<!-- SOURCES MODAL -->
+<!-- ACCOUNTS & REVENUE POPUP (opened from the header count) -->
 <div id="modal">
   <div class="box card">
     <button class="dw-close" id="modalClose" style="position:sticky;float:right;top:0">✕</button>
-    <h2>Where every number comes from</h2>
+    <h2>The accounts &amp; the $/yr</h2>
     <div class="msub" id="modalMethod"></div>
 
-    <h4 class="srch">How we flag an account</h4>
+    <h4 class="srch">How an account gets flagged</h4>
     <ul class="mbul">
       <li>It has ≥ 1 <b>live, dated public signal</b> tying figure work to that org.</li>
-      <li>4 scored signals: BioRender-fixable figure corrections · image-duplication retractions · complex-modality preprints · complex-modality trials.</li>
+      <li>4 scored signals, <b>weighted toward forward demand</b>: complex-modality <b>preprints</b> &amp; <b>trials</b> lead, then BioRender-fixable figure <b>corrections</b>, and a light touch of image-duplication <b>retractions</b>.</li>
       <li>Each record is matched to the org by institution ID (ROR) — no guessing.</li>
     </ul>
 
-    <h4 class="srch">How we size the $/yr</h4>
+    <h4 class="srch">How the $/yr is sized</h4>
     <ul class="mbul">
       <li><b>Figures per year × Full-Serve fee per figure.</b></li>
       <li>Figures/yr ≈ recent papers × ~6 figures each.</li>
@@ -705,12 +711,26 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <h4 class="srch">Demand vs. illustrator supply</h4>
     <div id="demandSupply"></div>
 
+    <div class="srcnote" style="margin-top:16px">Every underlying source, weight &amp; limit → <a href="#" id="toSrc">Where every number comes from ↗</a></div>
+  </div>
+</div>
+
+<!-- DATA SOURCES POPUP (opened from the Sources button) -->
+<div id="srcModal">
+  <div class="box card">
+    <button class="dw-close" id="srcModalClose" style="position:sticky;float:right;top:0">✕</button>
+    <h2>Where every number comes from</h2>
+    <div class="msub">Every number traces to a dated public record or an editable assumption — no black box.</div>
+
     <h4 class="srch srch-row">Data sources
       <button class="iconbtn" id="srcDownload" title="Download the full ranked dataset (every account, every column) as CSV">↓ Download data</button></h4>
     <table><thead><tr><th>Signal / layer</th><th>Source</th><th>Vintage</th></tr></thead><tbody id="srcRows"></tbody></table>
+
+    <h4 class="srch">Scoring weights</h4>
+    <div class="srcnote"><span id="weightLine"></span></div>
+
     <h4 class="srch">Honest limits</h4>
     <ul class="limits" id="limitRows"></ul>
-    <div class="srcnote" style="margin-top:14px"><b>Scoring weights:</b> <span id="weightLine"></span></div>
   </div>
 </div>
 
@@ -1931,7 +1951,7 @@ function switchView(v){
 function fillModal(){
   // keep this short — the bulleted sections below carry the detail.
   document.getElementById("modalMethod").textContent =
-    "Every number traces to a dated public record or an editable assumption — no black box.";
+    "Who's on the map and why the dollar figure is what it is — every input is public and dated.";
   const sd=SUM.supply_demand;
   const dsEl=document.getElementById("demandSupply");
   if(sd && dsEl){
@@ -1956,8 +1976,10 @@ function fillModal(){
       <td>${esc(s.org)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener">link ↗</a></td>
       <td>${esc(s.vintage)}</td></tr>`).join("");
   document.getElementById("limitRows").innerHTML = SUM.honest_limits.map(l=>`<li>${esc(l)}</li>`).join("");
-  document.getElementById("weightLine").textContent =
-    Object.entries(SUM.weights).map(([k,v])=>`${k} ${Math.round(v*100)}%`).join(" · ");
+  const WLABEL={preprints:"Complex-modality preprints",clinical_demand:"Complex-modality trials",figure_corrections:"BioRender-fixable corrections",retractions:"Image-duplication retractions"};
+  document.getElementById("weightLine").innerHTML =
+    Object.entries(SUM.weights).sort((a,b)=>b[1]-a[1])
+      .map(([k,v])=>`<b>${Math.round(v*100)}%</b> ${esc(WLABEL[k]||k)}`).join(" · ");
 }
 
 /* The floating "How we score" card: the demand signals grouped into themes,
@@ -2117,16 +2139,20 @@ function initResizer(id,panel,side){
   if(ranked.length && window.innerWidth>640){ select(ranked[0].ror_id,false); }
 
   // wiring
-  document.getElementById("srcBtn").onclick=()=>document.getElementById("modal").classList.add("open");
-  document.getElementById("countBtn").onclick=()=>document.getElementById("modal").classList.add("open");
-  { const ls=document.getElementById("lgSrc"); if(ls) ls.onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");}; }
+  const openModal=id=>document.getElementById(id).classList.add("open");
+  const closeModal=id=>document.getElementById(id).classList.remove("open");
+  // header count → accounts & revenue popup; Sources button → data-sources popup
+  document.getElementById("countBtn").onclick=()=>openModal("modal");
+  document.getElementById("srcBtn").onclick=()=>openModal("srcModal");
+  { const ls=document.getElementById("lgSrc"); if(ls) ls.onclick=(e)=>{e.preventDefault();openModal("srcModal");}; }
+  { const ts=document.getElementById("toSrc"); if(ts) ts.onclick=(e)=>{e.preventDefault();closeModal("modal");openModal("srcModal");}; }
   { const sd=document.getElementById("srcDownload"); if(sd) sd.onclick=(e)=>{e.stopPropagation();exportCSV();}; }
   // "How we score" card: open by default, collapsible, state remembered.
   { // "How we score" is now a collapsible section INSIDE the legend (one draggable box)
     const hs0=document.getElementById("howsec"), ht=document.getElementById("howToggle");
     if(LS.get("howOpen",true)) hs0.classList.add("open");
     ht.onclick=(e)=>{ e.stopPropagation(); LS.set("howOpen", hs0.classList.toggle("open")); };
-    const hs=document.getElementById("howSrc"); if(hs) hs.onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
+    const hs=document.getElementById("howSrc"); if(hs) hs.onclick=(e)=>{e.preventDefault();openModal("srcModal");};
   }
   // entity-type shape toggles (like the Hot/Warm/Cold tier toggles): click to strip/add that shape
   document.querySelectorAll(".lg-shapes [data-shape]").forEach(el=>{
@@ -2137,15 +2163,60 @@ function initResizer(id,panel,side){
       renderMarkers(); renderList();
     };
   });
-  document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
+  document.getElementById("modalClose").onclick=()=>closeModal("modal");
+  document.getElementById("srcModalClose").onclick=()=>closeModal("srcModal");
   document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};
+  document.getElementById("srcModal").onclick=(e)=>{if(e.target.id==="srcModal")e.currentTarget.classList.remove("open");};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal("modal");closeModal("srcModal");}});
   document.getElementById("exportBtn").onclick=exportCSV;
   document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderMarkers();renderList();};
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
 
   initLegendDrag();
   initResizer("drawerResizer","drawer","right");
+  initHoverTips();
 })();
+
+/* ===================================================================
+   Instant styled hover tooltips.
+   Every element with a title= gets a clean dark text box on hover
+   instead of the browser's slow, question-mark native tooltip. We
+   stash the title in data-tip and blank the attribute so the native
+   box never fires, then restore it on mouse-out. Delegated on the
+   document, so it also covers the drawer's dynamically-rendered rows.
+=================================================================== */
+function initHoverTips(){
+  const tip=document.createElement("div"); tip.id="htip"; document.body.appendChild(tip);
+  let cur=null, x=0, y=0;
+  function place(){
+    const pad=14, w=tip.offsetWidth, h=tip.offsetHeight;
+    let l=x+pad, t=y+pad;
+    if(l+w>innerWidth-8) l=x-w-pad;
+    if(t+h>innerHeight-8) t=y-h-pad;
+    tip.style.left=Math.max(6,l)+"px"; tip.style.top=Math.max(6,t)+"px";
+  }
+  function hide(){
+    if(cur){ if(cur.dataset.tip!=null){ cur.setAttribute("title",cur.dataset.tip); delete cur.dataset.tip; } cur=null; }
+    tip.classList.remove("on");
+  }
+  document.addEventListener("mouseover",e=>{
+    const el=e.target.closest?e.target.closest("[title]"):null;
+    if(!el || el===cur) return;
+    const t=el.getAttribute("title");
+    if(t==null || t==="") return;
+    if(cur) hide();
+    cur=el; el.dataset.tip=t; el.setAttribute("title","");   // suppress native box
+    tip.textContent=t; tip.classList.add("on"); place();
+  });
+  document.addEventListener("mouseout",e=>{
+    if(!cur) return;
+    const el=e.target.closest?e.target.closest("[data-tip]"):null;
+    if(el===cur && !cur.contains(e.relatedTarget)) hide();
+  });
+  document.addEventListener("mousemove",e=>{ x=e.clientX; y=e.clientY; if(cur) place(); },{passive:true});
+  window.addEventListener("scroll",hide,true);
+  window.addEventListener("blur",hide);
+}
 </script>
 </body>
 </html>

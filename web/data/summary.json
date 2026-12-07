@@ -1,131 +1,125 @@
 {
-  "generated_at": "2026-12-06T23:03:22",
+  "generated_at": "2026-12-07T06:58:05",
   "window": {
-    "start": "2023-12-08",
-    "end": "2026-12-06",
+    "start": "2023-12-09",
+    "end": "2026-12-07",
     "months": 36
   },
   "totals": {
-    "institutions": 1659,
-    "trigger_events": 21419,
-    "attributed": 20139,
-    "unattributed": 1280,
-    "countries": 94,
+    "institutions": 1160,
+    "trigger_events": 19267,
+    "attributed": 18328,
+    "unattributed": 939,
+    "countries": 76,
     "layer_totals": {
       "corrections": 1507,
       "figure": 361,
       "retractions": 154,
-      "in_press": 942,
-      "patents": 869
+      "in_press": 0,
+      "patents": 0
     },
-    "opportunity_size_usd": 200664650
+    "opportunity_size_usd": 189291652
   },
   "tiers": [
     {
       "name": "Hot",
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
-      "count": 418,
-      "opportunity_size_usd": 150596771
+      "count": 291,
+      "opportunity_size_usd": 83204896
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 495,
-      "opportunity_size_usd": 35786715
+      "count": 131,
+      "opportunity_size_usd": 28112814
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 746,
-      "opportunity_size_usd": 14281164
+      "count": 738,
+      "opportunity_size_usd": 77973942
     }
   ],
   "segment_stats": {
     "_all": {
-      "n": 1659,
-      "hot_rate": 25.2,
-      "median_deal_usd": 21600,
-      "mean_nih_usd": 10067465,
-      "pct_funded": 6.9,
-      "pct_accelerating": 48.8,
-      "pct_modality": 17.3,
-      "mean_preprints": 10.05
+      "n": 1160,
+      "hot_rate": 25.1,
+      "median_deal_usd": 46440,
+      "mean_nih_usd": 14396106,
+      "pct_funded": 9.8,
+      "pct_accelerating": 70.0,
+      "pct_modality": 23.5,
+      "mean_preprints": 14.37
     },
     "University": {
-      "n": 770,
-      "hot_rate": 35.1,
-      "median_deal_usd": 69660,
-      "mean_nih_usd": 13942499,
-      "pct_funded": 11.2,
-      "pct_accelerating": 60.5,
-      "pct_modality": 18.6,
-      "mean_preprints": 18.07
+      "n": 570,
+      "hot_rate": 22.3,
+      "median_deal_usd": 145800,
+      "mean_nih_usd": 18834604,
+      "pct_funded": 15.1,
+      "pct_accelerating": 81.9,
+      "pct_modality": 23.5,
+      "mean_preprints": 24.41
     },
     "Hospital / medical": {
-      "n": 245,
-      "hot_rate": 26.1,
-      "median_deal_usd": 16200,
-      "mean_nih_usd": 9606279,
-      "pct_funded": 4.5,
-      "pct_accelerating": 52.7,
-      "pct_modality": 19.6,
-      "mean_preprints": 5.62
+      "n": 220,
+      "hot_rate": 31.4,
+      "median_deal_usd": 21600,
+      "mean_nih_usd": 10697902,
+      "pct_funded": 5.0,
+      "pct_accelerating": 58.2,
+      "pct_modality": 20.9,
+      "mean_preprints": 6.25
     },
     "Research institute": {
-      "n": 278,
-      "hot_rate": 19.4,
-      "median_deal_usd": 16200,
-      "mean_nih_usd": 12284734,
-      "pct_funded": 5.4,
-      "pct_accelerating": 50.4,
-      "pct_modality": 14.0,
-      "mean_preprints": 3.48
+      "n": 236,
+      "hot_rate": 14.8,
+      "median_deal_usd": 21600,
+      "mean_nih_usd": 14471001,
+      "pct_funded": 6.4,
+      "pct_accelerating": 59.3,
+      "pct_modality": 15.3,
+      "mean_preprints": 4.1
     },
     "Government lab": {
-      "n": 72,
-      "hot_rate": 11.1,
-      "median_deal_usd": 10800,
-      "mean_nih_usd": 2709223,
-      "pct_funded": 2.8,
-      "pct_accelerating": 34.7,
-      "pct_modality": 5.6,
-      "mean_preprints": 5.26
+      "n": 44,
+      "hot_rate": 9.1,
+      "median_deal_usd": 21600,
+      "mean_nih_usd": 4433274,
+      "pct_funded": 4.5,
+      "pct_accelerating": 52.3,
+      "pct_modality": 9.1,
+      "mean_preprints": 8.61
     },
     "Company (biotech / pharma)": {
-      "n": 277,
-      "hot_rate": 7.6,
-      "median_deal_usd": 5400,
-      "mean_nih_usd": 8816,
-      "pct_funded": 0.4,
-      "pct_accelerating": 16.2,
-      "pct_modality": 18.4,
-      "mean_preprints": 0.08
+      "n": 80,
+      "hot_rate": 66.2,
+      "median_deal_usd": 0,
+      "mean_nih_usd": 0,
+      "pct_funded": 0.0,
+      "pct_accelerating": 61.2,
+      "pct_modality": 63.8,
+      "mean_preprints": 0.26
     },
     "Other": {
-      "n": 17,
-      "hot_rate": 5.9,
+      "n": 10,
+      "hot_rate": 30.0,
       "median_deal_usd": 5400,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
-      "pct_accelerating": 29.4,
-      "pct_modality": 11.8,
-      "mean_preprints": 0.65
+      "pct_accelerating": 50.0,
+      "pct_modality": 20.0,
+      "mean_preprints": 1.1
     }
   },
   "weights": {
-    "figure_corrections": 0.22,
-    "modality_fit": 0.16,
-    "preprints": 0.12,
-    "trigger_recency": 0.11,
-    "clinical_demand": 0.11,
-    "budget": 0.1,
-    "funding": 0.07,
-    "not_served": 0.06,
-    "retractions": 0.025,
-    "publication_volume": 0.025
+    "figure_corrections": 0.35,
+    "preprints": 0.25,
+    "clinical_demand": 0.25,
+    "retractions": 0.15
   },
   "segments": [
     "University",
@@ -196,87 +190,87 @@
     }
   },
   "supply_demand": {
-    "demand_figures_per_year": 9329508,
-    "captured_demand_figures_per_year": 186589,
+    "demand_figures_per_year": 9101760,
+    "captured_demand_figures_per_year": 182034,
     "supply_figures_per_year": 240000,
     "illustrator_capacity_per_year": 240000,
-    "delta_figures_per_year": 9089508,
-    "demand_supply_ratio": 38.9,
-    "illustrator_years_of_work_on_map": 77746,
+    "delta_figures_per_year": 8861760,
+    "demand_supply_ratio": 37.9,
+    "illustrator_years_of_work_on_map": 75848,
     "active_illustrators": 2000,
     "graduates_per_year": 75,
-    "accelerating_orgs": 810,
-    "accelerating_share": 0.488,
+    "accelerating_orgs": 812,
+    "accelerating_share": 0.7,
     "by_modality": [
       {
         "field": "Cell therapies (CAR-T / TCR-T / in-vivo CAR)",
-        "orgs": 109,
-        "triggers": 222,
-        "trials": 570,
+        "orgs": 111,
+        "triggers": 288,
+        "trials": 556,
         "figure_corrections": 6,
         "corrections": 17,
         "retractions": 0,
-        "patents": 19,
+        "patents": 0,
         "preprints": 66,
         "orgs_with_error": 17,
-        "orgs_investing": 194,
-        "demand_figures_per_year": 1332
+        "orgs_investing": 174,
+        "demand_figures_per_year": 1728
       },
       {
         "field": "In-vivo gene editing / CRISPR / base editors",
-        "orgs": 126,
-        "triggers": 181,
-        "trials": 102,
+        "orgs": 116,
+        "triggers": 175,
+        "trials": 97,
         "figure_corrections": 5,
         "corrections": 24,
         "retractions": 0,
-        "patents": 28,
+        "patents": 0,
         "preprints": 125,
         "orgs_with_error": 20,
-        "orgs_investing": 75,
-        "demand_figures_per_year": 1086
-      },
-      {
-        "field": "Multispecific antibodies",
-        "orgs": 67,
-        "triggers": 115,
-        "trials": 385,
-        "figure_corrections": 0,
-        "corrections": 5,
-        "retractions": 0,
-        "patents": 19,
-        "preprints": 17,
-        "orgs_with_error": 5,
-        "orgs_investing": 159,
-        "demand_figures_per_year": 690
+        "orgs_investing": 58,
+        "demand_figures_per_year": 1050
       },
       {
         "field": "Antibody-drug conjugates (ADCs)",
-        "orgs": 49,
-        "triggers": 107,
-        "trials": 344,
+        "orgs": 56,
+        "triggers": 174,
+        "trials": 326,
         "figure_corrections": 0,
         "corrections": 2,
         "retractions": 0,
-        "patents": 11,
+        "patents": 0,
         "preprints": 7,
         "orgs_with_error": 2,
-        "orgs_investing": 137,
-        "demand_figures_per_year": 642
+        "orgs_investing": 117,
+        "demand_figures_per_year": 1044
+      },
+      {
+        "field": "Multispecific antibodies",
+        "orgs": 71,
+        "triggers": 154,
+        "trials": 370,
+        "figure_corrections": 0,
+        "corrections": 5,
+        "retractions": 0,
+        "patents": 0,
+        "preprints": 17,
+        "orgs_with_error": 5,
+        "orgs_investing": 139,
+        "demand_figures_per_year": 924
       },
       {
         "field": "Radiopharmaceuticals & protein degraders (PROTACs)",
         "orgs": 67,
-        "triggers": 93,
-        "trials": 122,
+        "triggers": 96,
+        "trials": 115,
         "figure_corrections": 4,
         "corrections": 11,
         "retractions": 0,
-        "patents": 7,
+        "patents": 0,
         "preprints": 46,
         "orgs_with_error": 11,
-        "orgs_investing": 85,
-        "demand_figures_per_year": 558
+        "orgs_investing": 75,
+        "demand_figures_per_year": 576
       }
     ],
     "note": "Demand is the annual figure load of the orgs on THIS map only (a subset — orgs with a visible trigger); the true national gap is larger. Supply assumes every active illustrator works full-time on figures, which overstates real capacity. Both numbers are editable in config.SUPPLY / config.ECONOMICS."
@@ -682,19 +676,19 @@
   "sources": [
     {
       "key": "europepmc_corrections",
-      "label": "Published corrections & errata (figure/visual triggers)",
+      "label": "Figure corrections BioRender could have made (schematic/diagram/pathway)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-08 to 2026-12-06",
+      "vintage": "2023-12-09 to 2026-12-07",
       "url": "https://europepmc.org/RestfulWebService",
-      "note": "REST search for correction/erratum notices, with the figure-term subset flagged. The primary TRIGGER layer."
+      "note": "Correction/erratum notices, filtered two ways: (1) the notice is about a FIGURE, and (2) the figure is BioRender-ADDRESSABLE — a schematic, mechanism/pathway diagram, graphical abstract or illustration. A doctored western blot or a mislabelled micrograph is excluded, because BioRender draws explanatory art, it can't fix an imaging/blot problem. The honest 'could BioRender have helped?' signal, and the primary demand trigger."
     },
     {
       "key": "crossref_retractions",
       "label": "Figure-caused retractions (Retraction Watch reasons)",
       "org": "Retraction Watch Database (open via Crossref Labs)",
-      "vintage": "2023-12-08 to 2026-12-06",
+      "vintage": "2023-12-09 to 2026-12-07",
       "url": "https://api.labs.crossref.org/data/retractionwatch",
-      "note": "Retractions joined by DOI to the Retraction Watch reason taxonomy; the score counts only those with an IMAGE/figure reason (image duplication, manipulation, error/falsification of images, …) — a high-precision 'their visuals failed' signal, not every retraction."
+      "note": "Retractions joined by DOI to the Retraction Watch reason taxonomy; the score counts ONLY the single reason 'Duplication of/in Image' — a reused / copy-pasted / relabelled figure panel. That is a figure-WORKFLOW failure (sloppy hand-assembly, no source-of-truth), the most on-message and least accusatory image reason. Broader image reasons (manipulation, falsification) are tracked but NOT scored. Rare, so weighted modestly and framed as sensitive supporting evidence, never an opener."
     },
     {
       "key": "biorxiv_preprints",
@@ -703,22 +697,6 @@
       "vintage": "last 120 days",
       "url": "https://api.biorxiv.org/",
       "note": "Just-posted preprints, attributed to the corresponding-author institution the API prints on every record. The score counts only COMPLEX-MODALITY preprints (title matches the modality vocabulary) — the earliest demand in exactly the drawn-from-scratch science Full-Serve sells, before any journal or correction."
-    },
-    {
-      "key": "crossref_inpress",
-      "label": "Just-accepted / in-press papers (visual-delivery window)",
-      "org": "Crossref",
-      "vintage": "2023-12-08 to 2026-12-06",
-      "url": "https://api.crossref.org",
-      "note": "Works filtered by from-accepted-date — labs with a 7-14 day window to deliver a high-impact figure or graphical abstract."
-    },
-    {
-      "key": "uspto_drawings",
-      "label": "USPTO drawing objections (37 CFR 1.84)",
-      "org": "USPTO Open Data Portal",
-      "vintage": "2023-12-08 to 2026-12-06",
-      "url": "https://data.uspto.gov/",
-      "note": "Biotech applications (TC 1600) whose file wrapper shows corrected / replacement drawings — a statutory window to deliver formal figures. Requires a free USPTO ODP API key."
     },
     {
       "key": "nih_reporter",
@@ -732,7 +710,7 @@
       "key": "europepmc_pubvolume",
       "label": "Publication volume per institution (deal size)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-08 to 2026-12-06",
+      "vintage": "2023-12-09 to 2026-12-07",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "hitCount of AFF:\"<institution>\" in the window — how many figures they produce."
     },
@@ -740,7 +718,7 @@
       "key": "europepmc_biorender",
       "label": "Existing BioRender usage (net-new vs. upsell)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-08 to 2026-12-06",
+      "vintage": "2023-12-09 to 2026-12-07",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "hitCount of 'BioRender' AND AFF:\"<institution>\"."
     },
@@ -756,7 +734,7 @@
       "key": "budget_model",
       "label": "Budget / ability to pay (incl. companies)",
       "org": "Derived: NIH RePORTER $ + publication & patent scale",
-      "vintage": "2023-12-08 to 2026-12-06",
+      "vintage": "2023-12-09 to 2026-12-07",
       "url": "https://api.reporter.nih.gov/",
       "note": "Blends NIH grant $ (where visible) with publication volume and patent activity so well-funded biotech/pharma companies (no NIH $) still score as high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."
     },
@@ -764,7 +742,7 @@
       "key": "clinical_demand",
       "label": "Complex-modality clinical pipeline (demand momentum)",
       "org": "ClinicalTrials.gov (v2 API)",
-      "vintage": "2023-12-08 to 2026-12-06 (by trial start date)",
+      "vintage": "2023-12-09 to 2026-12-07 (by trial start date)",
       "url": "https://clinicaltrials.gov/",
       "note": "Trials in the high-complexity modalities (bispecifics, ADCs, CRISPR/base editing, CAR-T/TCR-T, radioligand/PROTAC) credited to their lead sponsor. An org launching these trials NOW is a rising-demand account — recent starts are recency-weighted, and a sponsor with enough recent trials but no publishing/patent trigger still enters the map as a forward-looking lead (how growing companies surface). Also feeds budget."
     },
@@ -788,7 +766,7 @@
       "key": "corresponding_author",
       "label": "Corresponding-author contact (public paper metadata)",
       "org": "Europe PMC author records",
-      "vintage": "2023-12-08 to 2026-12-06",
+      "vintage": "2023-12-09 to 2026-12-07",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "Name + email of the corresponding author, read straight from the correction's own Europe PMC record. These are the contact details the authors themselves printed in the paper so readers can reach them — public publication metadata, not private data. Shown so a rep can reach the actual person behind the trigger, with the source DOI alongside it."
     },
@@ -802,36 +780,32 @@
     }
   ],
   "signal_labels": {
-    "deal_size": "Full-Serve $/yr opportunity size (figures/yr × capture × fee)",
-    "figure_corrections": "Figure/visual corrections (figure-weighted)",
-    "retractions": "Figure-caused retractions (Retraction Watch image reasons)",
+    "figure_corrections": "BioRender-addressable figure corrections (schematic/diagram/pathway)",
     "preprints": "Complex-modality preprints (bioRxiv/medRxiv) — earliest demand",
-    "in_press": "Just-accepted papers (visual-delivery window)",
-    "patent_drawings": "USPTO drawing objections (37 CFR 1.84)",
-    "trigger_recency": "How fresh their freshest trigger is",
-    "modality_fit": "Triggers touch high-complexity modalities (demand>supply gap)",
+    "clinical_demand": "Complex-modality clinical pipeline (CT.gov) — forward demand",
+    "retractions": "Image-duplication retractions (Retraction Watch) — highest precision",
+    "deal_size": "Full-Serve $/yr opportunity size (figures/yr × capture × fee)",
+    "modality_fit": "Complex-modality fit — a QUALIFIER/filter, not scored",
     "budget": "Budget / ability to pay (NIH $ + EU Horizon/ERC $ + company scale)",
-    "clinical_demand": "Complex-modality clinical pipeline (CT.gov demand momentum)",
     "funding": "NIH funding $ (ability to pay)",
     "publication_volume": "Publication volume (deal size)",
-    "not_served": "Little/no existing BioRender use (net-new upside)"
+    "not_served": "Little/no existing BioRender use (net-new upside)",
+    "trigger_recency": "How fresh their freshest trigger is"
   },
   "layer_labels": {
     "figure_corrections": "Figure corrections",
     "retractions": "Retractions",
-    "preprints": "Preprints",
-    "in_press": "In-press papers",
-    "patent_drawings": "Patent drawings"
+    "preprints": "Preprints"
   },
-  "methodology": "Each institution's signals are converted to a percentile rank across all institutions, blended with the weights above into a 0-100 opportunity score, and tiered Hot/Warm/Cold. The layer signals are RECENCY-DECAYED (a trigger 270 days old counts half as much as a fresh one), so the whole candidate universe is surfaced but the freshest pain ranks highest. Every figure traces to a public record (Europe PMC corrections, Crossref retractions & accepted-date, USPTO file wrappers), a geolocation (ROR), funding (NIH RePORTER), or an editable assumption (economics). Figure-relevance is MEASURED where a correction's indexed text mentions a figure/schematic/diagram and ESTIMATED otherwise. Triggers without a usable affiliation/applicant are counted but not attributed.",
+  "methodology": "The demand score blends FOUR signals only — BioRender-addressable figure corrections, complex-modality preprints, complex-modality clinical trials, and image-duplication retractions. Each is converted to a percentile rank across all institutions, blended with the weights above into a 0-100 score, and tiered Hot/Warm/Cold. Signals are RECENCY-DECAYED (a trigger 270 days old counts half as much as a fresh one), so the whole universe is surfaced but the freshest pain ranks highest. Everything else — complex-modality fit, ability-to-pay, headroom, publication volume, deal size — is a QUALIFIER shown on the account, not part of the score. Every figure traces to a public record (Europe PMC corrections, Retraction Watch reasons, bioRxiv/medRxiv preprints, ClinicalTrials.gov), a geolocation (ROR), funding (NIH RePORTER / EU CORDIS), or an editable assumption (economics). A figure correction counts only when it is both about a figure AND that figure is the kind BioRender makes (schematic/diagram/pathway/graphical abstract); a blot or micrograph problem is excluded. Triggers without a usable affiliation are counted but not attributed.",
   "honest_limits": [
-    "A correction/retraction is NOT fraud — language stays at 'recently corrected a figure'.",
-    "1280 of 21419 triggers lacked a usable affiliation and are unattributed.",
-    "Figure-relevance is metadata-only; it does not confirm the correction was visual.",
-    "Scope is complex drug/biologic science (ADCs, CAR-T, bispecifics, CRISPR, PROTACs/radiopharma) — the modalities where stock icons fail and bespoke figures are needed. Medical devices, diagnostics and surgical fields are NOT a tracked modality here, so a device-heavy org is scored only on its publishing/patent/trial footprint in these modalities, not on device work.",
+    "A correction/retraction is NOT fraud — language stays at 'recently corrected a figure'. Image-duplication retractions especially are framed as a data point, never a sales opener.",
+    "939 of 19267 triggers lacked a usable affiliation and are unattributed.",
+    "The scored figure-correction signal is the BioRender-ADDRESSABLE subset (schematic / mechanism / pathway / graphical abstract / illustration). Figure corrections about western blots, micrographs or photos are excluded from the score because BioRender draws explanatory art, it can't fix an imaging/blot problem. BioRender-relevance is inferred from the notice's indexed text, not certified.",
+    "Retractions score ONLY the reason 'Duplication of/in Image' (a reused figure panel). Broader image reasons (manipulation, falsification) are shown as context but not scored.",
+    "Complex-modality fit is a QUALIFIER/filter, not a scored signal. Measured overlap: only a small share of figure errors fall in a complex modality, so the 'visual error IN a complex modality' flag is shown only on the few accounts where it is non-zero — a premium Full-Serve fit, not a common case.",
+    "Scope is complex drug/biologic science (ADCs, CAR-T, bispecifics, CRISPR, PROTACs/radiopharma) — the modalities where stock icons fail and bespoke figures are needed. Medical devices, diagnostics and surgical fields are NOT a tracked modality here, so a device-heavy org is scored only on its publishing/trial footprint in these modalities, not on device work.",
     "Contacts are the corresponding, senior (last = PI) and lead (first) authors printed in an account's own correction / retraction / in-press records (Europe PMC). Role is inferred from authorship position (a standard convention), not a verified job title; emails are the public addresses the authors themselves printed — no private data. Preprint-only accounts show fewer machine-readable names, so the drawer points to the source papers to pull the rest from.",
-    "USPTO 'drawing objection' is inferred from file-wrapper events (corrected/replacement drawings), not the full 37 CFR 1.84 office-action text.",
-    "In-press papers are attributed only where Crossref carries a first-author affiliation.",
     "Preprints (bioRxiv/medRxiv) are attributed by matching the corresponding-author institution the API prints to an org already on the map (exact/normalised name), so preprints from orgs not otherwise mapped, under acronyms, or in non-English names are missed — an undercount, not a mis-attribution. A preprint is an early demand signal (a figure is coming), not a visual error.",
     "'Accelerating' compares the last 12 months' per-month trigger rate with the prior period's; it flags a speed-up (>= 1.5x) or a brand-new signal, and is a display flag — it does not change the score.",
     "Clinical-pipeline demand credits trials to their LEAD SPONSOR only (not collaborators); a future/planned start date is treated as current demand, not weighted above a trial already running.",

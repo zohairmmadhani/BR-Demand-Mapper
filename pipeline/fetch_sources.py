@@ -258,21 +258,68 @@ def _extract_contact(rec):
     return {"name": first, "email": None}
 
 
-def _corr_query(figure_only):
+def _corr_query(figure_only=False, terms=None):
     base = (f'(PUB_TYPE:"Published Erratum" OR TITLE:"Correction" OR TITLE:"Corrigendum" '
             f'OR TITLE:"Author Correction" OR TITLE:"Publisher Correction") '
             f'AND FIRST_PDATE:[{C.WINDOW_START} TO {C.WINDOW_END}]')
-    if figure_only:
-        terms = " OR ".join(f'"{t}"' for t in C.FIGURE_TERMS)
-        base = f"({base}) AND ({terms})"
+    extra = terms if terms is not None else (C.FIGURE_TERMS if figure_only else None)
+    if extra:
+        joined = " OR ".join(f'"{t}"' for t in extra)
+        base = f"({base}) AND ({joined})"
     return base
+
+
+def _biorender_terms_hit(text):
+    t = (text or "").lower()
+    return any(term in t for term in C.BIORENDER_TERMS)
+
+
+def fetch_biorender_correction_dois():
+    """DOIs of corrections whose notice is about a BIORENDER-ADDRESSABLE visual
+    (schematic / mechanism-pathway diagram / graphical abstract / illustration) —
+    the subset BioRender could actually have made. Same EPMC full-text approach as
+    figure_ids, but AND-ing only BIORENDER_TERMS, and read as DOIs so it can be
+    joined to the cached corrections. Cached once."""
+    cached = _load("biorender_correction_dois.json")
+    if cached is not None:
+        print(f"  [cache] biorender-addressable correction DOIs: {len(cached)}")
+        return {_norm_doi(d) for d in cached}
+    # Cover the FULL BioRender-addressable universe (~5k) with the light "lite"
+    # result type (fast, and it carries the DOI), so the membership test on our
+    # corrections sample is complete rather than a capped slice.
+    print("  corrections: fetching full BioRender-addressable DOI universe...")
+    dois = set()
+    for rec in _epmc_pages(_corr_query(terms=C.BIORENDER_TERMS), "lite", 6000):
+        d = rec.get("doi")
+        if d:
+            dois.add(_norm_doi(d))
+    _save("biorender_correction_dois.json", sorted(dois))
+    print(f"    -> {len(dois)} BioRender-addressable correction DOIs")
+    return dois
+
+
+def _annotate_biorender(records):
+    """Flag each correction `biorender_helpable`: the notice is about a figure AND
+    that figure is the kind BioRender makes. True when the DOI is in the
+    BioRender-addressable set OR the title names a BioRender-type visual. This is
+    the honest 'could BioRender have helped?' gate on the scored demand signal."""
+    br = fetch_biorender_correction_dois()
+    n = 0
+    for r in records:
+        hit = (_norm_doi(r.get("ref")) in br) or _biorender_terms_hit(r.get("title"))
+        r["biorender_helpable"] = bool(hit)
+        if hit:
+            n += 1
+    _save("corrections.json", records)
+    print(f"    corrections: {n} BioRender-addressable (scored demand subset)")
+    return records
 
 
 def fetch_corrections():
     cached = _load("corrections.json")
     if cached is not None:
         print(f"  [cache] corrections: {len(cached)}")
-        return cached
+        return _annotate_biorender(cached)
     fid = _load("figure_ids.json")
     if fid is not None:
         figure_ids = {tuple(x) for x in fid}
@@ -304,7 +351,7 @@ def fetch_corrections():
             _save("corrections.json", out)
     _save("corrections.json", out)
     print(f"    -> {len(out)} corrections")
-    return out
+    return _annotate_biorender(out)
 
 
 # --------------------------------------------------------------------------
@@ -424,26 +471,39 @@ def fetch_retractions():
     return _annotate_figure_caused(out)
 
 
+def _is_duplication(reason):
+    r = (reason or "").lower()
+    return "duplicat" in r and "image" in r      # "Duplication of/in Image"
+
+
 def _annotate_figure_caused(records):
-    """Tag each retraction with whether it was figure-CAUSED, by joining its DOI
-    to the Retraction Watch image/figure reason set. Sets figure_caused (+ the
-    matched reasons) and upgrades figure_measured — the old title keyword scan
-    only caught ~1% of retractions; the reason join catches the real ones."""
+    """Tag each retraction by joining its DOI to the Retraction Watch reason set.
+    figure_caused — the SCORED signal — is now narrowed to the single reason
+    'Duplication of/in Image' (a reused / copy-pasted / relabelled figure panel:
+    a figure-WORKFLOW failure, the most on-message and least accusatory). The
+    broader image reasons (manipulation, falsification, error) are kept on the
+    record as `image_reasons` for context/display, but do NOT drive the score."""
     reasons = fetch_retraction_reasons()
     if not reasons:
         for r in records:
             r.setdefault("figure_caused", False)
+            r.setdefault("image_reasons", [])
+            r.setdefault("reasons", [])
         return records
-    nfig = 0
+    ndup = nimg = 0
     for r in records:
-        img = reasons.get(_norm_doi(r.get("ref")))
-        r["figure_caused"] = bool(img)
+        img = reasons.get(_norm_doi(r.get("ref"))) or []
+        dup = [x for x in img if _is_duplication(x)]
+        r["image_reasons"] = img            # all image reasons (context only)
+        r["figure_caused"] = bool(dup)      # SCORED: image-duplication only
+        r["reasons"] = dup                  # what the drawer flag shows
         if img:
-            r["reasons"] = img
             r["figure_measured"] = True
-            nfig += 1
+            nimg += 1
+        if dup:
+            ndup += 1
     _save("retractions.json", records)
-    print(f"    retractions: {nfig} figure-caused (Retraction Watch image reasons)")
+    print(f"    retractions: {ndup} image-DUPLICATION (scored) of {nimg} with any image reason")
     return records
 
 
@@ -523,7 +583,7 @@ def fetch_preprints():
     cached = _load("preprints.json")
     if cached is not None:
         print(f"  [cache] preprints: {len(cached)}")
-        return cached
+        return enrich_complex_preprints(cached)
     geo = _load("geocode.json") or {}
     if not geo:
         print("  preprints: geocode.json not built yet — skipping this run")
@@ -574,7 +634,94 @@ def fetch_preprints():
     out = list(seen.values())
     _save("preprints.json", out)
     print(f"    -> {len(out)} attributed preprints (deduped) from {scanned} scanned", flush=True)
-    return out
+    return enrich_complex_preprints(out)
+
+
+# --- complex-modality preprint enrichment: version history, dates, contact ---
+_PRE_MODALITY = {f: [k.lower() for k in kws] for f, kws in C.MODALITY_TERMS.items()}
+_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+
+
+def _text_modalities(*texts):
+    blob = " ".join(t for t in texts if t).lower()
+    return sorted({f for f, kws in _PRE_MODALITY.items() if any(k in blob for k in kws)})
+
+
+def _scrape_corr_email(jatsxml_url):
+    """Best-effort corresponding-author email from a preprint's JATS XML. The
+    bioRxiv API does NOT expose an email, so we read it from the public XML the
+    authors themselves published, preferring an address inside a <corresp> block.
+    Returns '' when none is found (so we don't retry)."""
+    if not jatsxml_url:
+        return ""
+    try:
+        raw = _request_bytes(jatsxml_url, "biorxiv", tries=2, hard=30, sock=25).decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return ""
+    m = re.search(r"<corresp.*?</corresp>", raw, re.S)
+    found = _EMAIL_RE.findall(m.group(0)) if m else []
+    if not found:
+        found = _EMAIL_RE.findall(raw)
+    return found[0] if found else ""
+
+
+def enrich_complex_preprints(records, email_cap=150):
+    """For the COMPLEX-MODALITY preprints (the scored subset) pull bioRxiv/medRxiv
+    version history so a rep knows the timing: n_versions, the v1 date (when the
+    science first went public), the latest version + its date (a v2/v3 means the
+    figures are being redone right now), whether it has been published in a journal
+    yet (window still open?), the corresponding author + institution, a direct link,
+    and a best-effort email. Bounded to the complex-modality subset and cached."""
+    cache = _load("preprint_enrich.json") or {}
+    targets = [r for r in records if r.get("ref") and _text_modalities(r.get("title"))]
+    print(f"  preprints: enriching {len(targets)} complex-modality preprints (versions/dates/contact)...", flush=True)
+    emailed = 0
+    for i, r in enumerate(targets, 1):
+        doi = _norm_doi(r.get("ref"))
+        server = "biorxiv" if r.get("venue") == "bioRxiv" else "medrxiv"
+        info = cache.get(doi)
+        if info is None:
+            try:
+                d = _request(f"{C.PREPRINT_API}/{server}/{doi}", "biorxiv", tries=2, hard=35, sock=25)
+                coll = d.get("collection") or []
+            except Exception:  # noqa: BLE001
+                coll = []
+            if coll:
+                vers = sorted(coll, key=lambda c: int(c.get("version") or 0))
+                last = vers[-1]
+                pub = last.get("published")
+                info = {
+                    "n_versions": len(coll),
+                    "v1_date": (vers[0].get("date") or "")[:10],
+                    "latest_version": last.get("version"),
+                    "latest_date": (last.get("date") or "")[:10],
+                    "authors": last.get("authors"),            # full author list (always present)
+                    "corr_author": last.get("author_corresponding"),
+                    "corr_inst": last.get("author_corresponding_institution"),
+                    "published_doi": pub if pub and pub != "NA" else None,
+                    "link": f"https://www.{server}.org/content/{doi}v{last.get('version')}",
+                    "jatsxml": last.get("jatsxml"),
+                    "corr_email": None,
+                }
+            else:
+                info = {"n_versions": 1, "link": None, "jatsxml": None, "corr_email": ""}
+            cache[doi] = info
+            if i % 40 == 0:
+                _save("preprint_enrich.json", cache)
+        if not info.get("corr_email") and info.get("jatsxml") and emailed < email_cap:
+            info["corr_email"] = _scrape_corr_email(info["jatsxml"])
+            emailed += 1
+            cache[doi] = info
+        ex = r.setdefault("extra", {})
+        for k in ("n_versions", "v1_date", "latest_version", "latest_date", "authors", "corr_author",
+                  "corr_inst", "published_doi", "link", "corr_email"):
+            if info.get(k) is not None:
+                ex[k] = info[k]
+    _save("preprint_enrich.json", cache)
+    _save("preprints.json", records)
+    gotmail = sum(1 for r in targets if (r.get("extra") or {}).get("corr_email"))
+    print(f"    preprints enriched; {gotmail} with an email ({emailed} XML scrapes this run)", flush=True)
+    return records
 
 
 # ==========================================================================
@@ -697,7 +844,7 @@ def _ct_pages(term, target):
     while got < target:
         params = {
             "query.term": f"{term} AND AREA[StartDate]RANGE[{C.WINDOW_START},MAX]",
-            "fields": "NCTId|LeadSponsorName|LeadSponsorClass|StartDate",
+            "fields": "NCTId|LeadSponsorName|LeadSponsorClass|StartDate|Phase|OverallStatus|Condition",
             "pageSize": C.FETCH["ct_page_size"], "sort": "StartDate:desc",
         }
         if token:
@@ -714,8 +861,18 @@ def _ct_pages(term, target):
             ps = s.get("protocolSection") or {}
             idm = ps.get("identificationModule") or {}
             sp = (ps.get("sponsorCollaboratorsModule") or {}).get("leadSponsor") or {}
-            st = (ps.get("statusModule") or {}).get("startDateStruct") or {}
-            yield idm.get("nctId"), sp.get("name"), sp.get("class"), st.get("date")
+            sm = ps.get("statusModule") or {}
+            st = sm.get("startDateStruct") or {}
+            dm = ps.get("designModule") or {}
+            cond = (ps.get("conditionsModule") or {}).get("conditions") or []
+            phases = dm.get("phases") or []
+            meta = {
+                "phase": "/".join(p.replace("PHASE", "Phase ").replace("_", " ").title()
+                                  for p in phases) or None,
+                "status": (sm.get("overallStatus") or "").replace("_", " ").title() or None,
+                "condition": cond[0] if cond else None,
+            }
+            yield idm.get("nctId"), sp.get("name"), sp.get("class"), st.get("date"), meta
             got += 1
             if got >= target:
                 break
@@ -733,13 +890,15 @@ def fetch_ct_trials():
     for field, terms in C.CT_MODALITY_QUERIES.items():
         for term in terms:
             n0 = len(by_nct)
-            for nct, sponsor, cls, start in _ct_pages(term, C.FETCH["ct_target_per_term"]):
+            for nct, sponsor, cls, start, meta in _ct_pages(term, C.FETCH["ct_target_per_term"]):
                 if not nct or not sponsor:
                     continue
                 rec = by_nct.get(nct)
                 if rec is None:
                     rec = {"type": "ct_trial", "nct": nct, "org_key": sponsor,
-                           "sponsor_class": cls, "date": start, "modalities": []}
+                           "sponsor_class": cls, "date": start, "modalities": [],
+                           "phase": meta["phase"], "status": meta["status"],
+                           "condition": meta["condition"]}
                     by_nct[nct] = rec
                 if field not in rec["modalities"]:
                     rec["modalities"].append(field)

@@ -633,9 +633,14 @@ def main():
         _cc = sum(1 for v in coaff_by_doi.values() if v.get("companies"))
         print(f"  co-affiliation enrichment: {len(coaff_by_doi)} error DOIs, {_cc} with a company co-author")
 
-    # gather all trigger layers
+    # gather all trigger layers — but only those enabled in config. in_press and
+    # patent_drawings are KILLED (LAYERS_ENABLED False), so their cache files are
+    # skipped entirely: no in-press / patent triggers enter the pipeline, and every
+    # downstream count (modality breakdown, budget, deal-size figures) falls to 0.
     triggers = []
-    for fname in LAYER_FILES:
+    for fname, layer_key in LAYER_FILES.items():
+        if C.LAYERS_ENABLED.get(layer_key) is False:
+            continue
         data = load(fname, required=False)
         if data:
             triggers.extend(data)
@@ -698,14 +703,22 @@ def main():
                    "figure_retractions": 0.0, "modality_preprints": 0.0}
         modality_strength = 0.0          # recency-decayed weight of modality-touching triggers
         modality_counts = defaultdict(int)  # field -> how many triggers touched it
+        n_visual_err_mod = 0             # OVERLAP: scored visual errors that ALSO hit a modality
         for t in trs:
             dw = decay_weight(days_since(t.get("date")))
+            # Is this a SCORED visual error? corrections must be BioRender-addressable
+            # (schematic/diagram/pathway — a figure we could have made), retractions must
+            # be image-DUPLICATION. Anything else is context, not demand.
+            scored_visual_error = False
             if t["type"] == "correction":
-                decayed["figure_corrections"] += dw * (1.0 if t.get("figure_measured") else 0.3)
+                if t.get("biorender_helpable"):
+                    decayed["figure_corrections"] += dw
+                    scored_visual_error = True
             elif t["type"] == "retraction":
                 decayed["retractions"] += dw
-                if t.get("figure_caused"):          # Retraction Watch image/figure reason
+                if t.get("figure_caused"):          # image-duplication reason only
                     decayed["figure_retractions"] += dw
+                    scored_visual_error = True
             elif t["type"] == "preprint":
                 decayed["preprints"] += dw
             elif t["type"] == "in_press":
@@ -718,6 +731,8 @@ def main():
                 t["_modalities"] = sorted(mhits)   # carried into the stored trigger for the drawer
                 for f in mhits:
                     modality_counts[f] += 1
+                if scored_visual_error:
+                    n_visual_err_mod += 1          # OVERLAP: a scored visual error IN a complex modality
                 # modality_fit = PUBLISHED / patented complex-modality work (lagging).
                 # Preprints are the LEADING-edge view and feed their own signal, so a
                 # modality-touching preprint goes to modality_preprints, NOT modality_fit
@@ -774,6 +789,15 @@ def main():
             "n_modality_triggers": sum(1 for t in trs if t.get("_modalities")),
             "n_figure_retractions": sum(1 for t in trs if t["type"] == "retraction" and t.get("figure_caused")),
             "n_modality_preprints": sum(1 for t in trs if t["type"] == "preprint" and t.get("_modalities")),
+            "n_biorender_corrections": sum(1 for t in trs if t["type"] == "correction" and t.get("biorender_helpable")),
+            "n_visual_errors_in_modality": n_visual_err_mod,   # OVERLAP (shown only when > 0)
+            "ct_trials_list": [
+                {"nct": r["nct"], "phase": r.get("phase"), "status": r.get("status"),
+                 "condition": r.get("condition"), "date": (r.get("date") or "")[:10],
+                 "modalities": r.get("modalities") or [],
+                 "link": f"https://clinicaltrials.gov/study/{r['nct']}"}
+                for r in sorted(ct_by_ror.get(ror_id, []), key=lambda x: (x.get("date") or ""), reverse=True)[:8]
+            ],
             "contact": org_contact,
             "contacts": aggregate_contacts(trs, contacts_by_doi),
             "momentum": momentum,
@@ -786,6 +810,7 @@ def main():
                 {"type": t["type"], "title": t.get("title"), "venue": t.get("venue"),
                  "date": (t.get("date") or "")[:10], "ref": t.get("ref"),
                  "ref_kind": t.get("ref_kind"), "figure_measured": t.get("figure_measured"),
+                 "biorender_helpable": t.get("biorender_helpable", False),
                  "figure_caused": t.get("figure_caused", False), "reasons": t.get("reasons") or [],
                  "modalities": t.get("_modalities") or [],
                  "contact_name": t.get("contact_name"), "contact_email": t.get("contact_email"),
@@ -822,7 +847,15 @@ def main():
             "decayed": {"figure_corrections": 0.0, "retractions": 0.0, "preprints": 0.0, "in_press": 0.0, "patent_drawings": 0.0,
                         "figure_retractions": 0.0, "modality_preprints": 0.0},
             "total_triggers": 0, "n_corrections": 0, "n_figure": 0, "figure_share": 0.0,
-            "n_figure_retractions": 0, "n_modality_preprints": 0,
+            "n_figure_retractions": 0, "n_modality_preprints": 0, "n_biorender_corrections": 0,
+            "n_visual_errors_in_modality": 0,
+            "ct_trials_list": [
+                {"nct": r["nct"], "phase": r.get("phase"), "status": r.get("status"),
+                 "condition": r.get("condition"), "date": (r.get("date") or "")[:10],
+                 "modalities": r.get("modalities") or [],
+                 "link": f"https://clinicaltrials.gov/study/{r['nct']}"}
+                for r in sorted(ct_list, key=lambda x: (x.get("date") or ""), reverse=True)[:8]
+            ],
             "recency_days": recency, "recency_human": human_ago(recency),
             "latest_trigger_type": "ct_trial", "latest_venue": None,
             "region": region_of(meta.get("country_code")), "fields": [],
@@ -910,8 +943,6 @@ def main():
         # preprints now score only COMPLEX-MODALITY ones — the earliest demand in
         # exactly the drawn-from-scratch science Full-Serve sells, not routine work.
         "preprints": [i["decayed"]["modality_preprints"] for i in institutions],
-        "in_press": [i["decayed"]["in_press"] for i in institutions],
-        "patent_drawings": [i["decayed"]["patent_drawings"] for i in institutions],
         "trigger_recency": [decay_weight(i["recency_days"]) for i in institutions],
         # NEW: triggers that touch high-complexity modalities (structural gap)
         "modality_fit": [i["modality_strength"] for i in institutions],
@@ -1068,54 +1099,62 @@ def main():
         "proof_points": C.PROOF_POINTS, "regions": list(C.REGIONS.keys()),
         "sources": C.SOURCES,
         "signal_labels": {
-            "deal_size": "Full-Serve $/yr opportunity size (figures/yr × capture × fee)",
-            "figure_corrections": "Figure/visual corrections (figure-weighted)",
-            "retractions": "Figure-caused retractions (Retraction Watch image reasons)",
+            # the FOUR scored demand signals
+            "figure_corrections": "BioRender-addressable figure corrections (schematic/diagram/pathway)",
             "preprints": "Complex-modality preprints (bioRxiv/medRxiv) — earliest demand",
-            "in_press": "Just-accepted papers (visual-delivery window)",
-            "patent_drawings": "USPTO drawing objections (37 CFR 1.84)",
-            "trigger_recency": "How fresh their freshest trigger is",
-            "modality_fit": "Triggers touch high-complexity modalities (demand>supply gap)",
+            "clinical_demand": "Complex-modality clinical pipeline (CT.gov) — forward demand",
+            "retractions": "Image-duplication retractions (Retraction Watch) — highest precision",
+            # qualifiers (shown on the account, NOT in the score)
+            "deal_size": "Full-Serve $/yr opportunity size (figures/yr × capture × fee)",
+            "modality_fit": "Complex-modality fit — a QUALIFIER/filter, not scored",
             "budget": "Budget / ability to pay (NIH $ + EU Horizon/ERC $ + company scale)",
-            "clinical_demand": "Complex-modality clinical pipeline (CT.gov demand momentum)",
             "funding": "NIH funding $ (ability to pay)",
             "publication_volume": "Publication volume (deal size)",
             "not_served": "Little/no existing BioRender use (net-new upside)",
+            "trigger_recency": "How fresh their freshest trigger is",
         },
         "layer_labels": {
             "figure_corrections": "Figure corrections", "retractions": "Retractions",
-            "preprints": "Preprints", "in_press": "In-press papers",
-            "patent_drawings": "Patent drawings",
+            "preprints": "Preprints",
         },
         "methodology": (
-            "Each institution's signals are converted to a percentile rank across all "
-            "institutions, blended with the weights above into a 0-100 opportunity score, "
-            "and tiered Hot/Warm/Cold. The layer signals are RECENCY-DECAYED (a trigger "
-            f"{C.HALF_LIFE_DAYS} days old counts half as much as a fresh one), so the whole "
-            "candidate universe is surfaced but the freshest pain ranks highest. "
-            "Every figure traces to a public record "
-            "(Europe PMC corrections, Crossref retractions & accepted-date, USPTO file "
-            "wrappers), a geolocation (ROR), funding (NIH RePORTER), or an editable "
-            "assumption (economics). Figure-relevance is MEASURED where a correction's "
-            "indexed text mentions a figure/schematic/diagram and ESTIMATED otherwise. "
-            "Triggers without a usable affiliation/applicant are counted but not attributed."
+            "The demand score blends FOUR signals only — BioRender-addressable figure corrections, "
+            "complex-modality preprints, complex-modality clinical trials, and image-duplication "
+            "retractions. Each is converted to a percentile rank across all institutions, blended "
+            "with the weights above into a 0-100 score, and tiered Hot/Warm/Cold. Signals are "
+            f"RECENCY-DECAYED (a trigger {C.HALF_LIFE_DAYS} days old counts half as much as a fresh "
+            "one), so the whole universe is surfaced but the freshest pain ranks highest. Everything "
+            "else — complex-modality fit, ability-to-pay, headroom, publication volume, deal size — is "
+            "a QUALIFIER shown on the account, not part of the score. Every figure traces to a public "
+            "record (Europe PMC corrections, Retraction Watch reasons, bioRxiv/medRxiv preprints, "
+            "ClinicalTrials.gov), a geolocation (ROR), funding (NIH RePORTER / EU CORDIS), or an "
+            "editable assumption (economics). A figure correction counts only when it is both about a "
+            "figure AND that figure is the kind BioRender makes (schematic/diagram/pathway/graphical "
+            "abstract); a blot or micrograph problem is excluded. Triggers without a usable affiliation "
+            "are counted but not attributed."
         ),
         "honest_limits": [
-            "A correction/retraction is NOT fraud — language stays at 'recently corrected a figure'.",
+            "A correction/retraction is NOT fraud — language stays at 'recently corrected a figure'. "
+            "Image-duplication retractions especially are framed as a data point, never a sales opener.",
             f"{unattributed} of {len(triggers)} triggers lacked a usable affiliation and are unattributed.",
-            "Figure-relevance is metadata-only; it does not confirm the correction was visual.",
+            "The scored figure-correction signal is the BioRender-ADDRESSABLE subset (schematic / mechanism / "
+            "pathway / graphical abstract / illustration). Figure corrections about western blots, micrographs "
+            "or photos are excluded from the score because BioRender draws explanatory art, it can't fix an "
+            "imaging/blot problem. BioRender-relevance is inferred from the notice's indexed text, not certified.",
+            "Retractions score ONLY the reason 'Duplication of/in Image' (a reused figure panel). Broader image "
+            "reasons (manipulation, falsification) are shown as context but not scored.",
+            "Complex-modality fit is a QUALIFIER/filter, not a scored signal. Measured overlap: only a small share "
+            "of figure errors fall in a complex modality, so the 'visual error IN a complex modality' flag is shown "
+            "only on the few accounts where it is non-zero — a premium Full-Serve fit, not a common case.",
             "Scope is complex drug/biologic science (ADCs, CAR-T, bispecifics, CRISPR, PROTACs/radiopharma) "
             "— the modalities where stock icons fail and bespoke figures are needed. Medical devices, "
             "diagnostics and surgical fields are NOT a tracked modality here, so a device-heavy org is scored "
-            "only on its publishing/patent/trial footprint in these modalities, not on device work.",
+            "only on its publishing/trial footprint in these modalities, not on device work.",
             "Contacts are the corresponding, senior (last = PI) and lead (first) authors printed in an "
             "account's own correction / retraction / in-press records (Europe PMC). Role is inferred from "
             "authorship position (a standard convention), not a verified job title; emails are the public "
             "addresses the authors themselves printed — no private data. Preprint-only accounts show fewer "
             "machine-readable names, so the drawer points to the source papers to pull the rest from.",
-            "USPTO 'drawing objection' is inferred from file-wrapper events (corrected/replacement "
-            "drawings), not the full 37 CFR 1.84 office-action text.",
-            "In-press papers are attributed only where Crossref carries a first-author affiliation.",
             "Preprints (bioRxiv/medRxiv) are attributed by matching the corresponding-author institution "
             "the API prints to an org already on the map (exact/normalised name), so preprints from orgs "
             "not otherwise mapped, under acronyms, or in non-English names are missed — an undercount, not "
@@ -1157,9 +1196,9 @@ def main():
     with open(os.path.join(C.DATA_DIR, "leads.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["rank", "institution", "city", "country", "region", "segment", "fields", "fit", "tier",
-                    "opportunity_size_usd", "total_triggers", "corrections", "figure_corrections",
-                    "retractions", "figure_retractions", "preprints", "modality_preprints",
-                    "in_press", "patent_drawings", "recency_days", "pub_volume",
+                    "opportunity_size_usd", "total_triggers", "corrections", "biorender_corrections",
+                    "retractions", "image_dup_retractions", "preprints", "modality_preprints",
+                    "visual_errors_in_modality", "recency_days", "pub_volume",
                     "biorender_mentions", "br_usage", "top_upsell_modality", "nih_funding_usd", "n_ct_trials", "accelerating",
                     "sec_ticker", "sec_rd_usd", "sec_raised_usd", "recently_raised",
                     "cordis_eu_funding_usd", "cordis_projects", "play",
@@ -1171,9 +1210,9 @@ def main():
                         i.get("region", ""), i["segment"],
                         "; ".join(f["field"] for f in (i.get("fields") or [])),
                         i["fit"], i["tier"], i["opportunity_size_usd"],
-                        i["total_triggers"], L["corrections"], L["figure"], L["retractions"],
+                        i["total_triggers"], L["corrections"], i.get("n_biorender_corrections", 0), L["retractions"],
                         i.get("n_figure_retractions", 0), L.get("preprints", 0), i.get("n_modality_preprints", 0),
-                        L["in_press"], L["patents"], i["recency_days"], i["pub_volume"],
+                        i.get("n_visual_errors_in_modality", 0), i["recency_days"], i["pub_volume"],
                         i["biorender_mentions"], (i.get("br_usage") or {}).get("tag", ""),
                         (lambda md: f'{md[0]["field"].split(" (")[0]} (fig_corr:{md[0]["figure_corrections"]}, trials:{md[0]["trials"]})' if md else "")(i.get("modality_demand") or []),
                         i["nih_funding_usd"], i.get("n_ct_trials", 0),

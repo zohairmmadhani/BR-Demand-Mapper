@@ -316,6 +316,9 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .how-sigtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .how-name{font-size:11.5px;font-weight:700}
 .how-wt{font-size:11px;font-weight:700;color:var(--accent);font-family:"Space Grotesk"}
+.how-wt.dim{color:var(--ink-faint);font-weight:600;text-transform:uppercase;letter-spacing:.3px;font-size:9.5px}
+.how-qhead{margin-top:11px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-faint)}
+.how-sig.qual{opacity:.82}
 .how-why{font-size:10.5px;color:var(--ink-soft);line-height:1.5;margin:3px 0 3px}
 .how-src{font-size:9.5px;color:var(--ink-faint);line-height:1.4}
 .how-foot{margin-top:10px}
@@ -460,6 +463,10 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .work-note{font-size:11.5px;color:var(--ink-soft);line-height:1.5;margin-top:8px}
 .flag{font-size:9.5px;padding:1px 6px;border-radius:5px;font-weight:700;letter-spacing:.3px}
 .flag.fig{background:rgba(8,145,178,.16);color:var(--accent-2)}
+.flag.mod{background:rgba(202,138,4,.14);color:#b45309}
+.ppm{font-size:10px;color:var(--ink-soft);margin-top:4px;line-height:1.4}
+.ppm a.dl{font-size:10px}
+.ppinst{opacity:.75;font-style:italic}
 .flag.oa{background:rgba(5,150,105,.14);color:var(--good)}
 .flag.mod{background:var(--accent);color:#fff;text-transform:none;letter-spacing:0}
 .watch li{font-size:12px;color:var(--ink-soft);margin:6px 0;line-height:1.45}
@@ -562,6 +569,16 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .bcell .bl{font-size:10.5px;color:var(--ink-soft);margin-top:3px;line-height:1.3}
 .bcell .bpct{font-size:9.5px;font-weight:700;letter-spacing:.3px;color:var(--accent-2);margin-top:5px;text-transform:uppercase}
 .bcell .bpct.dim{color:var(--ink-faint);font-weight:600}
+.bcell.star{background:rgba(202,138,4,.10);border-color:rgba(202,138,4,.5)}
+.bcell.star .bn,.bcell.star .bpct{color:#b45309}
+.ttable{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.trow{display:flex;align-items:center;gap:9px;background:var(--chip);border:1px solid var(--border);border-radius:9px;padding:7px 9px}
+.trow .tph{flex:0 0 auto;font-family:"Space Grotesk";font-size:11px;font-weight:700;color:var(--accent-2);min-width:52px}
+.trow .tmid{flex:1 1 auto;min-width:0}
+.trow .tcond{font-size:11.5px;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .tmeta{font-size:9.5px;color:var(--ink-soft);margin-top:2px}
+.trow .tstat{text-transform:uppercase;letter-spacing:.3px;font-weight:700;color:var(--ink-faint)}
+.trow .tstat.live{color:#15803d}
 .trigwrap{display:flex;flex-direction:column;gap:7px;margin-top:4px}
 .err-k{color:var(--bad)}.inv-k{color:var(--accent-2)}
 .frrow{padding:9px 11px;border-radius:11px;background:var(--chip);border:1px solid var(--border);margin-bottom:7px}
@@ -627,7 +644,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <button class="vtab" id="tabData" data-view="data">Data</button>
   </nav>
   <div class="spacer"></div>
-  <button class="count" id="countBtn" title="Click for full methodology. Flagged = at least one live, dated public demand signal — figure corrections & retractions (Crossref / Retraction Watch), preprints (Europe PMC), patent figures (Google Patents), or a complex-modality trial pipeline (ClinicalTrials.gov). $ = each account's yearly figures × the Full-Serve per-figure fee. Click for the full breakdown."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> Full-Serve demand <span class="count-i">ⓘ</span></button>
+  <button class="count" id="countBtn" title="Click for full methodology. Flagged = at least one live, dated public demand signal — BioRender-fixable figure corrections & image-duplication retractions (Crossref / Retraction Watch), complex-modality preprints (bioRxiv/medRxiv), or a complex-modality trial pipeline (ClinicalTrials.gov). $ = each account's yearly figures × the Full-Serve per-figure fee. Click for the full breakdown."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> Full-Serve demand <span class="count-i">ⓘ</span></button>
   <button class="iconbtn" id="exportBtn" title="Export the ranked lead list as CSV">↓ CSV</button>
   <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ <span class="btn-txt">Sources</span></button>
 </header>
@@ -649,7 +666,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:#2563eb"></span> Cold &lt; 45</label>
   <div class="lg-rule"></div>
   <div class="lg-method">
-    <b>Score</b> = live public demand signals — paper corrections, preprints, patents, complex trials.<br>
+    <b>Score</b> = 4 live demand signals — BioRender-fixable figure corrections, complex-modality preprints &amp; trials, image-duplication retractions.<br>
     Redder = more unmet figure demand, widening the illustrator supply gap.
     <a href="#" id="lgSrc">How we flag · sources ↗</a>
   </div>
@@ -693,14 +710,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <h4 class="srch">How we flag an account</h4>
     <ul class="mbul">
       <li>It has ≥ 1 <b>live, dated public signal</b> tying figure work to that org.</li>
-      <li>Signals: figure corrections &amp; retractions · preprints · patent figures · complex-modality trials.</li>
+      <li>4 scored signals: BioRender-fixable figure corrections · image-duplication retractions · complex-modality preprints · complex-modality trials.</li>
       <li>Each record is matched to the org by institution ID (ROR) — no guessing.</li>
     </ul>
 
     <h4 class="srch">How we size the $/yr</h4>
     <ul class="mbul">
       <li><b>Figures per year × Full-Serve fee per figure.</b></li>
-      <li>Figures/yr ≈ recent papers × ~6 figures each, plus patent &amp; in-press figures.</li>
+      <li>Figures/yr ≈ recent papers × ~6 figures each.</li>
       <li>We floor on flagged records, so a quiet account is never inflated.</li>
     </ul>
 
@@ -754,22 +771,17 @@ let ranked = [];                     // current live ranking
 const REGION_ORDER = ["United States","Canada","Europe","Asia-Pacific","Middle East & Africa","Latin America","Other"];
 // how many of the *active signal* an org has — drives the per-row intensity pips
 function signalCount(i, key){
-  const L=i.layers||{};
   switch(key){
-    case "figure":  return L.figure||0;
-    case "preprint":return L.preprints||0;
-    case "retract": return L.retractions||0;
-    case "inpress": return L.in_press||0;
-    case "patent":  return L.patents||0;
+    case "figure":  return i.n_biorender_corrections||0;
+    case "preprint":return i.n_modality_preprints||0;
+    case "retract": return i.n_figure_retractions||0;
     case "clinical":return i.n_ct_trials||0;
-    case "modality":return i.n_modality_triggers||0;
     default:        return i.total_triggers||0;   // "any" and non-layer tilts
   }
 }
 function signalNoun(key){
-  return {figure:"figure corrections",preprint:"preprints",retract:"retractions",inpress:"in-press papers",
-          patent:"patent-drawing fixes",clinical:"complex-modality trials",
-          modality:"complex-modality signals"}[key] || "total signals";
+  return {figure:"BioRender-fixable corrections",preprint:"complex-modality preprints",
+          retract:"image-duplication retractions",clinical:"complex-modality trials"}[key] || "total signals";
 }
 
 // Each signal is an independent gate: toggle it on and set a strength hurdle
@@ -786,47 +798,40 @@ function signalNoun(key){
 // organised into GROUPS so the panel reads as a map of signal types. `group` ties
 // a signal to its group; `fmt` formats its unit for ticks/captions.
 const SIG_GROUPS = [
-  {id:"errors",   label:"Published visual errors",     blurb:"Published work where a figure already needed fixing — a clear sign they produce complex visuals."},
-  {id:"fresh",    label:"Fresh output · earliest demand", blurb:"New work whose figures are needed now — often before the journal version even runs."},
-  {id:"modality", label:"Complex-modality investment", blurb:"Where off-the-shelf icons fail, so bespoke Full-Serve figures are the only option."},
+  {id:"errors",   label:"Published visual errors",     blurb:"Published work where a figure BioRender could make already needed fixing — the clearest sign they produce complex visuals and get them wrong."},
+  {id:"forward",  label:"Forward demand · complex modality", blurb:"Hard-to-draw science (ADCs, CAR-T, CRISPR, bispecifics, PROTACs) heading toward figures — before the journal, grant, board deck or label."},
 ];
 const SIGNALS = [
-  {key:"figure_corrections", label:"Figure corrections", layer:"figure",   dir:"gte", group:"errors", fmt:"int",
-   desc:"Figure and visual corrections or errata in peer-reviewed journal articles, from Europe PubMed Central (Europe PMC) — published work where a figure already needed fixing. Covers the last 36 months, weighted toward the most recent (about a 9-month half-life).",
-   brackets:[{t:1,label:"≥ 1 journal correction"},{t:2,label:"≥ 2 journal corrections"},{t:4,label:"≥ 4 journal corrections"},{t:9,label:"≥ 9 journal corrections"}]},
-  {key:"retractions",        label:"Retractions",        layer:"retract",  dir:"gte", group:"errors", fmt:"int",
-   desc:"Retracted JOURNAL articles over the last 36 months, from Crossref and Retraction Watch — a strong, sensitive trigger (handle with care).",
-   brackets:[{t:1,label:"≥ 1 journal retraction"},{t:2,label:"≥ 2 journal retractions"},{t:3,label:"≥ 3 journal retractions"}]},
-  {key:"preprints",          label:"Preprints",          layer:"preprint", dir:"gte", group:"fresh", fmt:"int",
-   desc:"Preprints posted to bioRxiv / medRxiv (the main biology & medicine preprint servers) in the last 120 days (about 4 months), attributed to the corresponding-author's institution via the servers' public API (application programming interface). Preprints usually appear months before the journal version and already carry the figures — and most are later published — so a burst is a leading indicator of imminent figure demand. Kept to a tight recent window because a preprint only signals FRESH demand.",
-   brackets:[{t:1,label:"≥ 1 preprint"},{t:5,label:"≥ 5 preprints"},{t:25,label:"≥ 25 preprints"},{t:50,label:"≥ 50 preprints"}]},
-  {key:"modality_fit",       label:"Complex modality",   layer:"modality", dir:"gte", group:"modality", fmt:"int",
-   desc:"How many of their triggers (journal + preprint + patent, any source, last 36 months) touch high-complexity modalities — antibody-drug conjugates (ADCs), CAR-T (chimeric antigen receptor T-cell therapy), CRISPR gene editing, bispecific antibodies, PROTACs (proteolysis-targeting chimeras) — where off-the-shelf icons fail.",
-   brackets:[{t:1,label:"≥ 1 modality trigger"},{t:2,label:"≥ 2 modality triggers"},{t:5,label:"≥ 5 modality triggers"},{t:10,label:"≥ 10 modality triggers"}]},
-  {key:"clinical_demand",    label:"Clinical pipeline",  layer:"clinical", dir:"gte", group:"modality", fmt:"int",
-   desc:"Complex-modality CLINICAL TRIALS they sponsor, from ClinicalTrials.gov (recent pipeline; momentum compares the last 12 months) — rising demand where bespoke figures are coming.",
-   brackets:[{t:1,label:"≥ 1 clinical trial"},{t:2,label:"≥ 2 clinical trials"},{t:5,label:"≥ 5 clinical trials"},{t:10,label:"≥ 10 clinical trials"}]},
+  {key:"figure_corrections", label:"Figure corrections (BioRender-fixable)", layer:"figure", dir:"gte", group:"errors", fmt:"int",
+   desc:"Figure corrections or errata where the figure is the kind BioRender makes — a schematic, mechanism/pathway diagram, graphical abstract or illustration — from Europe PMC. Corrections about western blots, micrographs or photos are excluded (BioRender can't fix those). Last 36 months, weighted toward the most recent (~9-month half-life). The honest 'could BioRender have helped?' signal.",
+   brackets:[{t:1,label:"≥ 1 BioRender-fixable correction"},{t:2,label:"≥ 2"},{t:3,label:"≥ 3"}]},
+  {key:"retractions",        label:"Image-duplication retractions", layer:"retract", dir:"gte", group:"errors", fmt:"int",
+   desc:"Retractions whose Retraction Watch reason is 'Duplication of/in Image' — a reused / copy-pasted / relabelled figure panel, i.e. a figure-workflow failure. The highest-precision 'their visuals failed' signal; rare and sensitive, so lead with the service, never the stumble.",
+   brackets:[{t:1,label:"≥ 1 image-duplication retraction"},{t:2,label:"≥ 2"}]},
+  {key:"preprints",          label:"Complex-modality preprints", layer:"preprint", dir:"gte", group:"forward", fmt:"int",
+   desc:"Preprints posted to bioRxiv / medRxiv in the last 120 days whose topic is a complex modality (ADC, CAR-T, CRISPR, bispecific, PROTAC/radiopharma), attributed to the corresponding-author's institution. A preprint appears months before the journal version, gets revised (v2/v3) and reformatted for publication — the earliest point to reach a lab producing hard-to-draw figures.",
+   brackets:[{t:1,label:"≥ 1 complex-modality preprint"},{t:3,label:"≥ 3"},{t:6,label:"≥ 6"}]},
+  {key:"clinical_demand",    label:"Complex-modality trials",  layer:"clinical", dir:"gte", group:"forward", fmt:"int",
+   desc:"Complex-modality CLINICAL TRIALS they sponsor, from ClinicalTrials.gov — forward demand heading into investor, regulatory and medical-affairs figure work. Each trial shows its phase and recruitment status.",
+   brackets:[{t:1,label:"≥ 1 complex-modality trial"},{t:2,label:"≥ 2"},{t:5,label:"≥ 5"},{t:10,label:"≥ 10"}]},
 ];
 // Baked-in QUALIFIERS — always part of the opportunity score & dot colour (via the
 // scoring weights), never a slider. These say "can they pay / is this net-new",
 // not "do they need a figure now", so they shape the ranking rather than filter it.
 const BAKED = [
-  {key:"budget",     label:"Ability to pay",   note:"composite 0–100 index — National Institutes of Health (NIH) + European Union (EU) grant $, company R&D (research & development), journal/patent scale"},
+  {key:"budget",     label:"Ability to pay",   note:"composite 0–100 index — National Institutes of Health (NIH) + European Union (EU) grant $, company R&D (research & development), journal scale"},
   {key:"funding",    label:"NIH funding $",    note:"recent National Institutes of Health (NIH) grant dollars — table-stakes academic budget"},
   {key:"not_served", label:"Untapped for Full-Serve", note:"how little they already lean on BioRender (share of their papers citing it) — more whitespace = more done-for-you figure work to win"},
 ];
 function enabledSignals(){ return SIGNALS.filter(s=>signalState[s.key] && signalState[s.key].on); }
 // the account's RAW number for a signal (what the hurdle brackets compare against)
 function rawSignal(i, key){
-  const L=i.layers||{};
   switch(key){
-    case "figure_corrections": return L.corrections||0;
-    case "preprints":          return L.preprints||0;
-    case "retractions":        return L.retractions||0;
-    case "in_press":           return L.in_press||0;
-    case "patent_drawings":    return L.patents||0;
-    case "modality_fit":       return i.n_modality_triggers||0;
+    case "figure_corrections": return i.n_biorender_corrections||0;
+    case "preprints":          return i.n_modality_preprints||0;
+    case "retractions":        return i.n_figure_retractions||0;
     case "clinical_demand":    return i.n_ct_trials||0;
+    case "modality_fit":       return i.n_modality_triggers||0;   // qualifier (filter/colour), not scored
     case "budget":             return Math.round((i.budget_raw||0)*100);
     case "funding":            return i.nih_funding_usd||0;
     case "not_served":         return i.served_ratio||0;
@@ -890,9 +895,7 @@ function rowLayer(){ const en=enabledSignals(); return (en.length===1 && en[0].l
 const LAYER_META = {
   correction:   {label:"Correction", short:"corr", color:"#0891b2"},
   retraction:   {label:"Retraction", short:"retract", color:"#dc2626"},
-  preprint:     {label:"Preprint",   short:"preprint", color:"#16a34a"},
-  in_press:     {label:"In-press",   short:"in-press", color:"#7c3aed"},
-  patent_drawing:{label:"Patent drawing", short:"patent", color:"#ca8a04"}
+  preprint:     {label:"Preprint",   short:"preprint", color:"#16a34a"}
 };
 
 /* color ramp: live score 0..100 -> cold->warm->hot */
@@ -1139,7 +1142,7 @@ function leadRow(i, maxSig){
   return el;
 }
 function shortSeg(s){return (s||"").replace("Company (biotech / pharma)","Company").replace("Hospital / medical","Hospital").replace("Research institute","Institute").replace("Government lab","Gov lab");}
-function shortNoun(key){return {figure:"fig. corr.",preprint:"preprints",retract:"retract.",inpress:"in-press",patent:"patents",clinical:"trials",modality:"complex"}[key]||"signals";}
+function shortNoun(key){return {figure:"fig. corr.",preprint:"preprints",retract:"retract.",clinical:"trials"}[key]||"signals";}
 // plain-English, hover-on-demand explanation of each complex modality (why stock icons fail)
 function modTip(field){
   const f=(field||"").toLowerCase();
@@ -1321,7 +1324,7 @@ function drawDrawer(i){
   const lead=distCands[0];
   const leadLine=lead?`<b>${topLabel(lead[0])}</b> on ${lead[2]}`:`Flagged by a <b>live complex-modality pipeline</b>`;
   // name the freshest record by type, so "7 days ago" isn't ambiguous.
-  const RECNOUN={preprint:"preprint",correction:"figure correction",patent_drawing:"patent figure",in_press:"in-press paper",ct_trial:"clinical trial",retraction:"retraction"};
+  const RECNOUN={preprint:"preprint",correction:"figure correction",ct_trial:"clinical trial",retraction:"retraction"};
   const freshType=RECNOUN[i.latest_trigger_type]||"public record";
   const freshBit=i.recency_human?`Freshest: a <b>${freshType}</b> ${esc(i.recency_human)} ago${i.latest_venue?` on <i>${esc(i.latest_venue)}</i>`:""}.`:"";
   // "accelerating" with the actual rate behind it (recent vs prior half-window).
@@ -1338,20 +1341,26 @@ function drawDrawer(i){
 
   /* ---------- the bottleneck: what public records flagged ---------- */
   const sigDefs=[
-    {n:i.layers.corrections, lbl:"figure corrections", k:"figure_corrections", tip:"Published papers where a figure had to be formally corrected after print - a concrete, dated sign the visual did not hold up."},
-    {n:i.layers.retractions, lbl:"retractions",        k:"retractions",        tip:"Papers pulled from the record. The most sensitive signal - lead with the service, never the stumble."},
-    {n:i.layers.preprints,   lbl:"preprints",          k:"preprints",          tip:"Early papers posted before peer review - figures are being made right now, ahead of the journal version."},
-    {n:i.n_ct_trials,        lbl:"complex-modality trials", k:"clinical_demand", tip:"Trials they sponsor in hard-to-draw modalities - bespoke figure demand heading their way."},
-    {n:i.layers.in_press,    lbl:"in-press papers",    k:null, tip:"Accepted, not yet printed - figures being finalised now. Sizes the deal; does not rank demand."},
-    {n:i.layers.patents,     lbl:"patent drawings",    k:null, tip:"Patent figure-sets filed - extra bespoke figure work. Sizes the deal; does not rank demand."},
+    {n:i.n_biorender_corrections, lbl:"BioRender-fixable corrections", k:"figure_corrections", tip:"Figure corrections where the visual is the kind BioRender makes (schematic / diagram / pathway / graphical abstract). Blot & micrograph corrections are excluded. A concrete, dated sign they produce exactly the figures we can help with - and got one wrong."},
+    {n:i.n_figure_retractions, lbl:"image-duplication retractions", k:"retractions", tip:"Retractions flagged by Retraction Watch as 'Duplication of/in Image' - a reused / relabelled figure panel, i.e. a figure-workflow failure. Highest precision, but sensitive: lead with the service, never the stumble."},
+    {n:i.n_modality_preprints, lbl:"complex-modality preprints", k:"preprints", tip:"Preprints in a complex modality (ADC, CAR-T, CRISPR, bispecific, PROTAC) - figures being made now, ahead of the journal version, grant or board deck."},
+    {n:i.n_ct_trials,        lbl:"complex-modality trials", k:"clinical_demand", tip:"Trials they sponsor in hard-to-draw modalities - bespoke figure demand (investor, regulatory, medical-affairs) heading their way."},
   ].filter(s=>(s.n||0)>0);
-  const sigCells=sigDefs.map(s=>{
+  let sigCells=sigDefs.map(s=>{
     const tl=s.k?topLabel(s.k):"";
     const lbl=s.n===1?s.lbl.replace(/s$/,""):s.lbl;   // "1 figure correction", not "corrections"
     return `<div class="bcell" title="${esc(s.tip)}">
       <div class="bn">${nf(s.n)}</div><div class="bl">${lbl}</div>
-      ${tl?`<div class="bpct">${tl}</div>`:(s.k?"":`<div class="bpct dim">sizes deal</div>`)}</div>`;
+      ${tl?`<div class="bpct">${tl}</div>`:""}</div>`;
   }).join("");
+  // OVERLAP — shown ONLY when non-zero: a visual error that lands IN a complex modality
+  // is the premium Full-Serve bullseye (rare; most figure pain is general-biology).
+  if((i.n_visual_errors_in_modality||0)>0){
+    sigCells+=`<div class="bcell star" title="A figure correction or image-duplication retraction whose paper is itself in a complex modality (ADC / CAR-T / CRISPR / bispecific / PROTAC) — figure pain inside hard-to-draw science. The premium Full-Serve fit; most accounts have zero.">
+      <div class="bn">★ ${nf(i.n_visual_errors_in_modality)}</div>
+      <div class="bl">visual error${i.n_visual_errors_in_modality!==1?"s":""} in a complex modality</div>
+      <div class="bpct">premium fit</div></div>`;
+  }
 
   /* What they're working on — topic areas their flagged papers cluster in
      (from i.fields). This replaces the wall of individual paper titles: the
@@ -1373,17 +1382,33 @@ function drawDrawer(i){
     const m=LAYER_META[c.type]||{label:c.type,color:"#64748b"};
     let link="";
     if(c.ref&&c.ref_kind==="doi") link=`<a class="dl" href="https://doi.org/${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">DOI &#8599;</a>`;
-    else if(c.ref&&c.ref_kind==="appnum") link=`<a class="dl" href="https://patents.google.com/?q=${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">App ${esc(c.ref)} &#8599;</a>`;
     const t=c.title||m.label;
     const title=t.length>58?esc(t.slice(0,56))+"&hellip;":esc(t);   // terse: it's proof, not reading
-    const reason=(c.figure_caused&&(c.reasons||[]).length)?c.reasons[0].replace("/in","").replace(" and/or not Available",""):"";
-    const flag=reason?`<span class="flag fig" title="Retraction Watch reason">${esc(reason)}</span>`
-                     :(c.figure_measured?'<span class="flag fig">FIGURE</span>':'');
+    const reason=(c.figure_caused&&(c.reasons||[]).length)?c.reasons[0].replace("/in",""):"";
+    let flag="";
+    if(c.type==="retraction"&&reason) flag=`<span class="flag fig" title="Retraction Watch reason">${esc(reason)}</span>`;
+    else if(c.type==="correction"&&c.biorender_helpable) flag='<span class="flag fig" title="The corrected figure is a schematic / diagram / pathway — the kind BioRender makes">BioRender-fixable</span>';
+    const modf=(c.modalities||[]).length?`<span class="flag mod" title="This paper is in a complex modality">${esc((c.modalities[0]||"").split(" (")[0])}</span>`:"";
+    // preprint timing + contact (from the bioRxiv/medRxiv enrichment)
+    let pp="";
+    if(c.type==="preprint"&&c.extra&&(c.extra.latest_version||c.extra.corr_author)){
+      const e=c.extra, bits=[];
+      if(e.latest_version) bits.push(`v${e.latest_version}${(e.n_versions||1)>1?` of ${e.n_versions}`:""}`);
+      if(e.v1_date) bits.push(`posted ${esc(e.v1_date)}`);
+      if((e.n_versions||1)>1&&e.latest_date) bits.push(`revised ${esc(e.latest_date)}`);
+      const inst=e.corr_inst?` <span class="ppinst">(${esc((e.corr_inst||"").split(";")[0].trim().slice(0,54))})</span>`:"";
+      const who=e.corr_author?` · corr: <b>${esc(e.corr_author)}</b>${inst}`:"";
+      const mail=e.corr_email?` · <a class="dl" href="mailto:${esc(e.corr_email)}">${esc(e.corr_email)}</a>`
+                 :(e.corr_author?` · <span class="ppinst">email not public &mdash; reach via preprint</span>`:"");
+      const plink=e.link?` · <a class="dl" href="${esc(e.link)}" target="_blank" rel="noopener">preprint &#8599;</a>`:"";
+      pp=`<div class="ppm">${bits.join(" · ")}${who}${mail}${plink}</div>`;
+    }
     return `<div class="corr" style="border-left-color:${m.color}">
       <div class="cm"><span style="color:${m.color};font-weight:600">${m.label}</span>
         <span>${esc(c.venue||"&mdash;")}</span><span>${esc((c.date||"").slice(0,10))}</span>
-        ${flag}${link}</div>
+        ${flag}${modf}${link}</div>
       <div class="ct ct-sm">${title}</div>
+      ${pp}
     </div>`;
   });
   const risingNote=i.rising_demand?`<b>No correction yet</b> &mdash; trial-driven. `:"";
@@ -1391,8 +1416,27 @@ function drawDrawer(i){
     <div class="modnote">${risingNote}Every count is a real, dated public record. Percentiles rank them against all ${(INST.length||0).toLocaleString()} mapped orgs.</div>
     ${sigCells?`<div class="bgrid">${sigCells}</div>`:""}
     ${workHtml}
-    ${trigCards.length?`<details class="collapse"><summary>&#9656; See the ${trigCards.length} source record${trigCards.length!==1?"s":""} (titles, dates, DOIs)</summary><div class="trigwrap" style="margin-top:6px">${trigCards.join("")}</div></details>`:""}
+    ${trigCards.length?`<details class="collapse"><summary>&#9656; See the ${trigCards.length} source record${trigCards.length!==1?"s":""} (titles, dates, DOIs, preprint authors)</summary><div class="trigwrap" style="margin-top:6px">${trigCards.join("")}</div></details>`:""}
   </div>`;
+
+  /* ---------- clinical pipeline detail: phase + recruitment status + link ---------- */
+  const trials=(i.ct_trials_list||[]).slice(0,6);
+  const trialRows=trials.map(tr=>{
+    const ph=tr.phase?esc(tr.phase):"Phase —";
+    const st=tr.status||"";
+    const recruiting=/recruit/i.test(st);
+    const mod=(tr.modalities||[]).length?esc((tr.modalities[0]||"").split(" (")[0]):"";
+    const cond=tr.condition?esc(tr.condition.length>44?tr.condition.slice(0,42)+"…":tr.condition):"";
+    return `<div class="trow">
+      <div class="tph">${ph}</div>
+      <div class="tmid"><div class="tcond">${cond||mod||"Trial"}</div>
+        <div class="tmeta">${st?`<span class="tstat${recruiting?' live':''}">${esc(st)}</span>`:""}${mod?` · ${mod}`:""}${tr.date?` · ${esc(tr.date)}`:""}</div></div>
+      <a class="dl" href="${esc(tr.link)}" target="_blank" rel="noopener">NCT &#8599;</a>
+    </div>`;
+  }).join("");
+  const trialsHtml=trials.length?`<div class="sec"><h4>Clinical pipeline &mdash; ${i.n_ct_trials} complex-modality trial${i.n_ct_trials!==1?'s':''}</h4>
+    <div class="modnote">Forward demand: each trial generates mechanism, investor and regulatory figures. Phase &amp; recruitment status from ClinicalTrials.gov.</div>
+    <div class="ttable">${trialRows}</div></div>`:"";
 
   /* ---------- provenance: error papers THIS company co-authored ----------
      Error records file under the corresponding author's (academic) lab, so a
@@ -1427,9 +1471,7 @@ function drawDrawer(i){
     if(m.retractions) err.push(`<span class="udot err">${m.retractions} retraction${m.retractions!==1?'s':''}</span>`);
     const inv=[];
     if(m.trials)    inv.push(`<span class="udot inv">${m.trials} trial${m.trials!==1?'s':''}</span>`);
-    if(m.patents)   inv.push(`<span class="udot inv">${m.patents} patent${m.patents!==1?'s':''}</span>`);
     if(m.preprints) inv.push(`<span class="udot inv">${m.preprints} preprint${m.preprints!==1?'s':''}</span>`);
-    if(m.in_press)  inv.push(`<span class="udot inv">${m.in_press} in-press</span>`);
     const dem=marketDem[m.field];
     return `<div class="urow">
       <div class="uname modterm" title="${esc(modTip(m.field))}">${name}</div>
@@ -1443,10 +1485,10 @@ function drawDrawer(i){
 
   /* ---------- field risk: "get ahead of it" — map-wide error load in the fields
      THEY invest in, even if they haven't slipped yet. The pre-emptive pitch,
-     strongest for commercial accounts that invest (trials/patents) but publish
+     strongest for commercial accounts that invest (trials/preprints) but publish
      few corrections of their own. ---------- */
   const fieldRisk={}; bm.forEach(m=>fieldRisk[m.field]=m);
-  const invMods=(i.modality_demand||[]).filter(m=>((m.trials||0)+(m.patents||0)+(m.preprints||0))>0)
+  const invMods=(i.modality_demand||[]).filter(m=>((m.trials||0)+(m.preprints||0))>0)
     .filter(m=>{const f=fieldRisk[m.field]||{}; return ((f.corrections||0)+(f.retractions||0))>0;})
     .sort((a,b)=>{const fa=fieldRisk[a.field]||{},fb=fieldRisk[b.field]||{};
       return ((fb.corrections||0)+(fb.retractions||0))-((fa.corrections||0)+(fa.retractions||0));}).slice(0,4);
@@ -1455,7 +1497,6 @@ function drawDrawer(i){
     const own=(m.corrections||0)+(m.retractions||0);
     const inv=[];
     if(m.trials) inv.push(`${m.trials} trial${m.trials!==1?'s':''}`);
-    if(m.patents) inv.push(`${m.patents} patent${m.patents!==1?'s':''}`);
     if(m.preprints) inv.push(`${m.preprints} preprint${m.preprints!==1?'s':''}`);
     const badge=own===0?`<span class="frbadge ahead">no error yet &mdash; get ahead</span>`
                        :`<span class="frbadge slipped">already slipped ${own}&times;</span>`;
@@ -1497,7 +1538,7 @@ function drawDrawer(i){
        `We <b>floor</b> the deal at one figure-set per flagged record &mdash; low recent paper volume, so we don't inflate it`,
        `&times; <b>$${nf(fee)}</b> per complex Full-Serve figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>`,
        `Done the specialist way that's <b>${handLabel}</b> of drawing; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)`]
-    : [`<b>~${nf(roi.annual_papers||0)} papers/yr</b> &times; ${fpp} figures${(roi.annual_patent_figs||0)?` + ${nf(roi.annual_patent_figs)} patent figures`:""}${(roi.annual_inpress_figs||0)?` + ${nf(roi.annual_inpress_figs)} in-press`:""} &asymp; <b>~${nf(figsYr)} complex figures/yr</b>`,
+    : [`<b>~${nf(roi.annual_papers||0)} papers/yr</b> &times; ${fpp} figures &asymp; <b>~${nf(figsYr)} complex figures/yr</b>`,
        `Full-Serve is <b>needed on ~${capPct}%</b> of them &mdash; a deliberately conservative assumption for the hardest figures, not their order history (editable in config)`,
        `&asymp; <b>~${nf(billFigs)} figures/yr</b> &times; <b>$${nf(fee)}</b>/figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>`,
        `Done the specialist way that's <b>${handLabel}</b> of drawing; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)`];
@@ -1597,6 +1638,7 @@ function drawDrawer(i){
       ${whyNow}
     </div>
     ${bottleneckHtml}
+    ${trialsHtml}
     ${provHtml}
     ${modHtml}
     ${fieldRiskHtml}
@@ -1633,7 +1675,7 @@ function downloadColumn(col){
 =================================================================== */
 function exportCSV(){
   const cols=["rank","institution","city","country","segment","fit","tier","opportunity_size_usd",
-    "total_triggers","corrections","figure_corrections","retractions","preprints","in_press","patent_drawings",
+    "total_triggers","corrections","biorender_corrections","retractions","image_dup_retractions","preprints","modality_preprints","visual_errors_in_modality",
     "modality_triggers","modalities","budget_score","recency_days","pub_volume","biorender_mentions",
     "br_usage","nih_funding_usd","ct_trials","ct_trials_recent12mo","rising_demand","accelerating",
     "sec_ticker","sec_rd_usd","sec_capital_raised_usd","recently_raised",
@@ -1642,7 +1684,7 @@ function exportCSV(){
   const rows=[cols.join(",")];
   ranked.forEach(i=>{const L=i.layers;const ct=i.contact||{};
     rows.push([i.rank,q(i.name),q(i.city),q(i.country),q(i.segment),i._fit,i._tier,
-      i.opportunity_size_usd,i.total_triggers,L.corrections,L.figure,L.retractions,(L.preprints||0),L.in_press,L.patents,
+      i.opportunity_size_usd,i.total_triggers,L.corrections,(i.n_biorender_corrections||0),L.retractions,(i.n_figure_retractions||0),(L.preprints||0),(i.n_modality_preprints||0),(i.n_visual_errors_in_modality||0),
       i.n_modality_triggers||0,q((i.modalities||[]).map(m=>m.field.split(" (")[0]).join("; ")),
       (i.signals&&i.signals.budget!=null?Math.round(i.signals.budget):""),
       i.recency_days,i.pub_volume,i.biorender_mentions,q((i.br_usage||{}).tag||""),i.nih_funding_usd,
@@ -1672,13 +1714,12 @@ const DV_COLS=[
   ["score","Score","num",i=>Math.round(i.fit),i=>i.fit],
   ["tier","Tier","tier",i=>i.tier,i=>({Hot:3,Warm:2,Cold:1}[i.tier]||0)],
   ["deal","Full-Serve $/yr","usd",i=>i.opportunity_size_usd,i=>i.opportunity_size_usd],
-  ["corrections","Fig. corrections","num",i=>(i.layers||{}).corrections||0,i=>(i.layers||{}).corrections||0],
-  ["retractions","Retractions","num",i=>(i.layers||{}).retractions||0,i=>(i.layers||{}).retractions||0],
-  ["preprints","Preprints","num",i=>(i.layers||{}).preprints||0,i=>(i.layers||{}).preprints||0],
-  ["in_press","In-press","num",i=>(i.layers||{}).in_press||0,i=>(i.layers||{}).in_press||0],
-  ["patents","Patent fixes","num",i=>(i.layers||{}).patents||0,i=>(i.layers||{}).patents||0],
-  ["modality","Modality triggers","num",i=>i.n_modality_triggers||0,i=>i.n_modality_triggers||0],
-  ["trials","Clinical trials","num",i=>i.n_ct_trials||0,i=>i.n_ct_trials||0],
+  ["corrections","Fig. corr. (BioRender)","num",i=>i.n_biorender_corrections||0,i=>i.n_biorender_corrections||0],
+  ["retractions","Img-dup retractions","num",i=>i.n_figure_retractions||0,i=>i.n_figure_retractions||0],
+  ["preprints","Cx-modality preprints","num",i=>i.n_modality_preprints||0,i=>i.n_modality_preprints||0],
+  ["trials","Cx-modality trials","num",i=>i.n_ct_trials||0,i=>i.n_ct_trials||0],
+  ["veim","Errors × modality","num",i=>i.n_visual_errors_in_modality||0,i=>i.n_visual_errors_in_modality||0],
+  ["modality","Modality fit (qualifier)","num",i=>i.n_modality_triggers||0,i=>i.n_modality_triggers||0],
   ["recency","Days since signal","num",i=>i.recency_days,i=>i.recency_days==null?1e9:i.recency_days],
   ["nih","NIH $","usd",i=>i.nih_funding_usd||0,i=>i.nih_funding_usd||0],
   ["rd","SEC R&D $","usd",i=>i.sec_rd_usd||0,i=>i.sec_rd_usd||0],
@@ -1688,7 +1729,7 @@ const DV_COLS=[
   ["contacts","Named contacts","num",i=>(i.contacts||[]).length,i=>(i.contacts||[]).length],
 ];
 let dvSort={key:"score",dir:-1}, dvBuilt=false, dvRowSel=null;
-const WLABEL={deal_size:"deal-size",figure_corrections:"fig-corrections",retractions:"fig-retractions",preprints:"mod-preprints",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",clinical_demand:"clinical",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"untapped"};
+const WLABEL={figure_corrections:"BR-fig-corr",retractions:"img-dup-retract",preprints:"cx-preprints",clinical_demand:"cx-trials",deal_size:"deal-size",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"untapped"};
 const DV_FILTERABLE=new Set(["segment","region","country","tier"]);
 let dvScoreMode=LS.get("dvScoreMode2","raw");         // "percentile" | "raw" (raw default)
 let dvColOrder=LS.get("dvColOrder",null);             // array of keys, or null = default
@@ -1931,30 +1972,31 @@ function fillModal(){
 function fillHowCard(){
   const w=SUM.weights||{}; const pct=k=>Math.round((w[k]||0)*100);
   const groups=[
-    {name:"Visual errors", keys:["figure_corrections","retractions"],
-     why:"A figure was corrected, or the paper was retracted specifically for an image reason (duplication, manipulation, falsified images) — the hardest proof their visuals aren't holding up. Retractions count only when Retraction Watch names a figure/image cause.",
-     src:"Crossref · Europe PMC · Retraction Watch reason codes"},
-    {name:"Hard-to-draw science", keys:["modality_fit","clinical_demand"],
-     why:"Published & patented work in modalities with no usable stock icons (bispecifics, ADCs, CRISPR, CAR-T, radiopharma), plus a matching clinical-trial pipeline — every figure is drawn from scratch, exactly what Full-Serve sells.",
-     src:"ClinicalTrials.gov · modality tags on each record"},
-    {name:"Fresh pipeline", keys:["preprints","trigger_recency"],
-     why:"Complex-modality preprints — figures being made right now in exactly that hard-to-draw science, before the journal version. We decay older signals so a lab in motion today outranks one busy years ago.",
-     src:"Europe PMC preprints (bioRxiv / medRxiv) · modality tags"},
-    {name:"Ability to pay", keys:["budget","funding"],
-     why:"Evidence they can actually fund the work — grant dollars for labs, R&D scale for companies. A real need with no budget isn't a deal. (Deal size itself is shown on each account but is not part of the score.)",
-     src:"NIH RePORTER · EU CORDIS · SEC 10-K"},
-    {name:"Headroom", keys:["not_served","publication_volume"],
-     why:"Output that figure support hasn't caught up with yet — room to grow the account. A light tie-breaker, not a driver.",
-     src:"Publication volume · served-ratio estimate"},
+    {name:"Visual errors (proof)", keys:["figure_corrections","retractions"],
+     why:"A figure BioRender could have made was corrected, or a paper was retracted for image DUPLICATION (a reused / relabelled panel). The hardest proof their figures aren't holding up. Blot & micrograph errors are excluded; retractions count only the 'Duplication of/in Image' reason.",
+     src:"Europe PMC · Retraction Watch reason codes"},
+    {name:"Forward demand (complex modality)", keys:["preprints","clinical_demand"],
+     why:"Hard-to-draw science heading toward figures: complex-modality preprints (ahead of the journal version) and the clinical-trial pipeline (the investor, regulatory and medical-affairs figures coming next). ADC, CAR-T, CRISPR, bispecific, PROTAC.",
+     src:"bioRxiv / medRxiv · ClinicalTrials.gov"},
+  ];
+  const qualifiers=[
+    {name:"Complex-modality fit", why:"What KIND of science they do — a filter & dot-colour, not points. Only a few % of figure errors fall in a complex modality, so we flag that premium overlap only where it exists."},
+    {name:"Ability to pay", why:"Grant $ (NIH / EU Horizon) and company R&D scale — can they fund the work."},
+    {name:"Headroom & deal size", why:"How little they already use BioRender, publication volume, and the $/yr estimate. Shown on every account."},
   ];
   const rows=groups.map(g=>{
     const wt=g.keys.reduce((s,k)=>s+pct(k),0);
     return `<div class="how-sig"><div class="how-sigtop"><span class="how-name">${g.name}</span><span class="how-wt">${wt}% of score</span></div>
       <div class="how-why">${g.why}</div><div class="how-src">${g.src}</div></div>`;
   }).join("");
+  const qrows=qualifiers.map(g=>
+    `<div class="how-sig qual"><div class="how-sigtop"><span class="how-name">${g.name}</span><span class="how-wt dim">not scored</span></div>
+      <div class="how-why">${g.why}</div></div>`).join("");
   document.getElementById("howBody").innerHTML=
-    `<div class="how-lead">Each account's <b>demand score (0–100)</b> blends live, dated public signals that a lab needs bespoke figures now. Weight = how directly each signal predicts Full-Serve work.</div>
+    `<div class="how-lead">Each account's <b>demand score (0–100)</b> blends <b>four</b> live, dated public signals that a lab needs bespoke figures now. Weight = how directly each predicts Full-Serve work.</div>
      ${rows}
+     <div class="how-qhead">Qualifiers — shown on the account, <b>not</b> in the score</div>
+     ${qrows}
      <div class="how-foot"><a href="#" id="howSrc">Full methodology &amp; sources ↗</a></div>`;
 }
 
@@ -1971,7 +2013,7 @@ function setTiles(){
   const dark=document.documentElement.getAttribute("data-theme")==="dark";
   tileLayer=L.tileLayer(dark?TILES.dark:TILES.light,{
     maxZoom:16,
-    attribution:'Tiles &copy; Esri · corrections: Europe PMC · retractions: Crossref · patents: USPTO · geo: ROR'
+    attribution:'Tiles &copy; Esri · corrections: Europe PMC · retractions: Retraction Watch · preprints: bioRxiv/medRxiv · trials: ClinicalTrials.gov · geo: ROR'
   }).addTo(MAP);
 }
 function applyTheme(t){

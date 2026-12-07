@@ -79,8 +79,8 @@ HALF_LIFE_DAYS = 270
 LAYERS_ENABLED = {
     "figure_corrections": True,
     "retractions": True,
-    "in_press": True,
-    "patent_drawings": True,
+    "in_press": False,         # KILLED — 0.25x lift (Crossref accepted-date too sparse)
+    "patent_drawings": False,  # KILLED — 0.75x lift; a formatting objection, not figure demand
     "preprints": True,         # bioRxiv/medRxiv just-posted papers (earliest demand)
     "clinical_demand": True,   # ClinicalTrials.gov modality pipeline (demand side)
 }
@@ -105,19 +105,25 @@ PREPRINT_START = (TODAY - _dt.timedelta(days=PREPRINT_WINDOW_DAYS)).isoformat()
 # --------------------------------------------------------------------------
 SOURCES = [
     {"key": "europepmc_corrections",
-     "label": "Published corrections & errata (figure/visual triggers)",
+     "label": "Figure corrections BioRender could have made (schematic/diagram/pathway)",
      "org": "Europe PMC (EMBL-EBI)", "vintage": f"{WINDOW_START} to {WINDOW_END}",
      "url": "https://europepmc.org/RestfulWebService",
-     "note": "REST search for correction/erratum notices, with the figure-term "
-             "subset flagged. The primary TRIGGER layer."},
+     "note": "Correction/erratum notices, filtered two ways: (1) the notice is about a "
+             "FIGURE, and (2) the figure is BioRender-ADDRESSABLE — a schematic, mechanism/"
+             "pathway diagram, graphical abstract or illustration. A doctored western blot or "
+             "a mislabelled micrograph is excluded, because BioRender draws explanatory art, it "
+             "can't fix an imaging/blot problem. The honest 'could BioRender have helped?' signal, "
+             "and the primary demand trigger."},
     {"key": "crossref_retractions",
      "label": "Figure-caused retractions (Retraction Watch reasons)",
      "org": "Retraction Watch Database (open via Crossref Labs)", "vintage": f"{WINDOW_START} to {WINDOW_END}",
      "url": "https://api.labs.crossref.org/data/retractionwatch",
-     "note": "Retractions joined by DOI to the Retraction Watch reason taxonomy; "
-             "the score counts only those with an IMAGE/figure reason (image "
-             "duplication, manipulation, error/falsification of images, …) — a "
-             "high-precision 'their visuals failed' signal, not every retraction."},
+     "note": "Retractions joined by DOI to the Retraction Watch reason taxonomy; the score "
+             "counts ONLY the single reason 'Duplication of/in Image' — a reused / copy-pasted / "
+             "relabelled figure panel. That is a figure-WORKFLOW failure (sloppy hand-assembly, no "
+             "source-of-truth), the most on-message and least accusatory image reason. Broader "
+             "image reasons (manipulation, falsification) are tracked but NOT scored. Rare, so "
+             "weighted modestly and framed as sensitive supporting evidence, never an opener."},
     {"key": "biorxiv_preprints",
      "label": "Preprints (bioRxiv / medRxiv) — earliest visual-demand signal",
      "org": "bioRxiv / medRxiv (Cold Spring Harbor Laboratory)",
@@ -128,19 +134,6 @@ SOURCES = [
              "COMPLEX-MODALITY preprints (title matches the modality vocabulary) — "
              "the earliest demand in exactly the drawn-from-scratch science "
              "Full-Serve sells, before any journal or correction."},
-    {"key": "crossref_inpress",
-     "label": "Just-accepted / in-press papers (visual-delivery window)",
-     "org": "Crossref", "vintage": f"{WINDOW_START} to {WINDOW_END}",
-     "url": "https://api.crossref.org",
-     "note": "Works filtered by from-accepted-date — labs with a 7-14 day window "
-             "to deliver a high-impact figure or graphical abstract."},
-    {"key": "uspto_drawings",
-     "label": "USPTO drawing objections (37 CFR 1.84)",
-     "org": "USPTO Open Data Portal", "vintage": f"{WINDOW_START} to {WINDOW_END}",
-     "url": "https://data.uspto.gov/",
-     "note": "Biotech applications (TC 1600) whose file wrapper shows corrected / "
-             "replacement drawings — a statutory window to deliver formal figures. "
-             "Requires a free USPTO ODP API key."},
     {"key": "nih_reporter",
      "label": "Grant funding ($, ability to pay)",
      "org": "NIH RePORTER", "vintage": "recent fiscal years",
@@ -225,12 +218,34 @@ FIGURE_TERMS = [
 ]
 
 # --------------------------------------------------------------------------
+# BIORENDER-ADDRESSABLE visual vocabulary — the subset of figure work BioRender
+# actually produces. A "figure correction" only counts toward DEMAND if the
+# visual is the kind BioRender could have made in the first place: a schematic,
+# a mechanism/pathway diagram, a graphical abstract, an illustration. A doctored
+# western blot or a mislabelled micrograph is a figure error BioRender CANNOT
+# fix (it draws explanatory art, it is not an imaging/blot tool), so those are
+# deliberately EXCLUDED from the scored signal. This is the honest "could
+# BioRender have helped?" filter — the generic FIGURE_TERMS ("panel", "image",
+# "figure") are NOT here because they usually point at exactly that kind of
+# photographic/blot evidence. Detected the same two ways as figure_measured:
+# an EPMC full-text id-set query AND-ing these terms, OR a title hit.
+BIORENDER_TERMS = [
+    "schematic", "diagram", "graphical abstract", "illustration",
+    "mechanism diagram", "mechanism of action", "pathway", "scheme",
+    "model figure", "cartoon", "workflow",
+]
+
+# --------------------------------------------------------------------------
 # HIGH-COMPLEXITY MODALITY VOCABULARY — the structural "demand > supply" gap.
 # --------------------------------------------------------------------------
-# From the BioRender "Demand vs. Supply Gap in Complex Medicines" analysis
-# (BCG: new modalities = 57% of the $347B pipeline, but only ~80-95 accredited
-# medical illustrators graduate/yr). When a trigger (a correction, retraction,
-# in-press paper or patent) is ABOUT one of these modalities, off-the-shelf
+# PROVENANCE (honest): these five families are NOT a list BioRender published.
+# They are our curation of the pharma industry's standard "new / novel modalities"
+# taxonomy, which is consistent across BCG (new modalities = 57% of the ~$347B
+# pipeline) and IQVIA (mAbs -> bi/multispecifics -> ADCs -> cell & gene therapy,
+# with radioligands the leading oncology edge). The $347B / 57% figure is a
+# verified BCG number; the five-family grouping and the keyword lists below are
+# OUR editable assumption, written down here in the open. When a trigger (a
+# correction, retraction or patent) is ABOUT one of these modalities, off-the-shelf
 # icons fail and bespoke figure work (Full-Serve) is most needed — so it should
 # LIFT the score. We detect the modality by scanning the trigger's own title/
 # venue text for these phrases (case-insensitive). Every match is stored as
@@ -342,26 +357,27 @@ SEGMENTS = ["University", "Hospital / medical", "Research institute",
 # "visual bottleneck" opportunity score. Must sum to 1.0.
 # --------------------------------------------------------------------------
 WEIGHTS = {
-    # The score ranks DEMAND only — how much a lab needs bespoke figures right now.
-    # Deal size ($/yr) is deliberately NOT here: it is a dollar-size fact shown on each
-    # account (drawer + map-dot size + the score popup, labelled "not scored"), not a
-    # demand factor. These demand weights were rescaled to sum to 1.0 when deal_size
-    # (formerly 0.18) was removed, keeping their relative balance.
-    "figure_corrections": 0.22,   # figure/visual corrections — THE cleanest "who could use
-                                  #   BioRender" signal, so it's the dominant demand trigger
-    "modality_fit":       0.16,   # triggers touch high-complexity modalities (structural gap);
-                                  #   strongest measured lift on the Hot-rate
-    "preprints":          0.12,   # bioRxiv/medRxiv just-posted papers — EARLIEST demand signal
-    "trigger_recency":    0.11,   # how fresh their freshest trigger is (recency bias)
-    "clinical_demand":    0.11,   # ClinicalTrials.gov complex-modality pipeline (demand momentum)
-    "budget":             0.10,   # ability to pay — NIH $ or company R&D-size proxy
-    "funding":            0.07,   # NIH $ specifically (academic ability to pay)
-    "not_served":         0.06,   # little/no existing BioRender use (net-new headroom)
-    "retractions":        0.025,  # retractions — minor supporting signal (rare, handle with care)
-    "publication_volume": 0.025,  # raw output
-    # deal_size, patent_drawings & in_press are NOT demand weights. Patents/in-press showed
-    # ~zero/negative lift on real need; deal size is a $ fact, not demand. All three feed the
-    # deal-size figure (roi_sample: figures/yr x capture x fee) shown on the account instead.
+    # FOUR demand signals, nothing else. The score ranks DEMAND only — how much a
+    # lab needs bespoke figures right now — and every signal here is one we can tie
+    # to a figure BioRender could actually make. Everything else that used to score
+    # is now a QUALIFIER (modality, budget/ability-to-pay, headroom, volume) shown
+    # on the account but kept out of the demand blend, or was DROPPED for poor lift.
+    "figure_corrections": 0.35,   # figure corrections that are BioRender-ADDRESSABLE (schematic/
+                                  #   diagram/pathway/graphical-abstract) — the cleanest, highest-
+                                  #   volume "a figure we could have made needed fixing" signal.
+    "preprints":          0.25,   # COMPLEX-MODALITY preprints (bioRxiv/medRxiv) — earliest demand,
+                                  #   caught before the journal figures are finalised.
+    "clinical_demand":    0.25,   # COMPLEX-MODALITY clinical pipeline (CT.gov) — forward-looking,
+                                  #   big programs that will need mechanism/trial figures.
+    "retractions":        0.15,   # IMAGE-DUPLICATION retractions (Retraction Watch) only — highest-
+                                  #   precision "their figure workflow failed" proof; rare, and framed
+                                  #   as sensitive supporting evidence, so weighted modestly.
+    # NOT scored (measured LIFT vs Hot-rate on real data, 1.0 = no signal):
+    #   USPTO drawing objections  0.75x  -> adjacent/FUTURE opportunity (needs a patent-compliant
+    #                                        export feature before BioRender can address it), not demand.
+    #   in-press (just-accepted)  0.25x  -> parked (Crossref accepted-date too sparse to be reliable).
+    # QUALIFIERS (shown, not scored): modality fit, budget/ability-to-pay, not_served headroom,
+    #   publication volume, trigger recency (recency still decays each signal internally), deal size.
 }
 assert abs(sum(WEIGHTS.values()) - 1.0) < 1e-9, "WEIGHTS must sum to 1.0"
 

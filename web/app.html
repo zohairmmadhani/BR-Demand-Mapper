@@ -407,8 +407,11 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .urow:first-child{border-top:none}
 .uname{grid-column:1;font-size:14.5px;font-weight:700;line-height:1.25}
 .ubits{grid-column:1;display:flex;flex-wrap:wrap;gap:5px}
-.udem{grid-column:2;grid-row:1 / span 2;align-self:center;font-family:"Space Grotesk";font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap;text-align:right;line-height:1.3}
-.udem small{display:block;font-size:10px;color:var(--ink-faint);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.udem{grid-column:2;grid-row:1 / span 2;align-self:center;font-family:"Space Grotesk";white-space:nowrap;text-align:right;line-height:1.2}
+.udem-org{font-size:14px;font-weight:700;color:var(--ink)}
+.udem-mkt{font-size:11px;font-weight:700;color:var(--ink-faint);margin-top:3px}
+.udem small{font-size:9.5px;color:var(--ink-faint);font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-left:4px}
+.udem-org small{color:var(--ink-soft)}
 .udot{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px}
 .udot.err{background:rgba(220,38,38,.15);color:var(--bad)}
 .udot.err.soft{background:rgba(234,88,12,.13);color:#c2410c}
@@ -1451,10 +1454,16 @@ function drawDrawer(i){
     if(m.trials)    inv.push(`<span class="udot inv">${m.trials} trial${m.trials!==1?'s':''}</span>`);
     if(m.preprints) inv.push(`<span class="udot inv">${m.preprints} preprint${m.preprints!==1?'s':''}</span>`);
     const dem=marketDem[m.field];
+    const fppM=(i.roi&&i.roi.assumptions&&i.roi.assumptions.figures_per_paper)||6;
+    const orgFigs=(m.signals||0)*fppM;   // this org's caught complex-modality figure load, same method as the market number
+    const demCell=dem?`<div class="udem" title="Bespoke figures/yr this field drives — for THIS org vs the whole map, same method (caught complex-modality signals x ~${fppM} figures each). No usable stock icons exist here, so ~100% is Full-Serve territory.">
+        <div class="udem-org">${orgFigs}<small>here</small></div>
+        <div class="udem-mkt">~${shortUSD(dem)}<small>field-wide</small></div>
+      </div>`:"";
     return `<div class="urow">
       <div class="uname modterm" title="${esc(modTip(m.field))}">${name}</div>
       <div class="ubits">${err.join("")||'<span class="udot none">no published error yet</span>'}${inv.join("")}</div>
-      ${dem?`<div class="udem" title="Map-wide bespoke-figure demand in this modality. No usable stock icons exist here, so ~100% is Full-Serve territory.">${shortUSD(dem)}<small>figs/yr</small></div>`:""}
+      ${demCell}
     </div>`;
   }).join("");
   const modHtml=md.length?`<div class="sec"><h4>Hardest-to-draw science, per modality</h4>

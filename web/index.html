@@ -296,6 +296,10 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .lg-size{font-size:11px;color:var(--ink-faint);margin:7px 0 2px}
 .lg-rule{height:1px;background:var(--border);margin:7px 0 5px}
 .lg-filters{display:flex;flex-wrap:wrap;gap:4px 12px}
+.toc .tocbul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.toc .tocbul li{font-size:12.5px;color:var(--ink-faint);line-height:1.4;padding-left:13px;position:relative}
+.toc .tocbul li::before{content:"\\203A";position:absolute;left:0;color:var(--accent-2);font-weight:700}
+.toc .tocbul b{color:var(--ink)}
 .whypitch{margin:7px 0 2px;padding:7px 9px;border-radius:9px;background:rgba(13,148,136,.09);border-left:3px solid var(--accent-2);font-size:12px;color:var(--ink-soft);line-height:1.45}
 .whypitch b{color:var(--accent-2)}
 .modbul{margin:5px 0 2px;padding-left:16px;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
@@ -1354,7 +1358,11 @@ function drawDrawer(i){
   //  problem-relevant signal is the count of complex-modality papers/trials
   //  above, and the per-modality breakdown further down.)
 
-  const trigCards=(i.triggers||[]).map(c=>{
+  // Show only the records that actually FLAGGED them (matched a complex modality,
+  // or a figure caused / BioRender can fix) — not every recent preprint we pulled.
+  const flaggedTrigs=(i.triggers||[]).filter(c=>(c.modalities&&c.modalities.length)||c.figure_caused||c.biorender_helpable);
+  const trigSrc=flaggedTrigs.length?flaggedTrigs:(i.triggers||[]).slice(0,5);
+  const trigCards=trigSrc.map(c=>{
     const m=LAYER_META[c.type]||{label:c.type,color:"#64748b"};
     let link="";
     if(c.ref&&c.ref_kind==="doi") link=`<a class="dl" href="https://doi.org/${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">DOI &#8599;</a>`;
@@ -1393,7 +1401,7 @@ function drawDrawer(i){
     ${risingNote?`<div class="modnote">${risingNote}</div>`:""}
     ${rxCost}
     ${sigCells?`<div class="siglist">${sigCells}</div>`:""}
-    ${trigCards.length?`<details class="collapse"><summary>&#9656; See the ${trigCards.length} source record${trigCards.length!==1?"s":""} (titles, dates, DOIs, preprint authors)</summary><div class="trigwrap" style="margin-top:6px">${trigCards.join("")}</div></details>`:""}
+    ${trigCards.length?`<details class="collapse"><summary>&#9656; The ${trigCards.length} record${trigCards.length!==1?"s":""} that flagged them &mdash; titles, dates, DOIs &amp; who to contact</summary><div class="whypitch" style="margin-top:6px"><b>Why this is here:</b> the exact public papers behind the score &mdash; proof, not a guess. The corresponding author on each owns the figure work, so they&rsquo;re your outreach starting point.</div><div class="trigwrap" style="margin-top:6px">${trigCards.join("")}</div></details>`:""}
   </div>`;
 
   /* ---------- clinical pipeline: TWO figure-demand moments per trial ----------
@@ -1509,7 +1517,13 @@ function drawDrawer(i){
     </div>`;
   }).join("");
   const modHtml=md.length?`<div class="sec"><h4>Hardest-to-draw science, per modality</h4>
-    <div class="modnote">For each hard modality this account touches: <b>its own</b> activity vs <b>the whole field&rsquo;s</b>. <b class="inv-k">Investing</b> = trials / preprints &middot; <b class="err-k">errors</b> = published figure fixes &amp; image-duplication retractions &middot; <b>figs/yr</b> = bespoke-figure demand. The play: they invest in fields where figures keep needing fixing &mdash; reach them before they slip.</div>
+    <div class="modnote">For each hard modality this account touches &mdash; <b>its own</b> activity vs <b>the whole field&rsquo;s</b>:</div>
+    <ul class="modbul">
+      <li><b class="inv-k">Investing</b> = trials / preprints</li>
+      <li><b class="err-k">Errors</b> = published figure fixes &amp; image-duplication retractions</li>
+      <li><b>Figs/yr</b> = bespoke-figure demand (theirs vs field-wide)</li>
+    </ul>
+    <div class="whypitch"><b>Best Full-Serve moment:</b> they pour money into fields where figures keep needing fixing &mdash; reach them before they slip.</div>
     <div class="u2table">${modRows}</div></div>`:"";
 
 
@@ -1528,20 +1542,20 @@ function drawDrawer(i){
   const toolHrs=Math.round(billFigs*HRS.tool);
   const briefHrs=Math.round(billFigs*HRS.full);
   const capPct=Math.round(capRate*100);
-  const handLabel=handYrs>=1?`~${handYrs.toFixed(1)} illustrator-years`:`~${nf(handHrs)} hours`;
+  const handLabel=handYrs>=1?`~${handYrs.toFixed(1)} full-time illustrators`:`~${nf(handHrs)} hours`;
   const baseFee=Math.round((roi.assumptions||{}).fullserve_fee_per_figure_usd||900);
-  const feeWhy=`<span class="oppwhy"><b>$${nf(fee)}/figure</b> = ~$${nf(baseFee)} base (professional done-for-you medical-illustration rates: detailed colour figures run $300&ndash;800, complex 3D / multi-panel $800&ndash;1,500+) plus a premium for the share of their work in bespoke complex modalities, which sit at the top of that range. Editable.</span>`;
-  const specWhy=`<span class="oppwhy"><b>${handLabel}</b> = ~${nf(billFigs)} figures &times; ~${HRS.hand} hrs to hand-draw each${handYrs>=1?` &divide; ~${nf(WORKYR)} working hrs per illustrator-year`:``}.</span>`;
+  const feeWhy=`<span class="oppwhy"><b>$${nf(fee)}/figure</b> = ~$${nf(baseFee)} base (pro medical-illustration rates, ~$300&ndash;1,500+/figure) + a premium for complex-modality work. Editable.</span>`;
+  const specWhy=`<span class="oppwhy">${handYrs>=1?`<b>${handLabel}</b> = ~${nf(billFigs)} figures &times; ~${HRS.hand} hrs each &divide; ~${nf(WORKYR)} hrs/yr &mdash; the org&rsquo;s whole year of figure work, spread today across many scientists, not one person for ${handYrs.toFixed(1)} years.`:`~${nf(billFigs)} figures &times; ~${HRS.hand} hrs each.`}</span>`;
   // the deal math as bullets — every figure traces back, and the capture rate is
   // named honestly as an editable assumption, not something derived per account.
   const oppBullets=(basis==="floor")
     ? [`<b>~${nf(nTrig)} flagged record${nTrig!==1?"s":""}</b> &times; ${fpp} figures each &asymp; <b>~${nf(billFigs)} figures/yr</b> BioRender could bill`,
        `&times; <b>$${nf(fee)}</b> per complex Full-Serve figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`,
-       `Hand-drawn by a specialist that's <b>${handLabel}</b> of work; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)${specWhy}`]
+       `That's <b>${handLabel}</b> worth of figure work a year &mdash; today absorbed piecemeal by their own scientists in general tools; Full-Serve makes it a brief &amp; review (~${nf(briefHrs)} hrs on their side)${specWhy}`]
     : [`<b>~${nf(roi.annual_papers||0)} papers/yr</b> &times; ${fpp} figures &asymp; <b>~${nf(figsYr)} complex figures/yr</b>`,
        `Full-Serve is <b>needed on ~${capPct}%</b> of them &mdash; a deliberately conservative assumption for the hardest figures, not their order history (editable in config)`,
        `&asymp; <b>~${nf(billFigs)} figures/yr</b> &times; <b>$${nf(fee)}</b>/figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`,
-       `Hand-drawn by a specialist that's <b>${handLabel}</b> of work; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)${specWhy}`];
+       `That's <b>${handLabel}</b> worth of figure work a year &mdash; today absorbed piecemeal by their own scientists in general tools; Full-Serve makes it a brief &amp; review (~${nf(briefHrs)} hrs on their side)${specWhy}`];
   const oppHtml=`<div class="sec"><h4>Full-Serve opportunity</h4>
     <div class="opphero">
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
@@ -1607,12 +1621,25 @@ function drawDrawer(i){
       ${targetDepts?`<div class="cxdepts"><span class="cxdepts-k">Target departments</span>${targetDepts}</div>`:""}
     </div>`:"";
   const contactHtml=(contacts.length||pullList)?`<div class="sec"><h4>Who to contact${contacts.length?` &mdash; ${contacts.length} name${contacts.length!==1?'s':''}`:""}</h4>
-    ${contacts.length?`<div class="modnote">Named authors on the records that flagged this account (preprints &amp; papers above). Ranked toward whoever owns the figure budget: <b style="color:var(--accent-2)">corresponding author</b> and <b style="color:#f59e0b">senior author (PI)</b> first. Names come from publication metadata (surname + initials).</div>
+    ${contacts.length?`<ul class="modbul"><li>Named authors on the records that flagged this account (preprints &amp; papers above)</li><li>Ranked toward the figure-budget owner: <b style="color:var(--accent-2)">corresponding author</b> &amp; <b style="color:#f59e0b">senior author (PI)</b> first</li><li>Names from publication metadata (surname + initials)</li></ul>
     <div class="cxwrap">${contactRows}</div>`:""}
     ${pullBlock}</div>`:"";
 
   /* ---------- assemble ---------- */
   const d=document.getElementById("drawerInner");
+  const segHtml=segStrip(i);
+  // table of contents: each data block + the moment it points to for Full-Serve
+  const tocItems=[
+    bottleneckHtml&&["What flagged them","live public signals + who to email"],
+    trialsHtml&&["Clinical pipeline","pitch in the months before each readout"],
+    provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble"],
+    modHtml&&["Hardest-to-draw science","they invest where figures keep failing — reach them first"],
+    oppHtml&&["Full-Serve opportunity","the $/yr + the figure math behind it"],
+    payHtml&&["Ability to pay","budget on record to say yes"],
+    segHtml&&["How they compare","how big a priority vs peers"],
+    contactHtml&&["Who to contact","corresponding authors own the figure budget"],
+  ].filter(Boolean);
+  const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
   d.innerHTML=`
     <div class="dwhead">
       <div class="dw-seg">${esc(i.segment)} &middot; ${esc(i.region||i.country||"")}</div>
@@ -1621,13 +1648,14 @@ function drawDrawer(i){
       ${scoreBig}
       <div class="badges">${brBadge}${flagChips}</div>
     </div>
+    ${tocHtml}
     ${bottleneckHtml}
     ${trialsHtml}
     ${provHtml}
     ${modHtml}
     ${oppHtml}
     ${payHtml}
-    ${segStrip(i)}
+    ${segHtml}
     ${contactHtml}
   `;
 }

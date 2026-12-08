@@ -840,6 +840,11 @@ def main():
             "ct_recent": ctm["recent"], "ct_modalities": ctm["modalities"],
             "ct_industry": ctm["industry"], "ct_latest": ctm["latest_date"],
             "rising_demand": False,   # true only for CT-only orgs added below
+            # Store the records that ACTUALLY flagged the account first — ones that
+            # matched a complex modality, or that a figure caused / BioRender can fix —
+            # then fill with the most recent of the rest. trs is already date-desc, and
+            # Python's sort is stable, so this keeps recency order within each group and
+            # guarantees the scored signals are in the capped list the drawer shows.
             "triggers": [
                 {"type": t["type"], "title": t.get("title"), "venue": t.get("venue"),
                  "date": (t.get("date") or "")[:10], "ref": t.get("ref"),
@@ -849,7 +854,7 @@ def main():
                  "modalities": t.get("_modalities") or [],
                  "contact_name": t.get("contact_name"), "contact_email": t.get("contact_email"),
                  "extra": t.get("extra") or {}}
-                for t in trs[:18]
+                for t in sorted(trs, key=lambda t: 0 if (t.get("_modalities") or t.get("figure_caused") or t.get("biorender_helpable")) else 1)[:18]
             ],
         })
 

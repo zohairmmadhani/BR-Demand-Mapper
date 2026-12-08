@@ -127,7 +127,7 @@ body.datamode #legend,body.datamode #drawer{display:none!important}
 .dvpop .popn{color:var(--ink-faint);font-size:12px}
 .dv-tier{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .modterm{cursor:default;border-bottom:1px dotted currentColor}
-header .count{font-size:14px;color:var(--ink-soft);background:none;border:none;font-family:inherit;padding:6px 8px;border-radius:9px;display:inline-flex;align-items:center}
+header .count{font-size:14px;color:var(--ink-soft);background:none;border:none;font-family:inherit;padding:6px 8px;border-radius:9px;white-space:nowrap}
 header .count:hover{background:var(--chip)}
 header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .count-i{color:var(--ink-faint);margin-left:3px}
@@ -598,6 +598,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .tro.soon{background:#fde68a;color:#92400e}
 .tro.done{opacity:.55}
 .tmom{font-size:10.5px;font-weight:700;letter-spacing:.2px;padding:1px 6px;border-radius:999px;border:1px solid var(--border);color:var(--accent-2)}
+.treg{font-size:10.5px;font-weight:700;letter-spacing:.2px;padding:1px 6px;border-radius:999px;border:1px dashed var(--border);color:var(--ink-faint)}
 .trigwrap{display:flex;flex-direction:column;gap:7px;margin-top:4px}
 .err-k{color:var(--bad)}.inv-k{color:var(--accent-2)}
 .frrow{padding:9px 11px;border-radius:11px;background:var(--chip);border:1px solid var(--border);margin-bottom:7px}
@@ -1377,7 +1378,16 @@ function drawDrawer(i){
     ${trigCards.length?`<details class="collapse"><summary>&#9656; See the ${trigCards.length} source record${trigCards.length!==1?"s":""} (titles, dates, DOIs, preprint authors)</summary><div class="trigwrap" style="margin-top:6px">${trigCards.join("")}</div></details>`:""}
   </div>`;
 
-  /* ---------- clinical pipeline detail: phase + recruitment status + link ---------- */
+  /* ---------- clinical pipeline: TWO figure-demand moments per trial ----------
+     (1) EFFICACY readout (est.) = start date + a phase-based offset — the real,
+         near-term crunch when publication / fundraising / launch figures are
+         needed. It's an editable assumption (labelled "est."), not a CT.gov
+         field. (2) COMPLETION / long-term follow-up = CT.gov primary-completion
+         date; for cell & gene therapies that's the FDA-mandated up-to-15-yr
+         safety follow-up (a regulatory endpoint), NOT the efficacy readout. */
+  const PHASE_EFF_MONTHS={"Early Phase 1":24,"Phase 1":24,"Phase 1/Phase 2":30,"Phase 2":36,"Phase 2/Phase 3":42,"Phase 3":48,"Phase 4":18};
+  const addMonths=(iso,mo)=>{const d=new Date((iso||"").slice(0,10)+"T00:00:00Z"); if(isNaN(d.getTime()))return null; d.setUTCMonth(d.getUTCMonth()+mo); return d;};
+  const monthsFromNow=d=>d?Math.round((d-new Date())/(1000*60*60*24*30.44)):null;
   const trials=(i.ct_trials_list||[]).slice(0,6);
   const trialRows=trials.map(tr=>{
     const ph=tr.phase?esc(tr.phase):"Phase —";
@@ -1385,24 +1395,32 @@ function drawDrawer(i){
     const recruiting=/recruit/i.test(st);
     const mod=(tr.modalities||[]).length?esc((tr.modalities[0]||"").split(" (")[0]):"";
     const cond=tr.condition?esc(tr.condition.length>44?tr.condition.slice(0,42)+"…":tr.condition):"";
-    const m=tr.months_to_readout;
-    let ro="";
-    if(typeof m==="number"){
-      if(m>=0&&m<=12) ro=`<span class="tro soon" title="Data readout (primary-completion date) due soon — the moment that triggers the figure crunch">readout ~${m}mo</span>`;
-      else if(m>12&&tr.readout) ro=`<span class="tro" title="Primary-completion (data readout) date">readout ${esc((tr.readout||"").slice(0,7))}</span>`;
-      else if(m<0) ro=`<span class="tro done" title="Primary-completion date has passed — results/publication phase">readout passed</span>`;
+    // (1) estimated efficacy readout — the real publication/fundraising crunch
+    const offset=PHASE_EFF_MONTHS[tr.phase]||30;
+    const effD=tr.date?addMonths(tr.date,offset):null, effM=monthsFromNow(effD), effY=effD?effD.getUTCFullYear():null;
+    let eff="";
+    if(effY){
+      const cls=(effM!=null&&effM>=0&&effM<=12)?"tro soon":(effM!=null&&effM<0?"tro done":"tro");
+      const lbl=(effM!=null&&effM>=0&&effM<=18)?`figures ~${effM}mo`:(effM!=null&&effM<0?`figures: results phase`:`figures ~${effY}`);
+      eff=`<span class="${cls}" title="Estimated efficacy readout — when publication, fundraising and launch figures are needed. Estimated from phase + start date (an editable assumption), not a ClinicalTrials.gov field.">${lbl} · est.</span>`;
     }
-    const mom=tr.moment?`<span class="tmom" title="Likely customer moment this trial points to — a heuristic from phase + sponsor type, not a fact">likely: ${esc(tr.moment)}</span>`:"";
+    // (2) registered completion / long-term follow-up — CT.gov primary-completion
+    let comp="";
+    if(tr.readout){
+      const compY=(tr.readout||"").slice(0,4);
+      const ltfu=effY&&compY&&(parseInt(compY,10)-effY>=5);
+      comp=`<span class="treg" title="ClinicalTrials.gov primary-completion date${ltfu?". For cell/gene therapies this is the FDA-mandated long-term (up to 15-yr) safety follow-up — a regulatory endpoint, not the efficacy readout":""}.">${ltfu?"follow-up":"completion"} ${esc(compY)}</span>`;
+    }
     return `<div class="trow">
       <div class="tph">${ph}</div>
       <div class="tmid"><div class="tcond">${cond||mod||"Trial"}</div>
         <div class="tmeta">${st?`<span class="tstat${recruiting?' live':''}">${esc(st)}</span>`:""}${mod?` · ${mod}`:""}${tr.date?` · started ${esc(tr.date)}`:""}</div>
-        ${(ro||mom)?`<div class="tmeta2">${ro}${mom}</div>`:""}</div>
+        ${(eff||comp)?`<div class="tmeta2">${eff}${comp}</div>`:""}</div>
       <a class="dl" href="${esc(tr.link)}" target="_blank" rel="noopener">NCT &#8599;</a>
     </div>`;
   }).join("");
   const trialsHtml=trials.length?`<div class="sec"><h4>Clinical pipeline &mdash; ${i.n_ct_trials} complex-modality trial${i.n_ct_trials!==1?'s':''}</h4>
-    <div class="modnote">A trial's <b>data readout</b> — its primary-completion date — is when the figure crunch hits: mechanism, investor and regulatory figures all have to ship for publication and commercial release. Each trial below, with its readout timing:</div>
+    <div class="modnote">Each trial drives figures at two moments: the estimated <b>efficacy readout</b> (publications, fundraising, launch — the real crunch) and the registered <b>completion / long-term follow-up</b> on ClinicalTrials.gov. Both shown per trial below:</div>
     <div class="ttable">${trialRows}</div></div>`:"";
 
   /* ---------- provenance: error papers THIS company co-authored ----------

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T21:32:23",
+  "generated_at": "2026-12-08T22:29:59",
   "window": {
     "start": "2023-12-10",
     "end": "2026-12-08",
@@ -18,7 +18,7 @@
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 824502792
+    "opportunity_size_usd": 614412480
   },
   "tiers": [
     {
@@ -26,28 +26,28 @@
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
       "count": 290,
-      "opportunity_size_usd": 362438028
+      "opportunity_size_usd": 282578040
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
       "count": 132,
-      "opportunity_size_usd": 70569048
+      "opportunity_size_usd": 52152480
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
       "count": 739,
-      "opportunity_size_usd": 391495716
+      "opportunity_size_usd": 279681960
     }
   ],
   "segment_stats": {
     "_all": {
       "n": 1161,
       "hot_rate": 25.0,
-      "median_deal_usd": 189504,
+      "median_deal_usd": 118440,
       "mean_nih_usd": 14878572,
       "pct_funded": 10.2,
       "pct_accelerating": 69.9,
@@ -57,7 +57,7 @@
     "University": {
       "n": 570,
       "hot_rate": 23.9,
-      "median_deal_usd": 657972,
+      "median_deal_usd": 454860,
       "mean_nih_usd": 19086271,
       "pct_funded": 15.6,
       "pct_accelerating": 81.9,
@@ -67,7 +67,7 @@
     "Hospital / medical": {
       "n": 220,
       "hot_rate": 28.6,
-      "median_deal_usd": 42336,
+      "median_deal_usd": 23520,
       "mean_nih_usd": 10697902,
       "pct_funded": 5.0,
       "pct_accelerating": 58.2,
@@ -77,7 +77,7 @@
     "Research institute": {
       "n": 237,
       "hot_rate": 13.9,
-      "median_deal_usd": 60480,
+      "median_deal_usd": 33600,
       "mean_nih_usd": 16228882,
       "pct_funded": 6.8,
       "pct_accelerating": 59.1,
@@ -87,7 +87,7 @@
     "Government lab": {
       "n": 44,
       "hot_rate": 9.1,
-      "median_deal_usd": 51408,
+      "median_deal_usd": 28560,
       "mean_nih_usd": 4433274,
       "pct_funded": 4.5,
       "pct_accelerating": 52.3,
@@ -97,7 +97,7 @@
     "Company (biotech / pharma)": {
       "n": 80,
       "hot_rate": 63.8,
-      "median_deal_usd": 36480,
+      "median_deal_usd": 18240,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
       "pct_accelerating": 61.2,
@@ -107,7 +107,7 @@
     "Other": {
       "n": 10,
       "hot_rate": 30.0,
-      "median_deal_usd": 27720,
+      "median_deal_usd": 13860,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
       "pct_accelerating": 50.0,
@@ -160,44 +160,15 @@
     },
     "academic_seat_usd_mo": {
       "value": 35,
-      "basis": "BioRender Academic Individual self-serve list price ($35/mo). Public tier."
+      "basis": "BioRender Academic Individual list price ($35/mo). Public tier — used as-is for academic orgs."
     },
     "industry_seat_usd_mo": {
       "value": 95,
-      "basis": "BioRender Industry Individual self-serve list price ($95/mo). Public tier."
-    },
-    "fullserve_seat_premium_mult": {
-      "value": 2.0,
-      "basis": "Premium on the self-serve list seat to price the done-for-you FULL-SERVE seat tier (BR's Custom/Full-Serve tier is sales-gated, not public). 2.0 = a premium seat costs ~2x a plain self-serve seat. Still far below a by-hand design shop per figure, which is the whole pitch. Editable — replace with the real Full-Serve rate card when available."
-    },
-    "seat_volume_discount_tiers": {
-      "value": [
-        [
-          0,
-          0.0
-        ],
-        [
-          50,
-          0.1
-        ],
-        [
-          250,
-          0.2
-        ],
-        [
-          1000,
-          0.3
-        ],
-        [
-          5000,
-          0.4
-        ]
-      ],
-      "basis": "Per-seat volume discount by addressable seat count [min_seats, discount]. Larger institutions pay less per seat — at volume BR self-serve is dramatically cheaper and faster than hiring by-hand designers, so the bigger the account the wider that gap and the deeper the discount. Highest tier whose min_seats is met applies. Editable."
+      "basis": "BioRender Industry Individual list price ($95/mo). Public tier — used as-is for company orgs."
     },
     "seats_per_paper": {
       "value": 0.3,
-      "basis": "Addressable figure-making scientists implied per paper in the 36-mo window. Papers scale with research headcount but authors overlap across an org's output, so this is well below authors/paper. 0.3 ~ one figure-making seat per ~3 papers. Applied to BOTH total output (addressable seats) and BioRender-acknowledging papers (current seats), so penetration = served_ratio. Editable."
+      "basis": "Figure-making scientists implied per paper in the 36-mo window. Papers scale with research headcount but authors overlap across an org's output, so this is well below authors/paper. 0.3 ~ one figure-making seat per ~3 papers. Applied to BOTH total output (seats we could reach) and BioRender-acknowledging papers (seats they likely have today). Editable — biggest lever."
     },
     "seats_per_trial": {
       "value": 4,
@@ -812,7 +783,7 @@
     "preprints": "Complex-modality preprints (bioRxiv/medRxiv) — earliest demand",
     "clinical_demand": "Complex-modality clinical pipeline (CT.gov) — forward demand",
     "retractions": "Image-duplication retractions (Retraction Watch) — highest precision",
-    "deal_size": "Seat-expansion ARR (headroom seats × premium Full-Serve seat price)",
+    "deal_size": "Seat-expansion ARR (seats we can expand to × BioRender list seat price)",
     "modality_fit": "Complex-modality fit — a QUALIFIER/filter, not scored",
     "budget": "Budget / ability to pay (NIH $ + EU Horizon/ERC $ + company scale)",
     "funding": "NIH funding $ (ability to pay)",

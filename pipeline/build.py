@@ -422,84 +422,49 @@ def write_pitch(i):
 
 
 def roi_sample(i):
-    """SEAT-MODEL opportunity. BioRender is a per-seat SaaS business, so the
-    headline account value is SUBSCRIPTION ARR — addressable seats x an annual
-    premium-Full-Serve seat price (self-serve list + a done-for-you premium,
-    then volume-discounted at scale). Full-Serve is a premium seat TIER inside
-    the SaaS, not a per-figure invoice. Everything traces to a public count:
-      - addressable seats  = publication output x seats_per_paper  (+ trials
+    """SEAT-MODEL opportunity, kept deliberately simple. BioRender is a per-seat
+    SaaS business, so the account opportunity is seat-expansion ARR at BioRender's
+    REAL published list price — no invented Full-Serve premium, no volume discount:
+      - seats we could reach = publication output x seats_per_paper  (+ trials
         x seats_per_trial for pipeline-only pharma with no papers of their own)
-      - current seats      = BioRender-acknowledging papers x seats_per_paper,
-        so penetration reconciles with the served_ratio shown elsewhere
-      - headline ARR       = HEADROOM seats (addressable - current) x seat price
-        — the winnable land-and-expand number (AE lands net-new logos where
-        current = 0; CSMs expand everyone else). Not a 100%-capture ceiling.
-    The old per-figure math is kept ONLY as the by-hand-designer COMPARISON —
-    what the same figure output would cost through a bespoke design shop (far
-    more, and far slower), which is the value story, not the price."""
+      - seats they likely have = BioRender-acknowledging papers x seats_per_paper
+      - expansion ARR = (reach - have) x list seat price
+        (AE lands net-new logos where have = 0; CSMs expand everyone else).
+    figures_per_year is still returned for the map-wide demand-vs-supply thesis."""
     e = {k: v["value"] for k, v in C.ECONOMICS.items()}
     ann_papers = round((i["pub_volume"] or 0) * 12.0 / C.WINDOW_MONTHS)
 
     # ---- SEAT COUNTS (the real SaaS unit) --------------------------------
     spp = e["seats_per_paper"]
     spt = e["seats_per_trial"]
-    # addressable figure-making scientists: the org's whole body of work, plus
-    # trials for pipeline-only accounts (pharma subs that publish nothing).
+    # seats we could reach: the org's whole body of work, plus trials for
+    # pipeline-only accounts (pharma subs that publish nothing of their own).
     addressable_seats = round((i["pub_volume"] or 0) * spp + i.get("n_ct_trials", 0) * spt)
-    # seats they already have ~ papers that acknowledge BioRender (same factor),
-    # so penetration == served_ratio shown elsewhere. Never exceeds addressable.
+    # seats they likely have today ~ papers that acknowledge BioRender x same factor.
     current_seats = min(round((i["biorender_mentions"] or 0) * spp), addressable_seats)
     headroom_seats = max(addressable_seats - current_seats, 0)
-    penetration = (current_seats / addressable_seats) if addressable_seats else 0.0
 
-    # ---- PREMIUM FULL-SERVE SEAT PRICE (with volume discount) -------------
-    self_serve_mo = e["industry_seat_usd_mo"] if i["segment"].startswith("Company") else e["academic_seat_usd_mo"]
-    self_serve_yr = self_serve_mo * 12
-    premium_seat_yr = self_serve_yr * e["fullserve_seat_premium_mult"]
-    vol_discount = 0.0
-    for min_seats, disc in sorted(e["seat_volume_discount_tiers"]):
-        if addressable_seats >= min_seats:
-            vol_discount = disc
-    eff_seat_yr = premium_seat_yr * (1 - vol_discount)
-
-    seat_tam_usd = round(addressable_seats * eff_seat_yr)      # full account ceiling
-    current_arr_usd = round(current_seats * eff_seat_yr)       # seats they already hold
-    expansion_arr_usd = round(headroom_seats * eff_seat_yr)    # winnable land + expand = HEADLINE
+    # ---- SEAT PRICE = BioRender's published list price (no premium, no discount)
+    seat_mo = e["industry_seat_usd_mo"] if i["segment"].startswith("Company") else e["academic_seat_usd_mo"]
+    seat_yr = seat_mo * 12
+    seat_tam_usd = round(addressable_seats * seat_yr)
+    current_arr_usd = round(current_seats * seat_yr)
+    expansion_arr_usd = round(headroom_seats * seat_yr)   # headline: seats we can win x list price
     deal_value = expansion_arr_usd
     deal_basis = "net-new" if current_seats <= 0 else "expand"
 
-    # ---- BY-HAND DESIGNER COMPARISON (value story, NOT the price) ---------
-    # What the same annual figure output would cost through a bespoke design
-    # shop / freelance illustrator — the alternative BioRender replaces, far
-    # more expensive and far slower than letting the team self-serve.
+    # figures/yr — retained only for the map-wide demand-vs-supply gap thesis.
     ann_patent_fig = round(i["layers"]["patents"] * 12.0 / C.WINDOW_MONTHS) * e["figures_per_paper"]
     ann_inpress_fig = round(i["layers"]["in_press"] * 12.0 / C.WINDOW_MONTHS) * e["figures_per_paper"]
     figures_yr = ann_papers * e["figures_per_paper"] + ann_patent_fig + ann_inpress_fig
-    mod_share = (i.get("n_modality_triggers", 0) / i["total_triggers"]) if i["total_triggers"] else 0.0
-    by_hand_fee = e["by_hand_designer_fee_per_figure_usd"] * (1 + mod_share * (e["by_hand_complex_premium_mult"] - 1))
-    by_hand_alt_usd = round(figures_yr * by_hand_fee)
-
-    # SUPPLY SIDE: specialist-workforce load of the org's annual figure output —
-    # why self-serve (BioRender) wins; there aren't enough illustrators to go round.
-    fpi = C.SUPPLY["figures_per_illustrator_per_year"]["value"] or 1
-    illustrator_years = figures_yr / fpi
 
     return {"annual_papers": ann_papers, "figures_per_year": figures_yr,
-            "annual_patent_figs": ann_patent_fig, "annual_inpress_figs": ann_inpress_fig,
             # seat model
             "addressable_seats": addressable_seats, "current_seats": current_seats,
-            "headroom_seats": headroom_seats, "penetration": round(penetration, 4),
-            "self_serve_seat_yr_usd": round(self_serve_yr),
-            "premium_seat_yr_usd": round(premium_seat_yr),
-            "effective_seat_yr_usd": round(eff_seat_yr),
-            "volume_discount": round(vol_discount, 2),
+            "headroom_seats": headroom_seats,
+            "seat_price_mo_usd": seat_mo, "seat_price_yr_usd": round(seat_yr),
             "seat_tam_usd": seat_tam_usd, "current_arr_usd": current_arr_usd,
             "expansion_arr_usd": expansion_arr_usd,
-            # comparison / supply context
-            "by_hand_alt_usd": by_hand_alt_usd,
-            "by_hand_fee_per_figure_usd": round(by_hand_fee),
-            "illustrator_years_required": round(illustrator_years, 2),
-            "modality_share": round(mod_share, 2),
             "deal_basis": deal_basis,
             "deal_value_usd": deal_value, "assumptions": e}
 
@@ -1217,7 +1182,7 @@ def main():
             "clinical_demand": "Complex-modality clinical pipeline (CT.gov) — forward demand",
             "retractions": "Image-duplication retractions (Retraction Watch) — highest precision",
             # qualifiers (shown on the account, NOT in the score)
-            "deal_size": "Seat-expansion ARR (headroom seats × premium Full-Serve seat price)",
+            "deal_size": "Seat-expansion ARR (seats we can expand to × BioRender list seat price)",
             "modality_fit": "Complex-modality fit — a QUALIFIER/filter, not scored",
             "budget": "Budget / ability to pay (NIH $ + EU Horizon/ERC $ + company scale)",
             "funding": "NIH funding $ (ability to pay)",

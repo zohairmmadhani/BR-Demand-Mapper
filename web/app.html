@@ -699,7 +699,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="logo">◆</div>
   <h1>Demand Signal Mapper <span class="tag">· Full-Serve Upsell Radar</span></h1>
   <div class="spacer"></div>
-  <div class="count" id="countBtn" title="Flagged = ≥1 live public demand signal. $ = seat-expansion ARR (headroom seats × premium Full-Serve seat price). Full method in the legend."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> seat-expansion ARR</div>
+  <div class="count" id="countBtn" title="Flagged = ≥1 live public demand signal. $ = seat-expansion ARR (seats we can expand to × BioRender list seat price). Full method in the legend."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> seat-expansion ARR</div>
   <button class="iconbtn" id="exportBtn" title="Full ranked dataset as CSV">↓ Download CSV</button>
   <button class="iconbtn" id="srcBtn" title="Dated sources & links">ⓘ <span class="btn-txt">Sources</span></button>
 </header>
@@ -1585,25 +1585,28 @@ function drawDrawer(i){
     <div class="u2table">${modRows}</div></div>`:"";
 
 
-  /* ---------- per-SEAT SaaS opportunity (deliberately minimal) ---------- */
-  // BioRender is per-seat SaaS. Headline = seats to win x a premium Full-Serve
-  // seat price. One number, one plain line — no deeper breakdown.
+  /* ---------- per-SEAT opportunity (seats they have -> seats we can expand to) ---------- */
+  // BioRender is per-seat SaaS, priced at their published list rate. The whole
+  // story: how many seats we think they have today, how many we think we can
+  // reach, and the gap x the list seat price.
   const addrSeats=roi.addressable_seats||0;
   const curSeats=roi.current_seats||0;
   const headSeats=roi.headroom_seats||0;
-  const penPct=Math.round((roi.penetration||0)*100);
-  const selfYr=Math.round(roi.self_serve_seat_yr_usd||0);
-  const effYr=Math.round(roi.effective_seat_yr_usd||0);
-  const vdisc=Math.round((roi.volume_discount||0)*100);
+  const seatMo=Math.round(roi.seat_price_mo_usd||0);
+  const seatYr=Math.round(roi.seat_price_yr_usd||(seatMo*12));
   const isNew=(roi.deal_basis==="net-new");
-  const premMult=(roi.assumptions||{}).fullserve_seat_premium_mult||2;
-  const oppMini=`~${nf(addrSeats)} figure-making seats${curSeats>0?``:` &mdash; net-new logo`} &middot; premium Full-Serve seat <b>$${nf(effYr)}/yr</b> `
-    + `<span class="oppwhy">($${nf(selfYr)} self-serve &times;${premMult}${vdisc?`, &minus;${vdisc}% at volume`:``} &mdash; editable)</span>`;
+  // "why" each seat count exists — straight from public counts
+  const oppMini=curSeats>0
+    ? `<b>Have ~${nf(curSeats)} seats</b> today &mdash; ${nf(i.biorender_mentions||0)} of their ${nf(i.pub_volume||0)} recent papers credit BioRender. `
+      + `<b>Could reach ~${nf(addrSeats)}</b> &mdash; their figure-making scientists across ${nf(i.pub_volume||0)} papers. `
+      + `<span class="oppwhy">Seat $${nf(seatYr)}/yr = BioRender&rsquo;s $${nf(seatMo)}/mo list. Editable.</span>`
+    : `<b>Net-new</b> &mdash; no BioRender yet. <b>~${nf(addrSeats)} seats</b> we could reach, from their ${nf(i.n_ct_trials||0)} complex-modality trial${(i.n_ct_trials||0)!==1?'s':''}. `
+      + `<span class="oppwhy">Seat $${nf(seatYr)}/yr = BioRender&rsquo;s $${nf(seatMo)}/mo list. Editable.</span>`;
 
-  const oppHtml=`<div class="sec" id="sec-opp"><h4>Full-Serve seat opportunity</h4>
+  const oppHtml=`<div class="sec" id="sec-opp"><h4>Seat opportunity</h4>
     <div class="opphero">
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
-      <div class="oppsub">${isNew?'land':'expand'} ~${nf(headSeats)} seat${headSeats!==1?'s':''} &times; $${nf(effYr)}/seat/yr</div>
+      <div class="oppsub">${isNew?'land':'expand'} ~${nf(headSeats)} seat${headSeats!==1?'s':''} &times; $${nf(seatYr)}/seat/yr</div>
     </div>
     <div class="oppmini">${oppMini}</div></div>`;
 
@@ -1616,7 +1619,7 @@ function drawDrawer(i){
     trialsHtml&&["Clinical pipeline","pitch in the months before each readout","sec-trials"],
     provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble","sec-prov"],
     modHtml&&["Hardest-to-draw science","they invest where figures keep failing — reach them first","sec-mod"],
-    oppHtml&&["Full-Serve seat opportunity","the seat ARR and how it's sized","sec-opp"],
+    oppHtml&&["Seat opportunity","seats they have vs seats we can expand to","sec-opp"],
   ].filter(Boolean);
   const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li data-go="${t[2]}"><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
   d.innerHTML=`

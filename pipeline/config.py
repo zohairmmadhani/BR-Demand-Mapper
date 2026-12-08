@@ -426,32 +426,20 @@ ECONOMICS = {
                  "per retracted article in the high-six-figures — studies vary widely — so this is a deliberately "
                  "conservative placeholder. Editable; replace with your own figure or a per-grant lookup."},
     # ----------------------------------------------------------------------
-    # SEAT MODEL — BioRender is a per-SEAT SaaS business. The headline account
-    # opportunity is SUBSCRIPTION ARR (seats x annual price), NOT per-figure
-    # services revenue. Full-Serve is a PREMIUM seat tier inside that SaaS — a
-    # done-for-you upgrade on the self-serve seat — so it is priced per seat
-    # with a premium, then volume-discounted for large institutions (where BR
-    # at scale is far cheaper + faster than the by-hand design shop it replaces).
+    # SEAT MODEL — BioRender is a per-SEAT SaaS business. The account opportunity
+    # is seat-expansion ARR: (seats we think we can expand to - seats we think
+    # they already have) x BioRender's real published seat price. No invented
+    # Full-Serve premium, no volume discounts — just their list pricing.
     # ----------------------------------------------------------------------
     "academic_seat_usd_mo": {"value": 35,
-        "basis": "BioRender Academic Individual self-serve list price ($35/mo). Public tier."},
+        "basis": "BioRender Academic Individual list price ($35/mo). Public tier — used as-is for academic orgs."},
     "industry_seat_usd_mo": {"value": 95,
-        "basis": "BioRender Industry Individual self-serve list price ($95/mo). Public tier."},
-    "fullserve_seat_premium_mult": {"value": 2.0,
-        "basis": "Premium on the self-serve list seat to price the done-for-you FULL-SERVE seat tier (BR's "
-                 "Custom/Full-Serve tier is sales-gated, not public). 2.0 = a premium seat costs ~2x a plain "
-                 "self-serve seat. Still far below a by-hand design shop per figure, which is the whole pitch. "
-                 "Editable — replace with the real Full-Serve rate card when available."},
-    "seat_volume_discount_tiers": {"value": [[0, 0.0], [50, 0.10], [250, 0.20], [1000, 0.30], [5000, 0.40]],
-        "basis": "Per-seat volume discount by addressable seat count [min_seats, discount]. Larger institutions "
-                 "pay less per seat — at volume BR self-serve is dramatically cheaper and faster than hiring "
-                 "by-hand designers, so the bigger the account the wider that gap and the deeper the discount. "
-                 "Highest tier whose min_seats is met applies. Editable."},
+        "basis": "BioRender Industry Individual list price ($95/mo). Public tier — used as-is for company orgs."},
     "seats_per_paper": {"value": 0.3,
-        "basis": "Addressable figure-making scientists implied per paper in the 36-mo window. Papers scale with "
-                 "research headcount but authors overlap across an org's output, so this is well below authors/"
-                 "paper. 0.3 ~ one figure-making seat per ~3 papers. Applied to BOTH total output (addressable "
-                 "seats) and BioRender-acknowledging papers (current seats), so penetration = served_ratio. Editable."},
+        "basis": "Figure-making scientists implied per paper in the 36-mo window. Papers scale with research "
+                 "headcount but authors overlap across an org's output, so this is well below authors/paper. "
+                 "0.3 ~ one figure-making seat per ~3 papers. Applied to BOTH total output (seats we could reach) "
+                 "and BioRender-acknowledging papers (seats they likely have today). Editable — biggest lever."},
     "seats_per_trial": {"value": 4,
         "basis": "Figure-making team seats implied per active complex-modality trial program — the only size "
                  "signal for pipeline-only pharma subs with no papers of their own (regulatory / medical-affairs "

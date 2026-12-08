@@ -421,27 +421,75 @@ def write_pitch(i):
     return " ".join(bits)
 
 
+# Real unique-author seat counts per org (ror_id -> {current_seats, addressable_seats,
+# ...}), scraped from Europe PMC by fetch_author_seats.py. Populated in build().
+AUTHOR_SEATS = {}
+
+# tokens that mean a trial "contact" is an organisation or a placeholder, not a person
+_NOT_A_PERSON = {"inc", "llc", "ltd", "corp", "co", "company", "pharmaceuticals",
+                 "pharmaceutical", "pharma", "biosciences", "therapeutics", "sciences",
+                 "research", "development", "gmbh", "ag", "sa", "university", "hospital",
+                 "center", "centre", "clinical", "trials", "trial", "study", "contact",
+                 "team", "group", "sponsor", "information", "coordinator", "office",
+                 "department", "institute", "foundation", "network", "site", "recruitment",
+                 "dr", "prof", "mr", "mrs", "ms", "md", "phd", "msc", "bsc", "rn", "mph",
+                 "do", "pharmd", "facp", "faha", "the", "of", "and", "for"}
+
+
+def _person_tokens(name):
+    """Alpha name tokens with honorifics/degrees/org words stripped. A real
+    person keeps >=2 tokens (a given + family name); an org or placeholder
+    ('ABBVIE INC.', 'Study Contact') collapses to <2 and is dropped."""
+    toks = [t for t in re.sub(r"[^a-z ]", " ", (name or "").lower()).split()
+            if t and t not in _NOT_A_PERSON]
+    return toks
+
+
+def trial_unique_heads(i):
+    """Distinct named people printed on an org's trials — the 1-3 officials +
+    1-2 contacts ClinicalTrials.gov lists, deduped across all its trials. Those
+    are the only heads we actually know at a pipeline-only account, so they are
+    its seats (no multiplier)."""
+    seen = set()
+    for t in (i.get("ct_trials_list") or []):
+        for c in (t.get("contacts") or []):
+            toks = _person_tokens(c.get("name"))
+            if len(toks) >= 2:
+                seen.add(" ".join(toks))
+    return len(seen)
+
+
 def roi_sample(i):
-    """SEAT-MODEL opportunity, kept deliberately simple. BioRender is a per-seat
-    SaaS business, so the account opportunity is seat-expansion ARR at BioRender's
-    REAL published list price — no invented Full-Serve premium, no volume discount:
-      - seats we could reach = publication output x seats_per_paper  (+ trials
-        x seats_per_trial for pipeline-only pharma with no papers of their own)
-      - seats they likely have = BioRender-acknowledging papers x seats_per_paper
-      - expansion ARR = (reach - have) x list seat price
-        (AE lands net-new logos where have = 0; CSMs expand everyone else).
+    """SEAT-MODEL opportunity at BioRender's REAL list price — no invented
+    premium, no volume discount. Seat counts are real unique researchers:
+      - current seats  = distinct authors AT THE ORG on its BioRender-crediting
+        papers (last 12 mo) — people who have demonstrably used BioRender.
+      - addressable    = distinct authors AT THE ORG on ALL its papers (last
+        12 mo); Europe PMC is a life-science corpus, so already BR's fields.
+      - pipeline-only pharma (no papers) = the named heads on their trials.
+      - expansion ARR  = (addressable - current) x list seat price.
+    Both author counts come from fetch_author_seats.py (AUTHOR_SEATS); a
+    papers x ratio estimate is only a fallback for orgs not yet scraped.
     figures_per_year is still returned for the map-wide demand-vs-supply thesis."""
     e = {k: v["value"] for k, v in C.ECONOMICS.items()}
     ann_papers = round((i["pub_volume"] or 0) * 12.0 / C.WINDOW_MONTHS)
 
-    # ---- SEAT COUNTS (the real SaaS unit) --------------------------------
-    spp = e["seats_per_paper"]
-    spt = e["seats_per_trial"]
-    # seats we could reach: the org's whole body of work, plus trials for
-    # pipeline-only accounts (pharma subs that publish nothing of their own).
-    addressable_seats = round((i["pub_volume"] or 0) * spp + i.get("n_ct_trials", 0) * spt)
-    # seats they likely have today ~ papers that acknowledge BioRender x same factor.
-    current_seats = min(round((i["biorender_mentions"] or 0) * spp), addressable_seats)
+    # ---- SEAT COUNTS — real unique heads first, estimate only as fallback ----
+    a = AUTHOR_SEATS.get(i.get("ror_id"))
+    if a:                                      # real unique-author headcount
+        addressable_seats = a.get("addressable_seats", 0)
+        current_seats = min(a.get("current_seats", 0), addressable_seats)
+        seats_source = "authors"
+    elif (i.get("pub_volume") or 0) == 0 and (i.get("n_ct_trials") or 0) > 0:
+        addressable_seats = trial_unique_heads(i)   # named heads on their trials
+        current_seats = 0                           # no papers => none on BioRender
+        seats_source = "trials"
+    else:                                      # estimate (org not yet scraped)
+        spp = e["seats_per_paper"]
+        addressable_seats = round((i["pub_volume"] or 0) * spp
+                                  + i.get("n_ct_trials", 0) * e["seats_per_trial"])
+        current_seats = min(round((i["biorender_mentions"] or 0) * spp), addressable_seats)
+        seats_source = "estimate"
     headroom_seats = max(addressable_seats - current_seats, 0)
 
     # ---- SEAT PRICE = BioRender's published list price (no premium, no discount)
@@ -461,7 +509,7 @@ def roi_sample(i):
     return {"annual_papers": ann_papers, "figures_per_year": figures_yr,
             # seat model
             "addressable_seats": addressable_seats, "current_seats": current_seats,
-            "headroom_seats": headroom_seats,
+            "headroom_seats": headroom_seats, "seats_source": seats_source,
             "seat_price_mo_usd": seat_mo, "seat_price_yr_usd": round(seat_yr),
             "seat_tam_usd": seat_tam_usd, "current_arr_usd": current_arr_usd,
             "expansion_arr_usd": expansion_arr_usd,
@@ -1037,6 +1085,11 @@ def main():
     # popup as a "not scored" line) but is NOT a demand factor — the score ranks DEMAND
     # only. Compute the ROI here for display; it is intentionally never added to `raw`,
     # so it cannot enter the percentile blend, the score, or its breakdown.
+    global AUTHOR_SEATS
+    AUTHOR_SEATS = load("author_seats.json", required=False) or {}
+    if AUTHOR_SEATS:
+        _ns = sum(1 for v in AUTHOR_SEATS.values() if v.get("done"))
+        print(f"  author-seat headcounts: {_ns} orgs with real unique-author counts")
     for i in institutions:
         i["roi"] = roi_sample(i)
         i["opportunity_size_usd"] = i["roi"]["deal_value_usd"]

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T22:29:59",
+  "generated_at": "2026-12-08T22:54:40",
   "window": {
     "start": "2023-12-10",
     "end": "2026-12-08",
@@ -18,7 +18,7 @@
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 614412480
+    "opportunity_size_usd": 612116820
   },
   "tiers": [
     {
@@ -26,14 +26,14 @@
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
       "count": 290,
-      "opportunity_size_usd": 282578040
+      "opportunity_size_usd": 280414200
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
       "count": 132,
-      "opportunity_size_usd": 52152480
+      "opportunity_size_usd": 52020660
     },
     {
       "name": "Cold",
@@ -47,7 +47,7 @@
     "_all": {
       "n": 1161,
       "hot_rate": 25.0,
-      "median_deal_usd": 118440,
+      "median_deal_usd": 118020,
       "mean_nih_usd": 14878572,
       "pct_funded": 10.2,
       "pct_accelerating": 69.9,
@@ -67,7 +67,7 @@
     "Hospital / medical": {
       "n": 220,
       "hot_rate": 28.6,
-      "median_deal_usd": 23520,
+      "median_deal_usd": 17220,
       "mean_nih_usd": 10697902,
       "pct_funded": 5.0,
       "pct_accelerating": 58.2,
@@ -97,7 +97,7 @@
     "Company (biotech / pharma)": {
       "n": 80,
       "hot_rate": 63.8,
-      "median_deal_usd": 18240,
+      "median_deal_usd": 2280,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
       "pct_accelerating": 61.2,

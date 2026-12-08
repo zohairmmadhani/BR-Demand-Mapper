@@ -1594,19 +1594,31 @@ function drawDrawer(i){
   const headSeats=roi.headroom_seats||0;
   const seatMo=Math.round(roi.seat_price_mo_usd||0);
   const seatYr=Math.round(roi.seat_price_yr_usd||(seatMo*12));
+  const src=roi.seats_source||"estimate";
   const isNew=(roi.deal_basis==="net-new");
-  // "why" each seat count exists — straight from public counts
-  const oppMini=curSeats>0
-    ? `<b>Have ~${nf(curSeats)} seats</b> today &mdash; ${nf(i.biorender_mentions||0)} of their ${nf(i.pub_volume||0)} recent papers credit BioRender. `
-      + `<b>Could reach ~${nf(addrSeats)}</b> &mdash; their figure-making scientists across ${nf(i.pub_volume||0)} papers. `
-      + `<span class="oppwhy">Seat $${nf(seatYr)}/yr = BioRender&rsquo;s $${nf(seatMo)}/mo list. Editable.</span>`
-    : `<b>Net-new</b> &mdash; no BioRender yet. <b>~${nf(addrSeats)} seats</b> we could reach, from their ${nf(i.n_ct_trials||0)} complex-modality trial${(i.n_ct_trials||0)!==1?'s':''}. `
-      + `<span class="oppwhy">Seat $${nf(seatYr)}/yr = BioRender&rsquo;s $${nf(seatMo)}/mo list. Editable.</span>`;
+  const nTrials=i.n_ct_trials||0;
+  const priceWhy=`<span class="oppwhy">Seat $${nf(seatYr)}/yr = BioRender&rsquo;s $${nf(seatMo)}/mo list. Editable.</span>`;
+  // each seat count is a REAL headcount, not an estimate — explain exactly what it counts
+  let oppMini;
+  if(src==="authors"){
+    oppMini=`<b>~${nf(curSeats)} on BioRender today</b> &mdash; distinct researchers here who credited BioRender in a paper this past year. `
+      + `<b>~${nf(addrSeats)} total</b> &mdash; distinct researchers here who published this past year. `
+      + `Expand <b>~${nf(headSeats)}</b>. ${priceWhy}`;
+  } else if(src==="trials"){
+    oppMini = addrSeats>0
+      ? `<b>Net-new</b> &mdash; <b>~${nf(addrSeats)} named head${addrSeats!==1?'s':''}</b> (the public PIs &amp; contacts on their ${nf(nTrials)} trial${nTrials!==1?'s':''}). ${priceWhy}`
+      : `<b>Net-new</b> &mdash; ${nf(nTrials)} complex-modality trial${nTrials!==1?'s':''}, but no named public contact to count as a seat yet. ${priceWhy}`;
+  } else {
+    oppMini=`<b>~${nf(addrSeats)} seats</b> (estimate from ${nf(i.pub_volume||0)} papers &mdash; author headcount pending). ${priceWhy}`;
+  }
+  const oppSub = headSeats>0
+    ? `${isNew?'land':'expand'} ~${nf(headSeats)} seat${headSeats!==1?'s':''} &times; $${nf(seatYr)}/seat/yr`
+    : `no named seats to size yet`;
 
   const oppHtml=`<div class="sec" id="sec-opp"><h4>Seat opportunity</h4>
     <div class="opphero">
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
-      <div class="oppsub">${isNew?'land':'expand'} ~${nf(headSeats)} seat${headSeats!==1?'s':''} &times; $${nf(seatYr)}/seat/yr</div>
+      <div class="oppsub">${oppSub}</div>
     </div>
     <div class="oppmini">${oppMini}</div></div>`;
 

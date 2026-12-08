@@ -981,7 +981,10 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .how-list li{font-size:13px;line-height:1.3}
 .how-b{display:flex;gap:9px;align-items:baseline}
 .how-bwt{flex:0 0 36px;text-align:right;font-family:"Space Grotesk";font-weight:700;color:var(--accent)}
-.how-bl em{display:block;font-style:normal;color:var(--ink-soft);font-size:11.5px;margin-top:1px}
+.how-bl em{display:block;font-style:normal;color:var(--ink-faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.how-bm{display:block;color:var(--ink-soft);font-size:12px;line-height:1.4;margin-top:3px}
+.how-gap{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:4px}
+.how-gap b{color:var(--ink)}
 .how-list.dim li{color:var(--ink-soft)}
 .how-why{font-size:12px;color:var(--ink-soft);line-height:1.5;margin:3px 0 3px}
 .how-src{font-size:11px;color:var(--ink-faint);line-height:1.4}
@@ -3395,29 +3398,24 @@ function fillHowCard(){
   const w=SUM.weights||{}; const pct=k=>Math.round((w[k]||0)*100);
   const cf=n=>{n=Math.round(n||0); return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?Math.round(n/1e3)+"K":""+n;};
   const sig=[
-    {k:"preprints",         label:"Complex-modality preprints",   src:"bioRxiv"},
-    {k:"clinical_demand",   label:"Complex-modality trials",      src:"ClinicalTrials.gov"},
-    {k:"figure_corrections",label:"BioRender-fixable corrections", src:"Europe PMC"},
-    {k:"retractions",       label:"Image-duplication retractions", src:"Retraction Watch"},
+    {k:"preprints",         label:"Complex-modality preprints",   src:"bioRxiv / medRxiv",
+      mean:"Bespoke figures being drawn right now — ahead of the journal, grant or board deck."},
+    {k:"clinical_demand",   label:"Complex-modality trials",      src:"ClinicalTrials.gov",
+      mean:"Hard-to-draw modalities in their pipeline — investor, regulatory & medical-affairs figures incoming."},
+    {k:"figure_corrections",label:"BioRender-fixable corrections", src:"Europe PMC",
+      mean:"They fixed a schematic / pathway figure — exactly the kind BioRender makes."},
+    {k:"retractions",       label:"Image-duplication retractions", src:"Retraction Watch",
+      mean:"A figure panel was reused or relabelled — a figure-workflow failure."},
   ].sort((a,b)=>pct(b.k)-pct(a.k));
   const bullets=sig.map(s=>
-    `<li class="how-b"><span class="how-bwt">${pct(s.k)}%</span><span class="how-bl">${s.label}<em>${s.src}</em></span></li>`).join("");
+    `<li class="how-b"><span class="how-bwt">${pct(s.k)}%</span><span class="how-bl">${s.label}<em>${s.src}</em><span class="how-bm">${s.mean}</span></span></li>`).join("");
   const sd=SUM.supply_demand||{};
   const gap = sd.demand_figures_per_year
-    ? `<li class="how-x"><b>Gap</b> ${cf(sd.demand_figures_per_year)} figures/yr needed vs ~${cf(sd.supply_figures_per_year)} specialist capacity — ${sd.demand_supply_ratio}× unmet, widening</li>`
+    ? `<div class="how-h2">Overall gap</div>
+       <div class="how-gap"><b>~${cf(sd.demand_figures_per_year)} bespoke figures/yr</b> are needed across the orgs on this map (their yearly figure load), vs only <b>~${cf(sd.supply_figures_per_year)}</b> that the world's ~${(sd.active_illustrators||0).toLocaleString()} trained medical illustrators can produce — <b>${sd.demand_supply_ratio}× more demand than supply</b>. And it keeps widening: publications climb year over year — AI will push that harder — while illustrator graduate classes stay flat or shrink.</div>`
     : "";
   document.getElementById("howBody").innerHTML=
-    `<ul class="how-list">${bullets}</ul>
-     <ul class="how-list how-extra">
-       <li class="how-x"><b>$/yr</b> = figures/yr × Full-Serve fee</li>
-       ${gap}
-     </ul>
-     <div class="how-h2">Limits</div>
-     <ul class="how-list how-extra">
-       <li class="how-x">Every number = a dated public record, no black box</li>
-       <li class="how-x">Map = orgs with a live trigger (a slice of the field)</li>
-       <li class="how-x">$/yr uses editable assumptions</li>
-     </ul>`;
+    `<ul class="how-list">${bullets}</ul>${gap}`;
 }
 
 /* ===================================================================

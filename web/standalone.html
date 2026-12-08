@@ -3110,7 +3110,7 @@ function drawDrawer(i){
   const vdisc=Math.round((roi.volume_discount||0)*100);
   const isNew=(roi.deal_basis==="net-new");
   const premMult=(roi.assumptions||{}).fullserve_seat_premium_mult||2;
-  const oppMini=`~${nf(addrSeats)} figure-making seats${curSeats>0?`, ~${penPct}% on BioRender today`:` &mdash; net-new logo`} &middot; premium Full-Serve seat <b>$${nf(effYr)}/yr</b> `
+  const oppMini=`~${nf(addrSeats)} figure-making seats${curSeats>0?``:` &mdash; net-new logo`} &middot; premium Full-Serve seat <b>$${nf(effYr)}/yr</b> `
     + `<span class="oppwhy">($${nf(selfYr)} self-serve &times;${premMult}${vdisc?`, &minus;${vdisc}% at volume`:``} &mdash; editable)</span>`;
 
   const oppHtml=`<div class="sec" id="sec-opp"><h4>Full-Serve seat opportunity</h4>

@@ -2852,10 +2852,17 @@ function drawDrawer(i){
 
   // Show only the records that actually FLAGGED them (matched a complex modality,
   // or a figure caused / BioRender can fix) — not every recent preprint we pulled.
-  const flaggedTrigs=(i.triggers||[]).filter(c=>(c.modalities&&c.modalities.length)||c.figure_caused||c.biorender_helpable);
-  // ONLY records that genuinely drove the score. No fallback to random recent
-  // records: showing an unflagged preprint/correction here read as "this flagged
-  // them" when it did not (and clashed with the co-authored errors section below).
+  // ONLY records that genuinely drove the score, matched to the SAME rule each
+  // scored signal uses (see build.py): a preprint counts only via its complex
+  // modality, a correction only when BioRender-fixable, a retraction only when
+  // figure-caused. A complex-modality *correction* that isn't BioRender-fixable
+  // touches a modality but feeds no demand signal, so it must NOT appear here —
+  // otherwise this list over-counts vs the signal tallies above (e.g. "4
+  // corrections" here vs "1 BioRender-fixable correction" at the top).
+  const flaggedTrigs=(i.triggers||[]).filter(c=>
+       (c.type==="preprint"   && c.modalities && c.modalities.length)
+    || (c.type==="correction" && c.biorender_helpable)
+    || (c.type==="retraction" && c.figure_caused));
   const trigSrc=flaggedTrigs;
   const trigCards=trigSrc.map(c=>{
     const m=LAYER_META[c.type]||{label:c.type,color:"#64748b"};

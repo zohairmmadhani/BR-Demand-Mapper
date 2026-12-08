@@ -117,7 +117,13 @@ def modality_breakdown(trs, ct_mods):
             ty = t.get("type")
             if ty == "correction":
                 r["corrections"] += 1
-                if t.get("figure_measured"):
+                # "figure correction" must mean the SAME thing as the top-level
+                # signal and the drawer's flagged-records list: a BioRender-fixable
+                # schematic/diagram fix (biorender_helpable), NOT any figure mention
+                # (figure_measured also catches blots/photos BioRender can't help).
+                # Using figure_measured here made a modality card claim a "figure
+                # correction" the top signal never counted. (other = total - this.)
+                if t.get("biorender_helpable"):
                     r["figure_corrections"] += 1
             elif ty == "retraction":
                 r["retractions"] += 1
@@ -528,7 +534,8 @@ def aggregate_contacts(trs, cbd):
             p = people.get(key)
             if not p:
                 p = {"name": name, "email": email, "corr": False,
-                     "role": "mid", "n": 0, "last": "", "venue": None}
+                     "role": "mid", "n": 0, "last": "", "venue": None,
+                     "src_type": None, "src_ref": None, "src_title": None}
                 people[key] = p
             p["n"] += 1
             if email and not p["email"]:
@@ -539,7 +546,12 @@ def aggregate_contacts(trs, cbd):
                 p["role"] = c.get("pos", "mid")
             d = (t.get("date") or "")[:10]
             if d > p["last"]:
+                # remember WHICH record (and its DOI) most recently named them,
+                # so the drawer can say "flagged in: <preprint/correction> — <link>"
                 p["last"], p["venue"] = d, t.get("venue")
+                p["src_type"] = t.get("type")
+                p["src_ref"] = t["ref"] if t.get("ref_kind") == "doi" else None
+                p["src_title"] = t.get("title")
     ppl = list(people.values())
     ppl.sort(key=lambda p: p["last"], reverse=True)         # recency tie-breaker
     ppl.sort(key=lambda p: (                                # primary ranking

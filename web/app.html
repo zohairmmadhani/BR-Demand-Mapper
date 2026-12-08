@@ -671,6 +671,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .cxrole{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;padding:1px 6px;border-radius:999px;border:1px solid currentColor;opacity:.9}
 .cxmeta{font-size:12px;color:var(--ink-faint);margin-top:2px;line-height:1.5}
 .cxmeta2{opacity:.9}
+.cxflag b{color:var(--ink-soft)}
 .cxmail{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;word-break:break-all}
 .cxmail:hover{text-decoration:underline}
 .cxnomail{font-size:12px;color:var(--ink-faint);font-style:italic}
@@ -1616,15 +1617,25 @@ function drawDrawer(i){
   const fmtAuthor=nm=>{ nm=(nm||"").trim(); if(!nm) return "";
     const m=nm.match(/^(.+?)\s+([A-Za-z]{1,4})$/);
     return m?`${m[1]}, ${m[2].toUpperCase().split("").join(".")}.`:nm; };
+  const srcTypeLabel={preprint:"Preprint",correction:"Correction",retraction:"Retraction",in_press:"In-press paper",patent_drawing:"Patent drawing"};
   const contactRows=contacts.map(c=>{
     const mail=c.email
       ? `<a class="cxmail" href="mailto:${encodeURIComponent(c.email)}">${esc(c.email)}</a>`
       : `<span class="cxnomail">no public email &mdash; on the paper&rsquo;s first page</span>`;
     const role=c.role_label||"";
+    // which record most recently named them, with a link to it
+    const sType=srcTypeLabel[c.src_type]||(c.src_type?esc(c.src_type):"");
+    const sTitleRaw=c.src_title||c.venue||"";
+    const sTitle=sTitleRaw?(sTitleRaw.length>50?esc(sTitleRaw.slice(0,48))+"&hellip;":esc(sTitleRaw)):"";
+    const sLink=c.src_ref
+      ? `<a class="dl" href="https://doi.org/${encodeURIComponent(c.src_ref)}" target="_blank" rel="noopener">${sTitle||"view record"} &#8599;</a>`
+      : sTitle;
+    const flaggedIn=sType?`<div class="cxmeta cxflag"><b>Flagged in:</b> ${sType}${sLink?` &mdash; ${sLink}`:""}</div>`:"";
     return `<div class="cxrow">
       <div class="cxtop"><span class="cxname">${esc(fmtAuthor(c.name)||c.email)}</span>${role?`<span class="cxrole" style="color:${roleColor(role)};border-color:${roleColor(role)}">${esc(role)}</span>`:""}</div>
       <div class="cxmeta">${mail}</div>
-      <div class="cxmeta cxmeta2">${c.n||1} flagged record${(c.n||1)!==1?'s':''} &middot; latest ${esc((c.last||"").slice(0,10))}${c.venue?` &middot; <i>${esc(c.venue)}</i>`:""}</div>
+      ${flaggedIn}
+      <div class="cxmeta cxmeta2">${c.n||1} flagged record${(c.n||1)!==1?'s':''} &middot; latest ${esc((c.last||"").slice(0,10))}</div>
     </div>`;
   }).join("");
   // fallback helper: the recent flagged papers to pull more names/emails from.

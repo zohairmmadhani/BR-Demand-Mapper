@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T06:02:20",
+  "generated_at": "2026-12-08T06:44:40",
   "window": {
     "start": "2023-12-10",
     "end": "2026-12-08",
@@ -211,7 +211,7 @@
         "orgs": 111,
         "triggers": 288,
         "trials": 556,
-        "figure_corrections": 6,
+        "figure_corrections": 1,
         "corrections": 17,
         "retractions": 0,
         "patents": 0,
@@ -225,7 +225,7 @@
         "orgs": 116,
         "triggers": 175,
         "trials": 97,
-        "figure_corrections": 5,
+        "figure_corrections": 0,
         "corrections": 24,
         "retractions": 0,
         "patents": 0,
@@ -267,7 +267,7 @@
         "orgs": 67,
         "triggers": 96,
         "trials": 116,
-        "figure_corrections": 4,
+        "figure_corrections": 0,
         "corrections": 11,
         "retractions": 0,
         "patents": 0,

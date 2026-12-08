@@ -653,8 +653,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .oppblk-h{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
 .oppwhy{display:block;font-size:11.5px;color:var(--ink-faint);margin-top:3px;line-height:1.45}
 .oppwhy b{color:var(--ink-soft)}
-.oppcmp{margin-top:9px;padding:9px 11px;border-radius:9px;background:var(--surface-2,#f3f6fb);border:1px solid var(--line,#e2e8f0);font-size:12px;line-height:1.5;color:var(--ink-soft)}
-.oppcmp b{color:var(--ink)}
+.oppmini{margin-top:8px;font-size:12px;line-height:1.5;color:var(--ink-soft)}
+.oppmini b{color:var(--ink)}
 .cmpbul{margin:8px 0 6px;padding-left:18px;font-size:14px;color:var(--ink-soft);line-height:1.6}
 .cmpbul li{margin:3px 0}
 .cmpbul b{color:var(--ink)}
@@ -1585,66 +1585,27 @@ function drawDrawer(i){
     <div class="u2table">${modRows}</div></div>`:"";
 
 
-  /* ---------- per-SEAT SaaS opportunity (the real BioRender model) ---------- */
-  // BioRender sells per SEAT. The headline is subscription ARR — addressable
-  // figure-making scientists x a premium Full-Serve seat price — not per-figure
-  // services revenue. Full-Serve is a premium seat TIER; the by-hand design shop
-  // is the pricey, slow alternative it replaces (shown only as the comparison).
+  /* ---------- per-SEAT SaaS opportunity (deliberately minimal) ---------- */
+  // BioRender is per-seat SaaS. Headline = seats to win x a premium Full-Serve
+  // seat price. One number, one plain line — no deeper breakdown.
   const addrSeats=roi.addressable_seats||0;
   const curSeats=roi.current_seats||0;
   const headSeats=roi.headroom_seats||0;
   const penPct=Math.round((roi.penetration||0)*100);
   const selfYr=Math.round(roi.self_serve_seat_yr_usd||0);
-  const premYr=Math.round(roi.premium_seat_yr_usd||0);
   const effYr=Math.round(roi.effective_seat_yr_usd||0);
   const vdisc=Math.round((roi.volume_discount||0)*100);
   const isNew=(roi.deal_basis==="net-new");
   const premMult=(roi.assumptions||{}).fullserve_seat_premium_mult||2;
-  const figsYr=Math.round(roi.figures_per_year||0);
-  const byHand=roi.by_hand_alt_usd||0;
-  // where the addressable seats come from: papers (academia) or trials (pipeline-only pharma)
-  const seatSrc=(i.pub_volume>0)
-    ? `<b>~${nf(addrSeats)} figure-making seats</b> (from ${nf(i.pub_volume)} papers, last 3 yrs)`
-    : `<b>~${nf(addrSeats)} figure-making seats</b> (from ${nf(i.n_ct_trials||0)} complex-modality trial${(i.n_ct_trials||0)!==1?'s':''})`;
-  const penLine=curSeats>0
-    ? `${seatSrc} &mdash; <b>${penPct}% already on BioRender</b> (~${nf(curSeats)} seats), so <b>~${nf(headSeats)} seats of headroom</b> to expand`
-    : `${seatSrc} &mdash; <b>net-new logo</b>, 0% on BioRender yet, so all <b>~${nf(headSeats)} seats</b> are open to land`;
-  const priceWhy=`<span class="oppwhy">= $${nf(selfYr)}/yr self-serve list &times;${premMult} done-for-you premium${vdisc?`, &minus;${vdisc}% at this institution&rsquo;s volume`:``}. Editable.</span>`;
-  const oppBullets=[
-    penLine,
-    `Premium Full-Serve seat <b>$${nf(effYr)}/seat/yr</b>${priceWhy}`,
-    `~${nf(headSeats)} headroom seats &times; $${nf(effYr)} &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b> ${isNew?'to land':'to expand'}`,
-  ];
-  const byHandLine=(byHand>0)
-    ? `<div class="oppcmp"><b>Why BioRender, not a design shop:</b> doing the same ~${nf(figsYr)} figures/yr by hand through a bespoke illustration shop runs ~<b>$${shortUSD(byHand)}/yr</b> &mdash; and weeks per figure. Seats let the team self-serve it in minutes, at a fraction of the cost.</div>`
-    : ``;
-  /* ---------- ability to pay (folded into opportunity) ---------- */
-  const ann=annPapers(i);
-  const payItems=[
-    i.nih_funding_usd?`<li><b>$${shortUSD(i.nih_funding_usd)}</b> &mdash; NIH grants (last 3 yrs)</li>`:"",
-    i.cordis_usd?`<li><b>$${shortUSD(i.cordis_usd)}</b> &mdash; EU Horizon / ERC</li>`:"",
-    i.sec_rd_usd?`<li><b>$${shortUSD(i.sec_rd_usd)}</b> &mdash; R&amp;D/yr (SEC 10-K)</li>`:"",
-    i.sec_raised_usd?`<li><b>$${shortUSD(i.sec_raised_usd)}</b> &mdash; capital raised</li>`:"",
-  ].filter(Boolean);
-  const payTiles=payItems.join("");
-  const payNote=payTiles
-    ? `Public grant records${i.sec_rd_usd||i.sec_raised_usd?` and SEC 10-K spend`:""}.${i.sec_ticker?` Ticker <b>${esc(i.sec_ticker)}</b>.`:""}`
-    : `No public grant or SEC record &mdash; likely privately held. Size from the segment norms below.`;
-  const payInner=`<div class="oppblk">
-    <div class="oppblk-h">Can they afford it?</div>
-    <div class="modnote">${payNote}</div>
-    ${payItems.length?`<ul class="modbul">${payItems.join("")}</ul>`:""}</div>`;
-  const cmpInner=segStrip(i);
+  const oppMini=`~${nf(addrSeats)} figure-making seats${curSeats>0?`, ~${penPct}% on BioRender today`:` &mdash; net-new logo`} &middot; premium Full-Serve seat <b>$${nf(effYr)}/yr</b> `
+    + `<span class="oppwhy">($${nf(selfYr)} self-serve &times;${premMult}${vdisc?`, &minus;${vdisc}% at volume`:``} &mdash; editable)</span>`;
 
   const oppHtml=`<div class="sec" id="sec-opp"><h4>Full-Serve seat opportunity</h4>
     <div class="opphero">
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
-      <div class="oppsub">${isNew?'land':'expand'} ~${nf(headSeats)} seat${headSeats!==1?'s':''} &times; $${nf(effYr)}/seat/yr &middot; ${isNew?'net-new logo':`${penPct}% penetrated today`}</div>
+      <div class="oppsub">${isNew?'land':'expand'} ~${nf(headSeats)} seat${headSeats!==1?'s':''} &times; $${nf(effYr)}/seat/yr</div>
     </div>
-    <ul class="oppbul">${oppBullets.map(b=>`<li>${b}</li>`).join("")}</ul>
-    ${byHandLine}
-    ${payInner}
-    ${cmpInner}</div>`;
+    <div class="oppmini">${oppMini}</div></div>`;
 
 
   /* ---------- assemble ---------- */
@@ -1655,7 +1616,7 @@ function drawDrawer(i){
     trialsHtml&&["Clinical pipeline","pitch in the months before each readout","sec-trials"],
     provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble","sec-prov"],
     modHtml&&["Hardest-to-draw science","they invest where figures keep failing — reach them first","sec-mod"],
-    oppHtml&&["Full-Serve seat opportunity","the seat ARR, who can pay, how they rank vs peers","sec-opp"],
+    oppHtml&&["Full-Serve seat opportunity","the seat ARR and how it's sized","sec-opp"],
   ].filter(Boolean);
   const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li data-go="${t[2]}"><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
   d.innerHTML=`

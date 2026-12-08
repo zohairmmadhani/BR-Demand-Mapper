@@ -1304,6 +1304,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .oppbul{margin:10px 0 2px;padding-left:18px;font-size:14px;color:var(--ink-soft);line-height:1.55}
 .oppbul li{margin:4px 0}
 .oppbul b{color:var(--ink)}
+.oppblk{margin:11px 0 2px;padding-top:10px;border-top:1px dashed var(--border)}
+.oppblk-h{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
 .oppwhy{display:block;font-size:11.5px;color:var(--ink-faint);margin-top:3px;line-height:1.45}
 .oppwhy b{color:var(--ink-soft)}
 .cmpbul{margin:8px 0 6px;padding-left:18px;font-size:14px;color:var(--ink-soft);line-height:1.6}
@@ -2687,8 +2689,9 @@ function segStrip(i){
     rows.push(`<li><b>Budget:</b> ${lab}</li>`);
   }
   if(!rows.length) return "";
-  return `<div class="sec"><h4>How ${esc(i.name.split(" (")[0])} compares</h4>
-    <div class="modnote">How big this account looks next to other ${noun} accounts of its kind &mdash; a larger-than-typical deal, more activity or deeper funding all push it up the priority list.</div>
+  return `<div class="oppblk">
+    <div class="oppblk-h">How big a priority vs peers</div>
+    <div class="modnote">Next to other ${noun} accounts of its kind &mdash; a larger-than-typical deal, more activity or deeper funding all push it up the list.</div>
     <ul class="cmpbul">${rows.join("")}</ul>
     <div class="srcnote">Measured against the ${seg.n.toLocaleString()} ${noun} accounts on this map.</div></div>`;
 }
@@ -3045,14 +3048,7 @@ function drawDrawer(i){
        `Full-Serve is <b>needed on ~${capPct}%</b> of them &mdash; a deliberately conservative assumption for the hardest figures, not their order history (editable in config)`,
        `&asymp; <b>~${nf(billFigs)} figures/yr</b> &times; <b>$${nf(fee)}</b>/figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`,
        `That's <b>${handLabel}</b> worth of figure work a year &mdash; today absorbed piecemeal by their own scientists in general tools; Full-Serve makes it a brief &amp; review (~${nf(briefHrs)} hrs on their side)${specWhy}`];
-  const oppHtml=`<div class="sec"><h4>Full-Serve opportunity</h4>
-    <div class="opphero">
-      <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
-      <div class="oppsub">~${nf(billFigs)} Full-Serve figure${billFigs!==1?'s':''}/yr &times; $${nf(fee)}/figure</div>
-    </div>
-    <ul class="oppbul">${oppBullets.map(b=>`<li>${b}</li>`).join("")}</ul></div>`;
-
-  /* ---------- ability to pay (compact) ---------- */
+  /* ---------- ability to pay (folded into opportunity) ---------- */
   const ann=annPapers(i);
   const payTiles=[
     i.nih_funding_usd?`<div class="tile sm"><div class="k">NIH (last 3 yrs)</div><div class="v">$${shortUSD(i.nih_funding_usd)}</div></div>`:"",
@@ -3063,9 +3059,20 @@ function drawDrawer(i){
   const payNote=payTiles
     ? `Public grant records${i.sec_rd_usd||i.sec_raised_usd?` and SEC 10-K spend`:""}.${i.sec_ticker?` Ticker <b>${esc(i.sec_ticker)}</b>.`:""}`
     : `No public grant or SEC record &mdash; likely privately held. Size from the segment norms below.`;
-  const payHtml=`<div class="sec"><h4>Ability to pay</h4>
+  const payInner=`<div class="oppblk">
+    <div class="oppblk-h">Can they afford it?</div>
     <div class="modnote">${payNote}</div>
     ${payTiles?`<div class="tiles sm">${payTiles}</div>`:""}</div>`;
+  const cmpInner=segStrip(i);
+
+  const oppHtml=`<div class="sec"><h4>Full-Serve opportunity</h4>
+    <div class="opphero">
+      <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
+      <div class="oppsub">~${nf(billFigs)} Full-Serve figure${billFigs!==1?'s':''}/yr &times; $${nf(fee)}/figure</div>
+    </div>
+    <ul class="oppbul">${oppBullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+    ${payInner}
+    ${cmpInner}</div>`;
 
 
   /* ---------- who to contact (ranked toward the figure-budget owner) ---------- */
@@ -3116,16 +3123,13 @@ function drawDrawer(i){
 
   /* ---------- assemble ---------- */
   const d=document.getElementById("drawerInner");
-  const segHtml=segStrip(i);
   // table of contents: each data block + the moment it points to for Full-Serve
   const tocItems=[
     bottleneckHtml&&["What flagged them","live public signals + who to email"],
     trialsHtml&&["Clinical pipeline","pitch in the months before each readout"],
     provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble"],
     modHtml&&["Hardest-to-draw science","they invest where figures keep failing — reach them first"],
-    oppHtml&&["Full-Serve opportunity","the $/yr + the figure math behind it"],
-    payHtml&&["Ability to pay","budget on record to say yes"],
-    segHtml&&["How they compare","how big a priority vs peers"],
+    oppHtml&&["Full-Serve opportunity","the $/yr, who can pay, how they rank vs peers"],
     contactHtml&&["Who to contact","corresponding authors own the figure budget"],
   ].filter(Boolean);
   const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
@@ -3143,8 +3147,6 @@ function drawDrawer(i){
     ${provHtml}
     ${modHtml}
     ${oppHtml}
-    ${payHtml}
-    ${segHtml}
     ${contactHtml}
   `;
 }

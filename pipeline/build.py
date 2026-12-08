@@ -422,85 +422,85 @@ def write_pitch(i):
 
 
 def roi_sample(i):
+    """SEAT-MODEL opportunity. BioRender is a per-seat SaaS business, so the
+    headline account value is SUBSCRIPTION ARR — addressable seats x an annual
+    premium-Full-Serve seat price (self-serve list + a done-for-you premium,
+    then volume-discounted at scale). Full-Serve is a premium seat TIER inside
+    the SaaS, not a per-figure invoice. Everything traces to a public count:
+      - addressable seats  = publication output x seats_per_paper  (+ trials
+        x seats_per_trial for pipeline-only pharma with no papers of their own)
+      - current seats      = BioRender-acknowledging papers x seats_per_paper,
+        so penetration reconciles with the served_ratio shown elsewhere
+      - headline ARR       = HEADROOM seats (addressable - current) x seat price
+        — the winnable land-and-expand number (AE lands net-new logos where
+        current = 0; CSMs expand everyone else). Not a 100%-capture ceiling.
+    The old per-figure math is kept ONLY as the by-hand-designer COMPARISON —
+    what the same figure output would cost through a bespoke design shop (far
+    more, and far slower), which is the value story, not the price."""
     e = {k: v["value"] for k, v in C.ECONOMICS.items()}
     ann_papers = round((i["pub_volume"] or 0) * 12.0 / C.WINDOW_MONTHS)
-    # patent drawings & in-press papers don't signal NEED (near-zero lift), so they're not
-    # demand-score signals — but each still implies a figure-set a converted account would
-    # want done, so they size the DEAL here. Patent fixes + just-accepted papers -> figures.
+
+    # ---- SEAT COUNTS (the real SaaS unit) --------------------------------
+    spp = e["seats_per_paper"]
+    spt = e["seats_per_trial"]
+    # addressable figure-making scientists: the org's whole body of work, plus
+    # trials for pipeline-only accounts (pharma subs that publish nothing).
+    addressable_seats = round((i["pub_volume"] or 0) * spp + i.get("n_ct_trials", 0) * spt)
+    # seats they already have ~ papers that acknowledge BioRender (same factor),
+    # so penetration == served_ratio shown elsewhere. Never exceeds addressable.
+    current_seats = min(round((i["biorender_mentions"] or 0) * spp), addressable_seats)
+    headroom_seats = max(addressable_seats - current_seats, 0)
+    penetration = (current_seats / addressable_seats) if addressable_seats else 0.0
+
+    # ---- PREMIUM FULL-SERVE SEAT PRICE (with volume discount) -------------
+    self_serve_mo = e["industry_seat_usd_mo"] if i["segment"].startswith("Company") else e["academic_seat_usd_mo"]
+    self_serve_yr = self_serve_mo * 12
+    premium_seat_yr = self_serve_yr * e["fullserve_seat_premium_mult"]
+    vol_discount = 0.0
+    for min_seats, disc in sorted(e["seat_volume_discount_tiers"]):
+        if addressable_seats >= min_seats:
+            vol_discount = disc
+    eff_seat_yr = premium_seat_yr * (1 - vol_discount)
+
+    seat_tam_usd = round(addressable_seats * eff_seat_yr)      # full account ceiling
+    current_arr_usd = round(current_seats * eff_seat_yr)       # seats they already hold
+    expansion_arr_usd = round(headroom_seats * eff_seat_yr)    # winnable land + expand = HEADLINE
+    deal_value = expansion_arr_usd
+    deal_basis = "net-new" if current_seats <= 0 else "expand"
+
+    # ---- BY-HAND DESIGNER COMPARISON (value story, NOT the price) ---------
+    # What the same annual figure output would cost through a bespoke design
+    # shop / freelance illustrator — the alternative BioRender replaces, far
+    # more expensive and far slower than letting the team self-serve.
     ann_patent_fig = round(i["layers"]["patents"] * 12.0 / C.WINDOW_MONTHS) * e["figures_per_paper"]
     ann_inpress_fig = round(i["layers"]["in_press"] * 12.0 / C.WINDOW_MONTHS) * e["figures_per_paper"]
     figures_yr = ann_papers * e["figures_per_paper"] + ann_patent_fig + ann_inpress_fig
-    inhouse = figures_yr * e["inhouse_redraw_hours_per_figure"] * e["loaded_hourly_cost_usd"]
-    # complex-modality figures command the top of the comp range: lift the fee by
-    # the modality-linked share of their trigger activity (0 = none, 1 = all).
     mod_share = (i.get("n_modality_triggers", 0) / i["total_triggers"]) if i["total_triggers"] else 0.0
-    eff_fee = e["fullserve_fee_per_figure_usd"] * (1 + mod_share * (e["fullserve_complex_premium_mult"] - 1))
-    # CAPTURE RATE: only a realistic share of all figures actually goes to Full-Serve
-    # (nobody buys bespoke figures for 100% of output). This makes the headline a
-    # credible annual deal, not a TAM ceiling. Editable in config.ECONOMICS.
-    capture = e.get("fullserve_capture_rate", 1.0)
-    captured_figures = figures_yr * capture
-    fullserve = captured_figures * eff_fee
-    ann_corr = (i["n_corrections"] + i["layers"]["retractions"]) * 12.0 / C.WINDOW_MONTHS
-    correction_cost = ann_corr * e["correction_soft_cost_usd"]
-    # OPPORTUNITY SIZE = Full-Serve (done-for-you figures) ONLY.
-    #  - figures/yr x per-figure fee, floored so a correction/patent-only lead
-    #    (no pub volume) still carries at least one project of value.
-    # (Seat/subscription revenue was deliberately dropped from the headline so the
-    # opportunity stays scoped to high-margin Full-Serve work.)
-    seat_mo = e["industry_seat_usd_mo"] if i["segment"].startswith("Company") else e["academic_seat_usd_mo"]
-    subscription = e["estimated_seats"] * seat_mo * 12  # retained for reference only, not in deal_value
-    # FLOOR: baselined on the account's actual SCORED demand signals — the same set
-    # that flags & scores it, so the deal math can never claim records the panels don't
-    # show. Two kinds, each implying one bespoke figure-set:
-    #   - published records the "What flagged them" panel lists: complex-modality
-    #     preprints + BioRender-fixable corrections + image-duplication retractions
-    #   - complex-modality trials in the pipeline (the "Clinical pipeline" section):
-    #     a 30%-weight demand signal where investor / regulatory / publication figures
-    #     cluster around each readout — future figure demand, exactly the crunch we
-    #     want to reach first. (A trial-heavy account like a pharma sub with no papers
-    #     yet would otherwise read $0.)
-    # Broad / non-schematic corrections and non-modality preprints are deliberately
-    # excluded — too weak to be a live signal, so they must not float the deal. Patents
-    # and in-press papers still size it through figures_yr on the capture path above.
-    scored_records = (i.get("n_modality_preprints", 0)
-                      + i.get("n_biorender_corrections", 0)
-                      + i.get("n_figure_retractions", 0))
-    trial_records = i.get("n_ct_trials", 0)
-    floor_records = scored_records + trial_records
-    trigger_floor_figs = floor_records * e["figures_per_paper"]
-    trigger_floor = trigger_floor_figs * eff_fee
-    fullserve_opp = max(fullserve, trigger_floor)
-    deal_value = round(fullserve_opp)
-    # which branch set the headline, so the UI can explain the ACTUAL math (no black box):
-    #  - "floor": a low-paper-volume account (often a company) whose deal is baselined at
-    #    one figure-set per public record it has triggered.
-    #  - "capture": a paper-driven account whose deal is a realistic share of its annual load.
-    deal_basis = "floor" if trigger_floor > fullserve else "capture"
-    # figures the headline actually bills for (reconciles exactly with deal_value / fee):
-    billable_figures = round(deal_value / eff_fee) if eff_fee else 0
-    # SUPPLY SIDE: how much of the scarce specialist workforce this one org's annual
-    # figure load would consume. There aren't enough illustrators to go around, which
-    # is exactly why orgs self-serve (BioRender) or outsource (Full-Serve). No black box.
+    by_hand_fee = e["by_hand_designer_fee_per_figure_usd"] * (1 + mod_share * (e["by_hand_complex_premium_mult"] - 1))
+    by_hand_alt_usd = round(figures_yr * by_hand_fee)
+
+    # SUPPLY SIDE: specialist-workforce load of the org's annual figure output —
+    # why self-serve (BioRender) wins; there aren't enough illustrators to go round.
     fpi = C.SUPPLY["figures_per_illustrator_per_year"]["value"] or 1
     illustrator_years = figures_yr / fpi
+
     return {"annual_papers": ann_papers, "figures_per_year": figures_yr,
             "annual_patent_figs": ann_patent_fig, "annual_inpress_figs": ann_inpress_fig,
-            "capture_rate": capture, "captured_figures_per_year": round(captured_figures, 1),
+            # seat model
+            "addressable_seats": addressable_seats, "current_seats": current_seats,
+            "headroom_seats": headroom_seats, "penetration": round(penetration, 4),
+            "self_serve_seat_yr_usd": round(self_serve_yr),
+            "premium_seat_yr_usd": round(premium_seat_yr),
+            "effective_seat_yr_usd": round(eff_seat_yr),
+            "volume_discount": round(vol_discount, 2),
+            "seat_tam_usd": seat_tam_usd, "current_arr_usd": current_arr_usd,
+            "expansion_arr_usd": expansion_arr_usd,
+            # comparison / supply context
+            "by_hand_alt_usd": by_hand_alt_usd,
+            "by_hand_fee_per_figure_usd": round(by_hand_fee),
             "illustrator_years_required": round(illustrator_years, 2),
-            "annual_corrections": round(ann_corr, 1),
-            "inhouse_cost_usd": round(inhouse), "fullserve_cost_usd": round(fullserve),
-            "annual_correction_cost_usd": round(correction_cost),
-            "fullserve_opportunity_usd": round(fullserve_opp),
-            "subscription_opportunity_usd": round(subscription),
-            "effective_fee_per_figure_usd": round(eff_fee),
             "modality_share": round(mod_share, 2),
-            "seat_price_mo_usd": seat_mo,
             "deal_basis": deal_basis,
-            "trigger_floor_figures": trigger_floor_figs,
-            "floor_scored_records": scored_records,
-            "floor_trials": trial_records,
-            "billable_figures_per_year": billable_figures,
             "deal_value_usd": deal_value, "assumptions": e}
 
 
@@ -1104,7 +1104,6 @@ def main():
     # that forces self-serve tools and done-for-you scale. "Growing" because demand
     # accelerates (momentum) while the graduate pipeline is flat.
     demand_figs = sum(i["roi"]["figures_per_year"] for i in institutions)
-    captured_demand = sum(i["roi"]["captured_figures_per_year"] for i in institutions)
     sup = {k: v["value"] for k, v in C.SUPPLY.items()}
     supply_figs = sup["active_medical_illustrators"] * sup["figures_per_illustrator_per_year"]
     n_accel = sum(1 for i in institutions if i.get("accelerating"))
@@ -1147,7 +1146,6 @@ def main():
     by_modality = sorted(by_mod.values(), key=lambda d: d["demand_figures_per_year"], reverse=True)
     supply_demand = {
         "demand_figures_per_year": round(demand_figs),
-        "captured_demand_figures_per_year": round(captured_demand),
         "supply_figures_per_year": round(supply_figs),
         "illustrator_capacity_per_year": round(supply_figs),
         "delta_figures_per_year": round(demand_figs - supply_figs),
@@ -1219,7 +1217,7 @@ def main():
             "clinical_demand": "Complex-modality clinical pipeline (CT.gov) — forward demand",
             "retractions": "Image-duplication retractions (Retraction Watch) — highest precision",
             # qualifiers (shown on the account, NOT in the score)
-            "deal_size": "Full-Serve $/yr opportunity size (figures/yr × capture × fee)",
+            "deal_size": "Seat-expansion ARR (headroom seats × premium Full-Serve seat price)",
             "modality_fit": "Complex-modality fit — a QUALIFIER/filter, not scored",
             "budget": "Budget / ability to pay (NIH $ + EU Horizon/ERC $ + company scale)",
             "funding": "NIH funding $ (ability to pay)",

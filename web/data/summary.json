@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T09:18:37",
+  "generated_at": "2026-12-08T21:32:23",
   "window": {
     "start": "2023-12-10",
     "end": "2026-12-08",
@@ -18,7 +18,7 @@
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 186212134
+    "opportunity_size_usd": 824502792
   },
   "tiers": [
     {
@@ -26,28 +26,28 @@
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
       "count": 290,
-      "opportunity_size_usd": 88309874
+      "opportunity_size_usd": 362438028
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
       "count": 132,
-      "opportunity_size_usd": 16169457
+      "opportunity_size_usd": 70569048
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
       "count": 739,
-      "opportunity_size_usd": 81732803
+      "opportunity_size_usd": 391495716
     }
   ],
   "segment_stats": {
     "_all": {
       "n": 1161,
       "hot_rate": 25.0,
-      "median_deal_usd": 43092,
+      "median_deal_usd": 189504,
       "mean_nih_usd": 14878572,
       "pct_funded": 10.2,
       "pct_accelerating": 69.9,
@@ -57,7 +57,7 @@
     "University": {
       "n": 570,
       "hot_rate": 23.9,
-      "median_deal_usd": 134676,
+      "median_deal_usd": 657972,
       "mean_nih_usd": 19086271,
       "pct_funded": 15.6,
       "pct_accelerating": 81.9,
@@ -67,7 +67,7 @@
     "Hospital / medical": {
       "n": 220,
       "hot_rate": 28.6,
-      "median_deal_usd": 25164,
+      "median_deal_usd": 42336,
       "mean_nih_usd": 10697902,
       "pct_funded": 5.0,
       "pct_accelerating": 58.2,
@@ -77,7 +77,7 @@
     "Research institute": {
       "n": 237,
       "hot_rate": 13.9,
-      "median_deal_usd": 14040,
+      "median_deal_usd": 60480,
       "mean_nih_usd": 16228882,
       "pct_funded": 6.8,
       "pct_accelerating": 59.1,
@@ -87,7 +87,7 @@
     "Government lab": {
       "n": 44,
       "hot_rate": 9.1,
-      "median_deal_usd": 8316,
+      "median_deal_usd": 51408,
       "mean_nih_usd": 4433274,
       "pct_funded": 4.5,
       "pct_accelerating": 52.3,
@@ -97,7 +97,7 @@
     "Company (biotech / pharma)": {
       "n": 80,
       "hot_rate": 63.8,
-      "median_deal_usd": 21600,
+      "median_deal_usd": 36480,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
       "pct_accelerating": 61.2,
@@ -107,7 +107,7 @@
     "Other": {
       "n": 10,
       "hot_rate": 30.0,
-      "median_deal_usd": 10800,
+      "median_deal_usd": 27720,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
       "pct_accelerating": 50.0,
@@ -134,13 +134,13 @@
       "value": 6,
       "basis": "Rough average of main + supplementary display items in a life-sciences paper. Editable."
     },
-    "fullserve_fee_per_figure_usd": {
+    "by_hand_designer_fee_per_figure_usd": {
       "value": 900,
-      "basis": "BioRender's Full-Serve per-figure price is NOT public (sales-gated; the Custom tier runs ~6-10% of ARR). So this is anchored to professional done-for-you COMPS: detailed colour figures $300-800, complex/3D/multi-panel $800-1,500+ (Vox Illustration); institutional rate ~$109/hr x 11-25 hrs = $1,200-2,725 (Ohio State HSL). $900 is the scarcity-adjusted midpoint — qualified medical illustrators are a constrained supply (~50-95 graduate/yr vs a $347B modality pipeline), so pricing power sits high. Editable; replace with the real rate card."
+      "basis": "The COMPARISON anchor — what the same figure costs through the alternative BioRender replaces: a by-hand design shop / freelance medical illustrator. Pro done-for-you comps: detailed colour figures $300-800, complex/3D/multi-panel $800-1,500+ (Vox Illustration); institutional rate ~$109/hr x 11-25 hrs = $1,200-2,725 (Ohio State HSL). $900 = scarcity-adjusted midpoint (only ~50-95 certified medical illustrators graduate/yr). This is NOT BioRender's price — it is the by-hand cost BR undercuts on both $ and speed. Editable."
     },
-    "fullserve_complex_premium_mult": {
+    "by_hand_complex_premium_mult": {
       "value": 1.6,
-      "basis": "Figures tied to high-complexity modalities (bispecifics, ADCs, CRISPR, CAR-T, PROTACs) can't reuse stock assets and need bespoke architecture, so they command the TOP of the comp range. Applied to the modality-linked share of an org's figure work. Editable."
+      "basis": "Complex-modality figures (bispecifics, ADCs, CRISPR, CAR-T, PROTACs) can't reuse stock art and need bespoke architecture, so a by-hand shop charges the TOP of the comp range. Applied to the modality-linked share of an org's figure work in the comparison. Editable."
     },
     "inhouse_redraw_hours_per_figure": {
       "value": 9,
@@ -160,23 +160,48 @@
     },
     "academic_seat_usd_mo": {
       "value": 35,
-      "basis": "BioRender Academic Individual list price ($35/mo)."
+      "basis": "BioRender Academic Individual self-serve list price ($35/mo). Public tier."
     },
     "industry_seat_usd_mo": {
       "value": 95,
-      "basis": "BioRender Industry Individual list price ($95/mo)."
+      "basis": "BioRender Industry Individual self-serve list price ($95/mo). Public tier."
     },
-    "team_seat_usd_mo": {
-      "value": 95,
-      "basis": "BioRender Industry Team per-seat (~$475/mo for 5 seats). Used for company/industry accounts."
+    "fullserve_seat_premium_mult": {
+      "value": 2.0,
+      "basis": "Premium on the self-serve list seat to price the done-for-you FULL-SERVE seat tier (BR's Custom/Full-Serve tier is sales-gated, not public). 2.0 = a premium seat costs ~2x a plain self-serve seat. Still far below a by-hand design shop per figure, which is the whole pitch. Editable — replace with the real Full-Serve rate card when available."
     },
-    "estimated_seats": {
-      "value": 5,
-      "basis": "Assumed BioRender seats per account for the subscription-expansion estimate. Editable per lead."
+    "seat_volume_discount_tiers": {
+      "value": [
+        [
+          0,
+          0.0
+        ],
+        [
+          50,
+          0.1
+        ],
+        [
+          250,
+          0.2
+        ],
+        [
+          1000,
+          0.3
+        ],
+        [
+          5000,
+          0.4
+        ]
+      ],
+      "basis": "Per-seat volume discount by addressable seat count [min_seats, discount]. Larger institutions pay less per seat — at volume BR self-serve is dramatically cheaper and faster than hiring by-hand designers, so the bigger the account the wider that gap and the deeper the discount. Highest tier whose min_seats is met applies. Editable."
     },
-    "fullserve_capture_rate": {
-      "value": 0.02,
-      "basis": "The realistic SHARE of an org's annual figures that would actually go to Full-Serve — nobody buys bespoke figures for 100% of their output. This turns the headline from a TAM ceiling (every figure x fee) into a credible annual deal. 0.02 = the top ~2% highest-stakes figures (grant/flagship/complex-modality work). Editable — the single biggest lever on deal size."
+    "seats_per_paper": {
+      "value": 0.3,
+      "basis": "Addressable figure-making scientists implied per paper in the 36-mo window. Papers scale with research headcount but authors overlap across an org's output, so this is well below authors/paper. 0.3 ~ one figure-making seat per ~3 papers. Applied to BOTH total output (addressable seats) and BioRender-acknowledging papers (current seats), so penetration = served_ratio. Editable."
+    },
+    "seats_per_trial": {
+      "value": 4,
+      "basis": "Figure-making team seats implied per active complex-modality trial program — the only size signal for pipeline-only pharma subs with no papers of their own (regulatory / medical-affairs / publication figure work clusters around each trial). Editable."
     }
   },
   "supply": {
@@ -195,7 +220,6 @@
   },
   "supply_demand": {
     "demand_figures_per_year": 9902784,
-    "captured_demand_figures_per_year": 198055,
     "supply_figures_per_year": 240000,
     "illustrator_capacity_per_year": 240000,
     "delta_figures_per_year": 9662784,
@@ -788,7 +812,7 @@
     "preprints": "Complex-modality preprints (bioRxiv/medRxiv) — earliest demand",
     "clinical_demand": "Complex-modality clinical pipeline (CT.gov) — forward demand",
     "retractions": "Image-duplication retractions (Retraction Watch) — highest precision",
-    "deal_size": "Full-Serve $/yr opportunity size (figures/yr × capture × fee)",
+    "deal_size": "Seat-expansion ARR (headroom seats × premium Full-Serve seat price)",
     "modality_fit": "Complex-modality fit — a QUALIFIER/filter, not scored",
     "budget": "Budget / ability to pay (NIH $ + EU Horizon/ERC $ + company scale)",
     "funding": "NIH funding $ (ability to pay)",

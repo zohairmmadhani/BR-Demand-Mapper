@@ -403,17 +403,17 @@ MAX_INSTITUTIONS_TO_ENRICH = 1000
 ECONOMICS = {
     "figures_per_paper": {"value": 6,
         "basis": "Rough average of main + supplementary display items in a life-sciences paper. Editable."},
-    "fullserve_fee_per_figure_usd": {"value": 900,
-        "basis": "BioRender's Full-Serve per-figure price is NOT public (sales-gated; the Custom tier runs "
-                 "~6-10% of ARR). So this is anchored to professional done-for-you COMPS: detailed colour "
-                 "figures $300-800, complex/3D/multi-panel $800-1,500+ (Vox Illustration); institutional rate "
-                 "~$109/hr x 11-25 hrs = $1,200-2,725 (Ohio State HSL). $900 is the scarcity-adjusted midpoint "
-                 "— qualified medical illustrators are a constrained supply (~50-95 graduate/yr vs a $347B "
-                 "modality pipeline), so pricing power sits high. Editable; replace with the real rate card."},
-    "fullserve_complex_premium_mult": {"value": 1.6,
-        "basis": "Figures tied to high-complexity modalities (bispecifics, ADCs, CRISPR, CAR-T, PROTACs) can't "
-                 "reuse stock assets and need bespoke architecture, so they command the TOP of the comp range. "
-                 "Applied to the modality-linked share of an org's figure work. Editable."},
+    "by_hand_designer_fee_per_figure_usd": {"value": 900,
+        "basis": "The COMPARISON anchor — what the same figure costs through the alternative BioRender "
+                 "replaces: a by-hand design shop / freelance medical illustrator. Pro done-for-you comps: "
+                 "detailed colour figures $300-800, complex/3D/multi-panel $800-1,500+ (Vox Illustration); "
+                 "institutional rate ~$109/hr x 11-25 hrs = $1,200-2,725 (Ohio State HSL). $900 = scarcity-"
+                 "adjusted midpoint (only ~50-95 certified medical illustrators graduate/yr). This is NOT "
+                 "BioRender's price — it is the by-hand cost BR undercuts on both $ and speed. Editable."},
+    "by_hand_complex_premium_mult": {"value": 1.6,
+        "basis": "Complex-modality figures (bispecifics, ADCs, CRISPR, CAR-T, PROTACs) can't reuse stock art "
+                 "and need bespoke architecture, so a by-hand shop charges the TOP of the comp range. Applied "
+                 "to the modality-linked share of an org's figure work in the comparison. Editable."},
     "inhouse_redraw_hours_per_figure": {"value": 9,
         "basis": "Hours a scientist spends making & revising one publication-grade figure in general tools. Editable."},
     "loaded_hourly_cost_usd": {"value": 55,
@@ -425,21 +425,37 @@ ECONOMICS = {
                  "(not in the score, not on the map). The misconduct-retraction literature puts direct grant funding "
                  "per retracted article in the high-six-figures — studies vary widely — so this is a deliberately "
                  "conservative placeholder. Editable; replace with your own figure or a per-grant lookup."},
-    # Real BioRender subscription pricing (from the published tiers) — used to
-    # estimate the seat-expansion opportunity alongside the Full-Serve line.
+    # ----------------------------------------------------------------------
+    # SEAT MODEL — BioRender is a per-SEAT SaaS business. The headline account
+    # opportunity is SUBSCRIPTION ARR (seats x annual price), NOT per-figure
+    # services revenue. Full-Serve is a PREMIUM seat tier inside that SaaS — a
+    # done-for-you upgrade on the self-serve seat — so it is priced per seat
+    # with a premium, then volume-discounted for large institutions (where BR
+    # at scale is far cheaper + faster than the by-hand design shop it replaces).
+    # ----------------------------------------------------------------------
     "academic_seat_usd_mo": {"value": 35,
-        "basis": "BioRender Academic Individual list price ($35/mo)."},
+        "basis": "BioRender Academic Individual self-serve list price ($35/mo). Public tier."},
     "industry_seat_usd_mo": {"value": 95,
-        "basis": "BioRender Industry Individual list price ($95/mo)."},
-    "team_seat_usd_mo": {"value": 95,
-        "basis": "BioRender Industry Team per-seat (~$475/mo for 5 seats). Used for company/industry accounts."},
-    "estimated_seats": {"value": 5,
-        "basis": "Assumed BioRender seats per account for the subscription-expansion estimate. Editable per lead."},
-    "fullserve_capture_rate": {"value": 0.02,
-        "basis": "The realistic SHARE of an org's annual figures that would actually go to Full-Serve — "
-                 "nobody buys bespoke figures for 100% of their output. This turns the headline from a TAM "
-                 "ceiling (every figure x fee) into a credible annual deal. 0.02 = the top ~2% highest-stakes "
-                 "figures (grant/flagship/complex-modality work). Editable — the single biggest lever on deal size."},
+        "basis": "BioRender Industry Individual self-serve list price ($95/mo). Public tier."},
+    "fullserve_seat_premium_mult": {"value": 2.0,
+        "basis": "Premium on the self-serve list seat to price the done-for-you FULL-SERVE seat tier (BR's "
+                 "Custom/Full-Serve tier is sales-gated, not public). 2.0 = a premium seat costs ~2x a plain "
+                 "self-serve seat. Still far below a by-hand design shop per figure, which is the whole pitch. "
+                 "Editable — replace with the real Full-Serve rate card when available."},
+    "seat_volume_discount_tiers": {"value": [[0, 0.0], [50, 0.10], [250, 0.20], [1000, 0.30], [5000, 0.40]],
+        "basis": "Per-seat volume discount by addressable seat count [min_seats, discount]. Larger institutions "
+                 "pay less per seat — at volume BR self-serve is dramatically cheaper and faster than hiring "
+                 "by-hand designers, so the bigger the account the wider that gap and the deeper the discount. "
+                 "Highest tier whose min_seats is met applies. Editable."},
+    "seats_per_paper": {"value": 0.3,
+        "basis": "Addressable figure-making scientists implied per paper in the 36-mo window. Papers scale with "
+                 "research headcount but authors overlap across an org's output, so this is well below authors/"
+                 "paper. 0.3 ~ one figure-making seat per ~3 papers. Applied to BOTH total output (addressable "
+                 "seats) and BioRender-acknowledging papers (current seats), so penetration = served_ratio. Editable."},
+    "seats_per_trial": {"value": 4,
+        "basis": "Figure-making team seats implied per active complex-modality trial program — the only size "
+                 "signal for pipeline-only pharma subs with no papers of their own (regulatory / medical-affairs "
+                 "/ publication figure work clusters around each trial). Editable."},
 }
 
 # --------------------------------------------------------------------------

@@ -573,9 +573,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   background:linear-gradient(135deg,rgba(13,148,136,.16),rgba(13,148,136,.04));border:1px solid var(--border)}
 .wn-k{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-2);white-space:nowrap;padding-top:1px}
 .wn-b{font-size:14.5px;line-height:1.5;color:var(--ink)}
-.bespoke{margin:12px 0 2px;padding:11px 13px;border-radius:12px;background:rgba(13,148,136,.10);
-  border:1px solid rgba(13,148,136,.32);font-size:14.5px;line-height:1.5;color:var(--ink)}
-.bespoke .bq{font-family:"Space Grotesk";font-size:22px;font-weight:700;color:var(--accent-2);margin-right:4px}
+.flagged-lead{font-size:13.5px;line-height:1.5;color:var(--ink);margin:2px 0 10px}
+.flagged-lead b{font-family:"Space Grotesk";font-size:17px;color:var(--accent-2)}
 .siglist{display:flex;flex-direction:column;gap:8px;margin:11px 0}
 .sig{background:var(--chip);border:1px solid var(--border);border-radius:11px;padding:10px 12px}
 .sig-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -1290,13 +1289,13 @@ function drawDrawer(i){
      and what each one means — in place of the old "why now" momentum
      line (recent-vs-prior counts read as misleading for quiet orgs). */
   const sigDefs=[
-    {n:i.n_modality_preprints, lbl:"complex-modality preprints", k:"preprints", src:"bioRxiv / medRxiv",
-      mean:"Figures being made right now — ahead of the journal, grant or board deck."},
-    {n:i.n_ct_trials, lbl:"complex-modality trials", k:"clinical_demand", src:"ClinicalTrials.gov",
+    {n:i.n_modality_preprints, lbl:"complex-modality preprints", k:"preprints", src:"bioRxiv / medRxiv · last 120 days",
+      mean:"Figures being made right now — ahead of the journal, grant or board deck. Rare: most orgs have zero in this window."},
+    {n:i.n_ct_trials, lbl:"complex-modality trials", k:"clinical_demand", src:"ClinicalTrials.gov · started in last 36 mo",
       mean:"Hard-to-draw modalities in their pipeline — investor, regulatory & medical-affairs figures incoming."},
-    {n:i.n_biorender_corrections, lbl:"BioRender-fixable corrections", k:"figure_corrections", src:"Europe PMC",
+    {n:i.n_biorender_corrections, lbl:"BioRender-fixable corrections", k:"figure_corrections", src:"Europe PMC · last 36 months",
       mean:"They fixed a schematic / pathway figure — exactly the kind BioRender makes."},
-    {n:i.n_figure_retractions, lbl:"image-duplication retractions", k:"retractions", src:"Retraction Watch",
+    {n:i.n_figure_retractions, lbl:"image-duplication retractions", k:"retractions", src:"Retraction Watch · last 36 months",
       mean:"A figure panel was reused or relabelled — a figure-workflow failure. Lead with the service."},
   ].filter(s=>(s.n||0)>0);
   let sigCells=sigDefs.map(s=>{
@@ -1317,17 +1316,17 @@ function drawDrawer(i){
     </div>`;
   }
 
-  /* ---------- headline: the bespoke-figure demand, in one number ----------
-     Forward demand = complex-modality preprints + trials: papers/pipelines
-     that each generate bespoke, hard-to-draw figures. If an org has none
-     live, fall back to the figure errors we caught in BioRender's wheelhouse
-     so the headline is never empty. Counts only (no fabricated /yr rate). */
+  /* ---------- roll-up line, folded into "What flagged them" ----------
+     Sum of the forward-demand signals (complex-modality preprints + trials) —
+     papers/pipelines that each generate bespoke, hard-to-draw figures. Falls
+     back to the figure errors we caught in BioRender's wheelhouse. It's a
+     count of what we found below (no /yr claim), so it just rolls up the rows. */
   const bespokeN=(i.n_modality_preprints||0)+(i.n_ct_trials||0);
   const errN=(i.n_biorender_corrections||0)+(i.n_figure_retractions||0);
-  const bespokeLead = bespokeN>0
-    ? `<div class="bespoke"><span class="bq">${nf(bespokeN)}</span> complex-modality ${bespokeN===1?"paper / trial":"papers &amp; trials"} — each one demands bespoke, hard-to-draw figures</div>`
+  const flaggedLead = bespokeN>0
+    ? `<div class="flagged-lead"><b>${nf(bespokeN)}</b> complex-modality ${bespokeN===1?"paper / trial":"papers &amp; trials"} that each demand bespoke, hard-to-draw figures:</div>`
     : errN>0
-      ? `<div class="bespoke"><span class="bq">${nf(errN)}</span> figure ${errN===1?"error":"errors"} in exactly the diagrams BioRender makes</div>`
+      ? `<div class="flagged-lead"><b>${nf(errN)}</b> figure ${errN===1?"error":"errors"} in exactly the diagrams BioRender makes:</div>`
       : "";
 
   // (Removed the general "what they're working on" field chips — broad fields
@@ -1371,6 +1370,7 @@ function drawDrawer(i){
   const risingNote=i.rising_demand?`<b>No correction yet</b> &mdash; trial-driven. `:"";
   const rxCost=(i.retraction_cost_usd>0)?`<div class="rxcost" title="Editable estimate of the public research funding tied to each image-duplication retraction. Context for this account only — NOT part of the demand score and NOT shown on the map.">&#9888; ~$${shortUSD(i.retraction_cost_usd)} of publicly-funded research sits behind ${i.n_figure_retractions} image-duplication retraction${i.n_figure_retractions!==1?'s':''} here <span class="rxn">· editable estimate, not scored</span></div>`:"";
   const bottleneckHtml=`<div class="sec"><h4>What flagged them</h4>
+    ${flaggedLead}
     ${risingNote?`<div class="modnote">${risingNote}</div>`:""}
     ${rxCost}
     ${sigCells?`<div class="siglist">${sigCells}</div>`:""}
@@ -1602,7 +1602,6 @@ function drawDrawer(i){
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
       ${scoreBig}
       <div class="badges">${brBadge}${flagChips}</div>
-      ${bespokeLead}
     </div>
     ${bottleneckHtml}
     ${trialsHtml}
@@ -1909,13 +1908,13 @@ function fillHowCard(){
   const w=SUM.weights||{}; const pct=k=>Math.round((w[k]||0)*100);
   const cf=n=>{n=Math.round(n||0); return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?Math.round(n/1e3)+"K":""+n;};
   const sig=[
-    {k:"preprints",         label:"Complex-modality preprints",   src:"bioRxiv / medRxiv",
-      mean:"Bespoke figures being drawn right now — ahead of the journal, grant or board deck."},
-    {k:"clinical_demand",   label:"Complex-modality trials",      src:"ClinicalTrials.gov",
+    {k:"preprints",         label:"Complex-modality preprints",   src:"bioRxiv / medRxiv · last 120 days",
+      mean:"Bespoke figures being drawn right now — ahead of the journal, grant or board deck. Rare: most orgs have zero in the window, so even a few rank high."},
+    {k:"clinical_demand",   label:"Complex-modality trials",      src:"ClinicalTrials.gov · started in last 36 mo",
       mean:"Hard-to-draw modalities in their pipeline — investor, regulatory & medical-affairs figures incoming."},
-    {k:"figure_corrections",label:"BioRender-fixable corrections", src:"Europe PMC",
+    {k:"figure_corrections",label:"BioRender-fixable corrections", src:"Europe PMC · last 36 months",
       mean:"They fixed a schematic / pathway figure — exactly the kind BioRender makes."},
-    {k:"retractions",       label:"Image-duplication retractions", src:"Retraction Watch",
+    {k:"retractions",       label:"Image-duplication retractions", src:"Retraction Watch · last 36 months",
       mean:"A figure panel was reused or relabelled — a figure-workflow failure."},
   ].sort((a,b)=>pct(b.k)-pct(a.k));
   const bullets=sig.map(s=>

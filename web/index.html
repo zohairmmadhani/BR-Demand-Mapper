@@ -614,6 +614,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .frbadge.slipped{background:rgba(220,38,38,.14);color:var(--bad)}
 .frmeta{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
 .frfield{font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.5}
+.frfield-sub{display:block;font-size:11.5px;color:var(--ink-faint);margin-top:4px;line-height:1.45}
 .opphero{display:flex;flex-direction:column;gap:2px;margin:11px 0 2px;padding:14px 16px;border-radius:14px;
   background:linear-gradient(135deg,rgba(8,145,178,.16),rgba(14,116,144,.06));border:1px solid var(--border)}
 .opphero .oppnum{font-family:"Space Grotesk";font-size:29px;font-weight:700;color:var(--accent-2);line-height:1}
@@ -1495,7 +1496,8 @@ function drawDrawer(i){
     return `<div class="frrow">
       <div class="frtop"><span class="uname modterm" title="${esc(modTip(m.field))}">${esc(m.field.split(" (")[0])}</span>${badge}</div>
       <div class="frmeta">Investing: <b class="inv-k">${inv.join(" &middot; ")}</b></div>
-      <div class="frfield">Field-wide: <b class="err-k">${fb.join(" &middot; ")}</b> across ${f.orgs_with_error||0} org${(f.orgs_with_error||0)!==1?'s':''}.</div>
+      <div class="frfield"><b>Field-wide errors:</b> <b class="err-k">${fb.join(" &middot; ")}</b> across ${f.orgs_with_error||0} org${(f.orgs_with_error||0)!==1?'s':''} on the map.
+        <span class="frfield-sub">Published figure fixes &amp; image-duplication retractions <i>other</i> orgs in this modality have already had to issue &mdash; proof the science here is genuinely hard to draw. <b class="err-k">Figure corrections</b> are the schematic / diagram kind BioRender prevents; &ldquo;other&rdquo; are text / data fixes, shown for scale.</span></div>
     </div>`;
   }).join("");
   const fieldRiskHtml=invMods.length?`<div class="sec"><h4>Field risk &mdash; get ahead of it</h4>

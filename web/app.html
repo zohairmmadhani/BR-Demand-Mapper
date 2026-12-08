@@ -1515,8 +1515,8 @@ function drawDrawer(i){
   // the deal math as bullets — every figure traces back, and the capture rate is
   // named honestly as an editable assumption, not something derived per account.
   const oppBullets=(basis==="floor")
-    ? [`<b>~${nf(nTrig)} flagged record${nTrig!==1?"s":""}</b> &times; ${fpp} figures each &asymp; <b>~${nf(billFigs)} figures/yr</b> we'd bill`,
-       `We <b>floor</b> the deal at one figure-set per flagged record &mdash; low recent paper volume, so we don't inflate it`,
+    ? [`<b>~${nf(nTrig)} flagged record${nTrig!==1?"s":""}</b> &times; ${fpp} figures each &asymp; <b>~${nf(billFigs)} figures/yr</b> BioRender could bill`,
+       `<b>Floored</b> at one figure-set per flagged record &mdash; low recent paper volume, so the estimate stays conservative`,
        `&times; <b>$${nf(fee)}</b> per complex Full-Serve figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>`,
        `Done the specialist way that's <b>${handLabel}</b> of drawing; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)`]
     : [`<b>~${nf(roi.annual_papers||0)} papers/yr</b> &times; ${fpp} figures &asymp; <b>~${nf(figsYr)} complex figures/yr</b>`,

@@ -347,7 +347,7 @@ def recommend_play(i):
                 "They already use BioRender self-serve — pitch done-for-you figures for high-stakes work.")
     if i["figure_share"] >= 0.5 and i["funded"]:
         return ("Full-Serve figure overhaul",
-                "A funded group with figure-specific corrections — the clearest 'we'd have caught this' story.")
+                "A funded group with figure-specific corrections — the clearest 'BioRender would have caught this' story.")
     if L["in_press"] >= 3:
         return ("In-press rapid-visual play",
                 "Several papers just accepted — a live 7-14 day window for a graphical abstract / cover art.")

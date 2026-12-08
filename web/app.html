@@ -338,8 +338,6 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .how-mod{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:7px}
 .how-mod b{color:var(--ink);font-weight:600}
 .how-modsrc{color:var(--ink-faint)}
-.how-gap{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:4px}
-.how-gap b{color:var(--ink)}
 .how-list.dim li{color:var(--ink-soft)}
 .how-why{font-size:12px;color:var(--ink-soft);line-height:1.5;margin:3px 0 3px}
 .how-src{font-size:11px;color:var(--ink-faint);line-height:1.4}
@@ -1979,13 +1977,8 @@ function fillHowCard(){
   const bullets=sig.map(s=>
     `<li class="how-b"><span class="how-bwt">${pct(s.k)}%</span><span class="how-bl">${s.label}<em>${s.src}</em><span class="how-bm">${s.mean}</span></span></li>`).join("");
   const modNote=`<div class="how-mod"><b>Complex modalities</b> = hard-to-draw new drug classes: bispecifics, ADCs, CAR-T / cell therapies, CRISPR / gene editing, radiopharma / PROTAC degraders. <span class="how-modsrc">Pharma&rsquo;s standard &ldquo;new modalities&rdquo; list (BCG, IQVIA) &mdash; no stock art exists.</span></div>`;
-  const sd=SUM.supply_demand||{};
-  const gap = sd.demand_figures_per_year
-    ? `<div class="how-h2">Overall gap</div>
-       <div class="how-gap"><b>~${cf(sd.demand_figures_per_year)} figures/yr</b> needed vs <b>~${cf(sd.supply_figures_per_year)}</b> the world's ~${(sd.active_illustrators||0).toLocaleString()} medical illustrators can make — a <b>${sd.demand_supply_ratio}× gap</b>, widening as papers, bolstered by AI, grow while illustrator ranks stay flat or shrink.</div>`
-    : "";
   document.getElementById("howBody").innerHTML=
-    `<ul class="how-list">${bullets}</ul>${modNote}${gap}`;
+    `<ul class="how-list">${bullets}</ul>${modNote}`;
 }
 
 /* ===================================================================

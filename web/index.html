@@ -297,7 +297,9 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .lg-rule{height:1px;background:var(--border);margin:7px 0 5px}
 .lg-filters{display:flex;flex-wrap:wrap;gap:4px 12px}
 .toc .tocbul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-.toc .tocbul li{font-size:12.5px;color:var(--ink-faint);line-height:1.4;padding-left:13px;position:relative}
+.toc .tocbul li{font-size:12.5px;color:var(--ink-faint);line-height:1.4;padding-left:13px;position:relative;cursor:pointer;border-radius:5px;transition:background .12s,color .12s}
+.toc .tocbul li[data-go]:hover{background:rgba(13,148,136,.1)}
+.toc .tocbul li[data-go]:hover b{color:var(--accent-2)}
 .toc .tocbul li::before{content:"\203A";position:absolute;left:0;color:var(--accent-2);font-weight:700}
 .toc .tocbul b{color:var(--ink)}
 .whypitch{margin:7px 0 2px;padding:7px 9px;border-radius:9px;background:rgba(13,148,136,.09);border-left:3px solid var(--accent-2);font-size:12px;color:var(--ink-soft);line-height:1.45}
@@ -646,16 +648,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .oppbul b{color:var(--ink)}
 .oppblk{margin:11px 0 2px;padding-top:10px;border-top:1px dashed var(--border)}
 .oppblk-h{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
-.costside{display:flex;gap:8px;flex-wrap:wrap}
-.cs-col{flex:1;min-width:150px;padding:9px 11px;border-radius:11px;background:rgba(148,148,170,.08);border:1px solid var(--border)}
-.cs-col.cs-fs{background:rgba(13,148,136,.10);border-color:rgba(13,148,136,.4)}
-.cs-k{font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-faint)}
-.cs-v{font-family:"Space Grotesk";font-size:20px;font-weight:700;color:var(--ink);line-height:1.1;margin-top:2px}
-.cs-v span{font-size:12px;font-weight:500;color:var(--ink-faint)}
-.cs-col.cs-fs .cs-v{color:var(--accent-2)}
-.cs-note{font-size:11px;color:var(--ink-faint);line-height:1.42;margin-top:5px}
-.cs-take{font-size:12px;color:var(--ink-soft);line-height:1.45;margin-top:8px}
-.cs-take b{color:var(--ink)}
 .oppwhy{display:block;font-size:11.5px;color:var(--ink-faint);margin-top:3px;line-height:1.45}
 .oppwhy b{color:var(--ink-soft)}
 .cmpbul{margin:8px 0 6px;padding-left:18px;font-size:14px;color:var(--ink-soft);line-height:1.6}
@@ -1316,7 +1308,7 @@ function drawDrawer(i){
     <div class="sb-meta">
       <span class="sb-tier" style="background:${tierColor(i._tier)}">${i._tier}</span>
       <span class="sb-cap">demand score</span>
-      <span class="sb-rank" title="Where this account ranks among all ${N.toLocaleString()} flagged accounts.">top ${pctl}% &middot; #${i.rank} of ${N.toLocaleString()}</span>
+      <span class="sb-rank">top ${pctl}% &middot; #${i.rank} of ${N.toLocaleString()}</span>
     </div>
   </div>`;
   const onBR=(i.biorender_mentions||0)>0;
@@ -1417,7 +1409,7 @@ function drawDrawer(i){
   // the account still appears, instead of padding with unrelated records.
   const noScored=!sigCells && !trigCards.length;
   const emptyNote=noScored?`<div class="modnote">No complex-modality preprints, trials or BioRender-fixable figure fixes in the window &mdash; which is why this account ranks low. ${i.n_coauthored_errors>0?`It surfaced only from the co-authored correction below (their scientists on another org&rsquo;s paper), so treat it as a long-shot, not a live signal.`:`It surfaced from weak baseline signals only &mdash; a long-shot, not a live signal.`}</div>`:"";
-  const bottleneckHtml=`<div class="sec"><h4>What flagged them</h4>
+  const bottleneckHtml=`<div class="sec" id="sec-flagged"><h4>What flagged them</h4>
     ${risingNote?`<div class="modnote">${risingNote}</div>`:""}
     ${rxCost}
     ${sigCells?`<div class="siglist">${sigCells}</div>`:""}
@@ -1466,7 +1458,7 @@ function drawDrawer(i){
       <a class="dl" href="${esc(tr.link)}" target="_blank" rel="noopener">NCT &#8599;</a>
     </div>`;
   }).join("");
-  const trialsHtml=trials.length?`<div class="sec"><h4>Clinical pipeline &mdash; ${i.n_ct_trials} complex-modality trial${i.n_ct_trials!==1?'s':''}</h4>
+  const trialsHtml=trials.length?`<div class="sec" id="sec-trials"><h4>Clinical pipeline &mdash; ${i.n_ct_trials} complex-modality trial${i.n_ct_trials!==1?'s':''}</h4>
     <div class="modnote">Two figure-driving moments per trial:</div>
     <ul class="modbul">
       <li><b>Efficacy readout</b> (est.) &mdash; the real crunch: publications, fundraising, launch</li>
@@ -1491,7 +1483,7 @@ function drawDrawer(i){
         <span>${esc(e.affiliation||"")}</span>${e.figure?'<span class="flag fig">FIGURE</span>':''}${link}</div>
     </div>`;
   }).join("");
-  const provHtml=coErrs.length?`<div class="sec"><h4>Papers their scientists co-authored &mdash; that needed fixing</h4>
+  const provHtml=coErrs.length?`<div class="sec" id="sec-prov"><h4>Papers their scientists co-authored &mdash; that needed fixing</h4>
     <div class="modnote">Errors file under the academic corresponding author, so these never show against ${esc(i.name.split(" (")[0])} in a normal search. Their people co-authored <b>${i.n_coauthored_errors} corrected paper${i.n_coauthored_errors!==1?'s':''}</b> &mdash; the printed affiliation proves it&rsquo;s them.</div>
     ${provRows}</div>`:"";
 
@@ -1537,7 +1529,7 @@ function drawDrawer(i){
       ${orgLine}${fieldLine}
     </div>`;
   }).join("");
-  const modHtml=md.length?`<div class="sec"><h4>Hardest-to-draw science, per modality</h4>
+  const modHtml=md.length?`<div class="sec" id="sec-mod"><h4>Hardest-to-draw science, per modality</h4>
     <div class="modnote">For each hard modality this account touches &mdash; <b>its own</b> activity vs <b>the whole field&rsquo;s</b>:</div>
     <ul class="modbul">
       <li><b class="inv-k">Investing</b> = trials / preprints</li>
@@ -1565,32 +1557,6 @@ function drawDrawer(i){
   const capPct=Math.round(capRate*100);
   const baseFee=Math.round((roi.assumptions||{}).fullserve_fee_per_figure_usd||900);
   const feeWhy=`<span class="oppwhy"><b>$${nf(fee)}/figure</b> = ~$${nf(baseFee)} base (pro medical-illustration rates, ~$300&ndash;1,500+/figure) + a premium for complex-modality work. Editable.</span>`;
-  // ---- what making these figures actually COSTS in-house, vs the Full-Serve deal ----
-  const inhouseHrsPer=(roi.assumptions||{}).inhouse_redraw_hours_per_figure||9;  // hrs to build one complex figure in-house
-  const loadedRate=(roi.assumptions||{}).loaded_hourly_cost_usd||55;             // low end: a dedicated designer, fully loaded $/hr
-  const sciRate=120;                                                             // high end: their own PhD scientists' loaded $/hr (editable)
-  const laborHrs=billFigs*inhouseHrsPer;
-  const peopleYrs=laborHrs/WORKYR;
-  const inhouseLo=billFigs*inhouseHrsPer*loadedRate;
-  const inhouseHi=billFigs*inhouseHrsPer*sciRate;
-  const deal=i.opportunity_size_usd||0;
-  const laborLabel=peopleYrs>=0.5?`~${peopleYrs.toFixed(1)} people-years`:`~${nf(laborHrs)} hrs`;
-  const costHtml=`<div class="oppblk">
-    <div class="oppblk-h">What those figures cost / yr</div>
-    <div class="costside">
-      <div class="cs-col">
-        <div class="cs-k">Made in-house</div>
-        <div class="cs-v">$${shortUSD(inhouseLo)}&ndash;$${shortUSD(inhouseHi)}<span>/yr</span></div>
-        <div class="cs-note">${laborLabel} of work (~${nf(laborHrs)} hrs @ ${inhouseHrsPer} hrs/figure). Low: a $${loadedRate}/hr designer. High: their own scientists&rsquo; loaded time (~$${sciRate}/hr) taken off research. Editable.</div>
-      </div>
-      <div class="cs-col cs-fs">
-        <div class="cs-k">BioRender Full-Serve</div>
-        <div class="cs-v">$${shortUSD(deal)}<span>/yr</span></div>
-        <div class="cs-note">Same ~${nf(billFigs)} figure${billFigs!==1?'s':''}, publication-grade. Their team spends ~${nf(briefHrs)} hrs total (brief &amp; review) &mdash; not ~${nf(laborHrs)}.</div>
-      </div>
-    </div>
-    <div class="cs-take">Lands in the same range as valuing their own people&rsquo;s time &mdash; but Full-Serve hands <b>~${nf(laborHrs-briefHrs)} hours/yr back to research</b> and the figures stop causing the corrections above.</div>
-  </div>`;
   // the deal math as bullets — every figure traces back, and the capture rate is
   // named honestly as an editable assumption, not something derived per account.
   const oppBullets=(basis==="floor")
@@ -1616,13 +1582,12 @@ function drawDrawer(i){
     ${payTiles?`<div class="tiles sm">${payTiles}</div>`:""}</div>`;
   const cmpInner=segStrip(i);
 
-  const oppHtml=`<div class="sec"><h4>Full-Serve opportunity</h4>
+  const oppHtml=`<div class="sec" id="sec-opp"><h4>Full-Serve opportunity</h4>
     <div class="opphero">
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
       <div class="oppsub">~${nf(billFigs)} Full-Serve figure${billFigs!==1?'s':''}/yr &times; $${nf(fee)}/figure</div>
     </div>
     <ul class="oppbul">${oppBullets.map(b=>`<li>${b}</li>`).join("")}</ul>
-    ${costHtml}
     ${payInner}
     ${cmpInner}</div>`;
 
@@ -1668,7 +1633,7 @@ function drawDrawer(i){
       ${pullList}
       ${targetDepts?`<div class="cxdepts"><span class="cxdepts-k">Target departments</span>${targetDepts}</div>`:""}
     </div>`:"";
-  const contactHtml=(contacts.length||pullList)?`<div class="sec"><h4>Who to contact${contacts.length?` &mdash; ${contacts.length} name${contacts.length!==1?'s':''}`:""}</h4>
+  const contactHtml=(contacts.length||pullList)?`<div class="sec" id="sec-contact"><h4>Who to contact${contacts.length?` &mdash; ${contacts.length} name${contacts.length!==1?'s':''}`:""}</h4>
     ${contacts.length?`<ul class="modbul"><li>Named authors on the records that flagged this account (preprints &amp; papers above)</li><li>Ranked toward the figure-budget owner: <b style="color:var(--accent-2)">corresponding author</b> &amp; <b style="color:#f59e0b">senior author (PI)</b> first</li><li>Names from publication metadata (surname + initials)</li></ul>
     <div class="cxwrap">${contactRows}</div>`:""}
     ${pullBlock}</div>`:"";
@@ -1677,14 +1642,14 @@ function drawDrawer(i){
   const d=document.getElementById("drawerInner");
   // table of contents: each data block + the moment it points to for Full-Serve
   const tocItems=[
-    bottleneckHtml&&["What flagged them","live public signals + who to email"],
-    trialsHtml&&["Clinical pipeline","pitch in the months before each readout"],
-    provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble"],
-    modHtml&&["Hardest-to-draw science","they invest where figures keep failing — reach them first"],
-    oppHtml&&["Full-Serve opportunity","the $/yr, who can pay, how they rank vs peers"],
-    contactHtml&&["Who to contact","corresponding authors own the figure budget"],
+    bottleneckHtml&&["What flagged them","live public signals + who to email","sec-flagged"],
+    trialsHtml&&["Clinical pipeline","pitch in the months before each readout","sec-trials"],
+    provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble","sec-prov"],
+    modHtml&&["Hardest-to-draw science","they invest where figures keep failing — reach them first","sec-mod"],
+    oppHtml&&["Full-Serve opportunity","the $/yr, who can pay, how they rank vs peers","sec-opp"],
+    contactHtml&&["Who to contact","corresponding authors own the figure budget","sec-contact"],
   ].filter(Boolean);
-  const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
+  const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li data-go="${t[2]}"><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
   d.innerHTML=`
     <div class="dwhead">
       <div class="dw-seg">${esc(i.segment)} &middot; ${esc(i.region||i.country||"")}</div>
@@ -1701,6 +1666,13 @@ function drawDrawer(i){
     ${oppHtml}
     ${contactHtml}
   `;
+  // TOC entries jump to their section inside the scrolling drawer
+  d.querySelectorAll(".tocbul li[data-go]").forEach(li=>{
+    li.addEventListener("click",()=>{
+      const tgt=document.getElementById(li.getAttribute("data-go"));
+      if(tgt) tgt.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
 }
 
 /* per-stat download: export one column for EVERY mapped org (like the reference tool) */

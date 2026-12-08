@@ -298,7 +298,7 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .lg-filters{display:flex;flex-wrap:wrap;gap:4px 12px}
 .toc .tocbul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .toc .tocbul li{font-size:12.5px;color:var(--ink-faint);line-height:1.4;padding-left:13px;position:relative}
-.toc .tocbul li::before{content:"\\203A";position:absolute;left:0;color:var(--accent-2);font-weight:700}
+.toc .tocbul li::before{content:"\203A";position:absolute;left:0;color:var(--accent-2);font-weight:700}
 .toc .tocbul b{color:var(--ink)}
 .whypitch{margin:7px 0 2px;padding:7px 9px;border-radius:9px;background:rgba(13,148,136,.09);border-left:3px solid var(--accent-2);font-size:12px;color:var(--ink-soft);line-height:1.45}
 .whypitch b{color:var(--accent-2)}
@@ -646,6 +646,16 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .oppbul b{color:var(--ink)}
 .oppblk{margin:11px 0 2px;padding-top:10px;border-top:1px dashed var(--border)}
 .oppblk-h{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
+.costside{display:flex;gap:8px;flex-wrap:wrap}
+.cs-col{flex:1;min-width:150px;padding:9px 11px;border-radius:11px;background:rgba(148,148,170,.08);border:1px solid var(--border)}
+.cs-col.cs-fs{background:rgba(13,148,136,.10);border-color:rgba(13,148,136,.4)}
+.cs-k{font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-faint)}
+.cs-v{font-family:"Space Grotesk";font-size:20px;font-weight:700;color:var(--ink);line-height:1.1;margin-top:2px}
+.cs-v span{font-size:12px;font-weight:500;color:var(--ink-faint)}
+.cs-col.cs-fs .cs-v{color:var(--accent-2)}
+.cs-note{font-size:11px;color:var(--ink-faint);line-height:1.42;margin-top:5px}
+.cs-take{font-size:12px;color:var(--ink-soft);line-height:1.45;margin-top:8px}
+.cs-take b{color:var(--ink)}
 .oppwhy{display:block;font-size:11.5px;color:var(--ink-faint);margin-top:3px;line-height:1.45}
 .oppwhy b{color:var(--ink-soft)}
 .cmpbul{margin:8px 0 6px;padding-left:18px;font-size:14px;color:var(--ink-soft);line-height:1.6}
@@ -1364,7 +1374,10 @@ function drawDrawer(i){
   // Show only the records that actually FLAGGED them (matched a complex modality,
   // or a figure caused / BioRender can fix) — not every recent preprint we pulled.
   const flaggedTrigs=(i.triggers||[]).filter(c=>(c.modalities&&c.modalities.length)||c.figure_caused||c.biorender_helpable);
-  const trigSrc=flaggedTrigs.length?flaggedTrigs:(i.triggers||[]).slice(0,5);
+  // ONLY records that genuinely drove the score. No fallback to random recent
+  // records: showing an unflagged preprint/correction here read as "this flagged
+  // them" when it did not (and clashed with the co-authored errors section below).
+  const trigSrc=flaggedTrigs;
   const trigCards=trigSrc.map(c=>{
     const m=LAYER_META[c.type]||{label:c.type,color:"#64748b"};
     let link="";
@@ -1400,11 +1413,16 @@ function drawDrawer(i){
   });
   const risingNote=i.rising_demand?`<b>No correction yet</b> &mdash; trial-driven. `:"";
   const rxCost=(i.retraction_cost_usd>0)?`<div class="rxcost" title="Editable estimate of the public research funding tied to each image-duplication retraction. Context for this account only — NOT part of the demand score and NOT shown on the map.">&#9888; ~$${shortUSD(i.retraction_cost_usd)} of publicly-funded research sits behind ${i.n_figure_retractions} image-duplication retraction${i.n_figure_retractions!==1?'s':''} here <span class="rxn">· editable estimate, not scored</span></div>`:"";
+  // honest empty state: no scored signals AND no flagging records. Explain why
+  // the account still appears, instead of padding with unrelated records.
+  const noScored=!sigCells && !trigCards.length;
+  const emptyNote=noScored?`<div class="modnote">No complex-modality preprints, trials or BioRender-fixable figure fixes in the window &mdash; which is why this account ranks low. ${i.n_coauthored_errors>0?`It surfaced only from the co-authored correction below (their scientists on another org&rsquo;s paper), so treat it as a long-shot, not a live signal.`:`It surfaced from weak baseline signals only &mdash; a long-shot, not a live signal.`}</div>`:"";
   const bottleneckHtml=`<div class="sec"><h4>What flagged them</h4>
     ${risingNote?`<div class="modnote">${risingNote}</div>`:""}
     ${rxCost}
     ${sigCells?`<div class="siglist">${sigCells}</div>`:""}
     ${trigCards.length?`<details class="collapse"><summary>&#9656; The ${trigCards.length} record${trigCards.length!==1?"s":""} that flagged them &mdash; titles, dates, DOIs &amp; who to contact</summary><div class="whypitch" style="margin-top:6px"><b>Why this is here:</b> the exact public papers behind the score &mdash; proof, not a guess. The corresponding author on each owns the figure work, so they&rsquo;re your outreach starting point.</div><div class="trigwrap" style="margin-top:6px">${trigCards.join("")}</div></details>`:""}
+    ${emptyNote}
   </div>`;
 
   /* ---------- clinical pipeline: TWO figure-demand moments per trial ----------
@@ -1545,20 +1563,42 @@ function drawDrawer(i){
   const toolHrs=Math.round(billFigs*HRS.tool);
   const briefHrs=Math.round(billFigs*HRS.full);
   const capPct=Math.round(capRate*100);
-  const handLabel=handYrs>=1?`~${handYrs.toFixed(1)} full-time illustrators`:`~${nf(handHrs)} hours`;
   const baseFee=Math.round((roi.assumptions||{}).fullserve_fee_per_figure_usd||900);
   const feeWhy=`<span class="oppwhy"><b>$${nf(fee)}/figure</b> = ~$${nf(baseFee)} base (pro medical-illustration rates, ~$300&ndash;1,500+/figure) + a premium for complex-modality work. Editable.</span>`;
-  const specWhy=`<span class="oppwhy">${handYrs>=1?`<b>${handLabel}</b> = ~${nf(billFigs)} figures &times; ~${HRS.hand} hrs each &divide; ~${nf(WORKYR)} hrs/yr &mdash; the org&rsquo;s whole year of figure work, spread today across many scientists, not one person for ${handYrs.toFixed(1)} years.`:`~${nf(billFigs)} figures &times; ~${HRS.hand} hrs each.`}</span>`;
+  // ---- what making these figures actually COSTS in-house, vs the Full-Serve deal ----
+  const inhouseHrsPer=(roi.assumptions||{}).inhouse_redraw_hours_per_figure||9;  // hrs to build one complex figure in-house
+  const loadedRate=(roi.assumptions||{}).loaded_hourly_cost_usd||55;             // low end: a dedicated designer, fully loaded $/hr
+  const sciRate=120;                                                             // high end: their own PhD scientists' loaded $/hr (editable)
+  const laborHrs=billFigs*inhouseHrsPer;
+  const peopleYrs=laborHrs/WORKYR;
+  const inhouseLo=billFigs*inhouseHrsPer*loadedRate;
+  const inhouseHi=billFigs*inhouseHrsPer*sciRate;
+  const deal=i.opportunity_size_usd||0;
+  const laborLabel=peopleYrs>=0.5?`~${peopleYrs.toFixed(1)} people-years`:`~${nf(laborHrs)} hrs`;
+  const costHtml=`<div class="oppblk">
+    <div class="oppblk-h">What those figures cost / yr</div>
+    <div class="costside">
+      <div class="cs-col">
+        <div class="cs-k">Made in-house</div>
+        <div class="cs-v">$${shortUSD(inhouseLo)}&ndash;$${shortUSD(inhouseHi)}<span>/yr</span></div>
+        <div class="cs-note">${laborLabel} of work (~${nf(laborHrs)} hrs @ ${inhouseHrsPer} hrs/figure). Low: a $${loadedRate}/hr designer. High: their own scientists&rsquo; loaded time (~$${sciRate}/hr) taken off research. Editable.</div>
+      </div>
+      <div class="cs-col cs-fs">
+        <div class="cs-k">BioRender Full-Serve</div>
+        <div class="cs-v">$${shortUSD(deal)}<span>/yr</span></div>
+        <div class="cs-note">Same ~${nf(billFigs)} figure${billFigs!==1?'s':''}, publication-grade. Their team spends ~${nf(briefHrs)} hrs total (brief &amp; review) &mdash; not ~${nf(laborHrs)}.</div>
+      </div>
+    </div>
+    <div class="cs-take">Lands in the same range as valuing their own people&rsquo;s time &mdash; but Full-Serve hands <b>~${nf(laborHrs-briefHrs)} hours/yr back to research</b> and the figures stop causing the corrections above.</div>
+  </div>`;
   // the deal math as bullets — every figure traces back, and the capture rate is
   // named honestly as an editable assumption, not something derived per account.
   const oppBullets=(basis==="floor")
     ? [`<b>~${nf(nTrig)} flagged record${nTrig!==1?"s":""}</b> &times; ${fpp} figures each &asymp; <b>~${nf(billFigs)} figures/yr</b> BioRender could bill`,
-       `&times; <b>$${nf(fee)}</b> per complex Full-Serve figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`,
-       `That's <b>${handLabel}</b> worth of figure work a year &mdash; today absorbed piecemeal by their own scientists in general tools; Full-Serve makes it a brief &amp; review (~${nf(briefHrs)} hrs on their side)${specWhy}`]
+       `&times; <b>$${nf(fee)}</b> per complex Full-Serve figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`]
     : [`<b>~${nf(roi.annual_papers||0)} papers/yr</b> &times; ${fpp} figures &asymp; <b>~${nf(figsYr)} complex figures/yr</b>`,
        `Full-Serve is <b>needed on ~${capPct}%</b> of them &mdash; a deliberately conservative assumption for the hardest figures, not their order history (editable in config)`,
-       `&asymp; <b>~${nf(billFigs)} figures/yr</b> &times; <b>$${nf(fee)}</b>/figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`,
-       `That's <b>${handLabel}</b> worth of figure work a year &mdash; today absorbed piecemeal by their own scientists in general tools; Full-Serve makes it a brief &amp; review (~${nf(briefHrs)} hrs on their side)${specWhy}`];
+       `&asymp; <b>~${nf(billFigs)} figures/yr</b> &times; <b>$${nf(fee)}</b>/figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`];
   /* ---------- ability to pay (folded into opportunity) ---------- */
   const ann=annPapers(i);
   const payTiles=[
@@ -1582,6 +1622,7 @@ function drawDrawer(i){
       <div class="oppsub">~${nf(billFigs)} Full-Serve figure${billFigs!==1?'s':''}/yr &times; $${nf(fee)}/figure</div>
     </div>
     <ul class="oppbul">${oppBullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+    ${costHtml}
     ${payInner}
     ${cmpInner}</div>`;
 

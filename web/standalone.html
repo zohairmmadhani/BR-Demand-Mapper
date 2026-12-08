@@ -3054,19 +3054,20 @@ function drawDrawer(i){
        `&asymp; <b>~${nf(billFigs)} figures/yr</b> &times; <b>$${nf(fee)}</b>/figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`];
   /* ---------- ability to pay (folded into opportunity) ---------- */
   const ann=annPapers(i);
-  const payTiles=[
-    i.nih_funding_usd?`<div class="tile sm"><div class="k">NIH (last 3 yrs)</div><div class="v">$${shortUSD(i.nih_funding_usd)}</div></div>`:"",
-    i.cordis_usd?`<div class="tile sm"><div class="k">EU Horizon/ERC</div><div class="v">$${shortUSD(i.cordis_usd)}</div></div>`:"",
-    i.sec_rd_usd?`<div class="tile sm"><div class="k">R&amp;D/yr (10-K)</div><div class="v">$${shortUSD(i.sec_rd_usd)}</div></div>`:"",
-    i.sec_raised_usd?`<div class="tile sm"><div class="k">Capital raised</div><div class="v">$${shortUSD(i.sec_raised_usd)}</div></div>`:"",
-  ].filter(Boolean).join("");
+  const payItems=[
+    i.nih_funding_usd?`<li><b>$${shortUSD(i.nih_funding_usd)}</b> &mdash; NIH grants (last 3 yrs)</li>`:"",
+    i.cordis_usd?`<li><b>$${shortUSD(i.cordis_usd)}</b> &mdash; EU Horizon / ERC</li>`:"",
+    i.sec_rd_usd?`<li><b>$${shortUSD(i.sec_rd_usd)}</b> &mdash; R&amp;D/yr (SEC 10-K)</li>`:"",
+    i.sec_raised_usd?`<li><b>$${shortUSD(i.sec_raised_usd)}</b> &mdash; capital raised</li>`:"",
+  ].filter(Boolean);
+  const payTiles=payItems.join("");
   const payNote=payTiles
     ? `Public grant records${i.sec_rd_usd||i.sec_raised_usd?` and SEC 10-K spend`:""}.${i.sec_ticker?` Ticker <b>${esc(i.sec_ticker)}</b>.`:""}`
     : `No public grant or SEC record &mdash; likely privately held. Size from the segment norms below.`;
   const payInner=`<div class="oppblk">
     <div class="oppblk-h">Can they afford it?</div>
     <div class="modnote">${payNote}</div>
-    ${payTiles?`<div class="tiles sm">${payTiles}</div>`:""}</div>`;
+    ${payItems.length?`<ul class="modbul">${payItems.join("")}</ul>`:""}</div>`;
   const cmpInner=segStrip(i);
 
   const oppHtml=`<div class="sec" id="sec-opp"><h4>Full-Serve opportunity</h4>

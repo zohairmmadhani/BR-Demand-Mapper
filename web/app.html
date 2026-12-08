@@ -491,6 +491,10 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .ppm{font-size:11.5px;color:var(--ink-soft);margin-top:4px;line-height:1.4}
 .ppm a.dl{font-size:11.5px}
 .ppinst{opacity:.75;font-style:italic}
+.rcwrap{margin-top:5px;display:flex;flex-direction:column;gap:3px}
+.rcp{font-size:12px;color:var(--ink-soft);line-height:1.4}
+.rcp .rcrole{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.rcp a.dl{font-size:11.5px}
 .rxcost{margin:6px 0;padding:6px 9px;border-radius:7px;background:color-mix(in srgb,#dc2626 9%,transparent);border:1px solid color-mix(in srgb,#dc2626 28%,transparent);font-size:12.5px;line-height:1.35;color:var(--ink)}
 .rxcost .rxn{color:var(--ink-soft);font-weight:600}
 .flag.oa{background:rgba(5,150,105,.14);color:var(--good)}
@@ -1376,6 +1380,29 @@ function drawDrawer(i){
     || (c.type==="correction" && c.biorender_helpable)
     || (c.type==="retraction" && c.figure_caused));
   const trigSrc=flaggedTrigs;
+  // ---- contact helpers (used on each record card; the roll-up section is gone) ----
+  const roleColor=r=>r==="Corresponding author"?"var(--accent-2)":(r==="Senior author (PI)"?"#f59e0b":(r==="Lead author"?"#60a5fa":"var(--ink-faint)"));
+  const fmtAuthor=nm=>{ nm=(nm||"").trim(); if(!nm) return "";
+    const mm=nm.match(/^(.+?)\s+([A-Za-z]{1,4})$/);
+    return mm?`${mm[1]}, ${mm[2].toUpperCase().split("").join(".")}.`:nm; };
+  const orgQ=(i.name||"").split(" (")[0];
+  const personLine=(name,email,role)=>{
+    const who=`<b>${esc(fmtAuthor(name)||email||"")}</b>`;
+    const rl=role?` <span class="rcrole" style="color:${roleColor(role)}">${esc(role)}</span>`:"";
+    const mail=email
+      ? ` &middot; <a class="dl" href="mailto:${encodeURIComponent(email)}">${esc(email)}</a>`
+      : ` &middot; <a class="dl" href="https://www.google.com/search?q=${encodeURIComponent('"'+(name||'')+'" '+orgQ+' email')}" target="_blank" rel="noopener">find email &#8599;</a>`;
+    return `<div class="rcp">${who}${rl}${mail}</div>`;
+  };
+  const contactBlock=c=>{
+    const rc=c.record_contacts||[];
+    if(rc.length) return `<div class="rcwrap">${rc.map(p=>personLine(p.name,p.email,p.role_label)).join("")}</div>`;
+    // preprint fallback: the corresponding author from the bioRxiv/medRxiv record
+    const e=c.extra||{};
+    if(e.corr_author) return `<div class="rcwrap">${personLine(e.corr_author,e.corr_email,"Corresponding author")}</div>`;
+    if(c.contact_name) return `<div class="rcwrap">${personLine(c.contact_name,c.contact_email,"Corresponding author")}</div>`;
+    return "";
+  };
   const trigCards=trigSrc.map(c=>{
     const m=LAYER_META[c.type]||{label:c.type,color:"#64748b"};
     let link="";
@@ -1394,12 +1421,8 @@ function drawDrawer(i){
       if(e.latest_version) bits.push(`v${e.latest_version}${(e.n_versions||1)>1?` of ${e.n_versions}`:""}`);
       if(e.v1_date) bits.push(`posted ${esc(e.v1_date)}`);
       if((e.n_versions||1)>1&&e.latest_date) bits.push(`revised ${esc(e.latest_date)}`);
-      const inst=e.corr_inst?` <span class="ppinst">(${esc((e.corr_inst||"").split(";")[0].trim().slice(0,54))})</span>`:"";
-      const who=e.corr_author?` · corr: <b>${esc(e.corr_author)}</b>${inst}`:"";
-      const look=e.corr_author?` · <a class="dl" href="https://www.google.com/search?q=${encodeURIComponent('"'+e.corr_author+'" '+(e.corr_inst||"")+' email')}" target="_blank" rel="noopener">find contact &#8599;</a>`:"";
-      const mail=e.corr_email?` · <a class="dl" href="mailto:${esc(e.corr_email)}">${esc(e.corr_email)}</a>`:look;
       const plink=e.link?` · <a class="dl" href="${esc(e.link)}" target="_blank" rel="noopener">preprint &#8599;</a>`:"";
-      pp=`<div class="ppm">${bits.join(" · ")}${who}${mail}${plink}</div>`;
+      pp=`<div class="ppm">${bits.join(" · ")}${plink}</div>`;
     }
     return `<div class="corr" style="border-left-color:${m.color}">
       <div class="cm"><span style="color:${m.color};font-weight:600">${m.label}</span>
@@ -1407,6 +1430,7 @@ function drawDrawer(i){
         ${flag}${modf}${link}</div>
       <div class="ct ct-sm">${title}</div>
       ${pp}
+      ${contactBlock(c)}
     </div>`;
   });
   const risingNote=i.rising_demand?`<b>No correction yet</b> &mdash; trial-driven. `:"";
@@ -1471,7 +1495,8 @@ function drawDrawer(i){
       <li><b>Completion / long-term follow-up</b> &mdash; as registered on ClinicalTrials.gov</li>
     </ul>
     <div class="whypitch"><b>Best Full-Serve moment:</b> the months before each readout &mdash; mechanism, investor and regulatory figures all come due at once, fast, and stock art can&rsquo;t touch these modalities.</div>
-    <div class="ttable">${trialRows}</div></div>`:"";
+    <div class="ttable">${trialRows}</div>
+    <div class="srcnote" style="margin-top:6px">Who to contact: each trial&rsquo;s sponsor &amp; study officials are listed on its ClinicalTrials.gov record &mdash; open the <b>NCT&nbsp;&#8599;</b> link.</div></div>`:"";
 
   /* ---------- provenance: error papers THIS company co-authored ----------
      Error records file under the corresponding author's (academic) lab, so a
@@ -1507,18 +1532,18 @@ function drawDrawer(i){
     const oInv=[];
     if(m.trials)    oInv.push(`${m.trials} trial${m.trials!==1?'s':''}`);
     if(m.preprints) oInv.push(`${m.preprints} preprint${m.preprints!==1?'s':''}`);
+    // STRICT: only BioRender-fixable figure corrections + image-duplication
+    // retractions count as "errors" here — the same definition used everywhere
+    // else. Non-schematic / text corrections are not a figure-demand signal and
+    // are no longer shown (previously surfaced as a broad "other correction").
     const oErr=[];
     if(m.figure_corrections) oErr.push(`${m.figure_corrections} figure correction${m.figure_corrections!==1?'s':''}`);
-    const oOther=(m.corrections||0)-(m.figure_corrections||0);
-    if(oOther>0) oErr.push(`${oOther} other correction${oOther!==1?'s':''}`);
     if(m.retractions) oErr.push(`${m.retractions} retraction${m.retractions!==1?'s':''}`);
-    // THIS FIELD (all orgs) — error track record
+    // THIS FIELD (all orgs) — error track record, same strict definition
     const fErr=[];
     if(f.figure_corrections) fErr.push(`${f.figure_corrections} figure correction${f.figure_corrections!==1?'s':''}`);
-    const fOther=(f.corrections||0)-(f.figure_corrections||0);
-    if(fOther>0) fErr.push(`${fOther} other`);
     if(f.retractions) fErr.push(`${f.retractions} retraction${f.retractions!==1?'s':''}`);
-    const ownErrN=(m.corrections||0)+(m.retractions||0);
+    const ownErrN=(m.figure_corrections||0)+(m.retractions||0);
     const badge = ownErrN>0
       ? `<span class="frbadge slipped">slipped ${ownErrN}&times; here</span>`
       : (oInv.length?`<span class="frbadge ahead">invests &mdash; no error yet</span>`:"");
@@ -1565,8 +1590,21 @@ function drawDrawer(i){
   const feeWhy=`<span class="oppwhy"><b>$${nf(fee)}/figure</b> = ~$${nf(baseFee)} base (pro medical-illustration rates, ~$300&ndash;1,500+/figure) + a premium for complex-modality work. Editable.</span>`;
   // the deal math as bullets — every figure traces back, and the capture rate is
   // named honestly as an editable assumption, not something derived per account.
+  // FLOOR basis: name the two demand sources separately so this reconciles exactly
+  // with what the panels show — "flagged records" are the ones in "What flagged them",
+  // "complex-modality trials" are the ones in the Clinical pipeline section. (We never
+  // call a trial a "flagged record".)
+  const floorRecs=roi.floor_scored_records||0;
+  const floorTrials=roi.floor_trials||0;
+  const floorParts=[];
+  if(floorRecs)   floorParts.push(`<b>~${nf(floorRecs)} flagged record${floorRecs!==1?"s":""}</b>`);
+  if(floorTrials) floorParts.push(`<b>~${nf(floorTrials)} complex-modality trial${floorTrials!==1?"s":""}</b>`);
+  const floorLabel=floorParts.join(" &amp; ")||`<b>~${nf(nTrig)} flagged record${nTrig!==1?"s":""}</b>`;
+  const floorTail=(floorTrials&&!floorRecs)
+    ? ` &mdash; a figure-set per trial, due around each readout`
+    : (floorTrials?` &mdash; one figure-set each`:``);
   const oppBullets=(basis==="floor")
-    ? [`<b>~${nf(nTrig)} flagged record${nTrig!==1?"s":""}</b> &times; ${fpp} figures each &asymp; <b>~${nf(billFigs)} figures/yr</b> BioRender could bill`,
+    ? [`${floorLabel} &times; ${fpp} figures each &asymp; <b>~${nf(billFigs)} figures/yr</b> BioRender could bill${floorTail}`,
        `&times; <b>$${nf(fee)}</b> per complex Full-Serve figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`]
     : [`<b>~${nf(roi.annual_papers||0)} papers/yr</b> &times; ${fpp} figures &asymp; <b>~${nf(figsYr)} complex figures/yr</b>`,
        `Full-Serve is <b>needed on ~${capPct}%</b> of them &mdash; a deliberately conservative assumption for the hardest figures, not their order history (editable in config)`,
@@ -1599,62 +1637,6 @@ function drawDrawer(i){
     ${cmpInner}</div>`;
 
 
-  /* ---------- who to contact (ranked toward the figure-budget owner) ---------- */
-  // i.contacts is harvested in build.py from the authors printed in this org's
-  // own flagged papers (Europe PMC): corresponding author + senior/last (PI) +
-  // lead author, ranked. Falls back to per-trigger metadata for older data.
-  let contacts=(i.contacts||[]).slice(0,10);
-  if(!contacts.length){
-    const cmap=new Map();
-    (i.triggers||[]).forEach(c=>{ const name=c.contact_name||"",email=c.contact_email||""; if(!name&&!email)return;
-      const key=(email||name).toLowerCase(); if(!cmap.has(key)) cmap.set(key,{name,email,corr:true,role_label:"Corresponding author",n:0,last:c.date||"",venue:c.venue||""});
-      const o=cmap.get(key); o.n++; if((c.date||"")>o.last){o.last=c.date||"";o.venue=c.venue||o.venue;} if(!o.email&&email)o.email=email; });
-    contacts=[...cmap.values()].sort((a,b)=>(b.last||"").localeCompare(a.last||"")).slice(0,10);
-  }
-  const roleColor=r=>r==="Corresponding author"?"var(--accent-2)":(r==="Senior author (PI)"?"#f59e0b":(r==="Lead author"?"#60a5fa":"var(--ink-faint)"));
-  // publication metadata prints "Lastname II" (surname + initials, no given name).
-  // Make it readable — full surname kept, initials spaced — without inventing a first name.
-  const fmtAuthor=nm=>{ nm=(nm||"").trim(); if(!nm) return "";
-    const m=nm.match(/^(.+?)\s+([A-Za-z]{1,4})$/);
-    return m?`${m[1]}, ${m[2].toUpperCase().split("").join(".")}.`:nm; };
-  const srcTypeLabel={preprint:"Preprint",correction:"Correction",retraction:"Retraction",in_press:"In-press paper",patent_drawing:"Patent drawing"};
-  const contactRows=contacts.map(c=>{
-    const mail=c.email
-      ? `<a class="cxmail" href="mailto:${encodeURIComponent(c.email)}">${esc(c.email)}</a>`
-      : `<span class="cxnomail">no public email &mdash; on the paper&rsquo;s first page</span>`;
-    const role=c.role_label||"";
-    // which record most recently named them, with a link to it
-    const sType=srcTypeLabel[c.src_type]||(c.src_type?esc(c.src_type):"");
-    const sTitleRaw=c.src_title||c.venue||"";
-    const sTitle=sTitleRaw?(sTitleRaw.length>50?esc(sTitleRaw.slice(0,48))+"&hellip;":esc(sTitleRaw)):"";
-    const sLink=c.src_ref
-      ? `<a class="dl" href="https://doi.org/${encodeURIComponent(c.src_ref)}" target="_blank" rel="noopener">${sTitle||"view record"} &#8599;</a>`
-      : sTitle;
-    const flaggedIn=sType?`<div class="cxmeta cxflag"><b>Flagged in:</b> ${sType}${sLink?` &mdash; ${sLink}`:""}</div>`:"";
-    return `<div class="cxrow">
-      <div class="cxtop"><span class="cxname">${esc(fmtAuthor(c.name)||c.email)}</span>${role?`<span class="cxrole" style="color:${roleColor(role)};border-color:${roleColor(role)}">${esc(role)}</span>`:""}</div>
-      <div class="cxmeta">${mail}</div>
-      ${flaggedIn}
-      <div class="cxmeta cxmeta2">${c.n||1} flagged record${(c.n||1)!==1?'s':''} &middot; latest ${esc((c.last||"").slice(0,10))}</div>
-    </div>`;
-  }).join("");
-  // fallback helper: the recent flagged papers to pull more names/emails from.
-  const pullList=(i.triggers||[]).filter(c=>c.ref&&c.ref_kind==="doi")
-    .sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,4)
-    .map(c=>`<div class="cxpull"><a class="dl" href="https://doi.org/${encodeURIComponent(c.ref)}" target="_blank" rel="noopener">${esc((c.title||c.venue||c.ref)).slice(0,60)} &#8599;</a><span>${esc((c.date||"").slice(0,10))}</span></div>`).join("");
-  const targetDepts=(i.fields||[]).slice(0,4).map(f=>`<span class="dept">${esc(f.field)}</span>`).join("");
-  const thin=contacts.length<3;
-  const pullBlock=(thin&&pullList)?`<div class="cxmore">
-      <div class="cxmore-h">Pull more from the source papers</div>
-      <div class="srcnote" style="margin:3px 0 7px">Few names were machine-readable &mdash; the corresponding author + email are on each paper&rsquo;s first page.</div>
-      ${pullList}
-      ${targetDepts?`<div class="cxdepts"><span class="cxdepts-k">Target departments</span>${targetDepts}</div>`:""}
-    </div>`:"";
-  const contactHtml=(contacts.length||pullList)?`<div class="sec" id="sec-contact"><h4>Who to contact${contacts.length?` &mdash; ${contacts.length} name${contacts.length!==1?'s':''}`:""}</h4>
-    ${contacts.length?`<ul class="modbul"><li>Named authors on the records that flagged this account (preprints &amp; papers above)</li><li>Ranked toward the figure-budget owner: <b style="color:var(--accent-2)">corresponding author</b> &amp; <b style="color:#f59e0b">senior author (PI)</b> first</li><li>Names from publication metadata (surname + initials)</li></ul>
-    <div class="cxwrap">${contactRows}</div>`:""}
-    ${pullBlock}</div>`:"";
-
   /* ---------- assemble ---------- */
   const d=document.getElementById("drawerInner");
   // table of contents: each data block + the moment it points to for Full-Serve
@@ -1664,7 +1646,6 @@ function drawDrawer(i){
     provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble","sec-prov"],
     modHtml&&["Hardest-to-draw science","they invest where figures keep failing — reach them first","sec-mod"],
     oppHtml&&["Full-Serve opportunity","the $/yr, who can pay, how they rank vs peers","sec-opp"],
-    contactHtml&&["Who to contact","corresponding authors own the figure budget","sec-contact"],
   ].filter(Boolean);
   const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li data-go="${t[2]}"><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
   d.innerHTML=`
@@ -1681,7 +1662,6 @@ function drawDrawer(i){
     ${provHtml}
     ${modHtml}
     ${oppHtml}
-    ${contactHtml}
   `;
   // TOC entries jump to their section inside the scrolling drawer
   d.querySelectorAll(".tocbul li[data-go]").forEach(li=>{
@@ -1996,8 +1976,9 @@ function fillHowCard(){
   const bullets=sig.map(s=>
     `<li class="how-b"><span class="how-bwt">${pct(s.k)}%</span><span class="how-bl">${s.label}<em>${s.src}</em><span class="how-bm">${s.mean}</span></span></li>`).join("");
   const modNote=`<div class="how-mod"><b>Complex modalities</b> = hard-to-draw new drug classes: bispecifics, ADCs, CAR-T / cell therapies, CRISPR / gene editing, radiopharma / PROTAC degraders. <span class="how-modsrc">Pharma&rsquo;s standard &ldquo;new modalities&rdquo; list (BCG, IQVIA) &mdash; no stock art exists.</span></div>`;
+  const strictNote=`<div class="how-mod how-strict"><b>Counted strictly.</b> A <b>figure correction</b> is only a BioRender-fixable schematic / diagram / pathway fix &mdash; blots, photos &amp; data-chart fixes don&rsquo;t count (they&rsquo;re &ldquo;other&rdquo;). A <b>retraction</b> counts only when it&rsquo;s an image-duplication / figure problem. Same definition everywhere in the panel.</div>`;
   document.getElementById("howBody").innerHTML=
-    `<ul class="how-list">${bullets}</ul>${modNote}`;
+    `<ul class="how-list">${bullets}</ul>${modNote}${strictNote}`;
 }
 
 /* ===================================================================

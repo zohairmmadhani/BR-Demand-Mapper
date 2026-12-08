@@ -450,7 +450,25 @@ def roi_sample(i):
     # opportunity stays scoped to high-margin Full-Serve work.)
     seat_mo = e["industry_seat_usd_mo"] if i["segment"].startswith("Company") else e["academic_seat_usd_mo"]
     subscription = e["estimated_seats"] * seat_mo * 12  # retained for reference only, not in deal_value
-    trigger_floor_figs = i["total_triggers"] * e["figures_per_paper"]
+    # FLOOR: baselined on the account's actual SCORED demand signals — the same set
+    # that flags & scores it, so the deal math can never claim records the panels don't
+    # show. Two kinds, each implying one bespoke figure-set:
+    #   - published records the "What flagged them" panel lists: complex-modality
+    #     preprints + BioRender-fixable corrections + image-duplication retractions
+    #   - complex-modality trials in the pipeline (the "Clinical pipeline" section):
+    #     a 30%-weight demand signal where investor / regulatory / publication figures
+    #     cluster around each readout — future figure demand, exactly the crunch we
+    #     want to reach first. (A trial-heavy account like a pharma sub with no papers
+    #     yet would otherwise read $0.)
+    # Broad / non-schematic corrections and non-modality preprints are deliberately
+    # excluded — too weak to be a live signal, so they must not float the deal. Patents
+    # and in-press papers still size it through figures_yr on the capture path above.
+    scored_records = (i.get("n_modality_preprints", 0)
+                      + i.get("n_biorender_corrections", 0)
+                      + i.get("n_figure_retractions", 0))
+    trial_records = i.get("n_ct_trials", 0)
+    floor_records = scored_records + trial_records
+    trigger_floor_figs = floor_records * e["figures_per_paper"]
     trigger_floor = trigger_floor_figs * eff_fee
     fullserve_opp = max(fullserve, trigger_floor)
     deal_value = round(fullserve_opp)
@@ -480,6 +498,8 @@ def roi_sample(i):
             "seat_price_mo_usd": seat_mo,
             "deal_basis": deal_basis,
             "trigger_floor_figures": trigger_floor_figs,
+            "floor_scored_records": scored_records,
+            "floor_trials": trial_records,
             "billable_figures_per_year": billable_figures,
             "deal_value_usd": deal_value, "assumptions": e}
 
@@ -509,6 +529,42 @@ def br_usage(pub, br, served_ratio):
     return {"tag": "upsell", "intensity": "light",
             "label": f"Light BioRender use — ~{br:,} papers ({pct}% of output). "
                      f"UPSELL: convert ad-hoc use into done-for-you Full-Serve work."}
+
+
+_ROLE_LABEL = {"last": "Senior author (PI)", "first": "Lead author", "mid": "Co-author"}
+_ROLERANK = {"last": 0, "first": 1, "mid": 2}
+
+
+def record_contacts(ref, cbd, limit=2):
+    """The best public contact(s) printed on ONE record (by DOI), ranked toward
+    the figure-budget owner: corresponding author + senior/last author first.
+    Lets each flagged record in the drawer carry its own 'who to contact', so the
+    contact list lives where the demand signal is, not in a detached roll-up.
+    Names/emails are public publication metadata (Europe PMC) — nothing invented."""
+    if not ref or not cbd:
+        return []
+    out, seen = [], set()
+    ranked = sorted(
+        (cbd.get(ref.lower()) or []),
+        key=lambda c: (0 if (c.get("corr") and c.get("email")) else 1,
+                       0 if c.get("email") else 1,
+                       0 if c.get("corr") else 1,
+                       _ROLERANK.get(c.get("pos", "mid"), 2)))
+    for c in ranked:
+        name = (c.get("name") or "").strip()
+        email = (c.get("email") or "") or None
+        if not (name or email):
+            continue
+        k = (email or name).lower()
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append({"name": name, "email": email,
+                    "role_label": ("Corresponding author" if c.get("corr")
+                                   else _ROLE_LABEL.get(c.get("pos", "mid"), "Co-author"))})
+        if len(out) >= limit:
+            break
+    return out
 
 
 def aggregate_contacts(trs, cbd):
@@ -865,6 +921,8 @@ def main():
                  "figure_caused": t.get("figure_caused", False), "reasons": t.get("reasons") or [],
                  "modalities": t.get("_modalities") or [],
                  "contact_name": t.get("contact_name"), "contact_email": t.get("contact_email"),
+                 "record_contacts": record_contacts(
+                     t["ref"] if t.get("ref_kind") == "doi" else None, contacts_by_doi),
                  "extra": t.get("extra") or {}}
                 for t in sorted(trs, key=lambda t: 0 if (t.get("_modalities") or t.get("figure_caused") or t.get("biorender_helpable")) else 1)[:18]
             ],

@@ -18,9 +18,13 @@ permissions:
   pages: write
   id-token: write
 
+# One deploy at a time, but NEVER cancel an in-progress one: cancelling a run
+# after it has uploaded its artifact makes the deploy step fail with "No
+# artifacts named github-pages were found" (a push-burst race). Queue instead —
+# this matches GitHub's official Pages starter workflow.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:

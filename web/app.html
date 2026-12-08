@@ -1931,7 +1931,7 @@ function fillHowCard(){
   const sd=SUM.supply_demand||{};
   const gap = sd.demand_figures_per_year
     ? `<div class="how-h2">Overall gap</div>
-       <div class="how-gap"><b>~${cf(sd.demand_figures_per_year)} figures/yr</b> needed vs <b>~${cf(sd.supply_figures_per_year)}</b> the world's ~${(sd.active_illustrators||0).toLocaleString()} medical illustrators can make — a <b>${sd.demand_supply_ratio}× gap</b>, widening as papers, bolstered by AI, grow while illustrator ranks stay flat.</div>`
+       <div class="how-gap"><b>~${cf(sd.demand_figures_per_year)} figures/yr</b> needed vs <b>~${cf(sd.supply_figures_per_year)}</b> the world's ~${(sd.active_illustrators||0).toLocaleString()} medical illustrators can make — a <b>${sd.demand_supply_ratio}× gap</b>, widening as papers, bolstered by AI, grow while illustrator ranks stay flat or shrink.</div>`
     : "";
   document.getElementById("howBody").innerHTML=
     `<ul class="how-list">${bullets}</ul>${gap}`;

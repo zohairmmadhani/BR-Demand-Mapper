@@ -570,6 +570,9 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   background:linear-gradient(135deg,rgba(13,148,136,.16),rgba(13,148,136,.04));border:1px solid var(--border)}
 .wn-k{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-2);white-space:nowrap;padding-top:1px}
 .wn-b{font-size:14.5px;line-height:1.5;color:var(--ink)}
+.bespoke{margin:12px 0 2px;padding:11px 13px;border-radius:12px;background:rgba(13,148,136,.10);
+  border:1px solid rgba(13,148,136,.32);font-size:14.5px;line-height:1.5;color:var(--ink)}
+.bespoke .bq{font-family:"Space Grotesk";font-size:22px;font-weight:700;color:var(--accent-2);margin-right:4px}
 .siglist{display:flex;flex-direction:column;gap:8px;margin:11px 0}
 .sig{background:var(--chip);border:1px solid var(--border);border-radius:11px;padding:10px 12px}
 .sig-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -1301,6 +1304,19 @@ function drawDrawer(i){
     </div>`;
   }
 
+  /* ---------- headline: the bespoke-figure demand, in one number ----------
+     Forward demand = complex-modality preprints + trials: papers/pipelines
+     that each generate bespoke, hard-to-draw figures. If an org has none
+     live, fall back to the figure errors we caught in BioRender's wheelhouse
+     so the headline is never empty. Counts only (no fabricated /yr rate). */
+  const bespokeN=(i.n_modality_preprints||0)+(i.n_ct_trials||0);
+  const errN=(i.n_biorender_corrections||0)+(i.n_figure_retractions||0);
+  const bespokeLead = bespokeN>0
+    ? `<div class="bespoke"><span class="bq">${nf(bespokeN)}</span> complex-modality ${bespokeN===1?"paper / trial":"papers &amp; trials"} — each one demands bespoke, hard-to-draw figures</div>`
+    : errN>0
+      ? `<div class="bespoke"><span class="bq">${nf(errN)}</span> figure ${errN===1?"error":"errors"} in exactly the diagrams BioRender makes</div>`
+      : "";
+
   // (Removed the general "what they're working on" field chips — broad fields
   //  like "Neuroscience" don't tie to bespoke-figure demand. The specific,
   //  problem-relevant signal is the count of complex-modality papers/trials
@@ -1573,6 +1589,7 @@ function drawDrawer(i){
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
       ${scoreBig}
       <div class="badges">${brBadge}${flagChips}</div>
+      ${bespokeLead}
     </div>
     ${bottleneckHtml}
     ${trialsHtml}

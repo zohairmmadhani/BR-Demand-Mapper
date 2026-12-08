@@ -615,6 +615,15 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .frmeta{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
 .frfield{font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.5}
 .frfield-sub{display:block;font-size:11.5px;color:var(--ink-faint);margin-top:4px;line-height:1.45}
+.u2table{margin-top:9px;display:flex;flex-direction:column;gap:8px}
+.u2card{padding:9px 11px;border-radius:11px;background:var(--chip);border:1px solid var(--border)}
+.u2top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
+.u2top .uname{font-size:14.5px;font-weight:700}
+.u2row{display:grid;grid-template-columns:74px 1fr;gap:9px;font-size:12.5px;line-height:1.45;margin-top:3px}
+.u2sc{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--ink-faint);padding-top:2px}
+.u2sc small{display:block;font-size:8.5px;font-weight:600;opacity:.85;text-transform:none;letter-spacing:0}
+.u2body{color:var(--ink-soft)}
+.u2dim{color:var(--ink-faint)}
 .opphero{display:flex;flex-direction:column;gap:2px;margin:11px 0 2px;padding:14px 16px;border-radius:14px;
   background:linear-gradient(135deg,rgba(8,145,178,.16),rgba(14,116,144,.06));border:1px solid var(--border)}
 .opphero .oppnum{font-family:"Space Grotesk";font-size:29px;font-weight:700;color:var(--accent-2);line-height:1}
@@ -1440,69 +1449,52 @@ function drawDrawer(i){
     <div class="modnote">Errors file under the academic corresponding author, so these never show against ${esc(i.name.split(" (")[0])} in a normal search. Their people co-authored <b>${i.n_coauthored_errors} corrected paper${i.n_coauthored_errors!==1?'s':''}</b> &mdash; the printed affiliation proves it&rsquo;s them.</div>
     ${provRows}</div>`:"";
 
-  /* ---------- per-modality visual-error + investment breakdown ---------- */
+  /* ---------- per-modality: THIS ORG vs THIS FIELD (merged, clearly scoped) ---------- */
   const bm=(SUM.supply_demand&&SUM.supply_demand.by_modality)||[];
-  const marketDem={}; bm.forEach(m=>marketDem[m.field]=m.demand_figures_per_year);
+  const marketDem={}, fieldBy={}; bm.forEach(m=>{marketDem[m.field]=m.demand_figures_per_year; fieldBy[m.field]=m;});
+  const fppM=(i.roi&&i.roi.assumptions&&i.roi.assumptions.figures_per_paper)||6;
   const md=(i.modality_demand||[]).filter(m=>m.signals>0||m.trials>0).slice(0,5);
   const modRows=md.map(m=>{
     const name=esc(m.field.split(" (")[0]);
-    const err=[];
-    if(m.figure_corrections) err.push(`<span class="udot err">${m.figure_corrections} fig correction${m.figure_corrections!==1?'s':''}</span>`);
-    const oc=(m.corrections||0)-(m.figure_corrections||0);
-    if(oc>0) err.push(`<span class="udot err soft">${oc} other correction${oc!==1?'s':''}</span>`);
-    if(m.retractions) err.push(`<span class="udot err">${m.retractions} retraction${m.retractions!==1?'s':''}</span>`);
-    const inv=[];
-    if(m.trials)    inv.push(`<span class="udot inv">${m.trials} trial${m.trials!==1?'s':''}</span>`);
-    if(m.preprints) inv.push(`<span class="udot inv">${m.preprints} preprint${m.preprints!==1?'s':''}</span>`);
-    const dem=marketDem[m.field];
-    const fppM=(i.roi&&i.roi.assumptions&&i.roi.assumptions.figures_per_paper)||6;
-    const orgFigs=(m.signals||0)*fppM;   // this org's caught complex-modality figure load, same method as the market number
-    const demCell=dem?`<div class="udem" title="Bespoke figures/yr this field drives — for THIS org vs the whole map, same method (caught complex-modality signals x ~${fppM} figures each). No usable stock icons exist here, so ~100% is Full-Serve territory.">
-        <div class="udem-org">${orgFigs}<small>here</small></div>
-        <div class="udem-mkt">~${shortUSD(dem)}<small>field-wide</small></div>
-      </div>`:"";
-    return `<div class="urow">
-      <div class="uname modterm" title="${esc(modTip(m.field))}">${name}</div>
-      <div class="ubits">${err.join("")||'<span class="udot none">no published error yet</span>'}${inv.join("")}</div>
-      ${demCell}
+    const f=fieldBy[m.field]||{};
+    const dem=marketDem[m.field]||0;
+    const orgFigs=(m.signals||0)*fppM;   // this org's caught complex-modality figure load, same method as the field number
+    // THIS ORG — its own investing + its own errors
+    const oInv=[];
+    if(m.trials)    oInv.push(`${m.trials} trial${m.trials!==1?'s':''}`);
+    if(m.preprints) oInv.push(`${m.preprints} preprint${m.preprints!==1?'s':''}`);
+    const oErr=[];
+    if(m.figure_corrections) oErr.push(`${m.figure_corrections} figure correction${m.figure_corrections!==1?'s':''}`);
+    const oOther=(m.corrections||0)-(m.figure_corrections||0);
+    if(oOther>0) oErr.push(`${oOther} other correction${oOther!==1?'s':''}`);
+    if(m.retractions) oErr.push(`${m.retractions} retraction${m.retractions!==1?'s':''}`);
+    // THIS FIELD (all orgs) — error track record
+    const fErr=[];
+    if(f.figure_corrections) fErr.push(`${f.figure_corrections} figure correction${f.figure_corrections!==1?'s':''}`);
+    const fOther=(f.corrections||0)-(f.figure_corrections||0);
+    if(fOther>0) fErr.push(`${fOther} other`);
+    if(f.retractions) fErr.push(`${f.retractions} retraction${f.retractions!==1?'s':''}`);
+    const ownErrN=(m.corrections||0)+(m.retractions||0);
+    const badge = ownErrN>0
+      ? `<span class="frbadge slipped">slipped ${ownErrN}&times; here</span>`
+      : (oInv.length?`<span class="frbadge ahead">invests &mdash; no error yet</span>`:"");
+    const orgLine=`<div class="u2row"><span class="u2sc">This org</span><span class="u2body">`
+      + (oInv.length?`<b class="inv-k">${oInv.join(" &middot; ")}</b>`:`<span class="u2dim">no trials / preprints caught</span>`)
+      + (oErr.length?` &middot; <b class="err-k">${oErr.join(" &middot; ")}</b>`:` &middot; <span class="u2dim">no figure errors of its own</span>`)
+      + `</span></div>`;
+    const fieldLine=`<div class="u2row"><span class="u2sc">This field<small>all orgs</small></span><span class="u2body">`
+      + `<b>${orgFigs}</b> of <b>~${shortUSD(dem)}</b> bespoke figs/yr`
+      + (fErr.length?` &middot; <b class="err-k">${fErr.join(" &middot; ")}</b> across ${f.orgs_with_error||0} org${(f.orgs_with_error||0)!==1?'s':''}`:``)
+      + `</span></div>`;
+    return `<div class="u2card">
+      <div class="u2top"><span class="uname modterm" title="${esc(modTip(m.field))}">${name}</span>${badge}</div>
+      ${orgLine}${fieldLine}
     </div>`;
   }).join("");
   const modHtml=md.length?`<div class="sec"><h4>Hardest-to-draw science, per modality</h4>
-    <div class="modnote">Modality complexity is our proxy for Full-Serve need: <b class="err-k">where they&rsquo;ve had a visual error</b> and <b class="inv-k">where they&rsquo;re investing</b>. Stock icons fail here.</div>
-    <div class="utable">${modRows}</div></div>`:"";
+    <div class="modnote">For each hard modality this account touches: <b>its own</b> activity vs <b>the whole field&rsquo;s</b>. <b class="inv-k">Investing</b> = trials / preprints &middot; <b class="err-k">errors</b> = published figure fixes &amp; image-duplication retractions &middot; <b>figs/yr</b> = bespoke-figure demand. The play: they invest in fields where figures keep needing fixing &mdash; reach them before they slip.</div>
+    <div class="u2table">${modRows}</div></div>`:"";
 
-  /* ---------- field risk: "get ahead of it" — map-wide error load in the fields
-     THEY invest in, even if they haven't slipped yet. The pre-emptive pitch,
-     strongest for commercial accounts that invest (trials/preprints) but publish
-     few corrections of their own. ---------- */
-  const fieldRisk={}; bm.forEach(m=>fieldRisk[m.field]=m);
-  const invMods=(i.modality_demand||[]).filter(m=>((m.trials||0)+(m.preprints||0))>0)
-    .filter(m=>{const f=fieldRisk[m.field]||{}; return ((f.corrections||0)+(f.retractions||0))>0;})
-    .sort((a,b)=>{const fa=fieldRisk[a.field]||{},fb=fieldRisk[b.field]||{};
-      return ((fb.corrections||0)+(fb.retractions||0))-((fa.corrections||0)+(fa.retractions||0));}).slice(0,4);
-  const frRows=invMods.map(m=>{
-    const f=fieldRisk[m.field]||{};
-    const own=(m.corrections||0)+(m.retractions||0);
-    const inv=[];
-    if(m.trials) inv.push(`${m.trials} trial${m.trials!==1?'s':''}`);
-    if(m.preprints) inv.push(`${m.preprints} preprint${m.preprints!==1?'s':''}`);
-    const badge=own===0?`<span class="frbadge ahead">no error yet &mdash; get ahead</span>`
-                       :`<span class="frbadge slipped">already slipped ${own}&times;</span>`;
-    const fb=[];
-    if(f.figure_corrections) fb.push(`${f.figure_corrections} figure correction${f.figure_corrections!==1?'s':''}`);
-    const nonFig=(f.corrections||0)-(f.figure_corrections||0);
-    if(nonFig>0) fb.push(`${nonFig} other correction${nonFig!==1?'s':''}`);
-    if(f.retractions) fb.push(`${f.retractions} retraction${f.retractions!==1?'s':''}`);
-    return `<div class="frrow">
-      <div class="frtop"><span class="uname modterm" title="${esc(modTip(m.field))}">${esc(m.field.split(" (")[0])}</span>${badge}</div>
-      <div class="frmeta">Investing: <b class="inv-k">${inv.join(" &middot; ")}</b></div>
-      <div class="frfield"><b>Field-wide errors:</b> <b class="err-k">${fb.join(" &middot; ")}</b> across ${f.orgs_with_error||0} org${(f.orgs_with_error||0)!==1?'s':''} on the map.
-        <span class="frfield-sub">Published figure fixes &amp; image-duplication retractions <i>other</i> orgs in this modality have already had to issue &mdash; proof the science here is genuinely hard to draw. <b class="err-k">Figure corrections</b> are the schematic / diagram kind BioRender prevents; &ldquo;other&rdquo; are text / data fixes, shown for scale.</span></div>
-    </div>`;
-  }).join("");
-  const fieldRiskHtml=invMods.length?`<div class="sec"><h4>Field risk &mdash; get ahead of it</h4>
-    <div class="modnote">Fields <b>they invest in</b>, and how often figures there have <b>needed fixing across the map</b>. Reach them <i>before</i> they slip.</div>
-    ${frRows}</div>`:"";
 
   /* ---------- their figure workload -> Full-Serve opportunity (hero $ + 3 paths) ---------- */
   const figsYr=Math.round(roi.figures_per_year||0);          // recurring annual workload
@@ -1555,19 +1547,6 @@ function drawDrawer(i){
     <div class="modnote">${payNote}</div>
     ${payTiles?`<div class="tiles sm">${payTiles}</div>`:""}</div>`;
 
-  /* ---------- grants peers are winning (cross-customer intel) ---------- */
-  const gi=SUM.grant_intel||{};
-  const selfName=(i.name||"").toLowerCase();
-  const giBlocks=md.map(m=>{
-    const list=(gi[m.field]||[]).filter(g=>{const go=(g.org||"").toLowerCase();return go&&!(go.includes(selfName)||selfName.includes(go));}).slice(0,2);
-    if(!list.length) return "";
-    const rows=list.map(g=>`<div class="grow"><div class="gline"><span class="gprog">${esc(g.program||"NIH award")}</span><span class="gamt">$${shortUSD(g.amount)}</span><span class="gfy">FY${esc(String(g.fy||""))}</span></div><div class="gwin">${esc(g.org)}</div><div class="gtit">${esc((g.title||"").slice(0,90))}${(g.title||"").length>90?"&hellip;":""}</div></div>`).join("");
-    return `<div class="gmodblk"><div class="gmod modterm" title="${esc(modTip(m.field))}">${esc(m.field.split(" (")[0])}</div>${rows}</div>`;
-  }).join("");
-  const grantHtml=giBlocks?`<div class="sec"><h4>Grants peers are winning &mdash; in their modalities</h4>
-    <div class="modnote">Recent <b>NIH awards to other orgs</b> in this account&rsquo;s modalities &mdash; their peers are funding this work.</div>
-    <div class="gwrap">${giBlocks}</div>
-    <div class="gsize">Source: NIH RePORTER &middot; recent fiscal years &middot; top award per winning org.</div></div>`:"";
 
   /* ---------- who to contact (ranked toward the figure-budget owner) ---------- */
   // i.contacts is harvested in build.py from the authors printed in this org's
@@ -1611,7 +1590,7 @@ function drawDrawer(i){
       ${targetDepts?`<div class="cxdepts"><span class="cxdepts-k">Target departments</span>${targetDepts}</div>`:""}
     </div>`:"";
   const contactHtml=(contacts.length||pullList)?`<div class="sec"><h4>Who to contact${contacts.length?` &mdash; ${contacts.length} name${contacts.length!==1?'s':''}`:""}</h4>
-    ${contacts.length?`<div class="modnote">Named authors on the records that flagged this account (preprints &amp; papers above) &mdash; not a separate list, and not necessarily error papers. Ranked toward whoever owns the figure budget: <b style="color:var(--accent-2)">corresponding author</b> and <b style="color:#f59e0b">senior author (PI)</b> first. Names come from publication metadata (surname + initials).</div>
+    ${contacts.length?`<div class="modnote">Named authors on the records that flagged this account (preprints &amp; papers above). Ranked toward whoever owns the figure budget: <b style="color:var(--accent-2)">corresponding author</b> and <b style="color:#f59e0b">senior author (PI)</b> first. Names come from publication metadata (surname + initials).</div>
     <div class="cxwrap">${contactRows}</div>`:""}
     ${pullBlock}</div>`:"";
 
@@ -1629,11 +1608,9 @@ function drawDrawer(i){
     ${trialsHtml}
     ${provHtml}
     ${modHtml}
-    ${fieldRiskHtml}
     ${oppHtml}
     ${payHtml}
     ${segStrip(i)}
-    ${grantHtml}
     ${contactHtml}
   `;
 }

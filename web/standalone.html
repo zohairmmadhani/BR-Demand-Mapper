@@ -946,7 +946,7 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 #legend{position:fixed;top:60px;left:12px;z-index:430;padding:9px 11px;cursor:grab;width:184px;
   resize:both;overflow:auto;min-width:150px;max-width:460px;min-height:140px;max-height:84vh}
 #legend.drag{cursor:grabbing}
-.lg-ramp{height:8px;border-radius:5px;background:linear-gradient(90deg,#2563eb,#b0aaba,#dc2626)}
+.lg-ramp{height:8px;border-radius:5px;background:linear-gradient(90deg,#2563eb,#807896,#dc2626)}
 .lg-rowx{display:flex;justify-content:space-between;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-faint);margin:3px 1px 8px}
 .lg-shapes{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:12px;color:var(--ink-soft)}
 .lg-shapes span{display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none;border-radius:5px;padding:1px 3px;transition:opacity .12s}
@@ -1319,6 +1319,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="spacer"></div>
   <div class="count" id="countBtn" title="Flagged = ≥1 live public demand signal. $ = yearly figures × Full-Serve fee. Full method in the legend."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> Full-Serve demand</div>
   <button class="iconbtn" id="exportBtn" title="Full ranked dataset as CSV">↓ Download CSV</button>
+  <button class="iconbtn" id="srcBtn" title="Dated sources & links">ⓘ <span class="btn-txt">Sources</span></button>
 </header>
 
 <!-- LEGEND / layer toggles (draggable) -->
@@ -1336,7 +1337,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:#dc2626"></span> Hot ≥ 75</label>
   <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:#8b83a6"></span> Warm 45–74</label>
   <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:#2563eb"></span> Cold &lt; 45</label>
-  <div class="lg-rule"></div>
   <div id="howsec">
     <div class="how-h">How we score demand</div>
     <div class="how-body" id="howBody"></div>
@@ -1350,6 +1350,15 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="inner" id="drawerInner"></div>
 </div>
 
+<!-- SOURCES POPUP (compact: dated source table + links) -->
+<div id="srcModal">
+  <div class="box card">
+    <button class="dw-close" id="srcModalClose" style="position:sticky;float:right;top:0">✕</button>
+    <h2>Sources</h2>
+    <div class="msub">Every signal, its public source and the dated range we pulled.</div>
+    <table><thead><tr><th>Signal</th><th>Source</th><th>Dated range</th></tr></thead><tbody id="srcRows"></tbody></table>
+  </div>
+</div>
 
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -2349,12 +2358,13 @@ const LAYER_META = {
 function lerp(a,b,t){return a+(b-a)*t}
 function hex(c){return "#"+c.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,"0")).join("")}
 function rampColor(score){
-  const dark = document.documentElement.getAttribute("data-theme")==="dark";
-  // diverging COLD→HOT: blue (cool, low demand) -> neutral -> red (hot, act now)
-  const stops = dark
-    ? [[96,165,250],[158,166,185],[248,113,113]]   // blue -> slate -> red
-    : [[37,99,235],[176,170,186],[220,38,38]];      // blue -> lavender-grey -> red
-  const t = Math.max(0,Math.min(1,score/100));
+  // diverging COLD→HOT, VIVID in both themes so the dots match the legend's
+  // red/blue exactly. Endpoints = legend stops (#2563eb / #dc2626); the mid is
+  // a dim violet-grey so the centre isn't a bright blob.
+  const stops = [[37,99,235],[128,120,150],[220,38,38]]; // blue -> dim violet-grey -> red
+  let t = Math.max(0,Math.min(1,score/100));
+  // contrast curve: push mid scores toward blue/red so hot vs cold is obvious
+  t = t<0.5 ? 0.5*Math.pow(t/0.5,1.7) : 1-0.5*Math.pow((1-t)/0.5,1.7);
   const seg = t<0.5 ? 0 : 1, lt = t<0.5 ? t/0.5 : (t-0.5)/0.5;
   const a=stops[seg], b=stops[seg+1];
   return hex([lerp(a[0],b[0],lt),lerp(a[1],b[1],lt),lerp(a[2],b[2],lt)]);
@@ -3532,8 +3542,17 @@ function initResizer(id,panel,side){
   // the map and let a tap on a dot open the sheet.
   if(ranked.length && window.innerWidth>640){ select(ranked[0].ror_id,false); }
 
-  // wiring — no methodology popups anymore; the whole explanation lives in
-  // the always-open "How we score demand" section inside the legend.
+  // wiring — the method lives in the always-open legend section; the header
+  // "Sources" button opens one compact popup: the dated source table + links.
+  { const sr=document.getElementById("srcRows");
+    if(sr && SUM.sources) sr.innerHTML=SUM.sources.map(s=>
+      `<tr><td><b>${esc(s.label)}</b></td><td>${esc(s.org)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener">link ↗</a></td><td>${esc(s.vintage)}</td></tr>`).join("");
+    const sb=document.getElementById("srcBtn");
+    if(sb) sb.onclick=()=>document.getElementById("srcModal").classList.add("open");
+    document.getElementById("srcModalClose").onclick=()=>document.getElementById("srcModal").classList.remove("open");
+    document.getElementById("srcModal").onclick=(e)=>{if(e.target.id==="srcModal")e.currentTarget.classList.remove("open");};
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("srcModal").classList.remove("open");});
+  }
   // entity-type shape toggles (like the Hot/Warm/Cold tier toggles): click to strip/add that shape
   document.querySelectorAll(".lg-shapes [data-shape]").forEach(el=>{
     el.onclick=(e)=>{ e.stopPropagation();

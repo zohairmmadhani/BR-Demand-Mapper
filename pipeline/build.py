@@ -897,6 +897,7 @@ def main():
                  "months_to_readout": months_until(r.get("readout")),
                  "moment": trial_moment(r.get("phase"), r.get("sponsor_class"), r.get("status")),
                  "modalities": r.get("modalities") or [],
+                 "contacts": r.get("contacts") or [],
                  "link": f"https://clinicaltrials.gov/study/{r['nct']}"}
                 for r in sorted(ct_by_ror.get(ror_id, []), key=lambda x: (x.get("date") or ""), reverse=True)[:8]
             ],
@@ -965,6 +966,7 @@ def main():
                  "months_to_readout": months_until(r.get("readout")),
                  "moment": trial_moment(r.get("phase"), r.get("sponsor_class"), r.get("status")),
                  "modalities": r.get("modalities") or [],
+                 "contacts": r.get("contacts") or [],
                  "link": f"https://clinicaltrials.gov/study/{r['nct']}"}
                 for r in sorted(ct_list, key=lambda x: (x.get("date") or ""), reverse=True)[:8]
             ],

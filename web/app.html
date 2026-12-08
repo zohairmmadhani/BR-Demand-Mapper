@@ -495,6 +495,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .rcp{font-size:12px;color:var(--ink-soft);line-height:1.4}
 .rcp .rcrole{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
 .rcp a.dl{font-size:11.5px}
+.rcp .rcdim{color:var(--ink-faint,var(--ink-soft))}
 .rxcost{margin:6px 0;padding:6px 9px;border-radius:7px;background:color-mix(in srgb,#dc2626 9%,transparent);border:1px solid color-mix(in srgb,#dc2626 28%,transparent);font-size:12.5px;line-height:1.35;color:var(--ink)}
 .rxcost .rxn{color:var(--ink-soft);font-weight:600}
 .flag.oa{background:rgba(5,150,105,.14);color:var(--good)}
@@ -1480,11 +1481,22 @@ function drawDrawer(i){
       const ltfu=effY&&compY&&(parseInt(compY,10)-effY>=5);
       comp=`<span class="treg" title="ClinicalTrials.gov primary-completion date${ltfu?". For cell/gene therapies this is the FDA-mandated long-term (up to 15-yr) safety follow-up — a regulatory endpoint, not the efficacy readout":""}.">${ltfu?"follow-up":"completion"} ${esc(compY)}</span>`;
     }
+    // who to contact — straight off the CT.gov record (study contact + PI), no inference
+    const tc=(tr.contacts||[]).map(c=>{
+      const role=c.role?`<span class="rcrole">${esc(c.role)}</span> `:"";
+      const reach=c.email
+        ? ` &middot; <a class="dl" href="mailto:${esc(c.email)}">${esc(c.email)}</a>`
+        : (c.phone?` &middot; <span class="rcdim">${esc(c.phone)}</span>`:"");
+      const aff=c.affiliation?` &middot; ${esc(c.affiliation)}`:"";
+      return `<div class="rcp">${role}${esc(c.name)}${aff}${reach}</div>`;
+    }).join("");
+    const contactLine=tc?`<div class="rcwrap">${tc}</div>`:"";
     return `<div class="trow">
       <div class="tph">${ph}</div>
       <div class="tmid"><div class="tcond">${cond||mod||"Trial"}</div>
         <div class="tmeta">${st?`<span class="tstat${recruiting?' live':''}">${esc(st)}</span>`:""}${mod?` · ${mod}`:""}${tr.date?` · started ${esc(tr.date)}`:""}</div>
-        ${(eff||comp)?`<div class="tmeta2">${eff}${comp}</div>`:""}</div>
+        ${(eff||comp)?`<div class="tmeta2">${eff}${comp}</div>`:""}
+        ${contactLine}</div>
       <a class="dl" href="${esc(tr.link)}" target="_blank" rel="noopener">NCT &#8599;</a>
     </div>`;
   }).join("");
@@ -1496,7 +1508,7 @@ function drawDrawer(i){
     </ul>
     <div class="whypitch"><b>Best Full-Serve moment:</b> the months before each readout &mdash; mechanism, investor and regulatory figures all come due at once, fast, and stock art can&rsquo;t touch these modalities.</div>
     <div class="ttable">${trialRows}</div>
-    <div class="srcnote" style="margin-top:6px">Who to contact: each trial&rsquo;s sponsor &amp; study officials are listed on its ClinicalTrials.gov record &mdash; open the <b>NCT&nbsp;&#8599;</b> link.</div></div>`:"";
+    <div class="srcnote" style="margin-top:6px">Contacts are the study contact &amp; principal investigator printed on each ClinicalTrials.gov record &mdash; open <b>NCT&nbsp;&#8599;</b> for the full site-by-site list. Where none shows, the sponsor lists no public contact.</div></div>`:"";
 
   /* ---------- provenance: error papers THIS company co-authored ----------
      Error records file under the corresponding author's (academic) lab, so a

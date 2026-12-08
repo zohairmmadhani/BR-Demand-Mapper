@@ -839,12 +839,44 @@ def fetch_patents():
 # window) and credit the LEAD SPONSOR. An org launching these trials now is a
 # "rising demand" account — exactly where bespoke figure work will be needed.
 # ==========================================================================
+def _ct_contacts(cl):
+    """The people a rep would actually reach out to for one trial, straight off the
+    public ClinicalTrials.gov record — no inference, no enrichment:
+      - central contact(s): the "contact us about this study" person, usually with
+        a direct email / phone (present on most actively recruiting trials)
+      - overall official(s): the principal investigator / study director — the
+        scientific owner whose figures the readout will need.
+    Central (contactable) first, then the PI; dedup by name; at most two."""
+    out, seen = [], set()
+
+    def add(name, role, email=None, phone=None, aff=None):
+        name = (name or "").strip()
+        key = name.lower()
+        if not name or key in seen:
+            return
+        seen.add(key)
+        out.append({"name": name, "role": role,
+                    "email": (email or "").strip() or None,
+                    "phone": (phone or "").strip() or None,
+                    "affiliation": (aff or "").strip() or None})
+
+    for c in (cl.get("centralContacts") or []):
+        add(c.get("name"), "Study contact", c.get("email"), c.get("phone"))
+    for o in (cl.get("overallOfficials") or []):
+        role = (o.get("role") or "").replace("_", " ").title() or "Study official"
+        add(o.get("name"), role, None, None, o.get("affiliation"))
+    return out[:2]
+
+
 def _ct_pages(term, target):
     token, got = None, 0
     while got < target:
         params = {
             "query.term": f"{term} AND AREA[StartDate]RANGE[{C.WINDOW_START},MAX]",
-            "fields": "NCTId|LeadSponsorName|LeadSponsorClass|StartDate|PrimaryCompletionDate|Phase|OverallStatus|Condition",
+            "fields": ("NCTId|LeadSponsorName|LeadSponsorClass|StartDate|PrimaryCompletionDate"
+                       "|Phase|OverallStatus|Condition|CentralContactName|CentralContactEMail"
+                       "|CentralContactPhone|OverallOfficialName|OverallOfficialAffiliation"
+                       "|OverallOfficialRole"),
             "pageSize": C.FETCH["ct_page_size"], "sort": "StartDate:desc",
         }
         if token:
@@ -874,6 +906,8 @@ def _ct_pages(term, target):
                 # readout = primary-completion date: the data-readout moment that
                 # drives the investor / regulatory / publication figure crunch.
                 "readout": (sm.get("primaryCompletionDateStruct") or {}).get("date"),
+                # who to reach out to, straight off the public record
+                "contacts": _ct_contacts(ps.get("contactsLocationsModule") or {}),
             }
             yield idm.get("nctId"), sp.get("name"), sp.get("class"), st.get("date"), meta
             got += 1
@@ -901,7 +935,8 @@ def fetch_ct_trials():
                     rec = {"type": "ct_trial", "nct": nct, "org_key": sponsor,
                            "sponsor_class": cls, "date": start, "modalities": [],
                            "phase": meta["phase"], "status": meta["status"],
-                           "condition": meta["condition"], "readout": meta["readout"]}
+                           "condition": meta["condition"], "readout": meta["readout"],
+                           "contacts": meta.get("contacts") or []}
                     by_nct[nct] = rec
                 if field not in rec["modalities"]:
                     rec["modalities"].append(field)

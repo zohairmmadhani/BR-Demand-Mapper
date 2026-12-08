@@ -127,7 +127,7 @@ body.datamode #legend,body.datamode #drawer{display:none!important}
 .dvpop .popn{color:var(--ink-faint);font-size:12px}
 .dv-tier{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .modterm{cursor:default;border-bottom:1px dotted currentColor}
-header .count{font-size:14px;color:var(--ink-soft);background:none;border:none;font-family:inherit;cursor:pointer;padding:6px 8px;border-radius:9px;transition:background .12s}
+header .count{font-size:14px;color:var(--ink-soft);background:none;border:none;font-family:inherit;padding:6px 8px;border-radius:9px;display:inline-flex;align-items:center}
 header .count:hover{background:var(--chip)}
 header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .count-i{color:var(--ink-faint);margin-left:3px}
@@ -286,7 +286,7 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 #legend{position:fixed;top:60px;left:12px;z-index:430;padding:9px 11px;cursor:grab;width:184px;
   resize:both;overflow:auto;min-width:150px;max-width:460px;min-height:140px;max-height:84vh}
 #legend.drag{cursor:grabbing}
-.lg-ramp{height:8px;border-radius:5px;background:linear-gradient(90deg,#dc2626,#b0aaba,#2563eb)}
+.lg-ramp{height:8px;border-radius:5px;background:linear-gradient(90deg,#2563eb,#b0aaba,#dc2626)}
 .lg-rowx{display:flex;justify-content:space-between;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-faint);margin:3px 1px 8px}
 .lg-shapes{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:12px;color:var(--ink-soft)}
 .lg-shapes span{display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none;border-radius:5px;padding:1px 3px;transition:opacity .12s}
@@ -298,14 +298,18 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .lg-method{font-size:11.5px;line-height:1.5;color:var(--ink-faint)}
 .lg-method b{color:var(--ink-soft)}
 .lg-method a{display:inline-block;margin-top:4px;color:var(--accent);text-decoration:none;font-weight:600}
-/* "How we score" — a collapsible section folded INTO the legend (one draggable box) */
+/* "How we score" — always-open section folded INTO the legend (one draggable box) */
 #howsec{margin-top:8px;border-top:1px solid var(--border)}
-.how-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:none;color:var(--ink);font:700 12.5px/1.1 "Space Grotesk";letter-spacing:.5px;text-transform:uppercase;padding:9px 2px 7px;cursor:pointer}
-.how-chev{transition:transform .15s;color:var(--ink-faint)}
-#howsec.open .how-chev{transform:rotate(90deg)}
-.how-body{display:none;padding:2px 0 2px}
-#howsec.open .how-body{display:block}
-.how-lead{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin-bottom:8px}
+.how-h{color:var(--ink);font:700 12.5px/1.1 "Space Grotesk";letter-spacing:.5px;text-transform:uppercase;padding:9px 2px 6px}
+.how-body{display:block;padding:2px 0 2px}
+.how-lead{font-size:12px;color:var(--ink-soft);line-height:1.45;margin-bottom:7px}
+.how-note{font-size:11px;color:var(--ink-faint);line-height:1.45;margin-top:8px}
+.how-note b{color:var(--ink-soft)}
+.how-h2{margin-top:10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-faint)}
+.how-extra{margin-top:7px;gap:6px}
+.how-x{font-size:11.5px;line-height:1.4;color:var(--ink-soft);padding-left:12px;position:relative}
+.how-x::before{content:"•";position:absolute;left:1px;color:var(--ink-faint)}
+.how-x b{color:var(--ink);font-weight:700}
 .how-sig{padding:7px 0;border-top:1px solid var(--border)}
 .how-sigtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .how-name{font-size:13px;font-weight:700}
@@ -566,14 +570,16 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   background:linear-gradient(135deg,rgba(13,148,136,.16),rgba(13,148,136,.04));border:1px solid var(--border)}
 .wn-k{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-2);white-space:nowrap;padding-top:1px}
 .wn-b{font-size:14.5px;line-height:1.5;color:var(--ink)}
-.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:11px 0}
-.bcell{background:var(--chip);border:1px solid var(--border);border-radius:11px;padding:10px;text-align:center;cursor:default}
-.bcell .bn{font-family:"Space Grotesk";font-size:22px;font-weight:700;color:var(--ink);line-height:1}
-.bcell .bl{font-size:12px;color:var(--ink-soft);margin-top:3px;line-height:1.3}
-.bcell .bpct{font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--accent-2);margin-top:5px;text-transform:uppercase}
-.bcell .bpct.dim{color:var(--ink-faint);font-weight:600}
-.bcell.star{background:rgba(202,138,4,.10);border-color:rgba(202,138,4,.5)}
-.bcell.star .bn,.bcell.star .bpct{color:#b45309}
+.siglist{display:flex;flex-direction:column;gap:8px;margin:11px 0}
+.sig{background:var(--chip);border:1px solid var(--border);border-radius:11px;padding:10px 12px}
+.sig-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sig-n{font-family:"Space Grotesk";font-size:21px;font-weight:700;color:var(--ink);line-height:1}
+.sig-name{font-size:14px;font-weight:600;color:var(--ink)}
+.sig-pct{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.3px;color:var(--accent-2);text-transform:uppercase;white-space:nowrap}
+.sig-src{font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.4px;margin-top:4px}
+.sig-mean{font-size:12.5px;color:var(--ink-soft);line-height:1.45;margin-top:4px}
+.sig.star{background:rgba(202,138,4,.10);border-color:rgba(202,138,4,.5)}
+.sig.star .sig-n,.sig.star .sig-pct{color:#b45309}
 .ttable{display:flex;flex-direction:column;gap:5px;margin-top:6px}
 .trow{display:flex;align-items:center;gap:9px;background:var(--chip);border:1px solid var(--border);border-radius:9px;padding:7px 9px}
 .trow .tph{flex:0 0 auto;font-family:"Space Grotesk";font-size:12.5px;font-weight:700;color:var(--accent-2);min-width:52px}
@@ -648,15 +654,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="logo">◆</div>
   <h1>Demand Signal Mapper <span class="tag">· Full-Serve Upsell Radar</span></h1>
   <div class="spacer"></div>
-  <button class="count" id="countBtn" title="Click for full methodology. Flagged = at least one live, dated public demand signal — BioRender-fixable figure corrections & image-duplication retractions (Crossref / Retraction Watch), complex-modality preprints (bioRxiv/medRxiv), or a complex-modality trial pipeline (ClinicalTrials.gov). $ = each account's yearly figures × the Full-Serve per-figure fee. Click for the full breakdown."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> Full-Serve demand <span class="count-i">ⓘ</span></button>
-  <button class="iconbtn" id="exportBtn" title="Download the full ranked dataset — every account, every signal column — as a CSV you can open in Excel or your CRM">↓ Download CSV</button>
-  <button class="iconbtn" id="srcBtn" title="Where every number comes from">ⓘ <span class="btn-txt">Sources</span></button>
+  <div class="count" id="countBtn" title="Flagged = ≥1 live public demand signal. $ = yearly figures × Full-Serve fee. Full method in the legend."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> Full-Serve demand</div>
+  <button class="iconbtn" id="exportBtn" title="Full ranked dataset as CSV">↓ Download CSV</button>
 </header>
 
 <!-- LEGEND / layer toggles (draggable) -->
 <div id="legend" class="card">
   <div class="lg-ramp"></div>
-  <div class="lg-rowx"><span>high</span><span>low</span></div>
+  <div class="lg-rowx"><span>cold</span><span>hot</span></div>
   <div class="lg-shapes" title="Click an entity type to hide or show it on the map">
     <span data-shape="circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><circle cx="6.5" cy="6.5" r="5"/></svg>Academic</span>
     <span data-shape="square"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><rect x="2" y="2" width="9" height="9" rx="1"/></svg>Company</span>
@@ -669,12 +674,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:#8b83a6"></span> Warm 45–74</label>
   <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:#2563eb"></span> Cold &lt; 45</label>
   <div class="lg-rule"></div>
-  <div class="lg-method">
-    <b>Redder = more unmet figure demand.</b> 4 live public signals.
-    <a href="#" id="lgSrc">Sources ↗</a>
-  </div>
   <div id="howsec">
-    <button id="howToggle" class="how-h">How we score demand <span class="how-chev">▸</span></button>
+    <div class="how-h">How we score demand</div>
     <div class="how-body" id="howBody"></div>
   </div>
 </div>
@@ -686,53 +687,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="inner" id="drawerInner"></div>
 </div>
 
-
-<!-- ACCOUNTS & REVENUE POPUP (opened from the header count) -->
-<div id="modal">
-  <div class="box card">
-    <button class="dw-close" id="modalClose" style="position:sticky;float:right;top:0">✕</button>
-    <h2>The accounts &amp; the $/yr</h2>
-    <div class="msub" id="modalMethod"></div>
-
-    <h4 class="srch">How an account gets flagged</h4>
-    <ul class="mbul">
-      <li>It has ≥ 1 <b>live, dated public signal</b> tying figure work to that org.</li>
-      <li>4 scored signals, <b>weighted toward forward demand</b>: complex-modality <b>preprints</b> &amp; <b>trials</b> lead, then BioRender-fixable figure <b>corrections</b>, and a light touch of image-duplication <b>retractions</b>.</li>
-      <li>Each record is matched to the org by institution ID (ROR) — no guessing.</li>
-    </ul>
-
-    <h4 class="srch">How the $/yr is sized</h4>
-    <ul class="mbul">
-      <li><b>Figures per year × Full-Serve fee per figure.</b></li>
-      <li>Figures/yr ≈ recent papers × ~6 figures each.</li>
-      <li>We floor on flagged records, so a quiet account is never inflated.</li>
-    </ul>
-
-    <h4 class="srch">Demand vs. illustrator supply</h4>
-    <div id="demandSupply"></div>
-
-    <div class="srcnote" style="margin-top:16px">Every underlying source, weight &amp; limit → <a href="#" id="toSrc">Where every number comes from ↗</a></div>
-  </div>
-</div>
-
-<!-- DATA SOURCES POPUP (opened from the Sources button) -->
-<div id="srcModal">
-  <div class="box card">
-    <button class="dw-close" id="srcModalClose" style="position:sticky;float:right;top:0">✕</button>
-    <h2>Where every number comes from</h2>
-    <div class="msub">Every number traces to a dated public record or an editable assumption — no black box.</div>
-
-    <h4 class="srch srch-row">Data sources
-      <button class="iconbtn" id="srcDownload" title="Download the full ranked dataset (every account, every column) as CSV">↓ Download data</button></h4>
-    <table><thead><tr><th>Signal / layer</th><th>Source</th><th>Vintage</th></tr></thead><tbody id="srcRows"></tbody></table>
-
-    <h4 class="srch">Scoring weights</h4>
-    <div class="srcnote"><span id="weightLine"></span></div>
-
-    <h4 class="srch">Honest limits</h4>
-    <ul class="limits" id="limitRows"></ul>
-  </div>
-</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -1315,71 +1269,42 @@ function drawDrawer(i){
     i.recently_raised?`<span class="flagchip" style="background:rgba(180,83,9,.16);color:#f59e0b" title="Recently raised equity capital - budget now, about to spend">$ RAISED CAPITAL</span>`:""
   ].join("");
 
-  /* ---------- why now (one-line timing hook) ---------- */
-  const distCands=[
-    ["figure_corrections", i.layers.corrections, "figure corrections"],
-    ["retractions",        i.layers.retractions, "retractions"],
-    ["preprints",          i.layers.preprints,   "preprints"],
-    ["clinical_demand",    i.n_ct_trials,         "complex-modality trials"],
-    ["modality_fit",       i.n_modality_triggers, "complex-modality signals"],
-  ].filter(c=>(c[1]||0)>0 && rankPct(c[0])!=null)
-   .sort((a,b)=>rankPct(b[0])-rankPct(a[0]));
-  const lead=distCands[0];
-  const leadLine=lead?`<b>${topLabel(lead[0])}</b> on ${lead[2]}`:`Flagged by a <b>live complex-modality pipeline</b>`;
-  // name the freshest record by type, so "7 days ago" isn't ambiguous.
-  const RECNOUN={preprint:"preprint",correction:"figure correction",ct_trial:"clinical trial",retraction:"retraction"};
-  const freshType=RECNOUN[i.latest_trigger_type]||"public record";
-  const freshBit=i.recency_human?`Freshest: a <b>${freshType}</b> ${esc(i.recency_human)} ago${i.latest_venue?` on <i>${esc(i.latest_venue)}</i>`:""}.`:"";
-  // "accelerating" with the actual rate behind it (recent vs prior half-window).
-  const mom=(i.momentum&&i.momentum._all)||{};
-  const accelBit=i.accelerating
-    ? (mom.recent!=null&&mom.prior!=null
-        ? ` Picking up: <b>${nf(mom.recent)}</b> signal${mom.recent!==1?"s":""} in the last 18 months vs <b>${nf(mom.prior)}</b> the 18 before.`
-        : ` Signal rate is <b>accelerating</b>.`)
-    : "";
-  const whyNow=`<div class="whynow">
-    <div class="wn-k">Why now</div>
-    <div class="wn-b">${leadLine}.${accelBit} ${freshBit}</div>
-  </div>`;
-
-  /* ---------- the bottleneck: what public records flagged ---------- */
+  /* ---------- the bottleneck: what public records flagged ----------
+     This section now LEADS the profile — the signals we actually caught
+     and what each one means — in place of the old "why now" momentum
+     line (recent-vs-prior counts read as misleading for quiet orgs). */
   const sigDefs=[
-    {n:i.n_biorender_corrections, lbl:"BioRender-fixable corrections", k:"figure_corrections", tip:"Figure corrections where the visual is the kind BioRender makes (schematic / diagram / pathway / graphical abstract). Blot & micrograph corrections are excluded. A concrete, dated sign they produce exactly the figures we can help with - and got one wrong."},
-    {n:i.n_figure_retractions, lbl:"image-duplication retractions", k:"retractions", tip:"Retractions flagged by Retraction Watch as 'Duplication of/in Image' - a reused / relabelled figure panel, i.e. a figure-workflow failure. Highest precision, but sensitive: lead with the service, never the stumble."},
-    {n:i.n_modality_preprints, lbl:"complex-modality preprints", k:"preprints", tip:"Preprints in a complex modality (ADC, CAR-T, CRISPR, bispecific, PROTAC) - figures being made now, ahead of the journal version, grant or board deck."},
-    {n:i.n_ct_trials,        lbl:"complex-modality trials", k:"clinical_demand", tip:"Trials they sponsor in hard-to-draw modalities - bespoke figure demand (investor, regulatory, medical-affairs) heading their way."},
+    {n:i.n_modality_preprints, lbl:"complex-modality preprints", k:"preprints", src:"bioRxiv / medRxiv",
+      mean:"Figures being made right now — ahead of the journal, grant or board deck."},
+    {n:i.n_ct_trials, lbl:"complex-modality trials", k:"clinical_demand", src:"ClinicalTrials.gov",
+      mean:"Hard-to-draw modalities in their pipeline — investor, regulatory & medical-affairs figures incoming."},
+    {n:i.n_biorender_corrections, lbl:"BioRender-fixable corrections", k:"figure_corrections", src:"Europe PMC",
+      mean:"They fixed a schematic / pathway figure — exactly the kind BioRender makes."},
+    {n:i.n_figure_retractions, lbl:"image-duplication retractions", k:"retractions", src:"Retraction Watch",
+      mean:"A figure panel was reused or relabelled — a figure-workflow failure. Lead with the service."},
   ].filter(s=>(s.n||0)>0);
   let sigCells=sigDefs.map(s=>{
     const tl=s.k?topLabel(s.k):"";
     const lbl=s.n===1?s.lbl.replace(/s$/,""):s.lbl;   // "1 figure correction", not "corrections"
-    return `<div class="bcell" title="${esc(s.tip)}">
-      <div class="bn">${nf(s.n)}</div><div class="bl">${lbl}</div>
-      ${tl?`<div class="bpct">${tl}</div>`:""}</div>`;
+    return `<div class="sig">
+      <div class="sig-top"><span class="sig-n">${nf(s.n)}</span><span class="sig-name">${lbl}</span>${tl?`<span class="sig-pct">${tl}</span>`:""}</div>
+      <div class="sig-src">${esc(s.src)}</div>
+      <div class="sig-mean">${s.mean}</div>
+    </div>`;
   }).join("");
   // OVERLAP — shown ONLY when non-zero: a visual error that lands IN a complex modality
   // is the premium Full-Serve bullseye (rare; most figure pain is general-biology).
   if((i.n_visual_errors_in_modality||0)>0){
-    sigCells+=`<div class="bcell star" title="A figure correction or image-duplication retraction whose paper is itself in a complex modality (ADC / CAR-T / CRISPR / bispecific / PROTAC) — figure pain inside hard-to-draw science. The premium Full-Serve fit; most accounts have zero.">
-      <div class="bn">★ ${nf(i.n_visual_errors_in_modality)}</div>
-      <div class="bl">visual error${i.n_visual_errors_in_modality!==1?"s":""} in a complex modality</div>
-      <div class="bpct">premium fit</div></div>`;
+    sigCells+=`<div class="sig star">
+      <div class="sig-top"><span class="sig-n">★ ${nf(i.n_visual_errors_in_modality)}</span><span class="sig-name">visual error${i.n_visual_errors_in_modality!==1?"s":""} in a complex modality</span><span class="sig-pct">premium fit</span></div>
+      <div class="sig-mean">A fixable figure error inside hard-to-draw science — the premium Full-Serve bullseye. Most accounts have zero.</div>
+    </div>`;
   }
 
-  /* What they're working on — topic areas their flagged papers cluster in
-     (from i.fields). This replaces the wall of individual paper titles: the
-     category is what tells a Full-Serve rep where they can actually help. */
-  const fieldList=(i.fields||[]).filter(f=>f.field).slice(0,6);
-  const fieldChips=fieldList.map(f=>
-    `<span class="fchip" title="${f.count} flagged paper${f.count!==1?"s":""} in this area">${esc(f.field)} <b>${f.count}</b></span>`).join("");
-  const topF=fieldList.slice(0,2).map(f=>f.field);
-  const workSummary=topF.length
-    ? `Mostly <b>${esc(topF.join(" and "))}</b> — the pathway, mechanism and data figures stock icons can't cover.`
-    : "";
-  const workHtml=fieldChips?`<div class="worksec">
-    <div class="work-k">What they're working on</div>
-    <div class="fchips">${fieldChips}</div>
-    ${workSummary?`<div class="work-note">${workSummary}</div>`:""}
-  </div>`:"";
+  // (Removed the general "what they're working on" field chips — broad fields
+  //  like "Neuroscience" don't tie to bespoke-figure demand. The specific,
+  //  problem-relevant signal is the count of complex-modality papers/trials
+  //  above, and the per-modality breakdown further down.)
 
   const trigCards=(i.triggers||[]).map(c=>{
     const m=LAYER_META[c.type]||{label:c.type,color:"#64748b"};
@@ -1417,10 +1342,9 @@ function drawDrawer(i){
   const risingNote=i.rising_demand?`<b>No correction yet</b> &mdash; trial-driven. `:"";
   const rxCost=(i.retraction_cost_usd>0)?`<div class="rxcost" title="Editable estimate of the public research funding tied to each image-duplication retraction. Context for this account only — NOT part of the demand score and NOT shown on the map.">&#9888; ~$${shortUSD(i.retraction_cost_usd)} of publicly-funded research sits behind ${i.n_figure_retractions} image-duplication retraction${i.n_figure_retractions!==1?'s':''} here <span class="rxn">· editable estimate, not scored</span></div>`:"";
   const bottleneckHtml=`<div class="sec"><h4>What flagged them</h4>
-    <div class="modnote">${risingNote}Every count is a real, dated public record. Percentiles rank them against all ${(INST.length||0).toLocaleString()} mapped orgs.</div>
+    ${risingNote?`<div class="modnote">${risingNote}</div>`:""}
     ${rxCost}
-    ${sigCells?`<div class="bgrid">${sigCells}</div>`:""}
-    ${workHtml}
+    ${sigCells?`<div class="siglist">${sigCells}</div>`:""}
     ${trigCards.length?`<details class="collapse"><summary>&#9656; See the ${trigCards.length} source record${trigCards.length!==1?"s":""} (titles, dates, DOIs, preprint authors)</summary><div class="trigwrap" style="margin-top:6px">${trigCards.join("")}</div></details>`:""}
   </div>`;
 
@@ -1649,7 +1573,6 @@ function drawDrawer(i){
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
       ${scoreBig}
       <div class="badges">${brBadge}${flagChips}</div>
-      ${whyNow}
     </div>
     ${bottleneckHtml}
     ${trialsHtml}
@@ -1946,65 +1869,39 @@ function switchView(v){
 }
 
 /* ===================================================================
-   Sources modal
+   "How we score" — the single, always-open method panel inside the
+   legend. Weighted signals + their public source, how the $/yr is
+   sized, the demand-vs-supply gap (one line), and the one caveat.
+   Pulls live from SUM so copy never drifts. There is no separate
+   methodology popup — this section is the whole explanation.
 =================================================================== */
-function fillModal(){
-  // keep this short — the bulleted sections below carry the detail.
-  document.getElementById("modalMethod").textContent =
-    "Who's on the map and why the dollar figure is what it is — every input is public and dated.";
-  const sd=SUM.supply_demand;
-  const dsEl=document.getElementById("demandSupply");
-  if(sd && dsEl){
-    const nf=n=>Math.round(n).toLocaleString();
-    const accelPct=Math.round((sd.accelerating_share||0)*100);
-    dsEl.innerHTML=
-      `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 6px">
-         <div class="card" style="padding:10px"><div style="font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.5px">Figure demand / yr (orgs on this map)</div>
-           <div style="font-size:20px;font-weight:700">${nf(sd.demand_figures_per_year)}</div></div>
-         <div class="card" style="padding:10px"><div style="font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.5px">Specialist capacity / yr</div>
-           <div style="font-size:20px;font-weight:700">${nf(sd.supply_figures_per_year)}</div>
-           <div style="font-size:11px;color:var(--ink-soft)">${nf(sd.active_illustrators)} illustrators · ~${sd.graduates_per_year} new grads/yr</div></div>
-       </div>
-       <div class="card" style="padding:10px;border-left:3px solid var(--accent-2)">
-         <div style="font-size:13px"><b>Gap: ${nf(sd.delta_figures_per_year)} figures/yr</b> that trained illustrators cannot absorb${sd.demand_supply_ratio?` — demand runs ${sd.demand_supply_ratio}× specialist capacity`:""}.</div>
-         <div style="font-size:12px;color:var(--ink-soft);margin-top:4px">Producing just the figures on this map the specialist way would take <b>${nf(sd.illustrator_years_of_work_on_map)} illustrator-years</b>. And it's widening: <b>${accelPct}%</b> of mapped orgs show accelerating demand while the graduate pipeline stays flat.</div>
-       </div>
-       <div class="srcnote" style="margin:8px 0 4px">${esc(sd.note||"")}</div>`;
-  }
-  document.getElementById("srcRows").innerHTML = SUM.sources.map(s=>
-    `<tr><td><b>${esc(s.label)}</b><br><span style="color:var(--ink-faint)">${esc(s.note)}</span></td>
-      <td>${esc(s.org)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener">link ↗</a></td>
-      <td>${esc(s.vintage)}</td></tr>`).join("");
-  document.getElementById("limitRows").innerHTML = SUM.honest_limits.map(l=>`<li>${esc(l)}</li>`).join("");
-  const WLABEL={preprints:"Complex-modality preprints",clinical_demand:"Complex-modality trials",figure_corrections:"BioRender-fixable corrections",retractions:"Image-duplication retractions"};
-  document.getElementById("weightLine").innerHTML =
-    Object.entries(SUM.weights).sort((a,b)=>b[1]-a[1])
-      .map(([k,v])=>`<b>${Math.round(v*100)}%</b> ${esc(WLABEL[k]||k)}`).join(" · ");
-}
-
-/* The floating "How we score" card: the demand signals grouped into themes,
-   each with its real blended weight (from SUM.weights) and why it's weighted
-   that way, with sources cited. Weights sum live so the copy never drifts. */
 function fillHowCard(){
   const w=SUM.weights||{}; const pct=k=>Math.round((w[k]||0)*100);
+  const cf=n=>{n=Math.round(n||0); return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?Math.round(n/1e3)+"K":""+n;};
   const sig=[
-    {k:"preprints",        label:"Complex-modality preprints", note:"bioRxiv · demand first"},
-    {k:"clinical_demand",  label:"Complex-modality trials",    note:"ClinicalTrials.gov · pipeline"},
-    {k:"figure_corrections",label:"BioRender-fixable corrections", note:"Europe PMC · fixable figure"},
-    {k:"retractions",      label:"Image-duplication retractions", note:"Retraction Watch · proof"},
+    {k:"preprints",         label:"Complex-modality preprints",   src:"bioRxiv"},
+    {k:"clinical_demand",   label:"Complex-modality trials",      src:"ClinicalTrials.gov"},
+    {k:"figure_corrections",label:"BioRender-fixable corrections", src:"Europe PMC"},
+    {k:"retractions",       label:"Image-duplication retractions", src:"Retraction Watch"},
   ].sort((a,b)=>pct(b.k)-pct(a.k));
   const bullets=sig.map(s=>
-    `<li class="how-b"><span class="how-bwt">${pct(s.k)}%</span><span class="how-bl">${s.label}<em>${s.note}</em></span></li>`).join("");
+    `<li class="how-b"><span class="how-bwt">${pct(s.k)}%</span><span class="how-bl">${s.label}<em>${s.src}</em></span></li>`).join("");
+  const sd=SUM.supply_demand||{};
+  const gap = sd.demand_figures_per_year
+    ? `<li class="how-x"><b>Gap</b> ${cf(sd.demand_figures_per_year)} figures/yr needed vs ~${cf(sd.supply_figures_per_year)} specialist capacity — ${sd.demand_supply_ratio}× unmet, widening</li>`
+    : "";
   document.getElementById("howBody").innerHTML=
-    `<div class="how-lead">Score 0–100. Redder = more unmet figure demand.</div>
-     <ul class="how-list">${bullets}</ul>
-     <div class="how-qhead">Not scored · context</div>
-     <ul class="how-list dim">
-       <li>Modality fit — filter &amp; colour</li>
-       <li>Ability to pay — grants · R&amp;D</li>
-       <li>Headroom &amp; $/yr</li>
+    `<ul class="how-list">${bullets}</ul>
+     <ul class="how-list how-extra">
+       <li class="how-x"><b>$/yr</b> = figures/yr × Full-Serve fee</li>
+       ${gap}
      </ul>
-     <div class="how-foot"><a href="#" id="howSrc">Full method &amp; sources ↗</a></div>`;
+     <div class="how-h2">Limits</div>
+     <ul class="how-list how-extra">
+       <li class="how-x">Every number = a dated public record, no black box</li>
+       <li class="how-x">Map = orgs with a live trigger (a slice of the field)</li>
+       <li class="how-x">$/yr uses editable assumptions</li>
+     </ul>`;
 }
 
 /* ===================================================================
@@ -2116,16 +2013,7 @@ function initResizer(id,panel,side){
   (LS.get("entities",[])||[]).forEach(e=>selEntities.add(e));
 
   initMap(); setTiles();
-  fillModal();
   fillHowCard();
-  const _gn=document.getElementById("genNote");
-  if(_gn){ _gn.innerHTML =
-    `Data as of ${esc(SUM.generated_at.slice(0,10))} · ${SUM.totals.institutions} orgs · `+
-    `${SUM.totals.attributed} triggers mapped · ${SUM.totals.countries} countries · `+
-    `$${shortUSD(SUM.totals.opportunity_size_usd)} total opportunity. `+
-    `<a href="#" id="srcLink" style="color:var(--accent)">Methodology ↗</a>`;
-    document.getElementById("srcLink").onclick=(e)=>{e.preventDefault();document.getElementById("modal").classList.add("open");};
-  }
 
   computeSignalStats();  // per-signal distribution + significance (for the pills)
   renderSignals();   // left-rail grouped bracket-pill signal rows
@@ -2138,22 +2026,8 @@ function initResizer(id,panel,side){
   // the map and let a tap on a dot open the sheet.
   if(ranked.length && window.innerWidth>640){ select(ranked[0].ror_id,false); }
 
-  // wiring
-  const openModal=id=>document.getElementById(id).classList.add("open");
-  const closeModal=id=>document.getElementById(id).classList.remove("open");
-  // header count → accounts & revenue popup; Sources button → data-sources popup
-  document.getElementById("countBtn").onclick=()=>openModal("modal");
-  document.getElementById("srcBtn").onclick=()=>openModal("srcModal");
-  { const ls=document.getElementById("lgSrc"); if(ls) ls.onclick=(e)=>{e.preventDefault();openModal("srcModal");}; }
-  { const ts=document.getElementById("toSrc"); if(ts) ts.onclick=(e)=>{e.preventDefault();closeModal("modal");openModal("srcModal");}; }
-  { const sd=document.getElementById("srcDownload"); if(sd) sd.onclick=(e)=>{e.stopPropagation();exportCSV();}; }
-  // "How we score" card: open by default, collapsible, state remembered.
-  { // "How we score" is now a collapsible section INSIDE the legend (one draggable box)
-    const hs0=document.getElementById("howsec"), ht=document.getElementById("howToggle");
-    if(LS.get("howOpen",true)) hs0.classList.add("open");
-    ht.onclick=(e)=>{ e.stopPropagation(); LS.set("howOpen", hs0.classList.toggle("open")); };
-    const hs=document.getElementById("howSrc"); if(hs) hs.onclick=(e)=>{e.preventDefault();openModal("srcModal");};
-  }
+  // wiring — no methodology popups anymore; the whole explanation lives in
+  // the always-open "How we score demand" section inside the legend.
   // entity-type shape toggles (like the Hot/Warm/Cold tier toggles): click to strip/add that shape
   document.querySelectorAll(".lg-shapes [data-shape]").forEach(el=>{
     el.onclick=(e)=>{ e.stopPropagation();
@@ -2163,11 +2037,6 @@ function initResizer(id,panel,side){
       renderMarkers(); renderList();
     };
   });
-  document.getElementById("modalClose").onclick=()=>closeModal("modal");
-  document.getElementById("srcModalClose").onclick=()=>closeModal("srcModal");
-  document.getElementById("modal").onclick=(e)=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open");};
-  document.getElementById("srcModal").onclick=(e)=>{if(e.target.id==="srcModal")e.currentTarget.classList.remove("open");};
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal("modal");closeModal("srcModal");}});
   document.getElementById("exportBtn").onclick=exportCSV;
   document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderMarkers();renderList();};
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});

@@ -943,7 +943,7 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .morebtn:hover{border-color:var(--accent);color:var(--ink)}
 
 /* legend */
-#legend{position:fixed;top:60px;left:12px;z-index:430;padding:9px 11px;cursor:grab;width:184px;
+#legend{position:fixed;top:60px;left:12px;z-index:430;padding:9px 11px;cursor:grab;width:192px;
   resize:both;overflow:auto;min-width:150px;max-width:460px;min-height:140px;max-height:84vh}
 #legend.drag{cursor:grabbing}
 .lg-ramp{height:8px;border-radius:5px;background:linear-gradient(90deg,#2563eb,#807896,#dc2626)}
@@ -953,8 +953,12 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .lg-shapes span:hover{background:var(--chip)}
 .lg-shapes span.off{opacity:.3;text-decoration:line-through}
 .lg-shapes svg{flex:none}
-.lg-size{font-size:11px;color:var(--ink-faint);margin:8px 0 2px}
-.lg-rule{height:1px;background:var(--border);margin:8px 0 6px}
+.lg-size{font-size:11px;color:var(--ink-faint);margin:7px 0 2px}
+.lg-rule{height:1px;background:var(--border);margin:7px 0 5px}
+.lg-filters{display:flex;flex-wrap:wrap;gap:4px 12px}
+.modbul{margin:5px 0 2px;padding-left:16px;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.modbul li{margin:3px 0}
+.modbul b{color:var(--ink)}
 .lg-method{font-size:11.5px;line-height:1.5;color:var(--ink-faint)}
 .lg-method b{color:var(--ink-soft)}
 .lg-method a{display:inline-block;margin-top:4px;color:var(--accent);text-decoration:none;font-weight:600}
@@ -993,8 +997,9 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .how-src{font-size:11px;color:var(--ink-faint);line-height:1.4}
 .how-foot{margin-top:10px}
 .how-foot a{font-size:12px;color:var(--accent);text-decoration:none;font-weight:600}
-.lg-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;margin:3px 0;font-size:12.5px;color:var(--ink-soft)}
+.lg-toggle{display:flex;align-items:center;gap:5px;cursor:pointer;margin:0;font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
 .lg-toggle input{accent-color:var(--accent);margin:0}
+#tgHot{accent-color:#dc2626}#tgWarm{accent-color:#8b83a6}#tgCold{accent-color:#2563eb}
 .lg-pin{width:9px;height:9px;border-radius:50%;flex:none}
 
 /* right drawer */
@@ -1353,11 +1358,13 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <span data-shape="triangle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 11 L1 11 Z"/></svg>Hospital</span>
     <span data-shape="diamond"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 6.5 L6.5 12 L1 6.5 Z"/></svg>Gov / Inst</span>
   </div>
-  <div class="lg-size">shape = entity type (click to filter) · size = deal $/yr · click a dot for detail</div>
+  <div class="lg-size">shape = type (click to filter) · size = deal $/yr · click for detail</div>
   <div class="lg-rule"></div>
-  <label class="lg-toggle"><input type="checkbox" id="tgHot" checked><span class="lg-pin" style="background:#dc2626"></span> Hot ≥ 75</label>
-  <label class="lg-toggle"><input type="checkbox" id="tgWarm" checked><span class="lg-pin" style="background:#8b83a6"></span> Warm 45–74</label>
-  <label class="lg-toggle"><input type="checkbox" id="tgCold" checked><span class="lg-pin" style="background:#2563eb"></span> Cold &lt; 45</label>
+  <div class="lg-filters">
+    <label class="lg-toggle" title="Score ≥ 75"><input type="checkbox" id="tgHot" checked> Hot</label>
+    <label class="lg-toggle" title="Score 45–74"><input type="checkbox" id="tgWarm" checked> Warm</label>
+    <label class="lg-toggle" title="Score &lt; 45"><input type="checkbox" id="tgCold" checked> Cold</label>
+  </div>
   <div id="howsec">
     <div class="how-h">How we score demand</div>
     <div class="how-body" id="howBody"></div>
@@ -2788,7 +2795,6 @@ function drawDrawer(i){
     ? `<span class="brbadge on" title="Their papers credit BioRender in the acknowledgements — already a customer, so Full-Serve is an upgrade on their hardest figures.">✓ On BioRender</span>`
     : `<span class="brbadge off" title="No BioRender credit found in their public papers — a net-new Full-Serve opportunity.">✗ Not on BioRender</span>`;
   const flagChips=[
-    i.accelerating?`<span class="flagchip" style="background:rgba(13,148,136,.15);color:var(--accent-2)" title="Their demand signals are speeding up vs a year ago, while the trained-illustrator pool stays flat — so their supply–demand gap is widening fastest.">&#9650; DEMAND ACCELERATING</span>`:"",
     i.rising_demand?`<span class="flagchip" style="background:rgba(124,58,237,.16);color:#a78bfa" title="A live complex-modality clinical pipeline, no published correction yet - the figure workload is coming">&#9670; PIPELINE BUILDING</span>`:"",
     i.recently_raised?`<span class="flagchip" style="background:rgba(180,83,9,.16);color:#f59e0b" title="Recently raised equity capital - budget now, about to spend">$ RAISED CAPITAL</span>`:""
   ].join("");
@@ -2919,7 +2925,11 @@ function drawDrawer(i){
     </div>`;
   }).join("");
   const trialsHtml=trials.length?`<div class="sec"><h4>Clinical pipeline &mdash; ${i.n_ct_trials} complex-modality trial${i.n_ct_trials!==1?'s':''}</h4>
-    <div class="modnote">Each trial drives figures at two moments: the estimated <b>efficacy readout</b> (publications, fundraising, launch — the real crunch) and the registered <b>completion / long-term follow-up</b> on ClinicalTrials.gov. Both shown per trial below:</div>
+    <div class="modnote">Two figure-driving moments per trial:</div>
+    <ul class="modbul">
+      <li><b>Efficacy readout</b> (est.) &mdash; the real crunch: publications, fundraising, launch</li>
+      <li><b>Completion / long-term follow-up</b> &mdash; as registered on ClinicalTrials.gov</li>
+    </ul>
     <div class="ttable">${trialRows}</div></div>`:"";
 
   /* ---------- provenance: error papers THIS company co-authored ----------
@@ -3411,7 +3421,7 @@ function fillHowCard(){
   ].sort((a,b)=>pct(b.k)-pct(a.k));
   const bullets=sig.map(s=>
     `<li class="how-b"><span class="how-bwt">${pct(s.k)}%</span><span class="how-bl">${s.label}<em>${s.src}</em><span class="how-bm">${s.mean}</span></span></li>`).join("");
-  const modNote=`<div class="how-mod"><b>Complex modalities</b> = the hard-to-draw new drug classes: bispecific antibodies, antibody-drug conjugates (ADCs), CAR-T / cell therapies, CRISPR / gene editing, and radiopharmaceuticals / PROTAC degraders. <span class="how-modsrc">Taken from the pharma industry&rsquo;s standard &ldquo;new modalities&rdquo; taxonomy (per BCG &amp; IQVIA) &mdash; the classes with no reusable stock art.</span></div>`;
+  const modNote=`<div class="how-mod"><b>Complex modalities</b> = hard-to-draw new drug classes: bispecifics, ADCs, CAR-T / cell therapies, CRISPR / gene editing, radiopharma / PROTAC degraders. <span class="how-modsrc">Pharma&rsquo;s standard &ldquo;new modalities&rdquo; list (BCG, IQVIA) &mdash; no stock art exists.</span></div>`;
   const sd=SUM.supply_demand||{};
   const gap = sd.demand_figures_per_year
     ? `<div class="how-h2">Overall gap</div>

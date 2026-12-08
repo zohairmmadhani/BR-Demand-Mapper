@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:07:23",
+  "generated_at": "2026-12-08T09:18:37",
   "window": {
     "start": "2023-12-10",
     "end": "2026-12-08",
@@ -18,7 +18,7 @@
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 171827182
+    "opportunity_size_usd": 186212134
   },
   "tiers": [
     {
@@ -26,30 +26,30 @@
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
       "count": 290,
-      "opportunity_size_usd": 86943782
+      "opportunity_size_usd": 88309874
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
       "count": 132,
-      "opportunity_size_usd": 15841137
+      "opportunity_size_usd": 16169457
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
       "count": 739,
-      "opportunity_size_usd": 69042263
+      "opportunity_size_usd": 81732803
     }
   ],
   "segment_stats": {
     "_all": {
       "n": 1161,
       "hot_rate": 25.0,
-      "median_deal_usd": 32400,
-      "mean_nih_usd": 14383706,
-      "pct_funded": 9.8,
+      "median_deal_usd": 43092,
+      "mean_nih_usd": 14878572,
+      "pct_funded": 10.2,
       "pct_accelerating": 69.9,
       "pct_modality": 23.5,
       "mean_preprints": 14.36
@@ -57,9 +57,9 @@
     "University": {
       "n": 570,
       "hot_rate": 23.9,
-      "median_deal_usd": 114998,
-      "mean_nih_usd": 18834604,
-      "pct_funded": 15.1,
+      "median_deal_usd": 134676,
+      "mean_nih_usd": 19086271,
+      "pct_funded": 15.6,
       "pct_accelerating": 81.9,
       "pct_modality": 23.5,
       "mean_preprints": 24.41
@@ -67,7 +67,7 @@
     "Hospital / medical": {
       "n": 220,
       "hot_rate": 28.6,
-      "median_deal_usd": 21600,
+      "median_deal_usd": 25164,
       "mean_nih_usd": 10697902,
       "pct_funded": 5.0,
       "pct_accelerating": 58.2,
@@ -77,9 +77,9 @@
     "Research institute": {
       "n": 237,
       "hot_rate": 13.9,
-      "median_deal_usd": 11124,
-      "mean_nih_usd": 14409941,
-      "pct_funded": 6.3,
+      "median_deal_usd": 14040,
+      "mean_nih_usd": 16228882,
+      "pct_funded": 6.8,
       "pct_accelerating": 59.1,
       "pct_modality": 15.2,
       "mean_preprints": 4.08
@@ -87,7 +87,7 @@
     "Government lab": {
       "n": 44,
       "hot_rate": 9.1,
-      "median_deal_usd": 5400,
+      "median_deal_usd": 8316,
       "mean_nih_usd": 4433274,
       "pct_funded": 4.5,
       "pct_accelerating": 52.3,
@@ -107,7 +107,7 @@
     "Other": {
       "n": 10,
       "hot_rate": 30.0,
-      "median_deal_usd": 10044,
+      "median_deal_usd": 10800,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
       "pct_accelerating": 50.0,
@@ -194,13 +194,13 @@
     }
   },
   "supply_demand": {
-    "demand_figures_per_year": 9101760,
-    "captured_demand_figures_per_year": 182034,
+    "demand_figures_per_year": 9902784,
+    "captured_demand_figures_per_year": 198055,
     "supply_figures_per_year": 240000,
     "illustrator_capacity_per_year": 240000,
-    "delta_figures_per_year": 8861760,
-    "demand_supply_ratio": 37.9,
-    "illustrator_years_of_work_on_map": 75848,
+    "delta_figures_per_year": 9662784,
+    "demand_supply_ratio": 41.3,
+    "illustrator_years_of_work_on_map": 82523,
     "active_illustrators": 2000,
     "graduates_per_year": 75,
     "accelerating_orgs": 812,

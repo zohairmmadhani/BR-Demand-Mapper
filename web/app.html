@@ -779,7 +779,7 @@ const SIGNALS = [
    desc:"Retractions whose Retraction Watch reason is 'Duplication of/in Image' — a reused / copy-pasted / relabelled figure panel, i.e. a figure-workflow failure. The highest-precision 'their visuals failed' signal; rare and sensitive, so lead with the service, never the stumble.",
    brackets:[{t:1,label:"≥ 1 image-duplication retraction"},{t:2,label:"≥ 2"}]},
   {key:"preprints",          label:"Complex-modality preprints", layer:"preprint", dir:"gte", group:"forward", fmt:"int",
-   desc:"Preprints posted to bioRxiv / medRxiv in the last 120 days whose topic is a complex modality (ADC, CAR-T, CRISPR, bispecific, PROTAC/radiopharma), attributed to the corresponding-author's institution. A preprint appears months before the journal version, gets revised (v2/v3) and reformatted for publication — the earliest point to reach a lab producing hard-to-draw figures.",
+   desc:"Preprints posted to bioRxiv / medRxiv in the last 6 months whose topic is a complex modality (ADC, CAR-T, CRISPR, bispecific, PROTAC/radiopharma), attributed to the corresponding-author's institution. A preprint appears months before the journal version, gets revised (v2/v3) and reformatted for publication — the earliest point to reach a lab producing hard-to-draw figures.",
    brackets:[{t:1,label:"≥ 1 complex-modality preprint"},{t:3,label:"≥ 3"},{t:6,label:"≥ 6"}]},
   {key:"clinical_demand",    label:"Complex-modality trials",  layer:"clinical", dir:"gte", group:"forward", fmt:"int",
    desc:"Complex-modality CLINICAL TRIALS they sponsor, from ClinicalTrials.gov — forward demand heading into investor, regulatory and medical-affairs figure work. Each trial shows its phase and recruitment status.",
@@ -1290,7 +1290,7 @@ function drawDrawer(i){
      and what each one means — in place of the old "why now" momentum
      line (recent-vs-prior counts read as misleading for quiet orgs). */
   const sigDefs=[
-    {n:i.n_modality_preprints, lbl:"complex-modality preprints", k:"preprints", src:"bioRxiv / medRxiv · last 120 days",
+    {n:i.n_modality_preprints, lbl:"complex-modality preprints", k:"preprints", src:"bioRxiv / medRxiv · last 6 months",
       mean:"Figures being made right now — ahead of the journal, grant or board deck. Rare: most orgs have zero in this window."},
     {n:i.n_ct_trials, lbl:"complex-modality trials", k:"clinical_demand", src:"ClinicalTrials.gov · started in last 36 mo",
       mean:"Hard-to-draw modalities in their pipeline — investor, regulatory & medical-affairs figures incoming."},
@@ -1322,14 +1322,6 @@ function drawDrawer(i){
      papers/pipelines that each generate bespoke, hard-to-draw figures. Falls
      back to the figure errors we caught in BioRender's wheelhouse. It's a
      count of what we found below (no /yr claim), so it just rolls up the rows. */
-  const bespokeN=(i.n_modality_preprints||0)+(i.n_ct_trials||0);
-  const errN=(i.n_biorender_corrections||0)+(i.n_figure_retractions||0);
-  const flaggedLead = bespokeN>0
-    ? `<div class="flagged-lead"><b>${nf(bespokeN)}</b> complex-modality ${bespokeN===1?"paper / trial":"papers &amp; trials"} that each demand bespoke, hard-to-draw figures:</div>`
-    : errN>0
-      ? `<div class="flagged-lead"><b>${nf(errN)}</b> figure ${errN===1?"error":"errors"} in exactly the diagrams BioRender makes:</div>`
-      : "";
-
   // (Removed the general "what they're working on" field chips — broad fields
   //  like "Neuroscience" don't tie to bespoke-figure demand. The specific,
   //  problem-relevant signal is the count of complex-modality papers/trials
@@ -1371,7 +1363,6 @@ function drawDrawer(i){
   const risingNote=i.rising_demand?`<b>No correction yet</b> &mdash; trial-driven. `:"";
   const rxCost=(i.retraction_cost_usd>0)?`<div class="rxcost" title="Editable estimate of the public research funding tied to each image-duplication retraction. Context for this account only — NOT part of the demand score and NOT shown on the map.">&#9888; ~$${shortUSD(i.retraction_cost_usd)} of publicly-funded research sits behind ${i.n_figure_retractions} image-duplication retraction${i.n_figure_retractions!==1?'s':''} here <span class="rxn">· editable estimate, not scored</span></div>`:"";
   const bottleneckHtml=`<div class="sec"><h4>What flagged them</h4>
-    ${flaggedLead}
     ${risingNote?`<div class="modnote">${risingNote}</div>`:""}
     ${rxCost}
     ${sigCells?`<div class="siglist">${sigCells}</div>`:""}
@@ -1926,7 +1917,7 @@ function fillHowCard(){
   const w=SUM.weights||{}; const pct=k=>Math.round((w[k]||0)*100);
   const cf=n=>{n=Math.round(n||0); return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?Math.round(n/1e3)+"K":""+n;};
   const sig=[
-    {k:"preprints",         label:"Complex-modality preprints",   src:"bioRxiv / medRxiv · last 120 days",
+    {k:"preprints",         label:"Complex-modality preprints",   src:"bioRxiv / medRxiv · last 6 months",
       mean:"Bespoke figures being drawn right now — ahead of the journal, grant or board deck. Rare: most orgs have zero in the window, so even a few rank high."},
     {k:"clinical_demand",   label:"Complex-modality trials",      src:"ClinicalTrials.gov · started in last 36 mo",
       mean:"Hard-to-draw modalities in their pipeline — investor, regulatory & medical-affairs figures incoming."},
@@ -1940,7 +1931,7 @@ function fillHowCard(){
   const sd=SUM.supply_demand||{};
   const gap = sd.demand_figures_per_year
     ? `<div class="how-h2">Overall gap</div>
-       <div class="how-gap"><b>~${cf(sd.demand_figures_per_year)} bespoke figures/yr</b> are needed across the orgs on this map (their yearly figure load), vs only <b>~${cf(sd.supply_figures_per_year)}</b> that the world's ~${(sd.active_illustrators||0).toLocaleString()} trained medical illustrators can produce — <b>${sd.demand_supply_ratio}× more demand than supply</b>. And it keeps widening: publications climb year over year — AI will push that harder — while illustrator graduate classes stay flat or shrink.</div>`
+       <div class="how-gap"><b>~${cf(sd.demand_figures_per_year)} figures/yr</b> needed vs <b>~${cf(sd.supply_figures_per_year)}</b> the world's ~${(sd.active_illustrators||0).toLocaleString()} medical illustrators can make — a <b>${sd.demand_supply_ratio}× gap</b>, widening as papers (and AI) grow while illustrator ranks stay flat.</div>`
     : "";
   document.getElementById("howBody").innerHTML=
     `<ul class="how-list">${bullets}</ul>${gap}`;

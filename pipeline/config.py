@@ -94,7 +94,7 @@ LAYERS_ENABLED = {
 # --------------------------------------------------------------------------
 PREPRINT_API = "https://api.biorxiv.org/details"
 PREPRINT_SERVERS = ["biorxiv", "medrxiv"]
-PREPRINT_WINDOW_DAYS = 120       # how far back a preprint still counts as "fresh demand"
+PREPRINT_WINDOW_DAYS = 180       # how far back a preprint still counts as "fresh demand" (~6 months)
 PREPRINT_MAX_PAGES = 900         # per server safety cap (30 records/page)
 PREPRINT_END = TODAY.isoformat()
 PREPRINT_START = (TODAY - _dt.timedelta(days=PREPRINT_WINDOW_DAYS)).isoformat()
@@ -127,7 +127,7 @@ SOURCES = [
     {"key": "biorxiv_preprints",
      "label": "Preprints (bioRxiv / medRxiv) — earliest visual-demand signal",
      "org": "bioRxiv / medRxiv (Cold Spring Harbor Laboratory)",
-     "vintage": f"last {PREPRINT_WINDOW_DAYS} days",
+     "vintage": "last 6 months",
      "url": "https://api.biorxiv.org/",
      "note": "Just-posted preprints, attributed to the corresponding-author "
              "institution the API prints on every record. The score counts only "

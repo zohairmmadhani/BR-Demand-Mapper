@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-07T23:26:39",
+  "generated_at": "2026-12-08T01:06:28",
   "window": {
-    "start": "2023-12-09",
-    "end": "2026-12-07",
+    "start": "2023-12-10",
+    "end": "2026-12-08",
     "months": 36
   },
   "totals": {
-    "institutions": 1160,
+    "institutions": 1161,
     "trigger_events": 19267,
-    "attributed": 18328,
-    "unattributed": 939,
+    "attributed": 18329,
+    "unattributed": 938,
     "countries": 76,
     "layer_totals": {
-      "corrections": 1507,
+      "corrections": 1508,
       "figure": 361,
       "retractions": 154,
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 189291652
+    "opportunity_size_usd": 189297052
   },
   "tiers": [
     {
@@ -39,20 +39,20 @@
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 738,
-      "opportunity_size_usd": 77973942
+      "count": 739,
+      "opportunity_size_usd": 77979342
     }
   ],
   "segment_stats": {
     "_all": {
-      "n": 1160,
+      "n": 1161,
       "hot_rate": 25.0,
-      "median_deal_usd": 46440,
-      "mean_nih_usd": 14396106,
+      "median_deal_usd": 46332,
+      "mean_nih_usd": 14383706,
       "pct_funded": 9.8,
-      "pct_accelerating": 70.0,
+      "pct_accelerating": 69.9,
       "pct_modality": 23.5,
-      "mean_preprints": 14.37
+      "mean_preprints": 14.36
     },
     "University": {
       "n": 570,
@@ -75,14 +75,14 @@
       "mean_preprints": 6.25
     },
     "Research institute": {
-      "n": 236,
-      "hot_rate": 14.0,
+      "n": 237,
+      "hot_rate": 13.9,
       "median_deal_usd": 21600,
-      "mean_nih_usd": 14471001,
-      "pct_funded": 6.4,
-      "pct_accelerating": 59.3,
-      "pct_modality": 15.3,
-      "mean_preprints": 4.1
+      "mean_nih_usd": 14409941,
+      "pct_funded": 6.3,
+      "pct_accelerating": 59.1,
+      "pct_modality": 15.2,
+      "mean_preprints": 4.08
     },
     "Government lab": {
       "n": 44,
@@ -204,7 +204,7 @@
     "active_illustrators": 2000,
     "graduates_per_year": 75,
     "accelerating_orgs": 812,
-    "accelerating_share": 0.7,
+    "accelerating_share": 0.699,
     "by_modality": [
       {
         "field": "Cell therapies (CAR-T / TCR-T / in-vivo CAR)",
@@ -682,7 +682,7 @@
       "key": "europepmc_corrections",
       "label": "Figure corrections BioRender could have made (schematic/diagram/pathway)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-09 to 2026-12-07",
+      "vintage": "2023-12-10 to 2026-12-08",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "Correction/erratum notices, filtered two ways: (1) the notice is about a FIGURE, and (2) the figure is BioRender-ADDRESSABLE — a schematic, mechanism/pathway diagram, graphical abstract or illustration. A doctored western blot or a mislabelled micrograph is excluded, because BioRender draws explanatory art, it can't fix an imaging/blot problem. The honest 'could BioRender have helped?' signal, and the primary demand trigger."
     },
@@ -690,7 +690,7 @@
       "key": "crossref_retractions",
       "label": "Figure-caused retractions (Retraction Watch reasons)",
       "org": "Retraction Watch Database (open via Crossref Labs)",
-      "vintage": "2023-12-09 to 2026-12-07",
+      "vintage": "2023-12-10 to 2026-12-08",
       "url": "https://api.labs.crossref.org/data/retractionwatch",
       "note": "Retractions joined by DOI to the Retraction Watch reason taxonomy; the score counts ONLY the single reason 'Duplication of/in Image' — a reused / copy-pasted / relabelled figure panel. That is a figure-WORKFLOW failure (sloppy hand-assembly, no source-of-truth), the most on-message and least accusatory image reason. Broader image reasons (manipulation, falsification) are tracked but NOT scored. Rare, so weighted modestly and framed as sensitive supporting evidence, never an opener."
     },
@@ -698,7 +698,7 @@
       "key": "biorxiv_preprints",
       "label": "Preprints (bioRxiv / medRxiv) — earliest visual-demand signal",
       "org": "bioRxiv / medRxiv (Cold Spring Harbor Laboratory)",
-      "vintage": "last 120 days",
+      "vintage": "last 6 months",
       "url": "https://api.biorxiv.org/",
       "note": "Just-posted preprints, attributed to the corresponding-author institution the API prints on every record. The score counts only COMPLEX-MODALITY preprints (title matches the modality vocabulary) — the earliest demand in exactly the drawn-from-scratch science Full-Serve sells, before any journal or correction."
     },
@@ -714,7 +714,7 @@
       "key": "europepmc_pubvolume",
       "label": "Publication volume per institution (deal size)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-09 to 2026-12-07",
+      "vintage": "2023-12-10 to 2026-12-08",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "hitCount of AFF:\"<institution>\" in the window — how many figures they produce."
     },
@@ -722,7 +722,7 @@
       "key": "europepmc_biorender",
       "label": "Existing BioRender usage (net-new vs. upsell)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-09 to 2026-12-07",
+      "vintage": "2023-12-10 to 2026-12-08",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "hitCount of 'BioRender' AND AFF:\"<institution>\"."
     },
@@ -738,7 +738,7 @@
       "key": "budget_model",
       "label": "Budget / ability to pay (incl. companies)",
       "org": "Derived: NIH RePORTER $ + publication & patent scale",
-      "vintage": "2023-12-09 to 2026-12-07",
+      "vintage": "2023-12-10 to 2026-12-08",
       "url": "https://api.reporter.nih.gov/",
       "note": "Blends NIH grant $ (where visible) with publication volume and patent activity so well-funded biotech/pharma companies (no NIH $) still score as high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."
     },
@@ -746,7 +746,7 @@
       "key": "clinical_demand",
       "label": "Complex-modality clinical pipeline (demand momentum)",
       "org": "ClinicalTrials.gov (v2 API)",
-      "vintage": "2023-12-09 to 2026-12-07 (by trial start date)",
+      "vintage": "2023-12-10 to 2026-12-08 (by trial start date)",
       "url": "https://clinicaltrials.gov/",
       "note": "Trials in the high-complexity modalities (bispecifics, ADCs, CRISPR/base editing, CAR-T/TCR-T, radioligand/PROTAC) credited to their lead sponsor. An org launching these trials NOW is a rising-demand account — recent starts are recency-weighted, and a sponsor with enough recent trials but no publishing/patent trigger still enters the map as a forward-looking lead (how growing companies surface). Also feeds budget."
     },
@@ -770,7 +770,7 @@
       "key": "corresponding_author",
       "label": "Corresponding-author contact (public paper metadata)",
       "org": "Europe PMC author records",
-      "vintage": "2023-12-09 to 2026-12-07",
+      "vintage": "2023-12-10 to 2026-12-08",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "Name + email of the corresponding author, read straight from the correction's own Europe PMC record. These are the contact details the authors themselves printed in the paper so readers can reach them — public publication metadata, not private data. Shown so a rep can reach the actual person behind the trigger, with the source DOI alongside it."
     },
@@ -804,7 +804,7 @@
   "methodology": "The demand score blends FOUR signals only — BioRender-addressable figure corrections, complex-modality preprints, complex-modality clinical trials, and image-duplication retractions. Each is converted to a percentile rank across all institutions, blended with the weights above into a 0-100 score, and tiered Hot/Warm/Cold. Signals are RECENCY-DECAYED (a trigger 270 days old counts half as much as a fresh one), so the whole universe is surfaced but the freshest pain ranks highest. Everything else — complex-modality fit, ability-to-pay, headroom, publication volume, deal size — is a QUALIFIER shown on the account, not part of the score. Every figure traces to a public record (Europe PMC corrections, Retraction Watch reasons, bioRxiv/medRxiv preprints, ClinicalTrials.gov), a geolocation (ROR), funding (NIH RePORTER / EU CORDIS), or an editable assumption (economics). A figure correction counts only when it is both about a figure AND that figure is the kind BioRender makes (schematic/diagram/pathway/graphical abstract); a blot or micrograph problem is excluded. Triggers without a usable affiliation are counted but not attributed.",
   "honest_limits": [
     "A correction/retraction is NOT fraud — language stays at 'recently corrected a figure'. Image-duplication retractions especially are framed as a data point, never a sales opener.",
-    "939 of 19267 triggers lacked a usable affiliation and are unattributed.",
+    "938 of 19267 triggers lacked a usable affiliation and are unattributed.",
     "The scored figure-correction signal is the BioRender-ADDRESSABLE subset (schematic / mechanism / pathway / graphical abstract / illustration). Figure corrections about western blots, micrographs or photos are excluded from the score because BioRender draws explanatory art, it can't fix an imaging/blot problem. BioRender-relevance is inferred from the notice's indexed text, not certified.",
     "Retractions score ONLY the reason 'Duplication of/in Image' (a reused figure panel). Broader image reasons (manipulation, falsification) are shown as context but not scored.",
     "Complex-modality fit is a QUALIFIER/filter, not a scored signal. Measured overlap: only a small share of figure errors fall in a complex modality, so the 'visual error IN a complex modality' flag is shown only on the few accounts where it is non-zero — a premium Full-Serve fit, not a common case.",

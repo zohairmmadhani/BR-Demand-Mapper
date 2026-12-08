@@ -323,6 +323,8 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .how-bwt{flex:0 0 36px;text-align:right;font-family:"Space Grotesk";font-weight:700;color:var(--accent)}
 .how-bl em{display:block;font-style:normal;color:var(--ink-faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
 .how-bm{display:block;color:var(--ink-soft);font-size:12px;line-height:1.4;margin-top:3px}
+.how-mod{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:7px}
+.how-mod b{color:var(--ink);font-weight:600}
 .how-gap{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:4px}
 .how-gap b{color:var(--ink)}
 .how-list.dim li{color:var(--ink-soft)}
@@ -1928,13 +1930,14 @@ function fillHowCard(){
   ].sort((a,b)=>pct(b.k)-pct(a.k));
   const bullets=sig.map(s=>
     `<li class="how-b"><span class="how-bwt">${pct(s.k)}%</span><span class="how-bl">${s.label}<em>${s.src}</em><span class="how-bm">${s.mean}</span></span></li>`).join("");
+  const modNote=`<div class="how-mod"><b>Complex modalities</b> = the hard-to-draw new drug classes: bispecific antibodies, antibody-drug conjugates (ADCs), CAR-T / cell therapies, CRISPR / gene editing, and radiopharmaceuticals / PROTAC degraders.</div>`;
   const sd=SUM.supply_demand||{};
   const gap = sd.demand_figures_per_year
     ? `<div class="how-h2">Overall gap</div>
        <div class="how-gap"><b>~${cf(sd.demand_figures_per_year)} figures/yr</b> needed vs <b>~${cf(sd.supply_figures_per_year)}</b> the world's ~${(sd.active_illustrators||0).toLocaleString()} medical illustrators can make — a <b>${sd.demand_supply_ratio}× gap</b>, widening as papers, bolstered by AI, grow while illustrator ranks stay flat or shrink.</div>`
     : "";
   document.getElementById("howBody").innerHTML=
-    `<ul class="how-list">${bullets}</ul>${gap}`;
+    `<ul class="how-list">${bullets}</ul>${modNote}${gap}`;
 }
 
 /* ===================================================================

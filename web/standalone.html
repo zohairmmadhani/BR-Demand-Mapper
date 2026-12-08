@@ -2891,7 +2891,7 @@ function drawDrawer(i){
     </div>`;
   }).join("");
   const trialsHtml=trials.length?`<div class="sec"><h4>Clinical pipeline &mdash; ${i.n_ct_trials} complex-modality trial${i.n_ct_trials!==1?'s':''}</h4>
-    <div class="modnote">Forward demand: each trial generates mechanism, investor and regulatory figures. The <b>data readout</b> (primary-completion date) is when that crunch hits — readouts within ~12 months are flagged. <b>Likely moment</b> is a heuristic from phase + sponsor type. Source: ClinicalTrials.gov.</div>
+    <div class="modnote">A trial's <b>data readout</b> — its primary-completion date — is when the figure crunch hits: mechanism, investor and regulatory figures all have to ship for publication and commercial release. Each trial below, with its readout timing:</div>
     <div class="ttable">${trialRows}</div></div>`:"";
 
   /* ---------- provenance: error papers THIS company co-authored ----------

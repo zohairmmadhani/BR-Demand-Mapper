@@ -325,6 +325,7 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 .how-bm{display:block;color:var(--ink-soft);font-size:12px;line-height:1.4;margin-top:3px}
 .how-mod{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:7px}
 .how-mod b{color:var(--ink);font-weight:600}
+.how-modsrc{color:var(--ink-faint)}
 .how-gap{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:4px}
 .how-gap b{color:var(--ink)}
 .how-list.dim li{color:var(--ink-soft)}
@@ -632,6 +633,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .oppbul{margin:10px 0 2px;padding-left:18px;font-size:14px;color:var(--ink-soft);line-height:1.55}
 .oppbul li{margin:4px 0}
 .oppbul b{color:var(--ink)}
+.oppwhy{display:block;font-size:11.5px;color:var(--ink-faint);margin-top:3px;line-height:1.45}
+.oppwhy b{color:var(--ink-soft)}
 .cmpbul{margin:8px 0 6px;padding-left:18px;font-size:14px;color:var(--ink-soft);line-height:1.6}
 .cmpbul li{margin:3px 0}
 .cmpbul b{color:var(--ink)}
@@ -1183,6 +1186,7 @@ function segStrip(i){
   }
   if(!rows.length) return "";
   return `<div class="sec"><h4>How ${esc(i.name.split(" (")[0])} compares</h4>
+    <div class="modnote">How big this account looks next to other ${noun} accounts of its kind &mdash; a larger-than-typical deal, more activity or deeper funding all push it up the priority list.</div>
     <ul class="cmpbul">${rows.join("")}</ul>
     <div class="srcnote">Measured against the ${seg.n.toLocaleString()} ${noun} accounts on this map.</div></div>`;
 }
@@ -1512,17 +1516,19 @@ function drawDrawer(i){
   const briefHrs=Math.round(billFigs*HRS.full);
   const capPct=Math.round(capRate*100);
   const handLabel=handYrs>=1?`~${handYrs.toFixed(1)} illustrator-years`:`~${nf(handHrs)} hours`;
+  const baseFee=Math.round((roi.assumptions||{}).fullserve_fee_per_figure_usd||900);
+  const feeWhy=`<span class="oppwhy"><b>$${nf(fee)}/figure</b> = ~$${nf(baseFee)} base (professional done-for-you medical-illustration rates: detailed colour figures run $300&ndash;800, complex 3D / multi-panel $800&ndash;1,500+) plus a premium for the share of their work in bespoke complex modalities, which sit at the top of that range. Editable.</span>`;
+  const specWhy=`<span class="oppwhy"><b>${handLabel}</b> = ~${nf(billFigs)} figures &times; ~${HRS.hand} hrs to hand-draw each${handYrs>=1?` &divide; ~${nf(WORKYR)} working hrs per illustrator-year`:``}.</span>`;
   // the deal math as bullets — every figure traces back, and the capture rate is
   // named honestly as an editable assumption, not something derived per account.
   const oppBullets=(basis==="floor")
     ? [`<b>~${nf(nTrig)} flagged record${nTrig!==1?"s":""}</b> &times; ${fpp} figures each &asymp; <b>~${nf(billFigs)} figures/yr</b> BioRender could bill`,
-       `<b>Floored</b> at one figure-set per flagged record &mdash; low recent paper volume, so the estimate stays conservative`,
-       `&times; <b>$${nf(fee)}</b> per complex Full-Serve figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>`,
-       `Done the specialist way that's <b>${handLabel}</b> of drawing; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)`]
+       `&times; <b>$${nf(fee)}</b> per complex Full-Serve figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`,
+       `Hand-drawn by a specialist that's <b>${handLabel}</b> of work; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)${specWhy}`]
     : [`<b>~${nf(roi.annual_papers||0)} papers/yr</b> &times; ${fpp} figures &asymp; <b>~${nf(figsYr)} complex figures/yr</b>`,
        `Full-Serve is <b>needed on ~${capPct}%</b> of them &mdash; a deliberately conservative assumption for the hardest figures, not their order history (editable in config)`,
-       `&asymp; <b>~${nf(billFigs)} figures/yr</b> &times; <b>$${nf(fee)}</b>/figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>`,
-       `Done the specialist way that's <b>${handLabel}</b> of drawing; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)`];
+       `&asymp; <b>~${nf(billFigs)} figures/yr</b> &times; <b>$${nf(fee)}</b>/figure &rarr; <b>$${nf(i.opportunity_size_usd)}/yr</b>${feeWhy}`,
+       `Hand-drawn by a specialist that's <b>${handLabel}</b> of work; Full-Serve turns it into a brief &amp; review (~${nf(briefHrs)} hrs on their side)${specWhy}`];
   const oppHtml=`<div class="sec"><h4>Full-Serve opportunity</h4>
     <div class="opphero">
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
@@ -1533,12 +1539,10 @@ function drawDrawer(i){
   /* ---------- ability to pay (compact) ---------- */
   const ann=annPapers(i);
   const payTiles=[
-    ann?`<div class="tile sm"><div class="k">Papers/yr</div><div class="v">${nf(ann)}</div></div>`:"",
     i.nih_funding_usd?`<div class="tile sm"><div class="k">NIH (last 3 yrs)</div><div class="v">$${shortUSD(i.nih_funding_usd)}</div></div>`:"",
     i.cordis_usd?`<div class="tile sm"><div class="k">EU Horizon/ERC</div><div class="v">$${shortUSD(i.cordis_usd)}</div></div>`:"",
     i.sec_rd_usd?`<div class="tile sm"><div class="k">R&amp;D/yr (10-K)</div><div class="v">$${shortUSD(i.sec_rd_usd)}</div></div>`:"",
     i.sec_raised_usd?`<div class="tile sm"><div class="k">Capital raised</div><div class="v">$${shortUSD(i.sec_raised_usd)}</div></div>`:"",
-    (i.n_ct_trials||0)?`<div class="tile sm"><div class="k">Trials sponsored</div><div class="v">${nf(i.n_ct_trials)}</div></div>`:"",
   ].filter(Boolean).join("");
   const payNote=payTiles
     ? `Public grant records${i.sec_rd_usd||i.sec_raised_usd?` and SEC 10-K spend`:""}.${i.sec_ticker?` Ticker <b>${esc(i.sec_ticker)}</b>.`:""}`
@@ -1918,7 +1922,7 @@ function fillHowCard(){
   ].sort((a,b)=>pct(b.k)-pct(a.k));
   const bullets=sig.map(s=>
     `<li class="how-b"><span class="how-bwt">${pct(s.k)}%</span><span class="how-bl">${s.label}<em>${s.src}</em><span class="how-bm">${s.mean}</span></span></li>`).join("");
-  const modNote=`<div class="how-mod"><b>Complex modalities</b> = the hard-to-draw new drug classes: bispecific antibodies, antibody-drug conjugates (ADCs), CAR-T / cell therapies, CRISPR / gene editing, and radiopharmaceuticals / PROTAC degraders.</div>`;
+  const modNote=`<div class="how-mod"><b>Complex modalities</b> = the hard-to-draw new drug classes: bispecific antibodies, antibody-drug conjugates (ADCs), CAR-T / cell therapies, CRISPR / gene editing, and radiopharmaceuticals / PROTAC degraders. <span class="how-modsrc">Taken from the pharma industry&rsquo;s standard &ldquo;new modalities&rdquo; taxonomy (per BCG &amp; IQVIA) &mdash; the classes with no reusable stock art.</span></div>`;
   const sd=SUM.supply_demand||{};
   const gap = sd.demand_figures_per_year
     ? `<div class="how-h2">Overall gap</div>

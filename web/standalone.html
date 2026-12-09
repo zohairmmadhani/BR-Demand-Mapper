@@ -1008,6 +1008,41 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 #tgHot{accent-color:#dc2626}#tgWarm{accent-color:#8b83a6}#tgCold{accent-color:#2563eb}
 .lg-pin{width:9px;height:9px;border-radius:50%;flex:none}
 
+/* right-rail: search box + top-target list + size bands */
+.railsearch{width:100%;border:1px solid var(--border);background:var(--panel-solid);color:var(--ink);
+  border-radius:10px;padding:9px 11px;font-size:14.5px;font-family:inherit}
+.railsearch:focus{outline:none;border-color:var(--accent)}
+.searchres{position:relative}
+.searchres .sres{position:absolute;z-index:40;left:0;right:0;top:3px;background:var(--panel-solid);
+  border:1px solid var(--accent);border-radius:10px;box-shadow:var(--shadow);max-height:270px;overflow-y:auto;padding:4px;display:none}
+.searchres.open .sres{display:block}
+.sres .sopt{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:7px;cursor:pointer;font-size:14px}
+.sres .sopt:hover{background:var(--chip)}
+.sres .sopt .so-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sres .sopt .so-m{flex:none;font-size:11.5px;color:var(--ink-faint);font-family:"Space Grotesk"}
+.sres .snone{padding:9px;font-size:13px;color:var(--ink-faint)}
+.railfoot{display:flex;gap:8px;margin-top:11px}
+.railfoot button{flex:1;border:1px solid var(--border);background:var(--chip);color:var(--ink);border-radius:9px;
+  padding:9px 8px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.12s}
+.railfoot button:hover{border-color:var(--accent)}
+.railfoot button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.toprow{display:flex;gap:6px;align-items:center;margin:8px 0 7px}
+.toprow .tlab{font-size:12px;color:var(--ink-faint)}
+.toprow .seg2{display:flex;gap:2px;background:var(--chip);border:1px solid var(--border);border-radius:8px;padding:2px;margin-left:auto}
+.toprow .seg2 button{border:none;background:transparent;color:var(--ink-soft);font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px;cursor:pointer;font-family:inherit}
+.toprow .seg2 button.on{background:var(--accent);color:#fff}
+.toplist{display:flex;flex-direction:column;gap:3px}
+.lead .topn{font-family:"Space Grotesk";font-weight:700;font-size:13px;color:var(--ink-faint);align-self:start;margin-top:3px;min-width:16px;text-align:right}
+/* all-targets modal */
+#allModal{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.52);backdrop-filter:blur(3px);
+  display:none;align-items:flex-start;justify-content:center;padding:40px 16px}
+#allModal.open{display:flex}
+#allModal .box{width:min(760px,96vw);max-height:88vh;display:flex;flex-direction:column;padding:16px 18px;position:relative}
+#allModal .ahead{display:flex;align-items:baseline;gap:10px}
+#allModal h2{margin:0;font-size:18px;font-family:"Space Grotesk"}
+#allModal .acount{font-size:13px;color:var(--ink-faint)}
+#allBody{overflow-y:auto;margin-top:10px}
+
 /* right drawer */
 #drawer{position:fixed;top:64px;right:12px;bottom:12px;width:412px;max-width:94vw;z-index:440;
   transform:translateX(calc(100% + 24px));transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
@@ -1356,6 +1391,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <div id="map"></div>
 
 <header>
+  <button class="iconbtn hamburger" id="railToggle" title="Show / hide the target list" style="font-size:17px;line-height:1;padding:7px 11px">☰</button>
   <div class="logo">◆</div>
   <h1>Demand Signal Mapper <span class="tag">· Full-Serve Upsell Radar</span></h1>
   <div class="spacer"></div>
@@ -1364,28 +1400,69 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <button class="iconbtn" id="srcBtn" title="Dated sources & links">ⓘ <span class="btn-txt">Sources</span></button>
 </header>
 
-<!-- LEGEND / layer toggles (draggable) -->
-<div id="legend" class="card">
-  <div class="lg-ramp"></div>
-  <div class="lg-rowx"><span>cold</span><span>hot</span></div>
-  <div class="lg-shapes" title="Click an entity type to hide or show it on the map">
-    <span data-shape="circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><circle cx="6.5" cy="6.5" r="5"/></svg>Academic</span>
-    <span data-shape="square"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><rect x="2" y="2" width="9" height="9" rx="1"/></svg>Company</span>
-    <span data-shape="triangle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 11 L1 11 Z"/></svg>Hospital</span>
-    <span data-shape="diamond"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 6.5 L6.5 12 L1 6.5 Z"/></svg>Gov / Inst</span>
+<!-- LEFT RAIL: search · legend key · region + size filters · top targets · more/export -->
+<aside id="rail" class="card">
+  <div class="inner">
+    <!-- SEARCH -->
+    <input id="railSearch" class="railsearch" type="search" placeholder="Search for an organization…" autocomplete="off" spellcheck="false">
+    <div class="searchres" id="railSearchWrap"><div class="sres" id="railSearchRes"></div></div>
+
+    <!-- LEGEND KEY -->
+    <div class="lg-ramp" style="margin-top:12px"></div>
+    <div class="lg-rowx"><span>cold</span><span>hot</span></div>
+    <div class="lg-shapes" title="Click an entity type to hide or show it on the map">
+      <span data-shape="circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><circle cx="6.5" cy="6.5" r="5"/></svg>Academic</span>
+      <span data-shape="square"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><rect x="2" y="2" width="9" height="9" rx="1"/></svg>Company</span>
+      <span data-shape="triangle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 11 L1 11 Z"/></svg>Hospital</span>
+      <span data-shape="diamond"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 6.5 L6.5 12 L1 6.5 Z"/></svg>Gov / Inst</span>
+    </div>
+    <div class="lg-size">shape = type (click to filter) · size = deal $/yr · colour = demand</div>
+    <div class="lg-rule"></div>
+    <div class="lg-filters">
+      <label class="lg-toggle" title="Score ≥ 75"><input type="checkbox" id="tgHot" checked> Hot</label>
+      <label class="lg-toggle" title="Score 45–74"><input type="checkbox" id="tgWarm" checked> Warm</label>
+      <label class="lg-toggle" title="Score &lt; 45"><input type="checkbox" id="tgCold" checked> Cold</label>
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- REGION -->
+    <div class="q">Region</div>
+    <div class="chips" id="geoChips"></div>
+
+    <!-- ACCOUNT SIZE BAND (SMB / mid-market / enterprise) -->
+    <div class="q" title="BioRender's go-to-market segments, approximated by how many researchers here could use a seat (addressable seats). Thresholds are editable.">Account size</div>
+    <div class="chips" id="bandChips"></div>
+    <div class="hint" id="bandHint"></div>
+
+    <div class="rule"></div>
+
+    <!-- TOP TARGETS -->
+    <div class="listhead">
+      <h2>Top targets</h2>
+      <span class="sub" id="topSub"></span>
+    </div>
+    <div class="toprow">
+      <span class="tlab">rank by</span>
+      <div class="seg2" id="sortSeg">
+        <button data-sort="opp" class="on" title="Biggest seat-expansion ARR">$ opportunity</button>
+        <button data-sort="demand" title="Strongest live demand signals">demand</button>
+      </div>
+    </div>
+    <div class="toplist" id="topList"></div>
+
+    <div class="railfoot">
+      <button id="moreBtn" class="primary">See all <span id="moreCount"></span> targets</button>
+      <button id="railExport">↓ Export</button>
+    </div>
+
+    <!-- METHOD (always-open) -->
+    <div id="howsec">
+      <div class="how-h">How we score demand</div>
+      <div class="how-body" id="howBody"></div>
+    </div>
   </div>
-  <div class="lg-size">shape = type (click to filter) · size = deal $/yr · click for detail</div>
-  <div class="lg-rule"></div>
-  <div class="lg-filters">
-    <label class="lg-toggle" title="Score ≥ 75"><input type="checkbox" id="tgHot" checked> Hot</label>
-    <label class="lg-toggle" title="Score 45–74"><input type="checkbox" id="tgWarm" checked> Warm</label>
-    <label class="lg-toggle" title="Score &lt; 45"><input type="checkbox" id="tgCold" checked> Cold</label>
-  </div>
-  <div id="howsec">
-    <div class="how-h">How we score demand</div>
-    <div class="how-body" id="howBody"></div>
-  </div>
-</div>
+</aside>
 
 <!-- BOTTOM DRAWER (opens when a dot is selected) -->
 <div id="drawer" class="card">
@@ -1401,6 +1478,16 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <h2>Sources</h2>
     <div class="msub">Every signal, its public source and the dated range we pulled.</div>
     <table><thead><tr><th>Signal</th><th>Source</th><th>Dated range</th></tr></thead><tbody id="srcRows"></tbody></table>
+  </div>
+</div>
+
+<!-- ALL TARGETS POPUP (full ranked list, honours the rail's filters) -->
+<div id="allModal">
+  <div class="box card">
+    <button class="dw-close" id="allClose" style="position:absolute;top:12px;right:12px">✕</button>
+    <div class="ahead"><h2>All targets</h2><span class="acount" id="allCount"></span></div>
+    <div class="msub">Ranked by your current sort, honouring the region / size / tier filters. Click a row to open it.</div>
+    <div id="allBody"></div>
   </div>
 </div>
 
@@ -2700,12 +2787,138 @@ function segStrip(i){
 }
 
 function renderList(){
-  // the lead list was removed from the left panel — accounts live on the map +
-  // in the drawer. We still keep the header count/opportunity total in sync.
-  const vis = ranked.filter(i=>tierOn(i._tier) && shapeOn(i.segment));
+  // header count/opportunity total — honours every active rail filter so the
+  // pill always matches the list + map in view.
+  const vis = ranked.filter(railFilter);
   document.getElementById("shownCount").textContent = vis.length.toLocaleString();
   const oppSum = vis.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
   document.getElementById("oppTotal").textContent = "$"+shortUSD(oppSum)+"/yr";
+  renderTop();
+}
+
+/* ===================================================================
+   RIGHT/LEFT RAIL — region + account-size filters, top-target list,
+   entity search, and the full "see all" list. Everything a GTM leader
+   reads first: a ranked list, filterable, one click to detail or export.
+=================================================================== */
+let railSort = LS.get("railSort","opp");          // "opp" (seat-expansion ARR) | "demand"
+let selBands = new Set(LS.get("bands",[])||[]);   // empty = all. values: SMB / MM / ENT
+
+// BioRender sells per seat, so "account size" ≈ how many researchers here could
+// use a seat (addressable seats). Thresholds are a transparent proxy, editable.
+const BANDS=[
+  {key:"ENT", label:"Enterprise", hint:"1,000+ addressable seats — large universities, top-tier pharma, big health systems."},
+  {key:"MM",  label:"Mid-market", hint:"100–999 seats — sizeable departments, scaling biotechs, regional hospitals."},
+  {key:"SMB", label:"SMB",        hint:"Under 100 seats — small biotechs, single labs, early-stage trial sponsors."},
+];
+function seatBand(i){ const s=((i.roi||{}).addressable_seats)||0; return s>=1000?"ENT":s>=100?"MM":"SMB"; }
+function bandMeta(k){ return BANDS.find(b=>b.key===k)||BANDS[2]; }
+function regionOf(i){ return i.region||"Other"; }
+function railFilter(i){
+  if(!(tierOn(i._tier) && shapeOn(i.segment))) return false;
+  if(selRegions.size && !selRegions.has(regionOf(i))) return false;
+  if(selBands.size && !selBands.has(seatBand(i))) return false;
+  return true;
+}
+function railRanked(){
+  const list=ranked.filter(railFilter);
+  list.sort((a,b)=> railSort==="opp"
+    ? ((b.opportunity_size_usd||0)-(a.opportunity_size_usd||0)) || ((b._fit||0)-(a._fit||0))
+    : ((b._fit||0)-(a._fit||0)) || ((b.opportunity_size_usd||0)-(a.opportunity_size_usd||0)));
+  return list;
+}
+function chipEl(label,on,fn){ const c=document.createElement("div"); c.className="chip"+(on?" on":""); c.textContent=label; c.onclick=fn; return c; }
+function renderGeoChips(){
+  const box=document.getElementById("geoChips"); if(!box) return;
+  const present=REGION_ORDER.filter(r=>INST.some(i=>regionOf(i)===r));
+  box.innerHTML="";
+  box.appendChild(chipEl("All", selRegions.size===0, ()=>{selRegions.clear();LS.set("regions",[]);afterFilter();}));
+  present.forEach(r=>{
+    const n=INST.filter(i=>regionOf(i)===r).length;
+    box.appendChild(chipEl(r+" ("+n+")", selRegions.has(r), ()=>{
+      selRegions.has(r)?selRegions.delete(r):selRegions.add(r);
+      LS.set("regions",[...selRegions]); afterFilter();
+    }));
+  });
+}
+function renderBandChips(){
+  const box=document.getElementById("bandChips"); if(!box) return;
+  box.innerHTML="";
+  box.appendChild(chipEl("All", selBands.size===0, ()=>{selBands.clear();LS.set("bands",[]);afterFilter();}));
+  BANDS.forEach(b=>{
+    const n=INST.filter(i=>seatBand(i)===b.key).length;
+    box.appendChild(chipEl(b.label+" ("+n+")", selBands.has(b.key), ()=>{
+      selBands.has(b.key)?selBands.delete(b.key):selBands.add(b.key);
+      LS.set("bands",[...selBands]); afterFilter();
+    }));
+  });
+  const h=document.getElementById("bandHint");
+  if(h) h.textContent = selBands.size ? [...selBands].map(k=>bandMeta(k).hint).join("  ")
+    : "BioRender sells per seat; size ≈ how many researchers here could use one.";
+}
+function afterFilter(){ renderGeoChips(); renderBandChips(); renderMarkers(); renderList(); }
+function railRow(i, n){
+  const el=document.createElement("div");
+  el.className="lead"+(selected===i.ror_id?" active":"");
+  const sub=(i.city||i.country||"")+" · "+shortSeg(i.segment);
+  const band=bandMeta(seatBand(i));
+  el.innerHTML=`<div class="topn">${n}</div>
+    <div class="meta">
+      <div class="nm" title="${esc(i.name)}">${esc(i.name)}</div>
+      <div class="sm">${esc(sub)}</div>
+      <div class="tags"><span class="ftag ent">${esc(band.label)}</span><span class="ftag">demand ${i._fit}</span></div>
+    </div>
+    <div class="right">
+      <div class="pc" style="font-size:14px;color:var(--ink)">$${shortUSD(i.opportunity_size_usd)}</div>
+      <div class="sc">/yr ARR</div>
+    </div>`;
+  el.onclick=()=>select(i.ror_id,true);
+  return el;
+}
+function renderTop(){
+  const box=document.getElementById("topList"); if(!box) return;
+  const list=railRanked();
+  box.innerHTML="";
+  list.slice(0,10).forEach((i,ix)=>box.appendChild(railRow(i,ix+1)));
+  if(!list.length) box.innerHTML='<div class="hint">No targets match these filters.</div>';
+  const sum=list.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
+  const sub=document.getElementById("topSub"); if(sub) sub.textContent=list.length.toLocaleString()+" match · $"+shortUSD(sum)+"/yr";
+  const mc=document.getElementById("moreCount"); if(mc) mc.textContent=list.length.toLocaleString();
+}
+function renderSearch(q){
+  const wrap=document.getElementById("railSearchWrap"), res=document.getElementById("railSearchRes");
+  q=(q||"").trim().toLowerCase();
+  if(!q){ wrap.classList.remove("open"); res.innerHTML=""; return; }
+  const hits=INST.filter(i=>i.name.toLowerCase().includes(q))
+    .sort((a,b)=>(b.opportunity_size_usd||0)-(a.opportunity_size_usd||0)).slice(0,12);
+  if(!hits.length){ res.innerHTML='<div class="snone">No match</div>'; wrap.classList.add("open"); return; }
+  res.innerHTML=hits.map(i=>`<div class="sopt" data-ror="${esc(i.ror_id)}"><span class="so-n">${esc(i.name)}</span><span class="so-m">$${shortUSD(i.opportunity_size_usd)}/yr</span></div>`).join("");
+  wrap.classList.add("open");
+  res.querySelectorAll(".sopt").forEach(o=>o.onclick=()=>{
+    const i=INST.find(x=>x.ror_id===o.dataset.ror);
+    if(i) select(i.ror_id,true);
+    document.getElementById("railSearch").value=""; wrap.classList.remove("open");
+  });
+}
+function openAllModal(){
+  const list=railRanked();
+  const body=document.getElementById("allBody"); body.innerHTML="";
+  list.forEach((i,ix)=>body.appendChild(railRow(i,ix+1)));
+  document.getElementById("allCount").textContent=list.length.toLocaleString()+" targets · $"+shortUSD(list.reduce((s,i)=>s+(i.opportunity_size_usd||0),0))+"/yr";
+  document.getElementById("allModal").classList.add("open");
+}
+function exportRail(){
+  const cols=["rank","institution","city","country","segment","size_band","region","demand_fit","tier",
+    "seat_expansion_arr_usd","addressable_seats","current_seats","headroom_seats","seats_source","ror_id"];
+  const list=railRanked(), rows=[cols.join(",")];
+  list.forEach((i,ix)=>{const r=i.roi||{};
+    rows.push([ix+1,q(i.name),q(i.city),q(i.country),q(i.segment),bandMeta(seatBand(i)).label,q(i.region||""),
+      i._fit,i._tier,i.opportunity_size_usd||0,r.addressable_seats||0,r.current_seats||0,r.headroom_seats||0,
+      q(r.seats_source||""),i.ror_id].join(","));
+  });
+  const blob=new Blob([rows.join("\n")],{type:"text/csv"});
+  const u=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=u;link.download="biorender_targets.csv";link.click();URL.revokeObjectURL(u);
 }
 
 // previous sizing curve: keeps most dots small, only true giants grow.
@@ -3566,6 +3779,7 @@ function initResizer(id,panel,side){
   renderSignals();   // left-rail grouped bracket-pill signal rows
   initFilters();     // region / entity multi-select dropdowns, built once
   refresh();
+  renderGeoChips(); renderBandChips();   // rail filters (region + account size)
 
   // auto-open the top lead on every load so visitors land on real detail
   // (no map pan, so the full map stays in view behind the panel). On phones
@@ -3597,7 +3811,26 @@ function initResizer(id,panel,side){
   document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderMarkers();renderList();};
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
 
-  initLegendDrag();
+  // ---- rail wiring: search · sort · see-all · export ----
+  { const si=document.getElementById("railSearch");
+    if(si){ si.oninput=()=>renderSearch(si.value);
+      si.onkeydown=e=>{ if(e.key==="Escape"){ si.value=""; renderSearch(""); } }; }
+    document.querySelectorAll("#sortSeg button").forEach(b=>b.onclick=()=>{
+      railSort=b.dataset.sort; LS.set("railSort",railSort);
+      document.querySelectorAll("#sortSeg button").forEach(x=>x.classList.toggle("on",x===b));
+      renderTop();
+    });
+    const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=openAllModal;
+    const rx=document.getElementById("railExport"); if(rx) rx.onclick=exportRail;
+    const ac=document.getElementById("allClose"); if(ac) ac.onclick=()=>document.getElementById("allModal").classList.remove("open");
+    const am=document.getElementById("allModal"); if(am) am.onclick=(e)=>{if(e.target.id==="allModal")am.classList.remove("open");};
+    const ht=document.getElementById("railToggle"); if(ht) ht.onclick=()=>document.getElementById("rail").classList.toggle("open");
+    // close the search dropdown on an outside click
+    document.addEventListener("click",e=>{ const w=document.getElementById("railSearchWrap");
+      if(w && !e.target.closest("#railSearchWrap") && e.target.id!=="railSearch") w.classList.remove("open"); });
+    document.addEventListener("keydown",e=>{ if(e.key==="Escape")document.getElementById("allModal").classList.remove("open"); });
+  }
+
   initResizer("drawerResizer","drawer","right");
   initHoverTips();
 })();

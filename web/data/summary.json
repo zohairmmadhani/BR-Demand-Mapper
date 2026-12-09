@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T22:54:40",
+  "generated_at": "2026-12-09T02:52:20",
   "window": {
-    "start": "2023-12-10",
-    "end": "2026-12-08",
+    "start": "2023-12-11",
+    "end": "2026-12-09",
     "months": 36
   },
   "totals": {
@@ -18,7 +18,7 @@
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 612116820
+    "opportunity_size_usd": 986731020
   },
   "tiers": [
     {
@@ -26,28 +26,28 @@
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
       "count": 290,
-      "opportunity_size_usd": 280414200
+      "opportunity_size_usd": 425185500
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
       "count": 132,
-      "opportunity_size_usd": 52020660
+      "opportunity_size_usd": 102994380
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
       "count": 739,
-      "opportunity_size_usd": 279681960
+      "opportunity_size_usd": 458551140
     }
   ],
   "segment_stats": {
     "_all": {
       "n": 1161,
       "hot_rate": 25.0,
-      "median_deal_usd": 118020,
+      "median_deal_usd": 215040,
       "mean_nih_usd": 14878572,
       "pct_funded": 10.2,
       "pct_accelerating": 69.9,
@@ -57,7 +57,7 @@
     "University": {
       "n": 570,
       "hot_rate": 23.9,
-      "median_deal_usd": 454860,
+      "median_deal_usd": 780360,
       "mean_nih_usd": 19086271,
       "pct_funded": 15.6,
       "pct_accelerating": 81.9,
@@ -67,7 +67,7 @@
     "Hospital / medical": {
       "n": 220,
       "hot_rate": 28.6,
-      "median_deal_usd": 17220,
+      "median_deal_usd": 74340,
       "mean_nih_usd": 10697902,
       "pct_funded": 5.0,
       "pct_accelerating": 58.2,
@@ -77,7 +77,7 @@
     "Research institute": {
       "n": 237,
       "hot_rate": 13.9,
-      "median_deal_usd": 33600,
+      "median_deal_usd": 44100,
       "mean_nih_usd": 16228882,
       "pct_funded": 6.8,
       "pct_accelerating": 59.1,
@@ -87,7 +87,7 @@
     "Government lab": {
       "n": 44,
       "hot_rate": 9.1,
-      "median_deal_usd": 28560,
+      "median_deal_usd": 11340,
       "mean_nih_usd": 4433274,
       "pct_funded": 4.5,
       "pct_accelerating": 52.3,
@@ -107,7 +107,7 @@
     "Other": {
       "n": 10,
       "hot_rate": 30.0,
-      "median_deal_usd": 13860,
+      "median_deal_usd": 19740,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
       "pct_accelerating": 50.0,
@@ -677,7 +677,7 @@
       "key": "europepmc_corrections",
       "label": "Figure corrections BioRender could have made (schematic/diagram/pathway)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-10 to 2026-12-08",
+      "vintage": "2023-12-11 to 2026-12-09",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "Correction/erratum notices, filtered two ways: (1) the notice is about a FIGURE, and (2) the figure is BioRender-ADDRESSABLE — a schematic, mechanism/pathway diagram, graphical abstract or illustration. A doctored western blot or a mislabelled micrograph is excluded, because BioRender draws explanatory art, it can't fix an imaging/blot problem. The honest 'could BioRender have helped?' signal, and the primary demand trigger."
     },
@@ -685,7 +685,7 @@
       "key": "crossref_retractions",
       "label": "Figure-caused retractions (Retraction Watch reasons)",
       "org": "Retraction Watch Database (open via Crossref Labs)",
-      "vintage": "2023-12-10 to 2026-12-08",
+      "vintage": "2023-12-11 to 2026-12-09",
       "url": "https://api.labs.crossref.org/data/retractionwatch",
       "note": "Retractions joined by DOI to the Retraction Watch reason taxonomy; the score counts ONLY the single reason 'Duplication of/in Image' — a reused / copy-pasted / relabelled figure panel. That is a figure-WORKFLOW failure (sloppy hand-assembly, no source-of-truth), the most on-message and least accusatory image reason. Broader image reasons (manipulation, falsification) are tracked but NOT scored. Rare, so weighted modestly and framed as sensitive supporting evidence, never an opener."
     },
@@ -709,7 +709,7 @@
       "key": "europepmc_pubvolume",
       "label": "Publication volume per institution (deal size)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-10 to 2026-12-08",
+      "vintage": "2023-12-11 to 2026-12-09",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "hitCount of AFF:\"<institution>\" in the window — how many figures they produce."
     },
@@ -717,7 +717,7 @@
       "key": "europepmc_biorender",
       "label": "Existing BioRender usage (net-new vs. upsell)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-10 to 2026-12-08",
+      "vintage": "2023-12-11 to 2026-12-09",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "hitCount of 'BioRender' AND AFF:\"<institution>\"."
     },
@@ -733,7 +733,7 @@
       "key": "budget_model",
       "label": "Budget / ability to pay (incl. companies)",
       "org": "Derived: NIH RePORTER $ + publication & patent scale",
-      "vintage": "2023-12-10 to 2026-12-08",
+      "vintage": "2023-12-11 to 2026-12-09",
       "url": "https://api.reporter.nih.gov/",
       "note": "Blends NIH grant $ (where visible) with publication volume and patent activity so well-funded biotech/pharma companies (no NIH $) still score as high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."
     },
@@ -741,7 +741,7 @@
       "key": "clinical_demand",
       "label": "Complex-modality clinical pipeline (demand momentum)",
       "org": "ClinicalTrials.gov (v2 API)",
-      "vintage": "2023-12-10 to 2026-12-08 (by trial start date)",
+      "vintage": "2023-12-11 to 2026-12-09 (by trial start date)",
       "url": "https://clinicaltrials.gov/",
       "note": "Trials in the high-complexity modalities (bispecifics, ADCs, CRISPR/base editing, CAR-T/TCR-T, radioligand/PROTAC) credited to their lead sponsor. An org launching these trials NOW is a rising-demand account — recent starts are recency-weighted, and a sponsor with enough recent trials but no publishing/patent trigger still enters the map as a forward-looking lead (how growing companies surface). Also feeds budget."
     },
@@ -765,7 +765,7 @@
       "key": "corresponding_author",
       "label": "Corresponding-author contact (public paper metadata)",
       "org": "Europe PMC author records",
-      "vintage": "2023-12-10 to 2026-12-08",
+      "vintage": "2023-12-11 to 2026-12-09",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "Name + email of the corresponding author, read straight from the correction's own Europe PMC record. These are the contact details the authors themselves printed in the paper so readers can reach them — public publication metadata, not private data. Shown so a rep can reach the actual person behind the trigger, with the source DOI alongside it."
     },

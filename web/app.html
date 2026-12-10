@@ -690,6 +690,44 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .oppwhy b{color:var(--ink-soft)}
 .oppmini{margin-top:8px;font-size:12px;line-height:1.5;color:var(--ink-soft)}
 .oppmini b{color:var(--ink)}
+/* true penetration + department texture */
+.penhero{margin:10px 0 2px;padding:12px 15px;border-radius:13px;font-size:14px;line-height:1.5;color:var(--ink-soft);
+  background:linear-gradient(135deg,rgba(8,145,178,.14),rgba(14,116,144,.05));border:1px solid var(--border)}
+.penhero b{color:var(--accent-2);font-weight:700}
+.pensub{font-size:12px;line-height:1.5;color:var(--ink-faint);margin:7px 0 2px}
+.pensub b{color:var(--ink-soft)}
+.txlab{font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-faint);margin:12px 0 5px}
+.txbar{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border);font-size:13px}
+.txbar .txn{flex:1;color:var(--ink);font-weight:500}
+.txbar .txsm{color:var(--ink-faint);font-size:11.5px}
+.txbar .txp{font-family:"Space Grotesk";font-weight:700;font-size:13px;min-width:42px;text-align:right}
+.txbar .txp.up{color:var(--good)}
+.txbar .txp.dn{color:var(--ink-faint)}
+.srcnote{font-size:10.5px;color:var(--ink-faint);margin-top:9px;line-height:1.45;font-style:italic}
+.ihflag{margin:9px 0 2px;padding:10px 12px;border-radius:11px;background:var(--chip);border:1px solid var(--border);border-left:3px solid #7c3aed}
+.ihflag.core{border-left-color:#0891b2}
+.ihflag .ihtag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#7c3aed;margin-bottom:4px}
+.ihflag.core .ihtag{color:#0891b2}
+.ihflag .ihtxt{display:block;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+.ihflag .ihtxt a{color:var(--accent-2);text-decoration:none}
+.ihflag .ihtxt a:hover{text-decoration:underline}
+/* wins / peer proof */
+.winnote{font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin:8px 0 4px}
+.winnote b{color:var(--ink)}
+.winul{margin:9px 0 2px;padding-left:0;list-style:none}
+.winul .winli{font-size:13px;color:var(--ink);line-height:1.5;padding:6px 10px;margin:5px 0;border-radius:9px;
+  background:var(--chip);border:1px solid var(--border);border-left:3px solid var(--accent)}
+.winul .winli.capital{border-left-color:var(--good)}
+.winul .winli.rd{border-left-color:var(--accent-2)}
+.winul .winli.grant{border-left-color:#b45309}
+.winul .winli.paper{border-left-color:var(--accent)}
+.peerlab{font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-faint);margin:13px 0 5px}
+.peerul{margin:0;padding-left:0;list-style:none}
+.peerul .peerli{font-size:12.5px;line-height:1.45;padding:5px 0;border-bottom:1px dashed var(--border)}
+.peerul .peerli a{color:var(--accent-2);text-decoration:none}
+.peerul .peerli a:hover{text-decoration:underline}
+.peerul .peerli b{color:var(--ink)}
+.peerul .peerli .peert{display:block;color:var(--ink-faint);font-size:11.5px;margin-top:1px}
 .cmpbul{margin:8px 0 6px;padding-left:18px;font-size:14px;color:var(--ink-soft);line-height:1.6}
 .cmpbul li{margin:3px 0}
 .cmpbul b{color:var(--ink)}
@@ -1835,6 +1873,52 @@ function drawDrawer(i){
     </div>
     <div class="oppmini">${oppMini}</div></div>`;
 
+  /* ---------- true penetration + department texture (where to expand) ---------- */
+  const tx=i.texture||{};
+  const pen=tx.penetration, dtx=tx.dept_texture, ih=tx.in_house;
+  const ihBanner = ih ? `<div class="ihflag ${ih.kind==='accredited_program'?'prog':'core'}">
+      <span class="ihtag">${ih.kind==='accredited_program'?'Trains its own illustrators':'In-house illustration team'}</span>
+      <span class="ihtxt">${esc(ih.team)}.
+      ${ih.kind==='accredited_program'
+        ? 'Sell differently: faculty here lean on in-house art, so lead with self-serve speed for the rest of the org, not &ldquo;replace your freelancer.&rdquo;'
+        : 'They already value figure quality &mdash; position BioRender as leverage for that team, plus self-serve for everyone else.'}
+      <a href="${esc(ih.source)}" target="_blank" rel="noopener">source</a></span></div>` : "";
+  let penHtml="";
+  if(pen && pen.schematic_works){
+    const truePct=(pen.true_pct!=null?pen.true_pct:0);
+    const txBar=(s,showVol)=>`<div class="txbar"><span class="txn">${esc(s.name)}</span>`
+      +(showVol?`<span class="txsm">${nf(s.all)} papers</span>`:``)
+      +`<span class="txp ${s.pct>=truePct*0.6?'up':'dn'}">${s.pct}%</span></div>`;
+    let beach="",expand="";
+    if(dtx && dtx.beachhead && dtx.beachhead.length)
+      beach=`<div class="txlab">Beachhead &mdash; where they already lean on it</div>${dtx.beachhead.map(s=>txBar(s,false)).join("")}`;
+    if(dtx && dtx.expansion && dtx.expansion.length)
+      expand=`<div class="txlab">Expansion &mdash; biggest departments barely touched</div>${dtx.expansion.map(s=>txBar(s,true)).join("")}`;
+    penHtml=`<div class="sec" id="sec-pen"><h4>True penetration &amp; where to expand</h4>
+      ${ihBanner}
+      <div class="penhero"><b>${truePct}%</b> of this org&rsquo;s <b>schematic</b> papers already credit BioRender</div>
+      <div class="pensub">${nf(pen.br_works)} of ~${nf(pen.schematic_works)} papers that contain a schematic (of ${nf(pen.all_works)} total). Most biomed papers carry no schematic, so this &mdash; not the ${pen.crude_pct}% across all papers &mdash; is the honest rate.</div>
+      ${beach}${expand}
+      <div class="srcnote">Subfield shares from OpenAlex primary-topic tags; &ldquo;schematic&rdquo; detected in open full text (a proxy, partial coverage).</div></div>`;
+  } else if(ihBanner){
+    penHtml=`<div class="sec" id="sec-pen"><h4>Where to expand</h4>${ihBanner}</div>`;
+  }
+
+  /* ---------- wins / peer proof (association, not proven causation) ---------- */
+  const wins=tx.wins||[], peers=tx.peer_papers||[];
+  let winsHtml="";
+  if(wins.length || peers.length){
+    const winUl=wins.length?`<ul class="winul">${wins.map(w=>`<li class="winli ${esc(w.kind)}">${esc(w.label)}</li>`).join("")}</ul>`:``;
+    const peerUl=peers.length?`<div class="peerlab">BioRender figures in their most-cited recent papers</div><ul class="peerul">${peers.map(p=>{
+        const cite=p.cites?` &middot; ${nf(p.cites)} cites`:``;
+        const inner=`<b>${esc(p.venue)}</b>${cite} <span class="peert">${esc((p.title||"").slice(0,72))}</span>`;
+        return `<li class="peerli">${p.id?`<a href="${esc(p.id)}" target="_blank" rel="noopener">${inner}</a>`:inner}</li>`;
+      }).join("")}</ul>`:``;
+    winsHtml=`<div class="sec" id="sec-wins"><h4>Wins to cite in the room</h4>
+      <div class="winnote">Real public outcomes at this BioRender-using org &mdash; <b>association, not proof of cause</b>. Peer proof for the upsell: &ldquo;your colleagues already do this.&rdquo;</div>
+      ${winUl}${peerUl}</div>`;
+  }
+
 
   /* ---------- assemble ---------- */
   const d=document.getElementById("drawerInner");
@@ -1845,6 +1929,8 @@ function drawDrawer(i){
     provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble","sec-prov"],
     modHtml&&["Hardest-to-draw science","they invest where figures keep failing — reach them first","sec-mod"],
     oppHtml&&["Seat opportunity","seats they have vs seats we can expand to","sec-opp"],
+    penHtml&&["True penetration & where to expand","beachhead teams vs untapped departments","sec-pen"],
+    winsHtml&&["Wins to cite in the room","real public outcomes here, for peer proof","sec-wins"],
   ].filter(Boolean);
   const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li data-go="${t[2]}"><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
   d.innerHTML=`
@@ -1861,6 +1947,8 @@ function drawDrawer(i){
     ${provHtml}
     ${modHtml}
     ${oppHtml}
+    ${penHtml}
+    ${winsHtml}
   `;
   // TOC entries jump to their section inside the scrolling drawer
   d.querySelectorAll(".tocbul li[data-go]").forEach(li=>{

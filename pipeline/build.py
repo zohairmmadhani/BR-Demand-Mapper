@@ -425,6 +425,96 @@ def write_pitch(i):
 # ...}), scraped from Europe PMC by fetch_author_seats.py. Populated in build().
 AUTHOR_SEATS = {}
 
+# Department texture + schematic-adjusted penetration + peer-proof papers per org
+# (ror_id -> {all_works, br_works, schematic_works, subfields[], top_br_papers[]}),
+# scraped from OpenAlex by fetch_org_texture.py. Populated in build().
+ORG_TEXTURE = {}
+
+
+def is_for_profit_health(i):
+    """True only for a Hospital/medical org whose name clearly names a for-profit
+    health system (see config.FOR_PROFIT_HEALTH_SYSTEMS). Academic medical centres
+    and non-profit systems stay on academic pricing."""
+    if not str(i.get("segment", "")).startswith("Hospital"):
+        return False
+    nm = (i.get("name") or "").lower()
+    return any(tok in nm for tok in C.FOR_PROFIT_HEALTH_SYSTEMS)
+
+
+def in_house_illustration(i):
+    """If this org matches the curated IN_HOUSE_ILLUSTRATION list (orgs with a public,
+    verifiable illustration program or media core), return its entry; else None.
+    Partial by design — absence means 'unverified', not 'none'."""
+    nm = (i.get("name") or "").lower()
+    for key, meta in C.IN_HOUSE_ILLUSTRATION.items():
+        for alias in (meta.get("aliases") or [key]):
+            if alias in nm:
+                return meta
+    return None
+
+
+def _shortusd(n):
+    n = n or 0
+    if n >= 1e9:
+        return "%.1fB" % (n / 1e9)
+    if n >= 1e6:
+        return "%.0fM" % (n / 1e6)
+    if n >= 1e3:
+        return "%.0fK" % (n / 1e3)
+    return "%d" % round(n)
+
+
+def texture_fields(i):
+    """Department texture, schematic-adjusted penetration, peer-proof papers and a
+    'wins' list, assembled from ORG_TEXTURE (OpenAlex) + public records already on
+    the org (SEC capital / R&D, NIH / EU grants). Everything is empty-safe."""
+    tx = ORG_TEXTURE.get(i.get("ror_id")) or {}
+    out = {}
+    allw, brw, schw = tx.get("all_works", 0), tx.get("br_works", 0), tx.get("schematic_works", 0)
+    if allw:
+        out["penetration"] = {
+            "all_works": allw, "br_works": brw, "schematic_works": schw,
+            "true_pct": round(100.0 * brw / schw, 1) if schw else None,   # of schematic papers (honest)
+            "crude_pct": round(100.0 * brw / allw, 1),                    # of all papers (floor)
+        }
+    # department texture — beachhead (deepest) vs expansion (biggest, barely touched)
+    subs = [dict(s) for s in (tx.get("subfields") or []) if s.get("all", 0) >= 15]
+    for s in subs:
+        s["pct"] = round(100.0 * s.get("br", 0) / s["all"], 1)
+    if subs:
+        beach = sorted([s for s in subs if s.get("br", 0) >= 1], key=lambda s: -s["pct"])[:3]
+        bn = {s["name"] for s in beach}
+        expand = sorted([s for s in subs if s["name"] not in bn], key=lambda s: -s["all"])[:3]
+        keep = lambda s: {"name": s["name"], "all": s["all"], "br": s["br"], "pct": s["pct"]}
+        out["dept_texture"] = {"beachhead": [keep(s) for s in beach],
+                               "expansion": [keep(s) for s in expand]}
+    papers = [p for p in (tx.get("top_br_papers") or []) if p.get("venue")]
+    if papers:
+        out["peer_papers"] = papers[:4]
+    # WINS — real dated public outcomes at this BioRender-using org. Association, not
+    # proven causation; the UI labels it that way.
+    wins = []
+    if i.get("sec_raised_usd"):
+        wins.append({"kind": "capital", "label": "Raised ~$%s in capital (SEC)" % _shortusd(i["sec_raised_usd"])})
+    if i.get("recently_raised"):
+        wins.append({"kind": "capital", "label": "Raised capital recently"})
+    if i.get("sec_rd_usd"):
+        wins.append({"kind": "rd", "label": "~$%s annual R&D (SEC)" % _shortusd(i["sec_rd_usd"])})
+    if i.get("nih_funding_usd"):
+        wins.append({"kind": "grant", "label": "~$%s in NIH grants" % _shortusd(i["nih_funding_usd"])})
+    if i.get("cordis_usd"):
+        wins.append({"kind": "grant", "label": "~$%s in EU (CORDIS) grants" % _shortusd(i["cordis_usd"])})
+    if papers:
+        p = papers[0]
+        cite = (" · %d citations" % p["cites"]) if p.get("cites") else ""
+        wins.append({"kind": "paper", "label": "BioRender figure in %s%s" % (p["venue"], cite)})
+    if wins:
+        out["wins"] = wins
+    ih = in_house_illustration(i)
+    if ih:
+        out["in_house"] = ih
+    return out
+
 # tokens that mean a trial "contact" is an organisation or a placeholder, not a person
 _NOT_A_PERSON = {"inc", "llc", "ltd", "corp", "co", "company", "pharmaceuticals",
                  "pharmaceutical", "pharma", "biosciences", "therapeutics", "sciences",
@@ -493,7 +583,10 @@ def roi_sample(i):
     headroom_seats = max(addressable_seats - current_seats, 0)
 
     # ---- SEAT PRICE = BioRender's published list price (no premium, no discount)
-    seat_mo = e["industry_seat_usd_mo"] if i["segment"].startswith("Company") else e["academic_seat_usd_mo"]
+    # Industry rate for for-profit entities: companies, plus any clearly for-profit
+    # health system (not academic medical centres). Everyone else = academic rate.
+    industry_priced = i["segment"].startswith("Company") or is_for_profit_health(i)
+    seat_mo = e["industry_seat_usd_mo"] if industry_priced else e["academic_seat_usd_mo"]
     seat_yr = seat_mo * 12
     seat_tam_usd = round(addressable_seats * seat_yr)
     current_arr_usd = round(current_seats * seat_yr)
@@ -1085,14 +1178,19 @@ def main():
     # popup as a "not scored" line) but is NOT a demand factor — the score ranks DEMAND
     # only. Compute the ROI here for display; it is intentionally never added to `raw`,
     # so it cannot enter the percentile blend, the score, or its breakdown.
-    global AUTHOR_SEATS
+    global AUTHOR_SEATS, ORG_TEXTURE
     AUTHOR_SEATS = load("author_seats.json", required=False) or {}
     if AUTHOR_SEATS:
         _ns = sum(1 for v in AUTHOR_SEATS.values() if v.get("done"))
         print(f"  author-seat headcounts: {_ns} orgs with real unique-author counts")
+    ORG_TEXTURE = load("org_texture.json", required=False) or {}
+    if ORG_TEXTURE:
+        _nt = sum(1 for v in ORG_TEXTURE.values() if v.get("done"))
+        print(f"  org texture: {_nt} orgs with department + schematic-penetration + peer-proof data")
     for i in institutions:
         i["roi"] = roi_sample(i)
         i["opportunity_size_usd"] = i["roi"]["deal_value_usd"]
+        i["texture"] = texture_fields(i)
 
     pr = {k: percentile_ranks(v) for k, v in raw.items()}
     for idx, i in enumerate(institutions):

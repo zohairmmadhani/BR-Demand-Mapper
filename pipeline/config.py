@@ -447,6 +447,58 @@ ECONOMICS = {
 }
 
 # --------------------------------------------------------------------------
+# PRICING EXCEPTION — clearly FOR-PROFIT health systems (NOT academic medical
+# centres). An org in the Hospital/medical segment whose name matches one of
+# these is billed at BioRender's INDUSTRY seat price, not academic: a commercial
+# hospital chain does not qualify for academic pricing. Conservative, distinctive
+# substrings only (matched case-insensitively against the org name); academic
+# medical centres and non-profit systems are deliberately left on academic pricing.
+# --------------------------------------------------------------------------
+FOR_PROFIT_HEALTH_SYSTEMS = [
+    "hca healthcare", "tenet health", "community health systems",
+    "universal health services", "encompass health", "select medical",
+    "surgery partners", "davita", "fresenius medical", "envision health",
+    "ardent health", "steward health", "prospect medical", "pediatrix",
+]
+
+# --------------------------------------------------------------------------
+# IN-HOUSE ILLUSTRATION TEAMS — a curated, PARTIAL, best-effort list.
+# The user asked to flag orgs that have their own scientific/medical illustration
+# capacity. This is NOT inferable at scale from public data (no dataset lists who
+# has an in-house illustrator), so we hand-curate only orgs with a PUBLIC, verifiable
+# illustration program, core facility, or media team. Honest about its limits:
+# absence here means "we couldn't verify one," NOT "they have none."
+# Each entry: name-substring (lowercased) -> {team, kind, source}. kind is one of:
+#   "accredited_program" — runs a CAAHEP-accredited medical-illustration degree
+#                          (so trained illustrators on site; a different sell)
+#   "media_core"         — a named in-house scientific-media / illustration service
+# Matched on institution name (substring, case-insensitive).
+# --------------------------------------------------------------------------
+IN_HOUSE_ILLUSTRATION = {
+    "johns hopkins": {
+        "team": "Dept. of Art as Applied to Medicine (founded 1911, the world's oldest medical-illustration program)",
+        "kind": "accredited_program",
+        "source": "https://medicalart.johnshopkins.edu/"},
+    "augusta university": {
+        "team": "Medical Illustration Graduate Program (CAAHEP-accredited)",
+        "kind": "accredited_program",
+        "source": "https://www.augusta.edu/alliedhealth/medical-illustration/"},
+    "illinois at chicago": {
+        "team": "Biomedical Visualization MS (CAAHEP-accredited)",
+        "kind": "accredited_program",
+        "aliases": ["illinois at chicago", "illinois chicago", "illinois-chicago"],
+        "source": "https://ahs.uic.edu/biomedical-health-information-sciences/academics/ms-bvis/"},
+    "rochester institute of technology": {
+        "team": "Medical Illustration BFA/MFA (CAAHEP-accredited)",
+        "kind": "accredited_program",
+        "source": "https://www.rit.edu/study/medical-illustration-bfa"},
+    "university of toronto": {
+        "team": "Biomedical Communications (MScBMC, CAAHEP-accredited)",
+        "kind": "accredited_program",
+        "source": "https://bmc.med.utoronto.ca/"},
+}
+
+# --------------------------------------------------------------------------
 # SUPPLY SIDE — the scarce specialist workforce behind "done-for-you" figures.
 # The whole BioRender thesis is a structural DEMAND > SUPPLY gap: life-science
 # figure demand grows every year while the trained medical-illustrator pipeline

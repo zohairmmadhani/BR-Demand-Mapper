@@ -9175,14 +9175,31 @@ function openAllModal(){
   document.getElementById("allCount").textContent=list.length.toLocaleString()+" targets · $"+shortUSD(list.reduce((s,i)=>s+(i.opportunity_size_usd||0),0))+"/yr";
   document.getElementById("allModal").classList.add("open");
 }
+// Field-level peer proof for one org's top EXPANSION department (the "go here
+// next" field), joined to the global subfield index. Falls back to the beachhead
+// field when there's no expansion row. Returns flat strings for a CSV row.
+function peerProofFor(i){
+  const dtx=(i.texture||{}).dept_texture||{};
+  const sfIdx=(SUM&&SUM.subfield_index)||{};
+  const pick=((dtx.expansion&&dtx.expansion[0])||(dtx.beachhead&&dtx.beachhead[0])||null);
+  if(!pick||!sfIdx[pick.name]) return {field:"",share:"",peers:"",win:""};
+  const e=sfIdx[pick.name], self=(i.name||"").toLowerCase();
+  const peers=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==self).slice(0,3)
+    .map(l=>`${l.org} (${l.br})`).join("; ");
+  const w=(e.wins||[])[0];
+  const win=w?`${w.venue||""}${w.cites?" · "+w.cites+" cites":""}${w.org?" · "+w.org:""} — ${w.title||""}`:"";
+  return {field:pick.name, share:(e.share_pct!=null?e.share_pct+"%":""), peers, win};
+}
 function exportRail(){
   const cols=["rank","institution","city","country","segment","size_band","region","demand_fit","tier",
-    "seat_expansion_arr_usd","addressable_seats","current_seats","headroom_seats","seats_source","ror_id"];
+    "seat_expansion_arr_usd","addressable_seats","current_seats","headroom_seats","seats_source","ror_id",
+    "expansion_dept","expansion_field_pct_of_all_biorender","expansion_field_peer_logos","expansion_field_top_win"];
   const list=railRanked(), rows=[cols.join(",")];
-  list.forEach((i,ix)=>{const r=i.roi||{};
+  list.forEach((i,ix)=>{const r=i.roi||{}; const pp=peerProofFor(i);
     rows.push([ix+1,q(i.name),q(i.city),q(i.country),q(i.segment),bandMeta(seatBand(i)).label,q(i.region||""),
       i._fit,i._tier,i.opportunity_size_usd||0,r.addressable_seats||0,r.current_seats||0,r.headroom_seats||0,
-      q(r.seats_source||""),i.ror_id].join(","));
+      q(r.seats_source||""),i.ror_id,
+      q(pp.field),q(pp.share),q(pp.peers),q(pp.win)].join(","));
   });
   const blob=new Blob([rows.join("\n")],{type:"text/csv"});
   const u=URL.createObjectURL(blob),link=document.createElement("a");

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T07:53:30",
+  "generated_at": "2026-12-10T08:42:06",
   "window": {
     "start": "2023-12-12",
     "end": "2026-12-10",
@@ -113,6 +113,6219 @@
       "pct_accelerating": 50.0,
       "pct_modality": 20.0,
       "mean_preprints": 1.1
+    }
+  },
+  "subfield_index": {
+    "Molecular Biology": {
+      "br_total": 7251,
+      "share_pct": 28.6,
+      "rank": 1,
+      "n_fields": 93,
+      "n_orgs": 612,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 129
+        },
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 107
+        },
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 89
+        },
+        {
+          "org": "Shanghai Jiao Tong University",
+          "br": 85
+        },
+        {
+          "org": "Zhejiang University",
+          "br": 63
+        },
+        {
+          "org": "University of Cambridge",
+          "br": 61
+        },
+        {
+          "org": "University of Pennsylvania",
+          "br": 58
+        },
+        {
+          "org": "Fudan University",
+          "br": 56
+        }
+      ],
+      "wins": [
+        {
+          "title": "Oxidative Stress: Signaling Pathways, Biological Functions, and Disease",
+          "year": 2025,
+          "cites": 627,
+          "venue": "MedComm",
+          "org": "Central South University",
+          "id": "https://openalex.org/W4411907932"
+        },
+        {
+          "title": "The BCL2 family: from apoptosis mechanisms to new advances in targeted therapy",
+          "year": 2025,
+          "cites": 580,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Goethe University Frankfurt",
+          "id": "https://openalex.org/W4408663412"
+        },
+        {
+          "title": "One-shot design of functional protein binders with BindCraft",
+          "year": 2025,
+          "cites": 551,
+          "venue": "Nature",
+          "org": "SIB Swiss Institute of Bioinformatics",
+          "id": "https://openalex.org/W4413759428"
+        },
+        {
+          "title": "Gut Microbiota Dysbiosis: Pathogenesis, Diseases, Prevention, and Therapy",
+          "year": 2025,
+          "cites": 516,
+          "venue": "MedComm",
+          "org": "Jinan University",
+          "id": "https://openalex.org/W4409564053"
+        }
+      ]
+    },
+    "Oncology": {
+      "br_total": 3546,
+      "share_pct": 14.0,
+      "rank": 2,
+      "n_fields": 93,
+      "n_orgs": 465,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 73
+        },
+        {
+          "org": "German Cancer Research Center",
+          "br": 57
+        },
+        {
+          "org": "The University of Texas MD Anderson Cancer Center",
+          "br": 52
+        },
+        {
+          "org": "Deutsches Konsortium für Translationale Krebsforschung",
+          "br": 52
+        },
+        {
+          "org": "Memorial Sloan Kettering Cancer Center",
+          "br": 46
+        },
+        {
+          "org": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+          "br": 45
+        },
+        {
+          "org": "Fudan University",
+          "br": 37
+        },
+        {
+          "org": "Stanford University",
+          "br": 37
+        }
+      ],
+      "wins": [
+        {
+          "title": "Cyclin-dependent protein kinases and cell cycle regulation in biology and disease",
+          "year": 2025,
+          "cites": 444,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Centro di Riferimento Oncologico",
+          "id": "https://openalex.org/W4406293596"
+        },
+        {
+          "title": "Immune evasion through mitochondrial transfer in the tumour microenvironment",
+          "year": 2025,
+          "cites": 433,
+          "venue": "Nature",
+          "org": "Chiba University",
+          "id": "https://openalex.org/W4406731670"
+        },
+        {
+          "title": "Glioblastoma multiforme: insights into pathogenesis, key signaling pathways, and therapeutic strategies",
+          "year": 2025,
+          "cites": 393,
+          "venue": "Molecular Cancer",
+          "org": "Zahedan University of Medical Sciences",
+          "id": "https://openalex.org/W4407984731"
+        },
+        {
+          "title": "Cancer associated fibroblasts in cancer development and therapy",
+          "year": 2025,
+          "cites": 316,
+          "venue": "Journal of Hematology & Oncology",
+          "org": "University of Electronic Science and Technology of China",
+          "id": "https://openalex.org/W4408959691"
+        }
+      ]
+    },
+    "Immunology": {
+      "br_total": 1677,
+      "share_pct": 6.6,
+      "rank": 3,
+      "n_fields": 93,
+      "n_orgs": 295,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 37
+        },
+        {
+          "org": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+          "br": 30
+        },
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 27
+        },
+        {
+          "org": "Sichuan University",
+          "br": 24
+        },
+        {
+          "org": "University of Oxford",
+          "br": 24
+        },
+        {
+          "org": "Stanford University",
+          "br": 22
+        },
+        {
+          "org": "University of Washington",
+          "br": 22
+        },
+        {
+          "org": "University of Cambridge",
+          "br": 22
+        }
+      ],
+      "wins": [
+        {
+          "title": "Dual roles and therapeutic targeting of tumor-associated macrophages in tumor microenvironments",
+          "year": 2025,
+          "cites": 509,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Second Affiliated Hospital of Zhejiang University",
+          "id": "https://openalex.org/W4413505911"
+        },
+        {
+          "title": "Pattern recognition receptors: function, regulation and therapeutic potential",
+          "year": 2025,
+          "cites": 491,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Central South University",
+          "id": "https://openalex.org/W4412170483"
+        },
+        {
+          "title": "Oxidized LDL stimulates PKM2-mediated mtROS production and phagocytosis",
+          "year": 2025,
+          "cites": 197,
+          "venue": "Journal of Lipid Research",
+          "org": "Versiti Blood Center of Wisconsin",
+          "id": "https://openalex.org/W4409546925"
+        },
+        {
+          "title": "Regulation of the cGAS-STING Pathway",
+          "year": 2025,
+          "cites": 192,
+          "venue": "Annual Review of Immunology",
+          "org": "École Polytechnique Fédérale de Lausanne",
+          "id": "https://openalex.org/W4408436779"
+        }
+      ]
+    },
+    "Clinical Neurology": {
+      "br_total": 1612,
+      "share_pct": 6.4,
+      "rank": 4,
+      "n_fields": 93,
+      "n_orgs": 383,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 34
+        },
+        {
+          "org": "University College London",
+          "br": 28
+        },
+        {
+          "org": "Mayo Clinic",
+          "br": 25
+        },
+        {
+          "org": "Johns Hopkins University",
+          "br": 23
+        },
+        {
+          "org": "University of Oxford",
+          "br": 23
+        },
+        {
+          "org": "German Center for Neurodegenerative Diseases",
+          "br": 23
+        },
+        {
+          "org": "Charité – Universitätsmedizin Berlin",
+          "br": 21
+        },
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 19
+        }
+      ],
+      "wins": [
+        {
+          "title": "Chronic Stress and Headaches: The Role of the HPA Axis and Autonomic Nervous System",
+          "year": 2025,
+          "cites": 132,
+          "venue": "Biomedicines",
+          "org": "University of Belgrade",
+          "id": "https://openalex.org/W4407526802"
+        },
+        {
+          "title": "Individualized non-invasive deep brain stimulation of the basal ganglia using transcranial ultrasound stimulation",
+          "year": 2025,
+          "cites": 94,
+          "venue": "Nature Communications",
+          "org": "University Health Network",
+          "id": "https://openalex.org/W4408615317"
+        },
+        {
+          "title": "A causal link between autoantibodies and neurological symptoms in long COVID",
+          "year": 2026,
+          "cites": 85,
+          "venue": "Cell",
+          "org": "Yale University",
+          "id": "https://openalex.org/W4399802666"
+        },
+        {
+          "title": "Senescent-like microglia limit remyelination through the senescence associated secretory phenotype",
+          "year": 2025,
+          "cites": 84,
+          "venue": "Nature Communications",
+          "org": "Georgetown University",
+          "id": "https://openalex.org/W4408231483"
+        }
+      ]
+    },
+    "Genetics": {
+      "br_total": 1260,
+      "share_pct": 5.0,
+      "rank": 5,
+      "n_fields": 93,
+      "n_orgs": 329,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 36
+        },
+        {
+          "org": "Broad Institute",
+          "br": 24
+        },
+        {
+          "org": "University of Pennsylvania",
+          "br": 23
+        },
+        {
+          "org": "Yale University",
+          "br": 20
+        },
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 17
+        },
+        {
+          "org": "Stanford University",
+          "br": 16
+        },
+        {
+          "org": "The University of Queensland",
+          "br": 16
+        },
+        {
+          "org": "University College London",
+          "br": 15
+        }
+      ],
+      "wins": [
+        {
+          "title": "Multi-omics approaches for understanding gene-environment interactions in noncommunicable diseases: techniques, translation, and equity issues",
+          "year": 2025,
+          "cites": 113,
+          "venue": "Human Genomics",
+          "org": "Broad Institute",
+          "id": "https://openalex.org/W4407025454"
+        },
+        {
+          "title": "Advances in AAV capsid engineering: Integrating rational design, directed evolution and machine learning",
+          "year": 2025,
+          "cites": 97,
+          "venue": "Molecular Therapy",
+          "org": "University of California, Berkeley",
+          "id": "https://openalex.org/W4409066985"
+        },
+        {
+          "title": "Few shot learning for phenotype-driven diagnosis of patients with rare genetic diseases",
+          "year": 2025,
+          "cites": 91,
+          "venue": "npj Digital Medicine",
+          "org": "Harvard University",
+          "id": "https://openalex.org/W4411485357"
+        },
+        {
+          "title": "Polygenic prediction of body mass index and obesity through the life course and across ancestries",
+          "year": 2025,
+          "cites": 81,
+          "venue": "Nature Medicine",
+          "org": "University of Copenhagen",
+          "id": "https://openalex.org/W4412515005"
+        }
+      ]
+    },
+    "Infectious Diseases": {
+      "br_total": 1098,
+      "share_pct": 4.3,
+      "rank": 6,
+      "n_fields": 93,
+      "n_orgs": 278,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 22
+        },
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 19
+        },
+        {
+          "org": "National Institute of Allergy and Infectious Diseases",
+          "br": 19
+        },
+        {
+          "org": "University of North Carolina at Chapel Hill",
+          "br": 18
+        },
+        {
+          "org": "Emory University",
+          "br": 17
+        },
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 17
+        },
+        {
+          "org": "University of Pittsburgh",
+          "br": 16
+        },
+        {
+          "org": "University of California, San Francisco",
+          "br": 15
+        }
+      ],
+      "wins": [
+        {
+          "title": "Methicillin-resistant and susceptible Staphylococcus aureus: tolerance, immune evasion and treatment",
+          "year": 2025,
+          "cites": 115,
+          "venue": "Nature Reviews Microbiology",
+          "org": "Duke Medical Center",
+          "id": "https://openalex.org/W4413340545"
+        },
+        {
+          "title": "Antibiotic Use in Livestock Farming: A Driver of Multidrug Resistance?",
+          "year": 2025,
+          "cites": 109,
+          "venue": "Microorganisms",
+          "org": "European University Cyprus",
+          "id": "https://openalex.org/W4408998314"
+        },
+        {
+          "title": "Crimean-Congo haemorrhagic fever virus in ticks, domestic, and wild animals",
+          "year": 2025,
+          "cites": 65,
+          "venue": "Frontiers in Veterinary Science",
+          "org": "Czech University of Life Sciences Prague",
+          "id": "https://openalex.org/W4406488310"
+        },
+        {
+          "title": "Intravenous BCG-mediated protection against tuberculosis requires CD4+ T cells and CD8α+ lymphocytes",
+          "year": 2025,
+          "cites": 64,
+          "venue": "The Journal of Experimental Medicine",
+          "org": "University of Pittsburgh",
+          "id": "https://openalex.org/W4407236319"
+        }
+      ]
+    },
+    "Cardiology and Cardiovascular Medicine": {
+      "br_total": 1042,
+      "share_pct": 4.1,
+      "rank": 7,
+      "n_fields": 93,
+      "n_orgs": 306,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 22
+        },
+        {
+          "org": "University of Copenhagen",
+          "br": 20
+        },
+        {
+          "org": "Imperial College London",
+          "br": 15
+        },
+        {
+          "org": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+          "br": 15
+        },
+        {
+          "org": "Mayo Clinic",
+          "br": 14
+        },
+        {
+          "org": "Johns Hopkins University",
+          "br": 14
+        },
+        {
+          "org": "Brigham and Women's Hospital",
+          "br": 14
+        },
+        {
+          "org": "Stanford University",
+          "br": 13
+        }
+      ],
+      "wins": [
+        {
+          "title": "Cardiac Fibrosis in the Multi-Omics Era: Implications for Heart Failure",
+          "year": 2025,
+          "cites": 149,
+          "venue": "Circulation Research",
+          "org": "Mayo Clinic",
+          "id": "https://openalex.org/W4408905826"
+        },
+        {
+          "title": "Atherogenic index of plasma and coronary artery disease: a systematic review and meta-analysis of observational studies",
+          "year": 2025,
+          "cites": 135,
+          "venue": "Cardiovascular Diabetology",
+          "org": "Tehran Heart Center",
+          "id": "https://openalex.org/W4406727148"
+        },
+        {
+          "title": "Obesity accelerates cardiovascular ageing",
+          "year": 2025,
+          "cites": 104,
+          "venue": "European Heart Journal",
+          "org": "Medical University of Graz",
+          "id": "https://openalex.org/W4409261750"
+        },
+        {
+          "title": "Anticoagulation and Antiplatelet Therapy for Atrial Fibrillation and Stable Coronary Disease: Meta-Analysis of Randomized Trials",
+          "year": 2025,
+          "cites": 72,
+          "venue": "Journal of the American College of Cardiology",
+          "org": "Brigham and Women's Hospital",
+          "id": "https://openalex.org/W4406506141"
+        }
+      ]
+    },
+    "Surgery": {
+      "br_total": 874,
+      "share_pct": 3.5,
+      "rank": 8,
+      "n_fields": 93,
+      "n_orgs": 306,
+      "logos": [
+        {
+          "org": "Shanghai Jiao Tong University",
+          "br": 17
+        },
+        {
+          "org": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+          "br": 17
+        },
+        {
+          "org": "Harvard University",
+          "br": 15
+        },
+        {
+          "org": "Zhejiang University",
+          "br": 14
+        },
+        {
+          "org": "Stanford University",
+          "br": 11
+        },
+        {
+          "org": "University of Toronto",
+          "br": 10
+        },
+        {
+          "org": "Fudan University",
+          "br": 9
+        },
+        {
+          "org": "Mayo Clinic",
+          "br": 9
+        }
+      ],
+      "wins": [
+        {
+          "title": "Diabetic Wound Repair: From Mechanism to Therapeutic Opportunities",
+          "year": 2025,
+          "cites": 167,
+          "venue": "MedComm",
+          "org": "Shanghai Jiao Tong University",
+          "id": "https://openalex.org/W4414616265"
+        },
+        {
+          "title": "A skin-interfaced three-dimensional closed-loop sensing and therapeutic electronic wound bandage",
+          "year": 2025,
+          "cites": 129,
+          "venue": "Nature Communications",
+          "org": "City University of Hong Kong",
+          "id": "https://openalex.org/W4411881782"
+        },
+        {
+          "title": "Zn-DHM nanozymes regulate metabolic and immune homeostasis for early diabetic wound therapy",
+          "year": 2025,
+          "cites": 95,
+          "venue": "Bioactive Materials",
+          "org": "First Affiliated Hospital of Anhui Medical University",
+          "id": "https://openalex.org/W4408176477"
+        },
+        {
+          "title": "Immunomodulatory Mechanisms of Chronic Wound Healing: Translational and Clinical Relevance",
+          "year": 2025,
+          "cites": 94,
+          "venue": "MedComm",
+          "org": "University of Zurich",
+          "id": "https://openalex.org/W4415386281"
+        }
+      ]
+    },
+    "Cancer Research": {
+      "br_total": 731,
+      "share_pct": 2.9,
+      "rank": 9,
+      "n_fields": 93,
+      "n_orgs": 178,
+      "logos": [
+        {
+          "org": "Dana-Farber Cancer Institute",
+          "br": 18
+        },
+        {
+          "org": "Shanghai Jiao Tong University",
+          "br": 17
+        },
+        {
+          "org": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+          "br": 17
+        },
+        {
+          "org": "Sun Yat-sen University",
+          "br": 16
+        },
+        {
+          "org": "Fudan University",
+          "br": 16
+        },
+        {
+          "org": "The University of Texas MD Anderson Cancer Center",
+          "br": 16
+        },
+        {
+          "org": "Huazhong University of Science and Technology",
+          "br": 15
+        },
+        {
+          "org": "Sichuan University",
+          "br": 13
+        }
+      ],
+      "wins": [
+        {
+          "title": "NF-κB in inflammation and cancer",
+          "year": 2025,
+          "cites": 761,
+          "venue": "Cellular and Molecular Immunology",
+          "org": "Capital Medical University",
+          "id": "https://openalex.org/W4411619062"
+        },
+        {
+          "title": "Mitochondrial metabolism and cancer therapeutic innovation",
+          "year": 2025,
+          "cites": 373,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Shanghai Jiao Tong University",
+          "id": "https://openalex.org/W4412877884"
+        },
+        {
+          "title": "Lactate: A key regulator of the immune response",
+          "year": 2025,
+          "cites": 369,
+          "venue": "Immunity",
+          "org": "University of Birmingham",
+          "id": "https://openalex.org/W4408310291"
+        },
+        {
+          "title": "Ferroptosis: when metabolism meets cell death",
+          "year": 2024,
+          "cites": 333,
+          "venue": "Physiological Reviews",
+          "org": "Helmholtz Munich",
+          "id": "https://openalex.org/W4405288108"
+        }
+      ]
+    },
+    "Pulmonary and Respiratory Medicine": {
+      "br_total": 716,
+      "share_pct": 2.8,
+      "rank": 10,
+      "n_fields": 93,
+      "n_orgs": 236,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 20
+        },
+        {
+          "org": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+          "br": 11
+        },
+        {
+          "org": "Imperial College London",
+          "br": 10
+        },
+        {
+          "org": "Charité – Universitätsmedizin Berlin",
+          "br": 10
+        },
+        {
+          "org": "Brigham and Women's Hospital",
+          "br": 9
+        },
+        {
+          "org": "University of Padua",
+          "br": 9
+        },
+        {
+          "org": "Shanghai Jiao Tong University",
+          "br": 8
+        },
+        {
+          "org": "Tongji University",
+          "br": 8
+        }
+      ],
+      "wins": [
+        {
+          "title": "Multi-omics analyses reveal biological and clinical insights in recurrent stage I non-small cell lung cancer",
+          "year": 2025,
+          "cites": 83,
+          "venue": "Nature Communications",
+          "org": "Sichuan University",
+          "id": "https://openalex.org/W4407293153"
+        },
+        {
+          "title": "Targeted immunotherapy rescues pulmonary fibrosis by reducing activated fibroblasts and regulating alveolar cell profile",
+          "year": 2025,
+          "cites": 82,
+          "venue": "Nature Communications",
+          "org": "Shanghai Jiao Tong University",
+          "id": "https://openalex.org/W4409640311"
+        },
+        {
+          "title": "Insights into the Cellular and Molecular Mechanisms behind the Antifibrotic Effects of Nerandomilast",
+          "year": 2025,
+          "cites": 79,
+          "venue": "American Journal of Respiratory Cell and Molecular Biology",
+          "org": "Boehringer Ingelheim (Germany)",
+          "id": "https://openalex.org/W4409486987"
+        },
+        {
+          "title": "Structure and function relationships of mucociliary clearance in human and rat airways",
+          "year": 2025,
+          "cites": 79,
+          "venue": "Nature Communications",
+          "org": "Helmholtz Munich",
+          "id": "https://openalex.org/W4408318744"
+        }
+      ]
+    },
+    "Public Health, Environmental and Occupational Health": {
+      "br_total": 591,
+      "share_pct": 2.3,
+      "rank": 11,
+      "n_fields": 93,
+      "n_orgs": 232,
+      "logos": [
+        {
+          "org": "Université Paris Cité",
+          "br": 14
+        },
+        {
+          "org": "Stanford University",
+          "br": 11
+        },
+        {
+          "org": "University of Washington",
+          "br": 10
+        },
+        {
+          "org": "University of North Carolina at Chapel Hill",
+          "br": 10
+        },
+        {
+          "org": "Harvard University",
+          "br": 10
+        },
+        {
+          "org": "National Institute of Allergy and Infectious Diseases",
+          "br": 10
+        },
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 10
+        },
+        {
+          "org": "University of California San Diego",
+          "br": 9
+        }
+      ],
+      "wins": [
+        {
+          "title": "Latin America’s Dengue Outbreak Poses a Global Health Threat",
+          "year": 2025,
+          "cites": 102,
+          "venue": "Viruses",
+          "org": "Universidade de São Paulo",
+          "id": "https://openalex.org/W4405967312"
+        },
+        {
+          "title": "The obesity pandemic and its impact on non-communicable disease burden",
+          "year": 2025,
+          "cites": 86,
+          "venue": "Pflügers Archiv - European Journal of Physiology",
+          "org": "University of Bonn",
+          "id": "https://openalex.org/W4407287711"
+        },
+        {
+          "title": "Current status of the development of dengue vaccines",
+          "year": 2024,
+          "cites": 77,
+          "venue": "Vaccine X",
+          "org": "Sunway University",
+          "id": "https://openalex.org/W4405484324"
+        },
+        {
+          "title": "Sedentary behaviour and cardiometabolic health: Integrating the potential underlying molecular health aspects",
+          "year": 2025,
+          "cites": 74,
+          "venue": "Metabolism",
+          "org": "Maastricht University",
+          "id": "https://openalex.org/W4411077004"
+        }
+      ]
+    },
+    "Plant Science": {
+      "br_total": 539,
+      "share_pct": 2.1,
+      "rank": 12,
+      "n_fields": 93,
+      "n_orgs": 134,
+      "logos": [
+        {
+          "org": "Chinese Academy of Agricultural Sciences",
+          "br": 27
+        },
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 26
+        },
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 19
+        },
+        {
+          "org": "China Agricultural University",
+          "br": 16
+        },
+        {
+          "org": "Technical University of Munich",
+          "br": 16
+        },
+        {
+          "org": "Nanjing Agricultural University",
+          "br": 14
+        },
+        {
+          "org": "The University of Western Australia",
+          "br": 14
+        },
+        {
+          "org": "Zhejiang University",
+          "br": 13
+        }
+      ],
+      "wins": [
+        {
+          "title": "Mechanisms of plant acclimation to multiple abiotic stresses",
+          "year": 2025,
+          "cites": 281,
+          "venue": "Communications Biology",
+          "org": "Utrecht University",
+          "id": "https://openalex.org/W4409715884"
+        },
+        {
+          "title": "Plant exudates-driven microbiome recruitment and assembly facilitates plant health management",
+          "year": 2025,
+          "cites": 242,
+          "venue": "FEMS Microbiology Reviews",
+          "org": "Guizhou University",
+          "id": "https://openalex.org/W4408982742"
+        },
+        {
+          "title": "Plant Signaling Hormones and Transcription Factors: Key Regulators of Plant Responses to Growth, Development, and Stress",
+          "year": 2025,
+          "cites": 194,
+          "venue": "Plants",
+          "org": "Wilfrid Laurier University",
+          "id": "https://openalex.org/W4409047963"
+        },
+        {
+          "title": "Plant Biostimulants to Enhance Abiotic Stress Resilience in Crops",
+          "year": 2025,
+          "cites": 193,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "National University of Río Negro",
+          "id": "https://openalex.org/W4406914299"
+        }
+      ]
+    },
+    "Hematology": {
+      "br_total": 523,
+      "share_pct": 2.1,
+      "rank": 13,
+      "n_fields": 93,
+      "n_orgs": 173,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 19
+        },
+        {
+          "org": "University of Milan",
+          "br": 12
+        },
+        {
+          "org": "Memorial Sloan Kettering Cancer Center",
+          "br": 11
+        },
+        {
+          "org": "Icahn School of Medicine at Mount Sinai",
+          "br": 9
+        },
+        {
+          "org": "National and Kapodistrian University of Athens",
+          "br": 9
+        },
+        {
+          "org": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+          "br": 9
+        },
+        {
+          "org": "Dana-Farber Cancer Institute",
+          "br": 9
+        },
+        {
+          "org": "Broad Institute",
+          "br": 9
+        }
+      ],
+      "wins": [
+        {
+          "title": "Single-cell Transcriptional Atlas of Human Hematopoiesis Reveals Genetic and Hierarchy-Based Determinants of Aberrant AML Differentiation",
+          "year": 2025,
+          "cites": 154,
+          "venue": "Blood Cancer Discovery",
+          "org": "University Health Network",
+          "id": "https://openalex.org/W4409872473"
+        },
+        {
+          "title": "Platelets and diseases: signal transduction and advances in targeted therapy",
+          "year": 2025,
+          "cites": 153,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Shanghai Jiao Tong University",
+          "id": "https://openalex.org/W4410384141"
+        },
+        {
+          "title": "2025 update on MRD in acute myeloid leukemia: a consensus document from the ELN-DAVID MRD Working Party",
+          "year": 2025,
+          "cites": 147,
+          "venue": "Blood",
+          "org": "Amsterdam UMC",
+          "id": "https://openalex.org/W4417342517"
+        },
+        {
+          "title": "Mitochondrial metabolism sustains DNMT3A-R882-mutant clonal haematopoiesis",
+          "year": 2025,
+          "cites": 71,
+          "venue": "Nature",
+          "org": "Wellcome/MRC Cambridge Stem Cell Institute",
+          "id": "https://openalex.org/W4409501843"
+        }
+      ]
+    },
+    "Endocrinology, Diabetes and Metabolism": {
+      "br_total": 354,
+      "share_pct": 1.4,
+      "rank": 14,
+      "n_fields": 93,
+      "n_orgs": 134,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 19
+        },
+        {
+          "org": "University of Copenhagen",
+          "br": 10
+        },
+        {
+          "org": "Ludwig-Maximilians-Universität München",
+          "br": 8
+        },
+        {
+          "org": "Vanderbilt University",
+          "br": 7
+        },
+        {
+          "org": "Baylor College of Medicine",
+          "br": 7
+        },
+        {
+          "org": "Université Libre de Bruxelles",
+          "br": 7
+        },
+        {
+          "org": "Fudan University",
+          "br": 6
+        },
+        {
+          "org": "Mayo Clinic",
+          "br": 6
+        }
+      ],
+      "wins": [
+        {
+          "title": "Diabetic Foot Ulcers: Pathophysiology, Immune Dysregulation, and Emerging Therapeutic Strategies",
+          "year": 2025,
+          "cites": 298,
+          "venue": "Biomedicines",
+          "org": "Western University of Health Sciences",
+          "id": "https://openalex.org/W4409904526"
+        },
+        {
+          "title": "Interplay Between Insulin Resistance and Immune Dysregulation in Type 2 Diabetes Mellitus: Implications for Therapeutic Interventions",
+          "year": 2025,
+          "cites": 220,
+          "venue": "ImmunoTargets and Therapy",
+          "org": "Padjadjaran University",
+          "id": "https://openalex.org/W4409145360"
+        },
+        {
+          "title": "Postprandial glucose profiles may reflect heterogeneity in insulin secretion and sensitivity in type 2 diabetes",
+          "year": 2026,
+          "cites": 184,
+          "venue": "Metabolism",
+          "org": "University of Naples Federico II",
+          "id": "https://openalex.org/W7160255042"
+        },
+        {
+          "title": "Selective remodelling of the adipose niche in obesity and weight loss",
+          "year": 2025,
+          "cites": 141,
+          "venue": "Nature",
+          "org": "MRC Laboratory of Medical Sciences",
+          "id": "https://openalex.org/W4412151379"
+        }
+      ]
+    },
+    "Cellular and Molecular Neuroscience": {
+      "br_total": 325,
+      "share_pct": 1.3,
+      "rank": 15,
+      "n_fields": 93,
+      "n_orgs": 94,
+      "logos": [
+        {
+          "org": "University College London",
+          "br": 17
+        },
+        {
+          "org": "University of California San Diego",
+          "br": 14
+        },
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 14
+        },
+        {
+          "org": "Massachusetts General Hospital",
+          "br": 10
+        },
+        {
+          "org": "University of Southern California",
+          "br": 10
+        },
+        {
+          "org": "Washington University in St. Louis",
+          "br": 10
+        },
+        {
+          "org": "Howard Hughes Medical Institute",
+          "br": 10
+        },
+        {
+          "org": "German Center for Neurodegenerative Diseases",
+          "br": 10
+        }
+      ],
+      "wins": [
+        {
+          "title": "Proteostasis and lysosomal repair deficits in transdifferentiated neurons of Alzheimer’s disease",
+          "year": 2025,
+          "cites": 117,
+          "venue": "Nature Cell Biology",
+          "org": "Aligning Science Across Parkinson's",
+          "id": "https://openalex.org/W4408873575"
+        },
+        {
+          "title": "Astrocytes as Key Regulators of Neural Signaling in Health and Disease",
+          "year": 2025,
+          "cites": 92,
+          "venue": "Annual Review of Neuroscience",
+          "org": "Institute for Basic Science",
+          "id": "https://openalex.org/W4408305556"
+        },
+        {
+          "title": "Genetic modifiers of somatic expansion and clinical phenotypes in Huntington’s disease highlight shared and tissue-specific effects",
+          "year": 2025,
+          "cites": 89,
+          "venue": "Nature Genetics",
+          "org": "Harvard University",
+          "id": "https://openalex.org/W4411157720"
+        },
+        {
+          "title": "Emerging biophysical origins and pathogenic implications of amyloid oligomers",
+          "year": 2025,
+          "cites": 81,
+          "venue": "Nature Communications",
+          "org": "Hohai University",
+          "id": "https://openalex.org/W4408877683"
+        }
+      ]
+    },
+    "Epidemiology": {
+      "br_total": 313,
+      "share_pct": 1.2,
+      "rank": 16,
+      "n_fields": 93,
+      "n_orgs": 121,
+      "logos": [
+        {
+          "org": "The University of Melbourne",
+          "br": 12
+        },
+        {
+          "org": "University of Wisconsin–Madison",
+          "br": 10
+        },
+        {
+          "org": "University of Oxford",
+          "br": 9
+        },
+        {
+          "org": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+          "br": 9
+        },
+        {
+          "org": "Emory University",
+          "br": 8
+        },
+        {
+          "org": "Peter Doherty Institute",
+          "br": 8
+        },
+        {
+          "org": "Erasmus MC",
+          "br": 7
+        },
+        {
+          "org": "St. Jude Children's Research Hospital",
+          "br": 7
+        }
+      ],
+      "wins": [
+        {
+          "title": "Roles of human papillomavirus in cancers: oncogenic mechanisms and clinical use",
+          "year": 2025,
+          "cites": 184,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Sichuan University",
+          "id": "https://openalex.org/W4406780607"
+        },
+        {
+          "title": "Antiviral strategies against influenza virus: an update on approved and innovative therapeutic approaches",
+          "year": 2025,
+          "cites": 89,
+          "venue": "Cellular and Molecular Life Sciences",
+          "org": "University of Padua",
+          "id": "https://openalex.org/W4407523716"
+        },
+        {
+          "title": "A single mutation in dairy cow-associated H5N1 viruses increases receptor binding breadth",
+          "year": 2024,
+          "cites": 83,
+          "venue": "Nature Communications",
+          "org": "University of Colorado Anschutz",
+          "id": "https://openalex.org/W4405892677"
+        },
+        {
+          "title": "Human metapneumovirus (hMPV) in 2025: emerging trends and insights from community and hospital-based respiratory panel analyses—a comprehensive review",
+          "year": 2025,
+          "cites": 72,
+          "venue": "Virology Journal",
+          "org": "Imam Khomeini Hospital",
+          "id": "https://openalex.org/W4410522724"
+        }
+      ]
+    },
+    "Radiology, Nuclear Medicine and Imaging": {
+      "br_total": 262,
+      "share_pct": 1.0,
+      "rank": 17,
+      "n_fields": 93,
+      "n_orgs": 105,
+      "logos": [
+        {
+          "org": "Shanghai Jiao Tong University",
+          "br": 9
+        },
+        {
+          "org": "King's College London",
+          "br": 8
+        },
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 7
+        },
+        {
+          "org": "Mayo Clinic",
+          "br": 7
+        },
+        {
+          "org": "University College London",
+          "br": 7
+        },
+        {
+          "org": "Emory University",
+          "br": 7
+        },
+        {
+          "org": "University of Pennsylvania",
+          "br": 6
+        },
+        {
+          "org": "Maastricht University Medical Centre",
+          "br": 6
+        }
+      ],
+      "wins": [
+        {
+          "title": "Deep learning models in classifying primary bone tumors and bone infections based on radiographs",
+          "year": 2025,
+          "cites": 79,
+          "venue": "npj Precision Oncology",
+          "org": "Second Xiangya Hospital of Central South University",
+          "id": "https://openalex.org/W4408350629"
+        },
+        {
+          "title": "Voxel-level radiomics and deep learning for predicting pathologic complete response in esophageal squamous cell carcinoma after neoadjuvant immunotherapy and ch",
+          "year": 2025,
+          "cites": 78,
+          "venue": "Journal for ImmunoTherapy of Cancer",
+          "org": "Chinese Academy of Sciences",
+          "id": "https://openalex.org/W4408488860"
+        },
+        {
+          "title": "Ionizing radiation: molecular mechanisms, biological effects, and therapeutic targets",
+          "year": 2026,
+          "cites": 52,
+          "venue": "Molecular Biomedicine",
+          "org": "Chinese PLA General Hospital",
+          "id": "https://openalex.org/W7119475684"
+        },
+        {
+          "title": "Advances in mitochondrial dysfunction in radiation tissue injury",
+          "year": 2025,
+          "cites": 51,
+          "venue": "Frontiers in Physiology",
+          "org": "Zunyi Medical University",
+          "id": "https://openalex.org/W4413365494"
+        }
+      ]
+    },
+    "Hepatology": {
+      "br_total": 261,
+      "share_pct": 1.0,
+      "rank": 18,
+      "n_fields": 93,
+      "n_orgs": 104,
+      "logos": [
+        {
+          "org": "Zhejiang University",
+          "br": 12
+        },
+        {
+          "org": "Seoul National University",
+          "br": 8
+        },
+        {
+          "org": "First Affiliated Hospital Zhejiang University",
+          "br": 8
+        },
+        {
+          "org": "West China Hospital of Sichuan University",
+          "br": 8
+        },
+        {
+          "org": "Charité – Universitätsmedizin Berlin",
+          "br": 7
+        },
+        {
+          "org": "Shanghai Jiao Tong University",
+          "br": 6
+        },
+        {
+          "org": "Fudan University",
+          "br": 6
+        },
+        {
+          "org": "Sichuan University",
+          "br": 6
+        }
+      ],
+      "wins": [
+        {
+          "title": "Molecular mechanisms in liver repair and regeneration: from physiology to therapeutics",
+          "year": 2025,
+          "cites": 197,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Sichuan University",
+          "id": "https://openalex.org/W4407274978"
+        },
+        {
+          "title": "Targeting Fibrosis: From Molecular Mechanisms to Advanced Therapies",
+          "year": 2024,
+          "cites": 128,
+          "venue": "Advanced Science",
+          "org": "Sichuan University",
+          "id": "https://openalex.org/W4405328514"
+        },
+        {
+          "title": "Pathophysiological underpinnings of metabolic dysfunction-associated steatotic liver disease",
+          "year": 2025,
+          "cites": 121,
+          "venue": "American Journal of Physiology-Cell Physiology",
+          "org": "Medanta The Medicity",
+          "id": "https://openalex.org/W4409540499"
+        },
+        {
+          "title": "The tumor microenvironment in hepatocellular carcinoma: mechanistic insights and therapeutic potential of traditional Chinese medicine",
+          "year": 2025,
+          "cites": 105,
+          "venue": "Molecular Cancer",
+          "org": "Shanghai University of Traditional Chinese Medicine",
+          "id": "https://openalex.org/W4411162765"
+        }
+      ]
+    },
+    "Psychiatry and Mental health": {
+      "br_total": 245,
+      "share_pct": 1.0,
+      "rank": 19,
+      "n_fields": 93,
+      "n_orgs": 114,
+      "logos": [
+        {
+          "org": "University College London",
+          "br": 12
+        },
+        {
+          "org": "Imperial College London",
+          "br": 7
+        },
+        {
+          "org": "University of Wisconsin–Madison",
+          "br": 7
+        },
+        {
+          "org": "University of Pittsburgh",
+          "br": 6
+        },
+        {
+          "org": "King's College London",
+          "br": 6
+        },
+        {
+          "org": "Harvard University",
+          "br": 6
+        },
+        {
+          "org": "University of Gothenburg",
+          "br": 6
+        },
+        {
+          "org": "University of Oxford",
+          "br": 5
+        }
+      ],
+      "wins": [
+        {
+          "title": "Prevalence of Alzheimer’s disease pathology in the community",
+          "year": 2025,
+          "cites": 92,
+          "venue": "Nature",
+          "org": "King's College London",
+          "id": "https://openalex.org/W4417436014"
+        },
+        {
+          "title": "Artificial Intelligence in Alzheimer’s Disease Diagnosis and Prognosis Using PET-MRI: A Narrative Review of High-Impact Literature Post-Tauvid Approval",
+          "year": 2025,
+          "cites": 62,
+          "venue": "Journal of Clinical Medicine",
+          "org": "Stanford Medicine",
+          "id": "https://openalex.org/W4413376587"
+        },
+        {
+          "title": "Social exposome and brain health outcomes of dementia across Latin America",
+          "year": 2025,
+          "cites": 51,
+          "venue": "Nature Communications",
+          "org": "Trinity College Dublin",
+          "id": "https://openalex.org/W4414131838"
+        },
+        {
+          "title": "Mitochondrial Dysfunction in Myalgic Encephalomyelitis/Chronic Fatigue Syndrome",
+          "year": 2025,
+          "cites": 46,
+          "venue": "Physiology",
+          "org": "National Institutes of Health",
+          "id": "https://openalex.org/W4407624555"
+        }
+      ]
+    },
+    "Biomedical Engineering": {
+      "br_total": 204,
+      "share_pct": 0.8,
+      "rank": 20,
+      "n_fields": 93,
+      "n_orgs": 79,
+      "logos": [
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 13
+        },
+        {
+          "org": "Imperial College London",
+          "br": 11
+        },
+        {
+          "org": "Shanghai Jiao Tong University",
+          "br": 10
+        },
+        {
+          "org": "Sichuan University",
+          "br": 9
+        },
+        {
+          "org": "California Institute of Technology",
+          "br": 7
+        },
+        {
+          "org": "Zhejiang University",
+          "br": 6
+        },
+        {
+          "org": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+          "br": 6
+        },
+        {
+          "org": "Shanghai University",
+          "br": 5
+        }
+      ],
+      "wins": [
+        {
+          "title": "Organoids-on-a-chip: microfluidic technology enables culture of organoids with enhanced tissue function and potential for disease modeling",
+          "year": 2025,
+          "cites": 147,
+          "venue": "Frontiers in Bioengineering and Biotechnology",
+          "org": "Erasmus MC",
+          "id": "https://openalex.org/W4408314573"
+        },
+        {
+          "title": "A metamaterial scaffold beyond modulus limits: enhanced osteogenesis and angiogenesis of critical bone defects",
+          "year": 2025,
+          "cites": 123,
+          "venue": "Nature Communications",
+          "org": "Peking University",
+          "id": "https://openalex.org/W4408151000"
+        },
+        {
+          "title": "Magnetic nanomaterials for hyperthermia-based therapy and controlled drug delivery",
+          "year": 2025,
+          "cites": 114,
+          "venue": "Bioactive Materials",
+          "org": "Soochow University",
+          "id": "https://openalex.org/W4412655446"
+        },
+        {
+          "title": "Programmed enhancement of endogenous iron-mediated lysosomal membrane permeabilization for tumor ferroptosis/pyroptosis dual-induction",
+          "year": 2025,
+          "cites": 87,
+          "venue": "Nature Communications",
+          "org": "Zhejiang University",
+          "id": "https://openalex.org/W4408945349"
+        }
+      ]
+    },
+    "Ophthalmology": {
+      "br_total": 181,
+      "share_pct": 0.7,
+      "rank": 21,
+      "n_fields": 93,
+      "n_orgs": 71,
+      "logos": [
+        {
+          "org": "Harvard University",
+          "br": 12
+        },
+        {
+          "org": "Shanghai Jiao Tong University",
+          "br": 7
+        },
+        {
+          "org": "University College London",
+          "br": 6
+        },
+        {
+          "org": "University of California, Los Angeles",
+          "br": 6
+        },
+        {
+          "org": "The University of Sydney",
+          "br": 5
+        },
+        {
+          "org": "Tufts University",
+          "br": 5
+        },
+        {
+          "org": "University of Illinois Chicago",
+          "br": 5
+        },
+        {
+          "org": "Duke-NUS Medical School",
+          "br": 5
+        }
+      ],
+      "wins": [
+        {
+          "title": "Diabetic Retinopathy (DR): Mechanisms, Current Therapies, and Emerging Strategies",
+          "year": 2025,
+          "cites": 165,
+          "venue": "Cells",
+          "org": "Daegu-Gyeongbuk Medical Innovation Foundation",
+          "id": "https://openalex.org/W4408150807"
+        },
+        {
+          "title": "A comprehensive scoping review of methodological approaches and clinical applications of tear fluid biomarkers",
+          "year": 2025,
+          "cites": 74,
+          "venue": "Progress in Retinal and Eye Research",
+          "org": "Maastricht University Medical Centre",
+          "id": "https://openalex.org/W4407483543"
+        },
+        {
+          "title": "Synchronous Sterilization and Immunoreaction Termination for Corneal Transparency Protection in Treating Pseudomonas aeruginosa Induced Bacterial Keratitis",
+          "year": 2025,
+          "cites": 54,
+          "venue": "Advanced Materials",
+          "org": "Wenzhou Medical University",
+          "id": "https://openalex.org/W4409082401"
+        },
+        {
+          "title": "A first-in-human clinical study of an allogenic iPSC-derived corneal endothelial cell substitute transplantation for bullous keratopathy",
+          "year": 2025,
+          "cites": 54,
+          "venue": "Cell Reports Medicine",
+          "org": "Keio University",
+          "id": "https://openalex.org/W4406327002"
+        }
+      ]
+    },
+    "Cell Biology": {
+      "br_total": 161,
+      "share_pct": 0.6,
+      "rank": 22,
+      "n_fields": 93,
+      "n_orgs": 77,
+      "logos": [
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 19
+        },
+        {
+          "org": "University of Chinese Academy of Sciences",
+          "br": 5
+        },
+        {
+          "org": "Scripps Research Institute",
+          "br": 5
+        },
+        {
+          "org": "Beckman Research Institute",
+          "br": 5
+        },
+        {
+          "org": "University of California, Berkeley",
+          "br": 4
+        },
+        {
+          "org": "Howard Hughes Medical Institute",
+          "br": 4
+        },
+        {
+          "org": "St. Jude Children's Research Hospital",
+          "br": 4
+        },
+        {
+          "org": "Fudan University Shanghai Cancer Center",
+          "br": 4
+        }
+      ],
+      "wins": [
+        {
+          "title": "Biophysical and Biochemical Roles of Shear Stress on Endothelium: A Revisit and New Insights",
+          "year": 2025,
+          "cites": 150,
+          "venue": "Circulation Research",
+          "org": "City University of Hong Kong",
+          "id": "https://openalex.org/W4408905803"
+        },
+        {
+          "title": "Unveiling the cell-type-specific landscape of cellular senescence through single-cell transcriptomics using SenePy",
+          "year": 2025,
+          "cites": 119,
+          "venue": "Nature Communications",
+          "org": "University of Illinois Chicago",
+          "id": "https://openalex.org/W4407850217"
+        },
+        {
+          "title": "Extracellular Matrix Signaling Cues: Biological Functions, Diseases, and Therapeutic Targets",
+          "year": 2025,
+          "cites": 114,
+          "venue": "MedComm",
+          "org": "University of Electronic Science and Technology of China",
+          "id": "https://openalex.org/W4412555755"
+        },
+        {
+          "title": "Regulation of cellular senescence in tumor progression and therapeutic targeting: mechanisms and pathways",
+          "year": 2025,
+          "cites": 109,
+          "venue": "Molecular Cancer",
+          "org": "Central South University",
+          "id": "https://openalex.org/W4409119303"
+        }
+      ]
+    },
+    "Rheumatology": {
+      "br_total": 159,
+      "share_pct": 0.6,
+      "rank": 23,
+      "n_fields": 93,
+      "n_orgs": 70,
+      "logos": [
+        {
+          "org": "Karolinska Institutet",
+          "br": 7
+        },
+        {
+          "org": "University of Zurich",
+          "br": 7
+        },
+        {
+          "org": "Karolinska University Hospital",
+          "br": 6
+        },
+        {
+          "org": "University Hospital Zurich",
+          "br": 6
+        },
+        {
+          "org": "University of Toronto",
+          "br": 5
+        },
+        {
+          "org": "University College London",
+          "br": 5
+        },
+        {
+          "org": "Charité – Universitätsmedizin Berlin",
+          "br": 4
+        },
+        {
+          "org": "University of Manchester",
+          "br": 4
+        }
+      ],
+      "wins": [
+        {
+          "title": "Systemic lupus erythematosus: updated insights on the pathogenesis, diagnosis, prevention and therapeutics",
+          "year": 2025,
+          "cites": 344,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "First Affiliated Hospital of Xi'an Jiaotong University",
+          "id": "https://openalex.org/W4408498473"
+        },
+        {
+          "title": "Translational genomics of osteoarthritis in 1,962,069 individuals",
+          "year": 2025,
+          "cites": 138,
+          "venue": "Nature",
+          "org": "Helmholtz Munich",
+          "id": "https://openalex.org/W4409283610"
+        },
+        {
+          "title": "Single cell immunoprofile of synovial fluid in rheumatoid arthritis with TNF/JAK inhibitor treatment",
+          "year": 2025,
+          "cites": 92,
+          "venue": "Nature Communications",
+          "org": "Sichuan University",
+          "id": "https://openalex.org/W4408133387"
+        },
+        {
+          "title": "Osteocyte-derived extracellular vesicles mediate the bone-to-cartilage crosstalk and promote osteoarthritis progression",
+          "year": 2025,
+          "cites": 85,
+          "venue": "Nature Communications",
+          "org": "Nanjing Drum Tower Hospital",
+          "id": "https://openalex.org/W4410554967"
+        }
+      ]
+    },
+    "Physiology (medical)": {
+      "br_total": 147,
+      "share_pct": 0.6,
+      "rank": 24,
+      "n_fields": 93,
+      "n_orgs": 59,
+      "logos": [
+        {
+          "org": "Universidade de São Paulo",
+          "br": 12
+        },
+        {
+          "org": "Helmholtz Munich",
+          "br": 10
+        },
+        {
+          "org": "Broad Institute",
+          "br": 9
+        },
+        {
+          "org": "University of Pittsburgh",
+          "br": 8
+        },
+        {
+          "org": "Joslin Diabetes Center",
+          "br": 6
+        },
+        {
+          "org": "University of Alberta",
+          "br": 5
+        },
+        {
+          "org": "Beth Israel Deaconess Medical Center",
+          "br": 5
+        },
+        {
+          "org": "University of Minnesota",
+          "br": 4
+        }
+      ],
+      "wins": [
+        {
+          "title": "Intracellular endothelial cell metabolism in vascular function and dysfunction",
+          "year": 2024,
+          "cites": 93,
+          "venue": "Trends in Endocrinology and Metabolism",
+          "org": "Yale University",
+          "id": "https://openalex.org/W4405323068"
+        },
+        {
+          "title": "Molecular and spatial analysis of tertiary lymphoid structures in Sjogren’s syndrome",
+          "year": 2025,
+          "cites": 79,
+          "venue": "Nature Communications",
+          "org": "University Hospitals Birmingham NHS Foundation Trust",
+          "id": "https://openalex.org/W4406002719"
+        },
+        {
+          "title": "Vascular endothelial cell injury: causes, molecular mechanisms, and treatments",
+          "year": 2025,
+          "cites": 78,
+          "venue": "MedComm",
+          "org": "Chinese PLA General Hospital",
+          "id": "https://openalex.org/W4406485980"
+        },
+        {
+          "title": "Effects of early, late and self-selected time-restricted eating on visceral adipose tissue and cardiometabolic health in participants with overweight or obesity",
+          "year": 2025,
+          "cites": 78,
+          "venue": "Nature Medicine",
+          "org": "National Institutes of Health",
+          "id": "https://openalex.org/W4406150675"
+        }
+      ]
+    },
+    "Gastroenterology": {
+      "br_total": 94,
+      "share_pct": 0.4,
+      "rank": 25,
+      "n_fields": 93,
+      "n_orgs": 49,
+      "logos": [
+        {
+          "org": "University of Gothenburg",
+          "br": 7
+        },
+        {
+          "org": "University of Padua",
+          "br": 5
+        },
+        {
+          "org": "Imperial College London",
+          "br": 4
+        },
+        {
+          "org": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+          "br": 4
+        },
+        {
+          "org": "Maastricht University Medical Centre",
+          "br": 4
+        },
+        {
+          "org": "University Hospital Schleswig-Holstein",
+          "br": 4
+        },
+        {
+          "org": "Universitätsklinikum Erlangen",
+          "br": 4
+        },
+        {
+          "org": "Mayo Clinic",
+          "br": 3
+        }
+      ],
+      "wins": [
+        {
+          "title": "Dual-Targeting Mn@CeO 2 Nanozyme-Modified Probiotic Hydrogel Microspheres Reshape Gut Homeostasis in Inflammatory Bowel Disease",
+          "year": 2025,
+          "cites": 95,
+          "venue": "ACS Nano",
+          "org": "Nanjing General Hospital of Nanjing Military Command",
+          "id": "https://openalex.org/W4413594428"
+        },
+        {
+          "title": "Single-cell omics in inflammatory bowel disease: recent insights and future clinical applications",
+          "year": 2025,
+          "cites": 67,
+          "venue": "Gut",
+          "org": "Hospital Clínic de Barcelona",
+          "id": "https://openalex.org/W4407131785"
+        },
+        {
+          "title": "Dendrobium Officinale‐Derived Carbon Dots Nanozymes Alleviate Colitis by Orchestrating Intestinal Mucus‐Epithelium‐Immune Barriers",
+          "year": 2025,
+          "cites": 44,
+          "venue": "Advanced Science",
+          "org": "First Affiliated Hospital of Xi'an Jiaotong University",
+          "id": "https://openalex.org/W4415301995"
+        },
+        {
+          "title": "The Role of Gut Microbiome in Irritable Bowel Syndrome: Implications for Clinical Therapeutics",
+          "year": 2024,
+          "cites": 41,
+          "venue": "Biomolecules",
+          "org": "Tianjin University of Traditional Chinese Medicine",
+          "id": "https://openalex.org/W4405699072"
+        }
+      ]
+    },
+    "Animal Science and Zoology": {
+      "br_total": 86,
+      "share_pct": 0.3,
+      "rank": 26,
+      "n_fields": 93,
+      "n_orgs": 29,
+      "logos": [
+        {
+          "org": "Chinese Academy of Agricultural Sciences",
+          "br": 14
+        },
+        {
+          "org": "Lanzhou University",
+          "br": 8
+        },
+        {
+          "org": "China Agricultural University",
+          "br": 6
+        },
+        {
+          "org": "University of Florida",
+          "br": 5
+        },
+        {
+          "org": "University of Wisconsin–Madison",
+          "br": 5
+        },
+        {
+          "org": "Texas A&M University",
+          "br": 4
+        },
+        {
+          "org": "Cornell University",
+          "br": 4
+        },
+        {
+          "org": "Huazhong Agricultural University",
+          "br": 4
+        }
+      ],
+      "wins": [
+        {
+          "title": "Feline infectious peritonitis epizootic caused by a recombinant coronavirus",
+          "year": 2025,
+          "cites": 72,
+          "venue": "Nature",
+          "org": "NHS Lothian",
+          "id": "https://openalex.org/W4412151207"
+        },
+        {
+          "title": "Animal health and nutrition: metabolic disorders in cattle and improvement strategies",
+          "year": 2025,
+          "cites": 68,
+          "venue": "Frontiers in Veterinary Science",
+          "org": "Guangdong Ocean University",
+          "id": "https://openalex.org/W4408823830"
+        },
+        {
+          "title": "The pathogenesis of foot-and-mouth disease virus: current understandings and knowledge gaps",
+          "year": 2025,
+          "cites": 48,
+          "venue": "Veterinary Research",
+          "org": "Agricultural Research Service",
+          "id": "https://openalex.org/W4411349088"
+        },
+        {
+          "title": "Probiotics, Prebiotics, and Synbiotics in Pigs and Poultry: A Review of Gut Health, Performance, and Environmental Outcomes",
+          "year": 2025,
+          "cites": 42,
+          "venue": "Veterinary Sciences",
+          "org": "University of Turin",
+          "id": "https://openalex.org/W4415812877"
+        }
+      ]
+    },
+    "Ecology": {
+      "br_total": 85,
+      "share_pct": 0.3,
+      "rank": 27,
+      "n_fields": 93,
+      "n_orgs": 43,
+      "logos": [
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 9
+        },
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 6
+        },
+        {
+          "org": "University of Chinese Academy of Sciences",
+          "br": 6
+        },
+        {
+          "org": "The University of Western Australia",
+          "br": 5
+        },
+        {
+          "org": "Arizona State University",
+          "br": 4
+        },
+        {
+          "org": "University of Florida",
+          "br": 3
+        },
+        {
+          "org": "University of Exeter",
+          "br": 3
+        },
+        {
+          "org": "University of Milano-Bicocca",
+          "br": 3
+        }
+      ],
+      "wins": [
+        {
+          "title": "Proximal remote sensing: an essential tool for bridging the gap between high‐resolution ecosystem monitoring and global ecology",
+          "year": 2025,
+          "cites": 62,
+          "venue": "New Phytologist",
+          "org": "California Institute of Technology",
+          "id": "https://openalex.org/W4406757681"
+        },
+        {
+          "title": "Nonuniform organic carbon stock loss in soils across disturbed blue carbon ecosystems",
+          "year": 2025,
+          "cites": 37,
+          "venue": "Nature Communications",
+          "org": "King Abdullah University of Science and Technology",
+          "id": "https://openalex.org/W4410269673"
+        },
+        {
+          "title": "Bringing the uncultivated microbial majority of freshwater ecosystems into culture",
+          "year": 2025,
+          "cites": 28,
+          "venue": "Nature Communications",
+          "org": "Institute of Hydrobiology, Biology Centre, Academy of Scienc",
+          "id": "https://openalex.org/W4413636382"
+        },
+        {
+          "title": "The global biomass of mammals since 1850",
+          "year": 2025,
+          "cites": 26,
+          "venue": "Nature Communications",
+          "org": "Weizmann Institute of Science",
+          "id": "https://openalex.org/W4415591317"
+        }
+      ]
+    },
+    "Dermatology": {
+      "br_total": 78,
+      "share_pct": 0.3,
+      "rank": 28,
+      "n_fields": 93,
+      "n_orgs": 38,
+      "logos": [
+        {
+          "org": "Icahn School of Medicine at Mount Sinai",
+          "br": 6
+        },
+        {
+          "org": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+          "br": 6
+        },
+        {
+          "org": "Tongji University",
+          "br": 5
+        },
+        {
+          "org": "Universidade de São Paulo",
+          "br": 5
+        },
+        {
+          "org": "Brigham and Women's Hospital",
+          "br": 4
+        },
+        {
+          "org": "Northwestern University",
+          "br": 4
+        },
+        {
+          "org": "University of Copenhagen",
+          "br": 3
+        },
+        {
+          "org": "Charité – Universitätsmedizin Berlin",
+          "br": 3
+        }
+      ],
+      "wins": [
+        {
+          "title": "Biologics to Treat Atopic Dermatitis: Effectiveness, Safety, and Future Directions",
+          "year": 2025,
+          "cites": 46,
+          "venue": "Allergy",
+          "org": "University Medical Center Utrecht",
+          "id": "https://openalex.org/W4414452325"
+        },
+        {
+          "title": "The Pathophysiology and Management of Pathologic Scarring—a Contemporary Review",
+          "year": 2025,
+          "cites": 42,
+          "venue": "Advances in Wound Care",
+          "org": "Nationwide Children's Hospital",
+          "id": "https://openalex.org/W4393267002"
+        },
+        {
+          "title": "Artificial Intelligence in Cosmetic Formulation: Predictive Modeling for Safety, Tolerability, and Regulatory Perspectives",
+          "year": 2025,
+          "cites": 39,
+          "venue": "Cosmetics",
+          "org": "Istituto Dermopatico dell'Immacolata",
+          "id": "https://openalex.org/W4412630965"
+        },
+        {
+          "title": "Maternal stress triggers early-life eczema through fetal mast cell programming",
+          "year": 2025,
+          "cites": 38,
+          "venue": "Nature",
+          "org": "Centre National de la Recherche Scientifique",
+          "id": "https://openalex.org/W4413759529"
+        }
+      ]
+    },
+    "Nephrology": {
+      "br_total": 76,
+      "share_pct": 0.3,
+      "rank": 29,
+      "n_fields": 93,
+      "n_orgs": 50,
+      "logos": [
+        {
+          "org": "Peking University",
+          "br": 4
+        },
+        {
+          "org": "University of Michigan",
+          "br": 4
+        },
+        {
+          "org": "China Pharmaceutical University",
+          "br": 4
+        },
+        {
+          "org": "Fudan University",
+          "br": 3
+        },
+        {
+          "org": "Centre Hospitalier Universitaire Vaudois",
+          "br": 3
+        },
+        {
+          "org": "State Key Laboratory of Natural Medicine",
+          "br": 3
+        },
+        {
+          "org": "Southern Medical University",
+          "br": 2
+        },
+        {
+          "org": "Fujian Medical University",
+          "br": 2
+        }
+      ],
+      "wins": [
+        {
+          "title": "Acute kidney injury: pathogenesis and therapeutic interventions",
+          "year": 2025,
+          "cites": 61,
+          "venue": "Molecular Biomedicine",
+          "org": "Shanxi Medical University",
+          "id": "https://openalex.org/W4414026251"
+        },
+        {
+          "title": "The role of M1/M2 macrophage polarization in the pathogenesis of obesity-related kidney disease and related pathologies",
+          "year": 2025,
+          "cites": 56,
+          "venue": "Frontiers in Immunology",
+          "org": "General University Hospital of Patras",
+          "id": "https://openalex.org/W4406248991"
+        },
+        {
+          "title": "Sepsis-Associated Acute Kidney Injury: What’s New Regarding Its Diagnostics and Therapeutics?",
+          "year": 2024,
+          "cites": 53,
+          "venue": "Diagnostics",
+          "org": "National and Kapodistrian University of Athens",
+          "id": "https://openalex.org/W4405551803"
+        },
+        {
+          "title": "Single urinary extracellular vesicle proteomics identifies complement receptor CD35 as a biomarker for sepsis-associated acute kidney injury",
+          "year": 2025,
+          "cites": 51,
+          "venue": "Nature Communications",
+          "org": "Zhongda Hospital Southeast University",
+          "id": "https://openalex.org/W4412709856"
+        }
+      ]
+    },
+    "Virology": {
+      "br_total": 76,
+      "share_pct": 0.3,
+      "rank": 30,
+      "n_fields": 93,
+      "n_orgs": 27,
+      "logos": [
+        {
+          "org": "Howard Hughes Medical Institute",
+          "br": 9
+        },
+        {
+          "org": "Lawrence Berkeley National Laboratory",
+          "br": 6
+        },
+        {
+          "org": "National Institute of Allergy and Infectious Diseases",
+          "br": 6
+        },
+        {
+          "org": "Centro de Investigación Biomédica en Red Enfermedades Infecciosas",
+          "br": 6
+        },
+        {
+          "org": "Polish Academy of Sciences",
+          "br": 4
+        },
+        {
+          "org": "Peter Doherty Institute",
+          "br": 4
+        },
+        {
+          "org": "Fred Hutch Cancer Center",
+          "br": 4
+        },
+        {
+          "org": "Chinese Academy of Agricultural Sciences",
+          "br": 3
+        }
+      ],
+      "wins": [
+        {
+          "title": "Phage therapy with nebulized cocktail BX004-A for chronic Pseudomonas aeruginosa infections in cystic fibrosis: a randomized first-in-human trial",
+          "year": 2025,
+          "cites": 88,
+          "venue": "Nature Communications",
+          "org": "Yale University",
+          "id": "https://openalex.org/W4411890240"
+        },
+        {
+          "title": "Optimizing phage therapy with artificial intelligence: a perspective",
+          "year": 2025,
+          "cites": 61,
+          "venue": "Frontiers in Cellular and Infection Microbiology",
+          "org": "University of California San Diego",
+          "id": "https://openalex.org/W4410791601"
+        },
+        {
+          "title": "HIV, Inflammation, and Immunometabolism: A Model of the Inflammatory Theory of Disease",
+          "year": 2025,
+          "cites": 58,
+          "venue": "Viruses",
+          "org": "Stellenbosch University",
+          "id": "https://openalex.org/W4411249275"
+        },
+        {
+          "title": "Prophage-encoded chitinase gene supports growth of its bacterial host isolated from deep-sea sediments",
+          "year": 2025,
+          "cites": 56,
+          "venue": "The ISME Journal",
+          "org": "University of Copenhagen",
+          "id": "https://openalex.org/W4406612390"
+        }
+      ]
+    },
+    "Ecology, Evolution, Behavior and Systematics": {
+      "br_total": 54,
+      "share_pct": 0.2,
+      "rank": 31,
+      "n_fields": 93,
+      "n_orgs": 36,
+      "logos": [
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 4
+        },
+        {
+          "org": "Centre National de la Recherche Scientifique",
+          "br": 4
+        },
+        {
+          "org": "University of Chinese Academy of Sciences",
+          "br": 3
+        },
+        {
+          "org": "Purdue University West Lafayette",
+          "br": 3
+        },
+        {
+          "org": "University of Florida",
+          "br": 2
+        },
+        {
+          "org": "National University of Singapore",
+          "br": 2
+        },
+        {
+          "org": "Universidade de São Paulo",
+          "br": 2
+        },
+        {
+          "org": "Freie Universität Berlin",
+          "br": 2
+        }
+      ],
+      "wins": [
+        {
+          "title": "Beyond conservation: the landscape of chloroplast genome rearrangements in angiosperms",
+          "year": 2025,
+          "cites": 77,
+          "venue": "New Phytologist",
+          "org": "University of Vienna",
+          "id": "https://openalex.org/W4412037511"
+        },
+        {
+          "title": "Tiny but mighty? Overview of a decade of research on nectar bacteria",
+          "year": 2024,
+          "cites": 33,
+          "venue": "New Phytologist",
+          "org": "Universidad Complutense de Madrid",
+          "id": "https://openalex.org/W4405763683"
+        },
+        {
+          "title": "Extreme events induced by climate change alter nectar offer to pollinators in cross pollination-dependent crops",
+          "year": 2025,
+          "cites": 25,
+          "venue": "Scientific Reports",
+          "org": "Universidade Estadual Paulista (Unesp)",
+          "id": "https://openalex.org/W4408960975"
+        },
+        {
+          "title": "Multivalent binding of the tardigrade Dsup protein to chromatin promotes yeast survival and longevity upon exposure to oxidative damage",
+          "year": 2025,
+          "cites": 23,
+          "venue": "Nature Communications",
+          "org": "Weill Cornell Medicine",
+          "id": "https://openalex.org/W4414601599"
+        }
+      ]
+    },
+    "Pediatrics, Perinatology and Child Health": {
+      "br_total": 54,
+      "share_pct": 0.2,
+      "rank": 32,
+      "n_fields": 93,
+      "n_orgs": 31,
+      "logos": [
+        {
+          "org": "Boston Children's Hospital",
+          "br": 4
+        },
+        {
+          "org": "University of Toronto",
+          "br": 3
+        },
+        {
+          "org": "Johns Hopkins University",
+          "br": 3
+        },
+        {
+          "org": "Université Paris Cité",
+          "br": 3
+        },
+        {
+          "org": "University of Gothenburg",
+          "br": 3
+        },
+        {
+          "org": "University of Colorado Anschutz",
+          "br": 3
+        },
+        {
+          "org": "St. Jude Children's Research Hospital",
+          "br": 3
+        },
+        {
+          "org": "University of Pennsylvania",
+          "br": 2
+        }
+      ],
+      "wins": [
+        {
+          "title": "Neonates at Risk: Understanding the Impact of High-Risk Pregnancies on Neonatal Health",
+          "year": 2025,
+          "cites": 70,
+          "venue": "Medicina",
+          "org": "National and Kapodistrian University of Athens",
+          "id": "https://openalex.org/W4411205508"
+        },
+        {
+          "title": "Biology and Pathophysiology of Placenta Accreta Spectrum Disorder",
+          "year": 2025,
+          "cites": 51,
+          "venue": "Obstetrics and Gynecology",
+          "org": "University College Dublin",
+          "id": "https://openalex.org/W4409322587"
+        },
+        {
+          "title": "Maternal circadian rhythms during pregnancy dictate metabolic plasticity in offspring",
+          "year": 2025,
+          "cites": 46,
+          "venue": "Cell Metabolism",
+          "org": "Keio University",
+          "id": "https://openalex.org/W4406366790"
+        },
+        {
+          "title": "Bilirubin Hepatic and Intestinal Transport and Catabolism: Physiology, Pathophysiology, and Benefits",
+          "year": 2025,
+          "cites": 32,
+          "venue": "Antioxidants",
+          "org": "University of Kentucky",
+          "id": "https://openalex.org/W4415817472"
+        }
+      ]
+    },
+    "Clinical Psychology": {
+      "br_total": 49,
+      "share_pct": 0.2,
+      "rank": 33,
+      "n_fields": 93,
+      "n_orgs": 34,
+      "logos": [
+        {
+          "org": "Monash University",
+          "br": 3
+        },
+        {
+          "org": "McGill University",
+          "br": 3
+        },
+        {
+          "org": "The University of Sydney",
+          "br": 3
+        },
+        {
+          "org": "University of Toronto",
+          "br": 2
+        },
+        {
+          "org": "University of California, San Francisco",
+          "br": 2
+        },
+        {
+          "org": "University of Copenhagen",
+          "br": 2
+        },
+        {
+          "org": "Aarhus University",
+          "br": 2
+        },
+        {
+          "org": "University of North Carolina at Chapel Hill",
+          "br": 2
+        }
+      ],
+      "wins": [
+        {
+          "title": "The structural diversity of psychedelic drug actions revealed",
+          "year": 2025,
+          "cites": 49,
+          "venue": "Nature Communications",
+          "org": "University of North Carolina at Chapel Hill",
+          "id": "https://openalex.org/W4408608578"
+        },
+        {
+          "title": "Adolescent mental health before, during, and after the COVID-19 pandemic in Iceland: a repeated, cross-sectional, population-based study",
+          "year": 2025,
+          "cites": 35,
+          "venue": "The Lancet Regional Health - Europe",
+          "org": "Reykjavík University",
+          "id": "https://openalex.org/W4409944880"
+        },
+        {
+          "title": "Unraveling Gender Differences in Obsessive-Compulsive Disorder: A Focus on Key Micronutrients",
+          "year": 2025,
+          "cites": 29,
+          "venue": "Cureus",
+          "org": "Bangladesh Medical University",
+          "id": "https://openalex.org/W4407983835"
+        },
+        {
+          "title": "Emerging mechanisms of psilocybin-induced neuroplasticity",
+          "year": 2025,
+          "cites": 26,
+          "venue": "Trends in Pharmacological Sciences",
+          "org": "University of Padua",
+          "id": "https://openalex.org/W4414267802"
+        }
+      ]
+    },
+    "Neurology": {
+      "br_total": 45,
+      "share_pct": 0.2,
+      "rank": 34,
+      "n_fields": 93,
+      "n_orgs": 19,
+      "logos": [
+        {
+          "org": "Broad Institute",
+          "br": 7
+        },
+        {
+          "org": "German Center for Neurodegenerative Diseases",
+          "br": 5
+        },
+        {
+          "org": "Howard Hughes Medical Institute",
+          "br": 4
+        },
+        {
+          "org": "Ludwig-Maximilians-Universität München",
+          "br": 4
+        },
+        {
+          "org": "Hong Kong Polytechnic University",
+          "br": 3
+        },
+        {
+          "org": "Air Force Medical University",
+          "br": 3
+        },
+        {
+          "org": "Salk Institute for Biological Studies",
+          "br": 3
+        },
+        {
+          "org": "Universitätsmedizin Göttingen",
+          "br": 3
+        }
+      ],
+      "wins": [
+        {
+          "title": "The blood–brain barriers: novel nanocarriers for central nervous system diseases",
+          "year": 2025,
+          "cites": 169,
+          "venue": "Journal of Nanobiotechnology",
+          "org": "Tianjin University of Science and Technology",
+          "id": "https://openalex.org/W4407953901"
+        },
+        {
+          "title": "The neuroimmune nexus: unraveling the role of the mtDNA-cGAS-STING signal pathway in Alzheimer’s disease",
+          "year": 2025,
+          "cites": 121,
+          "venue": "Molecular Neurodegeneration",
+          "org": "Capital Medical University",
+          "id": "https://openalex.org/W4408122292"
+        },
+        {
+          "title": "The roles of microglia and astrocytes in neuroinflammation of Alzheimer’s disease",
+          "year": 2025,
+          "cites": 119,
+          "venue": "Frontiers in Neuroscience",
+          "org": "Shandong University",
+          "id": "https://openalex.org/W4410182880"
+        },
+        {
+          "title": "A neurodegenerative cellular stress response linked to dark microglia and toxic lipid secretion",
+          "year": 2024,
+          "cites": 115,
+          "venue": "Neuron",
+          "org": "The Graduate Center, CUNY",
+          "id": "https://openalex.org/W4405763994"
+        }
+      ]
+    },
+    "Reproductive Medicine": {
+      "br_total": 36,
+      "share_pct": 0.1,
+      "rank": 35,
+      "n_fields": 93,
+      "n_orgs": 24,
+      "logos": [
+        {
+          "org": "Peking University Third Hospital",
+          "br": 5
+        },
+        {
+          "org": "Nanjing Medical University",
+          "br": 4
+        },
+        {
+          "org": "Women's Hospital, School of Medicine, Zhejiang University",
+          "br": 3
+        },
+        {
+          "org": "University of Calabria",
+          "br": 2
+        },
+        {
+          "org": "State Key Laboratory of Reproductive Medicine",
+          "br": 2
+        },
+        {
+          "org": "Shanghai First Maternity and Infant Hospital",
+          "br": 2
+        },
+        {
+          "org": "Shandong University",
+          "br": 1
+        },
+        {
+          "org": "China Agricultural University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Oxidative-Stress-Mediated Epigenetic Dysregulation in Spermatogenesis: Implications for Male Infertility and Offspring Health",
+          "year": 2025,
+          "cites": 75,
+          "venue": "Genes",
+          "org": "National and Kapodistrian University of Athens",
+          "id": "https://openalex.org/W4406669487"
+        },
+        {
+          "title": "Sperm Membrane: Molecular Implications and Strategies for Cryopreservation in Productive Species",
+          "year": 2025,
+          "cites": 69,
+          "venue": "Animals",
+          "org": "Universidad Autónoma de Chile",
+          "id": "https://openalex.org/W4411456491"
+        },
+        {
+          "title": "Perturbations of the endometrial immune microenvironment in endometriosis and adenomyosis: their impact on reproduction and pregnancy",
+          "year": 2025,
+          "cites": 63,
+          "venue": "Seminars in Immunopathology",
+          "org": "Chinese University of Hong Kong",
+          "id": "https://openalex.org/W4407694047"
+        },
+        {
+          "title": "Comparative analysis of human and mouse ovaries across age",
+          "year": 2025,
+          "cites": 61,
+          "venue": "Science",
+          "org": "University of California, San Francisco",
+          "id": "https://openalex.org/W4415033342"
+        }
+      ]
+    },
+    "Cognitive Neuroscience": {
+      "br_total": 34,
+      "share_pct": 0.1,
+      "rank": 36,
+      "n_fields": 93,
+      "n_orgs": 27,
+      "logos": [
+        {
+          "org": "Howard Hughes Medical Institute",
+          "br": 4
+        },
+        {
+          "org": "University of Cambridge",
+          "br": 2
+        },
+        {
+          "org": "University of Electronic Science and Technology of China",
+          "br": 2
+        },
+        {
+          "org": "University of California, Berkeley",
+          "br": 2
+        },
+        {
+          "org": "University of Colorado Boulder",
+          "br": 2
+        },
+        {
+          "org": "McGill University",
+          "br": 1
+        },
+        {
+          "org": "Soochow University",
+          "br": 1
+        },
+        {
+          "org": "Shahid Beheshti University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Stable cortical body maps before and after arm amputation",
+          "year": 2025,
+          "cites": 67,
+          "venue": "Nature Neuroscience",
+          "org": "National Institutes of Health",
+          "id": "https://openalex.org/W4413401752"
+        },
+        {
+          "title": "Structural covariance analysis for neurodegenerative and neuroinflammatory brain disorders",
+          "year": 2025,
+          "cites": 35,
+          "venue": "Brain",
+          "org": "Universitat Autònoma de Barcelona",
+          "id": "https://openalex.org/W4410456259"
+        },
+        {
+          "title": "Systematic review of functional magnetic resonance imaging (fMRI) applications in the preoperative planning and treatment assessment of brain tumors",
+          "year": 2025,
+          "cites": 31,
+          "venue": "Heliyon",
+          "org": "Universiti Sains Malaysia",
+          "id": "https://openalex.org/W4407230003"
+        },
+        {
+          "title": "Delineating network integration and segregation in the pathophysiology of functional neurological disorder",
+          "year": 2025,
+          "cites": 29,
+          "venue": "Brain Communications",
+          "org": "Harvard University",
+          "id": "https://openalex.org/W4410576323"
+        }
+      ]
+    },
+    "Parasitology": {
+      "br_total": 33,
+      "share_pct": 0.1,
+      "rank": 37,
+      "n_fields": 93,
+      "n_orgs": 17,
+      "logos": [
+        {
+          "org": "Chinese Academy of Agricultural Sciences",
+          "br": 5
+        },
+        {
+          "org": "Justus-Liebig-Universität Gießen",
+          "br": 4
+        },
+        {
+          "org": "Texas A&M University",
+          "br": 3
+        },
+        {
+          "org": "City University of Hong Kong",
+          "br": 3
+        },
+        {
+          "org": "North Carolina State University",
+          "br": 2
+        },
+        {
+          "org": "London School of Hygiene & Tropical Medicine",
+          "br": 2
+        },
+        {
+          "org": "National Institute of Allergy and Infectious Diseases",
+          "br": 2
+        },
+        {
+          "org": "University of California, Santa Barbara",
+          "br": 2
+        }
+      ],
+      "wins": [
+        {
+          "title": "Review of Toxoplasmosis: What We Still Need to Do",
+          "year": 2025,
+          "cites": 55,
+          "venue": "Veterinary Sciences",
+          "org": "Yangzhou University",
+          "id": "https://openalex.org/W4413279003"
+        },
+        {
+          "title": "Cytokines from parasites: manipulating host responses by molecular mimicry",
+          "year": 2025,
+          "cites": 23,
+          "venue": "Biochemical Journal",
+          "org": "University of Glasgow",
+          "id": "https://openalex.org/W4409987303"
+        },
+        {
+          "title": "Spatiotemporal Transcriptomic Profiling Reveals the Dynamic Immunological Landscape of Alveolar Echinococcosis",
+          "year": 2025,
+          "cites": 22,
+          "venue": "Advanced Science",
+          "org": "BGI Group (China)",
+          "id": "https://openalex.org/W4407859062"
+        },
+        {
+          "title": "Genome-targeted enrichment and sequencing of human-infecting Cryptosporidium spp.",
+          "year": 2026,
+          "cites": 18,
+          "venue": "Nature Communications",
+          "org": "Emory University",
+          "id": "https://openalex.org/W7197014708"
+        }
+      ]
+    },
+    "Insect Science": {
+      "br_total": 27,
+      "share_pct": 0.1,
+      "rank": 38,
+      "n_fields": 93,
+      "n_orgs": 19,
+      "logos": [
+        {
+          "org": "Pennsylvania State University",
+          "br": 4
+        },
+        {
+          "org": "Wageningen University & Research",
+          "br": 3
+        },
+        {
+          "org": "University of Florida",
+          "br": 2
+        },
+        {
+          "org": "Friedrich Schiller University Jena",
+          "br": 2
+        },
+        {
+          "org": "University of Liège",
+          "br": 2
+        },
+        {
+          "org": "Chinese Academy of Agricultural Sciences",
+          "br": 1
+        },
+        {
+          "org": "Huazhong Agricultural University",
+          "br": 1
+        },
+        {
+          "org": "Arizona State University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Proteins and Amino Acids from Edible Insects for the Human Diet—A Narrative Review Considering Environmental Sustainability and Regulatory Challenges",
+          "year": 2025,
+          "cites": 76,
+          "venue": "Nutrients",
+          "org": "University of Potsdam",
+          "id": "https://openalex.org/W4409095491"
+        },
+        {
+          "title": "Propolis: A Natural Substance with Multifaceted Properties and Activities",
+          "year": 2025,
+          "cites": 59,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "Università degli Studi del Piemonte Orientale “Amedeo Avogad",
+          "id": "https://openalex.org/W4407372377"
+        },
+        {
+          "title": "Review: A journey into the black soldier fly digestive system: From current knowledge to applied perspectives",
+          "year": 2025,
+          "cites": 31,
+          "venue": "animal",
+          "org": "University of Insubria",
+          "id": "https://openalex.org/W4408470660"
+        },
+        {
+          "title": "Harnessing Edible Insect Bioactives for Gut Health: A Comprehensive Review on Chitin-Derived Prebiotics and Peptidomic Insights from the Black Soldier Fly",
+          "year": 2025,
+          "cites": 28,
+          "venue": "Foods",
+          "org": "Qassim University",
+          "id": "https://openalex.org/W4415644581"
+        }
+      ]
+    },
+    "Health Informatics": {
+      "br_total": 24,
+      "share_pct": 0.1,
+      "rank": 39,
+      "n_fields": 93,
+      "n_orgs": 13,
+      "logos": [
+        {
+          "org": "Mayo Clinic",
+          "br": 6
+        },
+        {
+          "org": "Stanford University",
+          "br": 5
+        },
+        {
+          "org": "University Hospital Heidelberg",
+          "br": 2
+        },
+        {
+          "org": "Sheba Medical Center",
+          "br": 2
+        },
+        {
+          "org": "National University of Singapore",
+          "br": 1
+        },
+        {
+          "org": "Beth Israel Deaconess Medical Center",
+          "br": 1
+        },
+        {
+          "org": "Technical University of Munich",
+          "br": 1
+        },
+        {
+          "org": "Massachusetts Institute of Technology",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "An agentic system for rare disease diagnosis with traceable reasoning",
+          "year": 2026,
+          "cites": 214,
+          "venue": "Nature",
+          "org": "Shanghai Jiao Tong University",
+          "id": "https://openalex.org/W7130436101"
+        },
+        {
+          "title": "ChatGPT Health performance in a structured test of triage recommendations",
+          "year": 2026,
+          "cites": 168,
+          "venue": "Nature Medicine",
+          "org": "Mount Sinai Health System",
+          "id": "https://openalex.org/W7131127175"
+        },
+        {
+          "title": "Demographic bias of expert-level vision-language foundation models in medical imaging",
+          "year": 2025,
+          "cites": 137,
+          "venue": "Science Advances",
+          "org": "Massachusetts Institute of Technology",
+          "id": "https://openalex.org/W4408865267"
+        },
+        {
+          "title": "The role of nanomedicine and artificial intelligence in cancer health care: individual applications and emerging integrations—a narrative review",
+          "year": 2025,
+          "cites": 104,
+          "venue": "Discover Oncology",
+          "org": "Mohan Babu University",
+          "id": "https://openalex.org/W4410191258"
+        }
+      ]
+    },
+    "Pathology and Forensic Medicine": {
+      "br_total": 22,
+      "share_pct": 0.1,
+      "rank": 40,
+      "n_fields": 93,
+      "n_orgs": 14,
+      "logos": [
+        {
+          "org": "Memorial Sloan Kettering Cancer Center",
+          "br": 4
+        },
+        {
+          "org": "The University of Texas MD Anderson Cancer Center",
+          "br": 3
+        },
+        {
+          "org": "Sun Yat-sen University Cancer Center",
+          "br": 2
+        },
+        {
+          "org": "State Key Laboratory of Oncology in South China",
+          "br": 2
+        },
+        {
+          "org": "Oncode Institute",
+          "br": 2
+        },
+        {
+          "org": "National Cancer Institute",
+          "br": 1
+        },
+        {
+          "org": "Dana-Farber Cancer Institute",
+          "br": 1
+        },
+        {
+          "org": "Center for Cancer Research",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Therapeutic landscape of primary refractory and relapsed diffuse large B-cell lymphoma: Recent advances and emerging therapies",
+          "year": 2025,
+          "cites": 59,
+          "venue": "Journal of Hematology & Oncology",
+          "org": "Huntsman Cancer Institute",
+          "id": "https://openalex.org/W4411879578"
+        },
+        {
+          "title": "Phosphatidylethanol in steatotic liver disease",
+          "year": 2025,
+          "cites": 57,
+          "venue": "Journal of Hepatology",
+          "org": "University of Southern Denmark",
+          "id": "https://openalex.org/W4412984089"
+        },
+        {
+          "title": "Alcohol Consumption and Liver Metabolism in the Era of MASLD: Integrating Nutritional and Pathophysiological Insights",
+          "year": 2025,
+          "cites": 45,
+          "venue": "Nutrients",
+          "org": "Ospedale San Carlo",
+          "id": "https://openalex.org/W4412067550"
+        },
+        {
+          "title": "Deficient Mismatch Repair and Microsatellite Instability in Solid Tumors",
+          "year": 2025,
+          "cites": 44,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "National Institutes of Health",
+          "id": "https://openalex.org/W4410128256"
+        }
+      ]
+    },
+    "Health, Toxicology and Mutagenesis": {
+      "br_total": 20,
+      "share_pct": 0.1,
+      "rank": 41,
+      "n_fields": 93,
+      "n_orgs": 14,
+      "logos": [
+        {
+          "org": "Technical University of Denmark",
+          "br": 4
+        },
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 2
+        },
+        {
+          "org": "Peking University",
+          "br": 2
+        },
+        {
+          "org": "Swiss Federal Institute of Aquatic Science and Technology",
+          "br": 2
+        },
+        {
+          "org": "Sun Yat-sen University",
+          "br": 1
+        },
+        {
+          "org": "University of Chinese Academy of Sciences",
+          "br": 1
+        },
+        {
+          "org": "Icahn School of Medicine at Mount Sinai",
+          "br": 1
+        },
+        {
+          "org": "City University of Hong Kong",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "The aryl hydrocarbon receptor: structure, signaling, physiology and pathology",
+          "year": 2026,
+          "cites": 133,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Inserm",
+          "id": "https://openalex.org/W7124434410"
+        },
+        {
+          "title": "Disinfection Byproducts Confirmed over 50 Years: Systematic Curation, Modes of Toxic Action, and Toxicogenomics",
+          "year": 2025,
+          "cites": 81,
+          "venue": "Environmental Science & Technology",
+          "org": "University of Alberta",
+          "id": "https://openalex.org/W4415127040"
+        },
+        {
+          "title": "Ozone-induced lung injury and inflammation: Pathways and therapeutic targets for pulmonary diseases caused by air pollutants",
+          "year": 2025,
+          "cites": 60,
+          "venue": "Environment International",
+          "org": "Universidade Federal de Minas Gerais",
+          "id": "https://openalex.org/W4408701335"
+        },
+        {
+          "title": "A systematic review of air pollution exposure and brain structure and function during development",
+          "year": 2025,
+          "cites": 56,
+          "venue": "Environmental Research",
+          "org": "University of Southern California",
+          "id": "https://openalex.org/W4408284690"
+        }
+      ]
+    },
+    "Obstetrics and Gynecology": {
+      "br_total": 19,
+      "share_pct": 0.1,
+      "rank": 42,
+      "n_fields": 93,
+      "n_orgs": 11,
+      "logos": [
+        {
+          "org": "University of Oslo",
+          "br": 3
+        },
+        {
+          "org": "Oslo University Hospital",
+          "br": 3
+        },
+        {
+          "org": "Cedars-Sinai Medical Center",
+          "br": 3
+        },
+        {
+          "org": "Brown University",
+          "br": 2
+        },
+        {
+          "org": "Women's Hospital, School of Medicine, Zhejiang University",
+          "br": 2
+        },
+        {
+          "org": "King's College London",
+          "br": 1
+        },
+        {
+          "org": "Fujian Medical University",
+          "br": 1
+        },
+        {
+          "org": "Tel Aviv University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Unveiling Gestational Diabetes: An Overview of Pathophysiology and Management",
+          "year": 2025,
+          "cites": 203,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "University of Miami",
+          "id": "https://openalex.org/W4408163102"
+        },
+        {
+          "title": "Understanding Preeclampsia: Cardiovascular Pathophysiology, Histopathological Insights and Molecular Biomarkers",
+          "year": 2025,
+          "cites": 71,
+          "venue": "Medical Sciences",
+          "org": "Medical University of Graz",
+          "id": "https://openalex.org/W4413669442"
+        },
+        {
+          "title": "Pregnancy and postpartum dynamics revealed by millions of lab tests",
+          "year": 2025,
+          "cites": 56,
+          "venue": "Science Advances",
+          "org": "Weizmann Institute of Science",
+          "id": "https://openalex.org/W4408881038"
+        },
+        {
+          "title": "The Role of IL-6 and TNF-α as Early Biomarkers in the Prediction and Diagnosis of Gestational Diabetes Mellitus",
+          "year": 2025,
+          "cites": 50,
+          "venue": "Biomedicines",
+          "org": "National and Kapodistrian University of Athens",
+          "id": "https://openalex.org/W4412008281"
+        }
+      ]
+    },
+    "Orthopedics and Sports Medicine": {
+      "br_total": 18,
+      "share_pct": 0.1,
+      "rank": 43,
+      "n_fields": 93,
+      "n_orgs": 11,
+      "logos": [
+        {
+          "org": "Peking University Third Hospital",
+          "br": 5
+        },
+        {
+          "org": "Xi'an Jiaotong University",
+          "br": 3
+        },
+        {
+          "org": "Universität Innsbruck",
+          "br": 2
+        },
+        {
+          "org": "Tianjin University",
+          "br": 1
+        },
+        {
+          "org": "Qilu Hospital of Shandong University",
+          "br": 1
+        },
+        {
+          "org": "University of Delaware",
+          "br": 1
+        },
+        {
+          "org": "University of Liège",
+          "br": 1
+        },
+        {
+          "org": "Shanghai University of Sport",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Janus hydrogel microrobots with bioactive ions for the regeneration of tendon-bone interface",
+          "year": 2025,
+          "cites": 92,
+          "venue": "Nature Communications",
+          "org": "Sichuan University",
+          "id": "https://openalex.org/W4408148207"
+        },
+        {
+          "title": "Resistance training‐induced adaptations in the neuromuscular system: Physiological mechanisms and implications for human performance",
+          "year": 2025,
+          "cites": 63,
+          "venue": "The Journal of Physiology",
+          "org": "Foro Italico University of Rome",
+          "id": "https://openalex.org/W4417146547"
+        },
+        {
+          "title": "Physiological Resilience: What Is It and How Might It Be Trained?",
+          "year": 2025,
+          "cites": 61,
+          "venue": "Scandinavian Journal of Medicine and Science in Sports",
+          "org": "University of Exeter",
+          "id": "https://openalex.org/W4408124144"
+        },
+        {
+          "title": "Injectable ECM-mimetic dynamic hydrogels abolish ferroptosis-induced post-discectomy herniation through delivering nucleus pulposus progenitor cell-derived exos",
+          "year": 2025,
+          "cites": 52,
+          "venue": "Nature Communications",
+          "org": "Army Medical University",
+          "id": "https://openalex.org/W4409052913"
+        }
+      ]
+    },
+    "Nutrition and Dietetics": {
+      "br_total": 17,
+      "share_pct": 0.1,
+      "rank": 44,
+      "n_fields": 93,
+      "n_orgs": 11,
+      "logos": [
+        {
+          "org": "Wageningen University & Research",
+          "br": 4
+        },
+        {
+          "org": "University of Vienna",
+          "br": 3
+        },
+        {
+          "org": "Tufts University",
+          "br": 2
+        },
+        {
+          "org": "Indiana University",
+          "br": 1
+        },
+        {
+          "org": "Jiangnan University",
+          "br": 1
+        },
+        {
+          "org": "Technical University of Denmark",
+          "br": 1
+        },
+        {
+          "org": "University College Cork",
+          "br": 1
+        },
+        {
+          "org": "London School of Hygiene & Tropical Medicine",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "The molecular mechanism and therapeutic landscape of copper and cuproptosis in cancer",
+          "year": 2025,
+          "cites": 270,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Central South University",
+          "id": "https://openalex.org/W4410198207"
+        },
+        {
+          "title": "Understanding Stunting: Impact, Causes, and Strategy to Accelerate Stunting Reduction—A Narrative Review",
+          "year": 2025,
+          "cites": 256,
+          "venue": "Nutrients",
+          "org": "Padjadjaran University",
+          "id": "https://openalex.org/W4409949274"
+        },
+        {
+          "title": "Starch digestion: A comprehensive update on the underlying modulation mechanisms and its in vitro assessment methodologies",
+          "year": 2025,
+          "cites": 95,
+          "venue": "Trends in Food Science & Technology",
+          "org": "Moorepark Food Research Centre",
+          "id": "https://openalex.org/W4408312879"
+        },
+        {
+          "title": "Scaling Cultured Meat: Challenges and Solutions for Affordable Mass Production",
+          "year": 2025,
+          "cites": 86,
+          "venue": "Comprehensive Reviews in Food Science and Food Safety",
+          "org": "Southeast University",
+          "id": "https://openalex.org/W4412137824"
+        }
+      ]
+    },
+    "Pollution": {
+      "br_total": 16,
+      "share_pct": 0.1,
+      "rank": 45,
+      "n_fields": 93,
+      "n_orgs": 15,
+      "logos": [
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 2
+        },
+        {
+          "org": "University of Chinese Academy of Sciences",
+          "br": 1
+        },
+        {
+          "org": "Tianjin University",
+          "br": 1
+        },
+        {
+          "org": "China Agricultural University",
+          "br": 1
+        },
+        {
+          "org": "Nanjing Agricultural University",
+          "br": 1
+        },
+        {
+          "org": "Huazhong Agricultural University",
+          "br": 1
+        },
+        {
+          "org": "Harbin Institute of Technology",
+          "br": 1
+        },
+        {
+          "org": "Hainan University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Impact of microplastics on the human gut microbiome: a systematic review of microbial composition, diversity, and metabolic disruptions",
+          "year": 2025,
+          "cites": 107,
+          "venue": "BMC Gastroenterology",
+          "org": "Sunway University",
+          "id": "https://openalex.org/W4413117997"
+        },
+        {
+          "title": "Impact of Microplastics on Human Health: Risks, Diseases, and Affected Body Systems",
+          "year": 2025,
+          "cites": 106,
+          "venue": "Microplastics",
+          "org": "Shenzhen University",
+          "id": "https://openalex.org/W4410160283"
+        },
+        {
+          "title": "A Review of Eco-Corona Formation on Micro/Nanoplastics and Its Effects on Stability, Bioavailability, and Toxicity",
+          "year": 2025,
+          "cites": 95,
+          "venue": "Water",
+          "org": "Yangzhou University",
+          "id": "https://openalex.org/W4409339053"
+        },
+        {
+          "title": "Long-term multi-meta-omics resolves the ecophysiological controls of seasonal N2O emissions during wastewater treatment",
+          "year": 2025,
+          "cites": 69,
+          "venue": "Nature Water",
+          "org": "Delft University of Technology",
+          "id": "https://openalex.org/W4410172802"
+        }
+      ]
+    },
+    "Food Science": {
+      "br_total": 16,
+      "share_pct": 0.1,
+      "rank": 46,
+      "n_fields": 93,
+      "n_orgs": 9,
+      "logos": [
+        {
+          "org": "University College Cork",
+          "br": 5
+        },
+        {
+          "org": "Hainan University",
+          "br": 3
+        },
+        {
+          "org": "Wageningen University & Research",
+          "br": 2
+        },
+        {
+          "org": "China Agricultural University",
+          "br": 1
+        },
+        {
+          "org": "Chinese Academy of Agricultural Sciences",
+          "br": 1
+        },
+        {
+          "org": "Northwest A&F University",
+          "br": 1
+        },
+        {
+          "org": "Swedish University of Agricultural Sciences",
+          "br": 1
+        },
+        {
+          "org": "BGI Research",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "A Review of the Influence of Prebiotics, Probiotics, Synbiotics, and Postbiotics on the Human Gut Microbiome and Intestinal Integrity",
+          "year": 2025,
+          "cites": 248,
+          "venue": "Journal of Clinical Medicine",
+          "org": "Wroclaw Medical University",
+          "id": "https://openalex.org/W4410641128"
+        },
+        {
+          "title": "Limosilactobacillus reuteri - a probiotic gut commensal with contextual impact on immunity",
+          "year": 2025,
+          "cites": 80,
+          "venue": "Gut Microbes",
+          "org": "University of Pittsburgh",
+          "id": "https://openalex.org/W4406581210"
+        },
+        {
+          "title": "The Valorization of Potato Peels as a Functional Ingredient in the Food Industry: A Comprehensive Review",
+          "year": 2025,
+          "cites": 79,
+          "venue": "Foods",
+          "org": "Sapienza University of Rome",
+          "id": "https://openalex.org/W4409408054"
+        },
+        {
+          "title": "A comprehensive overview of the effects of probiotics, prebiotics and synbiotics on the gut-brain axis",
+          "year": 2025,
+          "cites": 76,
+          "venue": "Frontiers in Microbiology",
+          "org": "Leibniz University Hannover",
+          "id": "https://openalex.org/W4415273783"
+        }
+      ]
+    },
+    "Developmental Neuroscience": {
+      "br_total": 16,
+      "share_pct": 0.1,
+      "rank": 47,
+      "n_fields": 93,
+      "n_orgs": 12,
+      "logos": [
+        {
+          "org": "German Center for Neurodegenerative Diseases",
+          "br": 4
+        },
+        {
+          "org": "RIKEN Center for Brain Science",
+          "br": 2
+        },
+        {
+          "org": "Center for Excellence in Brain Science and Intelligence Technology",
+          "br": 1
+        },
+        {
+          "org": "Salk Institute for Biological Studies",
+          "br": 1
+        },
+        {
+          "org": "Institute of Science and Technology Austria",
+          "br": 1
+        },
+        {
+          "org": "MRC Laboratory of Molecular Biology",
+          "br": 1
+        },
+        {
+          "org": "Gladstone Institutes",
+          "br": 1
+        },
+        {
+          "org": "Montreal Clinical Research Institute",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Microglia regulate GABAergic neurogenesis in prenatal human brain through IGF1",
+          "year": 2025,
+          "cites": 58,
+          "venue": "Nature",
+          "org": "University of California, San Francisco",
+          "id": "https://openalex.org/W4413020552"
+        },
+        {
+          "title": "Human brain organoids record the passage of time over multiple years",
+          "year": 2026,
+          "cites": 52,
+          "venue": "Nature",
+          "org": "Broad Institute",
+          "id": "https://openalex.org/W7203754433"
+        },
+        {
+          "title": "Transcriptional profiles of mouse oligodendrocyte precursor cells across the lifespan",
+          "year": 2025,
+          "cites": 50,
+          "venue": "Nature Aging",
+          "org": "Johns Hopkins University",
+          "id": "https://openalex.org/W4408995509"
+        },
+        {
+          "title": "Multi‐Region Brain Organoids Integrating Cerebral, Mid‐Hindbrain, and Endothelial Systems",
+          "year": 2025,
+          "cites": 36,
+          "venue": "Advanced Science",
+          "org": "Johns Hopkins University",
+          "id": "https://openalex.org/W4412102098"
+        }
+      ]
+    },
+    "Nature and Landscape Conservation": {
+      "br_total": 14,
+      "share_pct": 0.1,
+      "rank": 48,
+      "n_fields": 93,
+      "n_orgs": 10,
+      "logos": [
+        {
+          "org": "Lanzhou University",
+          "br": 2
+        },
+        {
+          "org": "University of Colorado Boulder",
+          "br": 2
+        },
+        {
+          "org": "Leipzig University",
+          "br": 2
+        },
+        {
+          "org": "Okinawa Institute of Science and Technology Graduate University",
+          "br": 2
+        },
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 1
+        },
+        {
+          "org": "University of Göttingen",
+          "br": 1
+        },
+        {
+          "org": "University of Konstanz",
+          "br": 1
+        },
+        {
+          "org": "Leibniz Institute of Freshwater Ecology and Inland Fisheries",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Forb diversity globally is harmed by nutrient enrichment but can be rescued by large mammalian herbivory",
+          "year": 2025,
+          "cites": 24,
+          "venue": "Communications Biology",
+          "org": "Utah State University",
+          "id": "https://openalex.org/W4408474355"
+        },
+        {
+          "title": "A Continuum From Positive to Negative Interactions Drives Plant Species' Performance in a Diverse Community",
+          "year": 2025,
+          "cites": 22,
+          "venue": "Ecology Letters",
+          "org": "The University of Melbourne",
+          "id": "https://openalex.org/W4406665127"
+        },
+        {
+          "title": "Harms of introduced large herbivores outweigh benefits to native biodiversity",
+          "year": 2025,
+          "cites": 20,
+          "venue": "Nature Communications",
+          "org": "Université de Bordeaux",
+          "id": "https://openalex.org/W4414249406"
+        },
+        {
+          "title": "Experimental ecology and the balance between realism and feasibility in aquatic ecosystems",
+          "year": 2025,
+          "cites": 19,
+          "venue": "Nature Communications",
+          "org": "University of Massachusetts Lowell",
+          "id": "https://openalex.org/W4410991464"
+        }
+      ]
+    },
+    "General Health Professions": {
+      "br_total": 14,
+      "share_pct": 0.1,
+      "rank": 49,
+      "n_fields": 93,
+      "n_orgs": 11,
+      "logos": [
+        {
+          "org": "The University of Sydney",
+          "br": 2
+        },
+        {
+          "org": "University of Oslo",
+          "br": 2
+        },
+        {
+          "org": "University Medical Center Utrecht",
+          "br": 2
+        },
+        {
+          "org": "University of Toronto",
+          "br": 1
+        },
+        {
+          "org": "King's College London",
+          "br": 1
+        },
+        {
+          "org": "McMaster University",
+          "br": 1
+        },
+        {
+          "org": "University of Manchester",
+          "br": 1
+        },
+        {
+          "org": "Aalborg University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Improving the Readability of Institutional Heart Failure–Related Patient Education Materials Using GPT-4: Observational Study",
+          "year": 2025,
+          "cites": 16,
+          "venue": "JMIR Cardio",
+          "org": "University of California, Irvine Medical Center",
+          "id": "https://openalex.org/W4412108432"
+        },
+        {
+          "title": "Healthy living concepts and definitions: A systematic review with concept analysis proposing a four-dimensional model",
+          "year": 2026,
+          "cites": 5,
+          "venue": "Maturitas",
+          "org": "University Medical Center Utrecht",
+          "id": "https://openalex.org/W7161155191"
+        },
+        {
+          "title": "Leveraging large language models to bridge the digital divide in cardiovascular health research",
+          "year": 2025,
+          "cites": 5,
+          "venue": "npj Cardiovascular Health",
+          "org": "University of Washington",
+          "id": "https://openalex.org/W4416895639"
+        },
+        {
+          "title": "Internet use for pregnancy-related information and its correlates among women attending antenatal care in Mogadishu, Somalia",
+          "year": 2026,
+          "cites": 2,
+          "venue": "PLOS Digital Health",
+          "org": "SIMAD University",
+          "id": "https://openalex.org/W7171798670"
+        }
+      ]
+    },
+    "Biomaterials": {
+      "br_total": 14,
+      "share_pct": 0.1,
+      "rank": 50,
+      "n_fields": 93,
+      "n_orgs": 7,
+      "logos": [
+        {
+          "org": "State Key Laboratory of Biotherapy",
+          "br": 6
+        },
+        {
+          "org": "China Pharmaceutical University",
+          "br": 2
+        },
+        {
+          "org": "Max Planck Institute for Polymer Research",
+          "br": 2
+        },
+        {
+          "org": "Harbin Institute of Technology",
+          "br": 1
+        },
+        {
+          "org": "Beijing National Laboratory for Molecular Sciences",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Oral Diseases",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Medicinal Chemical Biology",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Precision nanomedicine: navigating the tumor microenvironment for enhanced cancer immunotherapy and targeted drug delivery",
+          "year": 2025,
+          "cites": 295,
+          "venue": "Molecular Cancer",
+          "org": "Misr University for Science and Technology",
+          "id": "https://openalex.org/W4410991540"
+        },
+        {
+          "title": "Lipid-based nano-carriers for the delivery of anti-obesity natural compounds: advances in targeted delivery and precision therapeutics",
+          "year": 2025,
+          "cites": 133,
+          "venue": "Journal of Nanobiotechnology",
+          "org": "Kampala International University",
+          "id": "https://openalex.org/W4410166406"
+        },
+        {
+          "title": "Tumor microenvironment targeted nano-drug delivery systems for multidrug resistant tumor therapy",
+          "year": 2025,
+          "cites": 116,
+          "venue": "Theranostics",
+          "org": "Hebei University of Technology",
+          "id": "https://openalex.org/W4406124703"
+        },
+        {
+          "title": "Neurovascularization inhibiting dual responsive hydrogel for alleviating the progression of osteoarthritis",
+          "year": 2025,
+          "cites": 112,
+          "venue": "Nature Communications",
+          "org": "Stomatology Hospital",
+          "id": "https://openalex.org/W4407167322"
+        }
+      ]
+    },
+    "Soil Science": {
+      "br_total": 13,
+      "share_pct": 0.1,
+      "rank": 51,
+      "n_fields": 93,
+      "n_orgs": 10,
+      "logos": [
+        {
+          "org": "Lawrence Berkeley National Laboratory",
+          "br": 3
+        },
+        {
+          "org": "Northwest A&F University",
+          "br": 2
+        },
+        {
+          "org": "Chinese Academy of Sciences",
+          "br": 1
+        },
+        {
+          "org": "China Agricultural University",
+          "br": 1
+        },
+        {
+          "org": "University of Vienna",
+          "br": 1
+        },
+        {
+          "org": "Fujian Agriculture and Forestry University",
+          "br": 1
+        },
+        {
+          "org": "Swedish University of Agricultural Sciences",
+          "br": 1
+        },
+        {
+          "org": "Wageningen University & Research",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "A dynamic optimization of soil phosphorus status approach could reduce phosphorus fertilizer use by half in China",
+          "year": 2025,
+          "cites": 81,
+          "venue": "Nature Communications",
+          "org": "China Agricultural University",
+          "id": "https://openalex.org/W4406803024"
+        },
+        {
+          "title": "Un(der)explored links between plant diversity and particulate and mineral-associated organic matter in soil",
+          "year": 2025,
+          "cites": 62,
+          "venue": "Nature Communications",
+          "org": "German Centre for Integrative Biodiversity Research",
+          "id": "https://openalex.org/W4411887372"
+        },
+        {
+          "title": "Degradable film mulching increases soil carbon sequestration in major Chinese dryland agroecosystems",
+          "year": 2025,
+          "cites": 54,
+          "venue": "Nature Communications",
+          "org": "Nanjing Normal University",
+          "id": "https://openalex.org/W4410889824"
+        },
+        {
+          "title": "Tree carbon allocation to root exudates: implications for carbon budgets, soil sequestration and drought response",
+          "year": 2025,
+          "cites": 36,
+          "venue": "Tree Physiology",
+          "org": "University of Koblenz and Landau",
+          "id": "https://openalex.org/W4408140680"
+        }
+      ]
+    },
+    "Microbiology (medical)": {
+      "br_total": 13,
+      "share_pct": 0.1,
+      "rank": 52,
+      "n_fields": 93,
+      "n_orgs": 9,
+      "logos": [
+        {
+          "org": "Centro de Investigación Biomédica en Red Enfermedades Infecciosas",
+          "br": 3
+        },
+        {
+          "org": "First Affiliated Hospital Zhejiang University",
+          "br": 2
+        },
+        {
+          "org": "Second Affiliated Hospital of Zhejiang University",
+          "br": 2
+        },
+        {
+          "org": "Henan Agricultural University",
+          "br": 1
+        },
+        {
+          "org": "University of Fribourg",
+          "br": 1
+        },
+        {
+          "org": "Wellcome Sanger Institute",
+          "br": 1
+        },
+        {
+          "org": "University of Khartoum",
+          "br": 1
+        },
+        {
+          "org": "Robert Koch Institute",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Genomics for antimicrobial resistance—progress and future directions",
+          "year": 2025,
+          "cites": 110,
+          "venue": "Antimicrobial Agents and Chemotherapy",
+          "org": "The University of Melbourne",
+          "id": "https://openalex.org/W4409411588"
+        },
+        {
+          "title": "The intricacies of Acinetobacter baumannii: a multifaceted comprehensive review of a multidrug-resistant pathogen and its clinical significance and implications",
+          "year": 2025,
+          "cites": 99,
+          "venue": "Frontiers in Microbiology",
+          "org": "American University of Beirut",
+          "id": "https://openalex.org/W4410282024"
+        },
+        {
+          "title": "Antibiotic resistance and preventive strategies in foodborne pathogenic bacteria: a comprehensive review",
+          "year": 2025,
+          "cites": 93,
+          "venue": "Food Science and Biotechnology",
+          "org": "University of the Punjab",
+          "id": "https://openalex.org/W4406937726"
+        },
+        {
+          "title": "Metagenomics as a Transformative Tool for Antibiotic Resistance Surveillance: Highlighting the Impact of Mobile Genetic Elements with a Focus on the Complex Rol",
+          "year": 2025,
+          "cites": 74,
+          "venue": "Antibiotics",
+          "org": "University of Copenhagen",
+          "id": "https://openalex.org/W4408413975"
+        }
+      ]
+    },
+    "Artificial Intelligence": {
+      "br_total": 11,
+      "share_pct": 0.0,
+      "rank": 53,
+      "n_fields": 93,
+      "n_orgs": 10,
+      "logos": [
+        {
+          "org": "Deutsches Konsortium für Translationale Krebsforschung",
+          "br": 2
+        },
+        {
+          "org": "Tsinghua University",
+          "br": 1
+        },
+        {
+          "org": "National Cancer Institute",
+          "br": 1
+        },
+        {
+          "org": "Harbin Institute of Technology",
+          "br": 1
+        },
+        {
+          "org": "Georgia Institute of Technology",
+          "br": 1
+        },
+        {
+          "org": "Sun Yat-sen University Cancer Center",
+          "br": 1
+        },
+        {
+          "org": "Beihang University",
+          "br": 1
+        },
+        {
+          "org": "Tianjin Medical University Cancer Institute and Hospital",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Current AI technologies in cancer diagnostics and treatment",
+          "year": 2025,
+          "cites": 314,
+          "venue": "Molecular Cancer",
+          "org": "Durban University of Technology",
+          "id": "https://openalex.org/W4410939981"
+        },
+        {
+          "title": "Deep learning–driven multi-omics analysis: enhancing cancer diagnostics and therapeutics",
+          "year": 2025,
+          "cites": 121,
+          "venue": "Briefings in Bioinformatics",
+          "org": "Jilin University",
+          "id": "https://openalex.org/W4413816496"
+        },
+        {
+          "title": "Artificial intelligence in cancer: applications, challenges, and future perspectives",
+          "year": 2025,
+          "cites": 85,
+          "venue": "Molecular Cancer",
+          "org": "Chinese University of Hong Kong",
+          "id": "https://openalex.org/W4415684301"
+        },
+        {
+          "title": "Multimodal histopathologic models stratify hormone receptor-positive early breast cancer",
+          "year": 2025,
+          "cites": 73,
+          "venue": "Nature Communications",
+          "org": "Memorial Sloan Kettering Cancer Center",
+          "id": "https://openalex.org/W4408083373"
+        }
+      ]
+    },
+    "Biophysics": {
+      "br_total": 11,
+      "share_pct": 0.0,
+      "rank": 54,
+      "n_fields": 93,
+      "n_orgs": 8,
+      "logos": [
+        {
+          "org": "Howard Hughes Medical Institute",
+          "br": 4
+        },
+        {
+          "org": "Center for Life Sciences",
+          "br": 1
+        },
+        {
+          "org": "Delft University of Technology",
+          "br": 1
+        },
+        {
+          "org": "École Polytechnique Fédérale de Lausanne",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Membrane Biology",
+          "br": 1
+        },
+        {
+          "org": "Max Planck Institute for Multidisciplinary Sciences",
+          "br": 1
+        },
+        {
+          "org": "National Institute of Chemistry",
+          "br": 1
+        },
+        {
+          "org": "National Institute of Biomedical Imaging and Bioengineering",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Light-microscopy-based connectomic reconstruction of mammalian brain tissue",
+          "year": 2025,
+          "cites": 119,
+          "venue": "Nature",
+          "org": "Institute of Science and Technology Austria",
+          "id": "https://openalex.org/W4410189222"
+        },
+        {
+          "title": "A genome-wide atlas of human cell morphology",
+          "year": 2025,
+          "cites": 86,
+          "venue": "Nature Methods",
+          "org": "Broad Institute",
+          "id": "https://openalex.org/W4406844141"
+        },
+        {
+          "title": "Label-free multimodal optical biopsy reveals biomolecular and morphological features of diabetic kidney tissue in 2D and 3D",
+          "year": 2025,
+          "cites": 33,
+          "venue": "Nature Communications",
+          "org": "University of California San Diego",
+          "id": "https://openalex.org/W4410410763"
+        },
+        {
+          "title": "Prediction of cellular morphology changes under perturbations with a transcriptome-guided diffusion model",
+          "year": 2025,
+          "cites": 28,
+          "venue": "Nature Communications",
+          "org": "Chinese University of Hong Kong",
+          "id": "https://openalex.org/W4413928027"
+        }
+      ]
+    },
+    "Microbiology": {
+      "br_total": 10,
+      "share_pct": 0.0,
+      "rank": 55,
+      "n_fields": 93,
+      "n_orgs": 10,
+      "logos": [
+        {
+          "org": "Southwest University",
+          "br": 1
+        },
+        {
+          "org": "Fujian Agriculture and Forestry University",
+          "br": 1
+        },
+        {
+          "org": "London School of Hygiene & Tropical Medicine",
+          "br": 1
+        },
+        {
+          "org": "National Institute of Allergy and Infectious Diseases",
+          "br": 1
+        },
+        {
+          "org": "National Institute of Standards and Technology",
+          "br": 1
+        },
+        {
+          "org": "Statens Serum Institut",
+          "br": 1
+        },
+        {
+          "org": "La Jolla Institute for Immunology",
+          "br": 1
+        },
+        {
+          "org": "Centre Armand-Frappier Santé Biotechnologie",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "A generative artificial intelligence approach for the discovery of antimicrobial peptides against multidrug-resistant bacteria",
+          "year": 2025,
+          "cites": 123,
+          "venue": "Nature Microbiology",
+          "org": "Shandong University",
+          "id": "https://openalex.org/W4414777793"
+        },
+        {
+          "title": "Cell-autonomous innate immunity by proteasome-derived defence peptides",
+          "year": 2025,
+          "cites": 102,
+          "venue": "Nature",
+          "org": "Weizmann Institute of Science",
+          "id": "https://openalex.org/W4408216535"
+        },
+        {
+          "title": "Deep learning reveals antibiotics in the archaeal proteome",
+          "year": 2025,
+          "cites": 101,
+          "venue": "Nature Microbiology",
+          "org": "University of Pennsylvania",
+          "id": "https://openalex.org/W4413112302"
+        },
+        {
+          "title": "Capsular polysaccharide enables Klebsiella pneumoniae to evade phagocytosis by blocking host-bacteria interactions",
+          "year": 2025,
+          "cites": 76,
+          "venue": "mBio",
+          "org": "Hong Kong Polytechnic University",
+          "id": "https://openalex.org/W4407562779"
+        }
+      ]
+    },
+    "Oral Surgery": {
+      "br_total": 9,
+      "share_pct": 0.0,
+      "rank": 56,
+      "n_fields": 93,
+      "n_orgs": 5,
+      "logos": [
+        {
+          "org": "Universidade de São Paulo",
+          "br": 3
+        },
+        {
+          "org": "University of Hong Kong",
+          "br": 2
+        },
+        {
+          "org": "Peking University School and Hospital of Stomatology",
+          "br": 2
+        },
+        {
+          "org": "State Key Laboratory of Oral Diseases",
+          "br": 1
+        },
+        {
+          "org": "Istanbul Medipol University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "The Impact of Implant Surface Modifications on the Osseointegration Process: An Overview",
+          "year": 2025,
+          "cites": 49,
+          "venue": "Cureus",
+          "org": "Karnavati University",
+          "id": "https://openalex.org/W4409056920"
+        },
+        {
+          "title": "Accuracy of robotic computer-assisted implant surgery in clinical studies: a systematic review and meta-analysis",
+          "year": 2025,
+          "cites": 44,
+          "venue": "BMC Oral Health",
+          "org": "Guangzhou Medical University",
+          "id": "https://openalex.org/W4409358377"
+        },
+        {
+          "title": "Etiology of Dental Anxiety and Dental Phobia: Review",
+          "year": 2025,
+          "cites": 41,
+          "venue": "European Journal of Dentistry",
+          "org": "Medical University of Warsaw",
+          "id": "https://openalex.org/W4410593785"
+        },
+        {
+          "title": "Microbial Dynamics in Endodontic Pathology—From Bacterial Infection to Therapeutic Interventions—A Narrative Review",
+          "year": 2024,
+          "cites": 41,
+          "venue": "Pathogens",
+          "org": "Pomeranian Medical University",
+          "id": "https://openalex.org/W4405948408"
+        }
+      ]
+    },
+    "Internal Medicine": {
+      "br_total": 9,
+      "share_pct": 0.0,
+      "rank": 57,
+      "n_fields": 93,
+      "n_orgs": 5,
+      "logos": [
+        {
+          "org": "Columbia University Irving Medical Center",
+          "br": 4
+        },
+        {
+          "org": "Boston Medical Center",
+          "br": 2
+        },
+        {
+          "org": "University of Ottawa",
+          "br": 1
+        },
+        {
+          "org": "University of Perugia",
+          "br": 1
+        },
+        {
+          "org": "Kurume University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Cardiac amyloidosis detection from a single echocardiographic video clip: a novel artificial intelligence-based screening tool",
+          "year": 2025,
+          "cites": 73,
+          "venue": "European Heart Journal",
+          "org": "University of Chicago",
+          "id": "https://openalex.org/W4412134311"
+        },
+        {
+          "title": "Advanced Research in the Pathophysiology of Venous Thromboembolism–Acute Pulmonary Embolism",
+          "year": 2025,
+          "cites": 22,
+          "venue": "Biomedicines",
+          "org": "Medical University of Warsaw",
+          "id": "https://openalex.org/W4409327334"
+        },
+        {
+          "title": "Current and Future Treatment Landscape of Transthyretin Amyloid Cardiomyopathy",
+          "year": 2025,
+          "cites": 20,
+          "venue": "Cardiology and Therapy",
+          "org": "University of California San Diego",
+          "id": "https://openalex.org/W4412522681"
+        },
+        {
+          "title": "Sodium-Glucose Cotransporter 2 Inhibitors in Patients With Amyloidosis With or Without Heart Failure",
+          "year": 2025,
+          "cites": 18,
+          "venue": "The American Journal of Medicine",
+          "org": "MetroHealth",
+          "id": "https://openalex.org/W4407597151"
+        }
+      ]
+    },
+    "Periodontics": {
+      "br_total": 8,
+      "share_pct": 0.0,
+      "rank": 58,
+      "n_fields": 93,
+      "n_orgs": 3,
+      "logos": [
+        {
+          "org": "State Key Laboratory of Oral Diseases",
+          "br": 4
+        },
+        {
+          "org": "Peking University School and Hospital of Stomatology",
+          "br": 3
+        },
+        {
+          "org": "Regenerative NanoMedicine",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "The Global Burden of Periodontal Disease: A Narrative Review on Unveiling Socioeconomic and Health Challenges",
+          "year": 2025,
+          "cites": 205,
+          "venue": "International Journal of Environmental Research and Public Health",
+          "org": "Ras al-Khaimah Medical and Health Sciences University",
+          "id": "https://openalex.org/W4409505867"
+        },
+        {
+          "title": "Inflammatory bone loss and signaling pathways in periodontitis: mechanistic insights and emerging therapeutic strategies",
+          "year": 2026,
+          "cites": 137,
+          "venue": "Bone Research",
+          "org": "Universidade Estadual Paulista (Unesp)",
+          "id": "https://openalex.org/W7118078757"
+        },
+        {
+          "title": "Advanced biomaterials for targeting mature biofilms in periodontitis therapy",
+          "year": 2025,
+          "cites": 94,
+          "venue": "Bioactive Materials",
+          "org": "Jilin University",
+          "id": "https://openalex.org/W4408009722"
+        },
+        {
+          "title": "Advances in Local Drug Delivery for Periodontal Treatment: Present Strategies and Future Directions",
+          "year": 2025,
+          "cites": 65,
+          "venue": "Biomolecules",
+          "org": "Niigata University",
+          "id": "https://openalex.org/W4411451502"
+        }
+      ]
+    },
+    "Critical Care and Intensive Care Medicine": {
+      "br_total": 7,
+      "share_pct": 0.0,
+      "rank": 59,
+      "n_fields": 93,
+      "n_orgs": 5,
+      "logos": [
+        {
+          "org": "University of Pittsburgh",
+          "br": 2
+        },
+        {
+          "org": "Beth Israel Deaconess Medical Center",
+          "br": 2
+        },
+        {
+          "org": "Army Medical University",
+          "br": 1
+        },
+        {
+          "org": "Friedrich Schiller University Jena",
+          "br": 1
+        },
+        {
+          "org": "Second Affiliated Hospital of Anhui Medical University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Sepsis-induced immunosuppression: mechanisms, biomarkers and immunotherapy",
+          "year": 2025,
+          "cites": 164,
+          "venue": "Frontiers in Immunology",
+          "org": "Zhongda Hospital Southeast University",
+          "id": "https://openalex.org/W4409959562"
+        },
+        {
+          "title": "Sepsis-induced cardiomyopathy",
+          "year": 2025,
+          "cites": 134,
+          "venue": "European Heart Journal",
+          "org": "Université Paris Cité",
+          "id": "https://openalex.org/W4410875901"
+        },
+        {
+          "title": "The immunology of sepsis: translating new insights into clinical practice",
+          "year": 2025,
+          "cites": 104,
+          "venue": "Nature Reviews Nephrology",
+          "org": "Radboud University Medical Center",
+          "id": "https://openalex.org/W4414489247"
+        },
+        {
+          "title": "Mechanisms of sepsis-induced acute liver injury: a comprehensive review",
+          "year": 2025,
+          "cites": 92,
+          "venue": "Frontiers in Cellular and Infection Microbiology",
+          "org": "Second Affiliated Hospital of Jilin University",
+          "id": "https://openalex.org/W4407828555"
+        }
+      ]
+    },
+    "Applied Microbiology and Biotechnology": {
+      "br_total": 7,
+      "share_pct": 0.0,
+      "rank": 60,
+      "n_fields": 93,
+      "n_orgs": 6,
+      "logos": [
+        {
+          "org": "Lawrence Berkeley National Laboratory",
+          "br": 2
+        },
+        {
+          "org": "Leiden University",
+          "br": 1
+        },
+        {
+          "org": "Technical University of Denmark",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Microbial Technology",
+          "br": 1
+        },
+        {
+          "org": "Shenzhen Bay Laboratory",
+          "br": 1
+        },
+        {
+          "org": "Victoria University of Wellington",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "An Update of Fungal Endophyte Diversity and Strategies for Augmenting Therapeutic Potential of their Potent Metabolites: Recent Advancement",
+          "year": 2025,
+          "cites": 98,
+          "venue": "Applied Biochemistry and Biotechnology",
+          "org": "Institute of Medical Sciences",
+          "id": "https://openalex.org/W4407152945"
+        },
+        {
+          "title": "Combating Antimicrobial Resistance: Innovative Strategies Using Peptides, Nanotechnology, Phages, Quorum Sensing Interference, and CRISPR-Cas Systems",
+          "year": 2025,
+          "cites": 66,
+          "venue": "Pharmaceuticals",
+          "org": "Universidade Federal de Mato Grosso do Sul",
+          "id": "https://openalex.org/W4412689412"
+        },
+        {
+          "title": "Fungal secondary metabolism",
+          "year": 2025,
+          "cites": 46,
+          "venue": "Current Biology",
+          "org": "University of Wisconsin–Madison",
+          "id": "https://openalex.org/W4411148228"
+        },
+        {
+          "title": "Progress in the discovery and development of anticancer agents from marine cyanobacteria",
+          "year": 2025,
+          "cites": 45,
+          "venue": "Natural Product Reports",
+          "org": "University of Florida",
+          "id": "https://openalex.org/W4404925228"
+        }
+      ]
+    },
+    "Small Animals": {
+      "br_total": 7,
+      "share_pct": 0.0,
+      "rank": 61,
+      "n_fields": 93,
+      "n_orgs": 6,
+      "logos": [
+        {
+          "org": "North Carolina State University",
+          "br": 2
+        },
+        {
+          "org": "Michigan State University",
+          "br": 1
+        },
+        {
+          "org": "Cornell University",
+          "br": 1
+        },
+        {
+          "org": "Tufts University",
+          "br": 1
+        },
+        {
+          "org": "Purdue University West Lafayette",
+          "br": 1
+        },
+        {
+          "org": "Swedish University of Agricultural Sciences",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "The 3C (Cell Culture, Computer Simulation, Clinical Trial) Solution for Optimizing the 3R (Replace, Reduction, Refine) Framework during Preclinical Research Inv",
+          "year": 2025,
+          "cites": 27,
+          "venue": "ACS Pharmacology & Translational Science",
+          "org": "Guru Nanak Institute of Pharmaceutical Science and Technolog",
+          "id": "https://openalex.org/W4409278788"
+        },
+        {
+          "title": "Are New Approach Methodologies (NAMs) the Holy Grail of toxicology?",
+          "year": 2025,
+          "cites": 25,
+          "venue": "Toxicological Sciences",
+          "org": "The University of Kansas Health System",
+          "id": "https://openalex.org/W4413109608"
+        },
+        {
+          "title": "Feline oral squamous cell carcinoma: recent advances and future perspectives",
+          "year": 2025,
+          "cites": 23,
+          "venue": "Frontiers in Veterinary Science",
+          "org": "\"Ion Ionescu de la Brad\" Iasi University of Life Sciences",
+          "id": "https://openalex.org/W4415096985"
+        },
+        {
+          "title": "The tumor microenvironment of metastatic osteosarcoma in the human and canine lung",
+          "year": 2025,
+          "cites": 23,
+          "venue": "Communications Biology",
+          "org": "National Institutes of Health",
+          "id": "https://openalex.org/W4410383368"
+        }
+      ]
+    },
+    "Genetics (clinical)": {
+      "br_total": 7,
+      "share_pct": 0.0,
+      "rank": 62,
+      "n_fields": 93,
+      "n_orgs": 6,
+      "logos": [
+        {
+          "org": "Nationwide Children's Hospital",
+          "br": 2
+        },
+        {
+          "org": "Children's Hospital of Philadelphia",
+          "br": 1
+        },
+        {
+          "org": "St. Jude Children's Research Hospital",
+          "br": 1
+        },
+        {
+          "org": "Bambino Gesù Children's Hospital",
+          "br": 1
+        },
+        {
+          "org": "Hertie Institute for Clinical Brain Research",
+          "br": 1
+        },
+        {
+          "org": "IFOM",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "PLA2G15 is a BMP hydrolase and its targeting ameliorates lysosomal disease",
+          "year": 2025,
+          "cites": 59,
+          "venue": "Nature",
+          "org": "Stanford University",
+          "id": "https://openalex.org/W4410189463"
+        },
+        {
+          "title": "STING mediates lysosomal quality control and recovery through its proton channel function and TFEB activation in lysosomal storage disorders",
+          "year": 2025,
+          "cites": 47,
+          "venue": "Molecular Cell",
+          "org": "The University of Texas Southwestern Medical Center",
+          "id": "https://openalex.org/W4409189508"
+        },
+        {
+          "title": "Treating neuromuscular diseases: unveiling gene therapy breakthroughs and pioneering future applications",
+          "year": 2025,
+          "cites": 34,
+          "venue": "Journal of Biomedical Science",
+          "org": "Institute of Molecular Biology, Academia Sinica",
+          "id": "https://openalex.org/W4407823774"
+        },
+        {
+          "title": "Fabry Disease: Insights into Pathophysiology and Novel Therapeutic Strategies",
+          "year": 2025,
+          "cites": 25,
+          "venue": "Biomedicines",
+          "org": "University Hospitals Birmingham NHS Foundation Trust",
+          "id": "https://openalex.org/W4408153635"
+        }
+      ]
+    },
+    "Radiation": {
+      "br_total": 6,
+      "share_pct": 0.0,
+      "rank": 63,
+      "n_fields": 93,
+      "n_orgs": 6,
+      "logos": [
+        {
+          "org": "Memorial Sloan Kettering Cancer Center",
+          "br": 1
+        },
+        {
+          "org": "The University of Texas MD Anderson Cancer Center",
+          "br": 1
+        },
+        {
+          "org": "German Cancer Research Center",
+          "br": 1
+        },
+        {
+          "org": "Fudan University Shanghai Cancer Center",
+          "br": 1
+        },
+        {
+          "org": "China Academy of Engineering Physics",
+          "br": 1
+        },
+        {
+          "org": "Deutsches Konsortium für Translationale Krebsforschung",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Advances in nanoparticle-based radiotherapy for cancer treatment",
+          "year": 2024,
+          "cites": 75,
+          "venue": "iScience",
+          "org": "Shanghai Jiao Tong University",
+          "id": "https://openalex.org/W4405356106"
+        },
+        {
+          "title": "Targeting the Enhanced Sensitivity of Radiotherapy in Cancer: Mechanisms, Applications, and Challenges",
+          "year": 2025,
+          "cites": 20,
+          "venue": "MedComm",
+          "org": "Chinese Academy of Medical Sciences & Peking Union Medical C",
+          "id": "https://openalex.org/W4410414753"
+        },
+        {
+          "title": "Recent advances in applying machine learning to proton radiotherapy",
+          "year": 2025,
+          "cites": 12,
+          "venue": "Biomedical Physics & Engineering Express",
+          "org": "Emory University",
+          "id": "https://openalex.org/W4411986772"
+        },
+        {
+          "title": "Theranostic Gold Nanoparticles Encapsulated in a PEGylated Liposome as an Effective Radiosensitizer for Cancer Radiation Therapy",
+          "year": 2025,
+          "cites": 11,
+          "venue": "ACS Applied Bio Materials",
+          "org": "Seoul National University",
+          "id": "https://openalex.org/W4413613066"
+        }
+      ]
+    },
+    "Immunology and Allergy": {
+      "br_total": 6,
+      "share_pct": 0.0,
+      "rank": 64,
+      "n_fields": 93,
+      "n_orgs": 3,
+      "logos": [
+        {
+          "org": "Murdoch Children's Research Institute",
+          "br": 4
+        },
+        {
+          "org": "Meyer Children’s Hospital IRCCS",
+          "br": 1
+        },
+        {
+          "org": "Paul Ehrlich Institut",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Dietary advanced glycation end-products promote food allergy by disrupting intestinal barrier and enhancing Th2 immunity",
+          "year": 2025,
+          "cites": 47,
+          "venue": "Nature Communications",
+          "org": "Zhejiang Gongshang University",
+          "id": "https://openalex.org/W4410802406"
+        },
+        {
+          "title": "Cysteinyl leukotrienes stimulate gut absorption of food allergens to promote anaphylaxis in mice",
+          "year": 2025,
+          "cites": 42,
+          "venue": "Science",
+          "org": "Yale University",
+          "id": "https://openalex.org/W4413045816"
+        },
+        {
+          "title": "Ensuring the Safe Use of Bee Products: A Review of Allergic Risks and Management",
+          "year": 2025,
+          "cites": 18,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "Poznan University of Medical Sciences",
+          "id": "https://openalex.org/W7115571676"
+        },
+        {
+          "title": "Advances in Food Allergy Immunotherapy: Current Strategies and Role of Antibodies Isotypes",
+          "year": 2025,
+          "cites": 18,
+          "venue": "Cells",
+          "org": "Icahn School of Medicine at Mount Sinai",
+          "id": "https://openalex.org/W4411384475"
+        }
+      ]
+    },
+    "Urology": {
+      "br_total": 5,
+      "share_pct": 0.0,
+      "rank": 65,
+      "n_fields": 93,
+      "n_orgs": 4,
+      "logos": [
+        {
+          "org": "IRCCS Ospedale San Raffaele",
+          "br": 2
+        },
+        {
+          "org": "Medical University of Vienna",
+          "br": 1
+        },
+        {
+          "org": "University Medical Center Hamburg-Eppendorf",
+          "br": 1
+        },
+        {
+          "org": "Justus-Liebig-Universität Gießen",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Oxidative Stress in Benign Prostatic Hyperplasia: Mechanisms, Clinical Relevance and Therapeutic Perspectives",
+          "year": 2025,
+          "cites": 73,
+          "venue": "Diseases",
+          "org": "National and Kapodistrian University of Athens",
+          "id": "https://openalex.org/W4407354332"
+        },
+        {
+          "title": "Monoclonal antibodies targeting the FimH adhesin protect against uropathogenic E. coli UTI",
+          "year": 2025,
+          "cites": 30,
+          "venue": "Science Advances",
+          "org": "Washington University in St. Louis",
+          "id": "https://openalex.org/W4411472656"
+        },
+        {
+          "title": "Transforming Prostate Cancer Care: Innovations in Diagnosis, Treatment, and Future Directions",
+          "year": 2025,
+          "cites": 30,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "University of Manitoba",
+          "id": "https://openalex.org/W4411028353"
+        },
+        {
+          "title": "Urinary catheters: state of the art and future perspectives – a narrative review",
+          "year": 2025,
+          "cites": 26,
+          "venue": "Materials Today Bio",
+          "org": "Medical University of Graz",
+          "id": "https://openalex.org/W4413384289"
+        }
+      ]
+    },
+    "Sensory Systems": {
+      "br_total": 5,
+      "share_pct": 0.0,
+      "rank": 66,
+      "n_fields": 93,
+      "n_orgs": 5,
+      "logos": [
+        {
+          "org": "Technische Universität Dresden",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Medical Neurobiology",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Digital Medical Engineering",
+          "br": 1
+        },
+        {
+          "org": "Max Planck Institute for Multidisciplinary Sciences",
+          "br": 1
+        },
+        {
+          "org": "Eye & ENT Hospital of Fudan University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "PIEZO Channels in Mechano-Inflammation: Gatekeepers of Neuroimmune Crosstalk",
+          "year": 2025,
+          "cites": 29,
+          "venue": "Diseases",
+          "org": "University of Padua",
+          "id": "https://openalex.org/W4413416065"
+        },
+        {
+          "title": "The molecular basis of force selectivity by PIEZO2",
+          "year": 2026,
+          "cites": 28,
+          "venue": "Nature",
+          "org": "Scripps Research Institute",
+          "id": "https://openalex.org/W7133534867"
+        },
+        {
+          "title": "Early Locus Coeruleus noradrenergic axon loss drives olfactory dysfunction in Alzheimer’s disease",
+          "year": 2025,
+          "cites": 28,
+          "venue": "Nature Communications",
+          "org": "German Center for Neurodegenerative Diseases",
+          "id": "https://openalex.org/W4413055652"
+        },
+        {
+          "title": "Dopaminergic signaling to ventral striatum neurons initiates sniffing behavior",
+          "year": 2025,
+          "cites": 21,
+          "venue": "Nature Communications",
+          "org": "University of Florida Health",
+          "id": "https://openalex.org/W4406015806"
+        }
+      ]
+    },
+    "Aging": {
+      "br_total": 5,
+      "share_pct": 0.0,
+      "rank": 67,
+      "n_fields": 93,
+      "n_orgs": 4,
+      "logos": [
+        {
+          "org": "Institute of Genetics and Developmental Biology",
+          "br": 2
+        },
+        {
+          "org": "National Institute on Aging",
+          "br": 1
+        },
+        {
+          "org": "Jackson Laboratory",
+          "br": 1
+        },
+        {
+          "org": "Buck Institute for Research on Aging",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Immunosenescence: signaling pathways, diseases and therapeutic targets",
+          "year": 2025,
+          "cites": 205,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Huazhong University of Science and Technology",
+          "id": "https://openalex.org/W4413023521"
+        },
+        {
+          "title": "A unified framework for systematic curation and evaluation of aging biomarkers",
+          "year": 2025,
+          "cites": 78,
+          "venue": "Nature Aging",
+          "org": "Brigham and Women's Hospital",
+          "id": "https://openalex.org/W4415849457"
+        },
+        {
+          "title": "Universal transcriptomic hallmarks of mammalian ageing and mortality",
+          "year": 2026,
+          "cites": 73,
+          "venue": "Nature",
+          "org": "Brigham and Women's Hospital",
+          "id": "https://openalex.org/W7162513626"
+        },
+        {
+          "title": "Inter-organ communication is a critical machinery to regulate metabolism and aging",
+          "year": 2024,
+          "cites": 58,
+          "venue": "Trends in Endocrinology and Metabolism",
+          "org": "Washington University in St. Louis",
+          "id": "https://openalex.org/W4405500680"
+        }
+      ]
+    },
+    "Otorhinolaryngology": {
+      "br_total": 4,
+      "share_pct": 0.0,
+      "rank": 68,
+      "n_fields": 93,
+      "n_orgs": 4,
+      "logos": [
+        {
+          "org": "Sun Yat-sen University",
+          "br": 1
+        },
+        {
+          "org": "Sun Yat-sen University Cancer Center",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Oncology in South China",
+          "br": 1
+        },
+        {
+          "org": "The First Affiliated Hospital, Sun Yat-sen University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Unravelling molecular mechanism of oral squamous cell carcinoma and genetic landscape: an insight into disease complexity, available therapies, and future consi",
+          "year": 2025,
+          "cites": 50,
+          "venue": "Frontiers in Immunology",
+          "org": "Qatar University",
+          "id": "https://openalex.org/W4413128865"
+        },
+        {
+          "title": "Advancing Head and Neck Cancer Therapies: From Conventional Treatments to Emerging Strategies",
+          "year": 2025,
+          "cites": 35,
+          "venue": "Biomedicines",
+          "org": "Medical University of Lublin",
+          "id": "https://openalex.org/W4409783147"
+        },
+        {
+          "title": "Diagnosis and management of chronic rhinosinusitis",
+          "year": 2025,
+          "cites": 31,
+          "venue": "Canadian Medical Association Journal",
+          "org": "St. Michael's Hospital",
+          "id": "https://openalex.org/W4407714702"
+        },
+        {
+          "title": "Cross-ancestral GWAS identifies 29 variants across head and neck cancer subsites",
+          "year": 2025,
+          "cites": 23,
+          "venue": "Nature Communications",
+          "org": "Centre international de recherche sur le cancer",
+          "id": "https://openalex.org/W4414747382"
+        }
+      ]
+    },
+    "Education": {
+      "br_total": 4,
+      "share_pct": 0.0,
+      "rank": 69,
+      "n_fields": 93,
+      "n_orgs": 3,
+      "logos": [
+        {
+          "org": "University of Ottawa",
+          "br": 2
+        },
+        {
+          "org": "University of Michigan",
+          "br": 1
+        },
+        {
+          "org": "Michigan State University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "A Second Chance for Expired Medication: Teaching Green Analytical Chemistry in an Analytical Chemistry Laboratory Course for Undergraduate Students",
+          "year": 2025,
+          "cites": 13,
+          "venue": "Journal of Chemical Education",
+          "org": "ETH Zurich",
+          "id": "https://openalex.org/W4408945455"
+        },
+        {
+          "title": "Polysaccharide-Based Nanoparticles Prepared by Dialysis: Novel Drug Delivery Systems for Chemistry Education",
+          "year": 2025,
+          "cites": 13,
+          "venue": "Journal of Chemical Education",
+          "org": "Carl von Ossietzky Universität Oldenburg",
+          "id": "https://openalex.org/W4407168585"
+        },
+        {
+          "title": "Implementing the flipped classroom model to enhance knowledge retention in pharmacology: a local case study at Semmelweis university",
+          "year": 2025,
+          "cites": 10,
+          "venue": "BMC Medical Education",
+          "org": "Semmelweis University",
+          "id": "https://openalex.org/W4408047416"
+        },
+        {
+          "title": "Neurology Undergraduate Medical Education: A Scoping Review",
+          "year": 2025,
+          "cites": 6,
+          "venue": "European Journal of Neurology",
+          "org": "Royal College of Surgeons in Ireland",
+          "id": "https://openalex.org/W4408411916"
+        }
+      ]
+    },
+    "Pharmacology (medical)": {
+      "br_total": 4,
+      "share_pct": 0.0,
+      "rank": 70,
+      "n_fields": 93,
+      "n_orgs": 4,
+      "logos": [
+        {
+          "org": "Leiden University",
+          "br": 1
+        },
+        {
+          "org": "Fujian Agriculture and Forestry University",
+          "br": 1
+        },
+        {
+          "org": "VA Connecticut Healthcare System",
+          "br": 1
+        },
+        {
+          "org": "National Institute on Alcohol Abuse and Alcoholism",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Aspirin prevents metastasis by limiting platelet TXA2 suppression of T cell immunity",
+          "year": 2025,
+          "cites": 182,
+          "venue": "Nature",
+          "org": "University of Cambridge",
+          "id": "https://openalex.org/W4408218011"
+        },
+        {
+          "title": "Prunin: An Emerging Anticancer Flavonoid",
+          "year": 2025,
+          "cites": 105,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "Temple University",
+          "id": "https://openalex.org/W4408530302"
+        },
+        {
+          "title": "Mechanistic and Therapeutic Insights into Flavonoid-Based Inhibition of Acetylcholinesterase: Implications for Neurodegenerative Diseases",
+          "year": 2024,
+          "cites": 94,
+          "venue": "Nutrients",
+          "org": "University of Łódź",
+          "id": "https://openalex.org/W4405974208"
+        },
+        {
+          "title": "Isorhamnetin: Reviewing Recent Developments in Anticancer Mechanisms and Nanoformulation-Driven Delivery",
+          "year": 2025,
+          "cites": 92,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "Temple University",
+          "id": "https://openalex.org/W4412751613"
+        }
+      ]
+    },
+    "Aquatic Science": {
+      "br_total": 4,
+      "share_pct": 0.0,
+      "rank": 71,
+      "n_fields": 93,
+      "n_orgs": 4,
+      "logos": [
+        {
+          "org": "Huazhong Agricultural University",
+          "br": 1
+        },
+        {
+          "org": "Technical University of Denmark",
+          "br": 1
+        },
+        {
+          "org": "Universitat Politècnica de València",
+          "br": 1
+        },
+        {
+          "org": "Memorial University of Newfoundland",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Seaweed Proteins: Properties, Extraction, Challenges, and Prospects",
+          "year": 2025,
+          "cites": 57,
+          "venue": "Journal of Food Science",
+          "org": "Technical University of Denmark",
+          "id": "https://openalex.org/W4412517812"
+        },
+        {
+          "title": "Sustainable Aquaculture Systems and Their Impact on Fish Nutritional Quality",
+          "year": 2025,
+          "cites": 57,
+          "venue": "Fishes",
+          "org": "L. N. Gumilyov Eurasian National University",
+          "id": "https://openalex.org/W4410004515"
+        },
+        {
+          "title": "From Sea to Therapy: Marine Biomaterials for Drug Delivery and Wound Healing",
+          "year": 2025,
+          "cites": 40,
+          "venue": "Pharmaceuticals",
+          "org": "University of Pisa",
+          "id": "https://openalex.org/W4412603360"
+        },
+        {
+          "title": "Recent advances of edible marine algae-derived sulfated polysaccharides in antiviral treatments: challenges vs. opportunities",
+          "year": 2025,
+          "cites": 39,
+          "venue": "Frontiers in Nutrition",
+          "org": "Sheng Jing Hospital",
+          "id": "https://openalex.org/W4408839054"
+        }
+      ]
+    },
+    "Geriatrics and Gerontology": {
+      "br_total": 4,
+      "share_pct": 0.0,
+      "rank": 72,
+      "n_fields": 93,
+      "n_orgs": 4,
+      "logos": [
+        {
+          "org": "Dalhousie University",
+          "br": 1
+        },
+        {
+          "org": "Stockholm University",
+          "br": 1
+        },
+        {
+          "org": "University College Cork",
+          "br": 1
+        },
+        {
+          "org": "The George Institute for Global Health",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Representation of geriatric oncology in cancer care guidelines in Europe: a scoping review by the International Society of Geriatric Oncology (SIOG)",
+          "year": 2025,
+          "cites": 25,
+          "venue": "ESMO Open",
+          "org": "Luxembourg Institute of Health",
+          "id": "https://openalex.org/W4409358890"
+        },
+        {
+          "title": "Challenges, current innovations, and opportunities for managing type 2 diabetes in frail older adults: a position paper of the European Geriatric Medicine Socie",
+          "year": 2025,
+          "cites": 24,
+          "venue": "European Geriatric Medicine",
+          "org": "University of Perugia",
+          "id": "https://openalex.org/W4408026183"
+        },
+        {
+          "title": "Blood biomarkers of frailty and cognition: A scoping review",
+          "year": 2026,
+          "cites": 13,
+          "venue": "Neurobiology of Aging",
+          "org": "Dalhousie University",
+          "id": "https://openalex.org/W7119829953"
+        },
+        {
+          "title": "Beyond Treatment Decisions: The Predictive Value of Comprehensive Geriatric Assessment in Older Cancer Patients",
+          "year": 2025,
+          "cites": 8,
+          "venue": "Cancers",
+          "org": "Istituto Oncologico Veneto",
+          "id": "https://openalex.org/W4412698378"
+        }
+      ]
+    },
+    "Transplantation": {
+      "br_total": 4,
+      "share_pct": 0.0,
+      "rank": 73,
+      "n_fields": 93,
+      "n_orgs": 1,
+      "logos": [
+        {
+          "org": "Cedars-Sinai Medical Center",
+          "br": 4
+        }
+      ],
+      "wins": [
+        {
+          "title": "Maintenance Immunosuppression in Kidney Transplantation: A Review of the Current Status and Future Directions",
+          "year": 2025,
+          "cites": 46,
+          "venue": "Journal of Clinical Medicine",
+          "org": "Mayo Clinic in Arizona",
+          "id": "https://openalex.org/W4408300478"
+        },
+        {
+          "title": "Exploring the Role of Extracorporeal Photopheresis in Kidney Transplant Management",
+          "year": 2025,
+          "cites": 14,
+          "venue": "Transplantation Direct",
+          "org": "Consorci Institut D'Investigacions Biomediques August Pi I S",
+          "id": "https://openalex.org/W4413916739"
+        },
+        {
+          "title": "Exploring the Immunological Landscape of Ischemia/Reperfusion Injury and Graft Rejection in Kidney Transplantation: Shared Mechanisms and Insights",
+          "year": 2025,
+          "cites": 13,
+          "venue": "Cells",
+          "org": "University of Foggia",
+          "id": "https://openalex.org/W4414206452"
+        },
+        {
+          "title": "Sensitization in Transplantation Assessment of Risk 2025 innate working group: The potential role of innate allorecognition in kidney allograft damage",
+          "year": 2025,
+          "cites": 12,
+          "venue": "American Journal of Transplantation",
+          "org": "Lyon 1 Université",
+          "id": "https://openalex.org/W4412049065"
+        }
+      ]
+    },
+    "Complementary and alternative medicine": {
+      "br_total": 4,
+      "share_pct": 0.0,
+      "rank": 74,
+      "n_fields": 93,
+      "n_orgs": 1,
+      "logos": [
+        {
+          "org": "Tianjin University of Traditional Chinese Medicine",
+          "br": 4
+        }
+      ],
+      "wins": [
+        {
+          "title": "Exploring ultraweak photon emissions as optical markers of brain activity",
+          "year": 2025,
+          "cites": 35,
+          "venue": "iScience",
+          "org": "Algoma University",
+          "id": "https://openalex.org/W4407397928"
+        },
+        {
+          "title": "Traditional Chinese Medicine for Viral Pneumonia Therapy: Pharmacological Basis and Mechanistic Insights",
+          "year": 2025,
+          "cites": 28,
+          "venue": "International Journal of Biological Sciences",
+          "org": "Capital Medical University",
+          "id": "https://openalex.org/W4406961075"
+        },
+        {
+          "title": "Electroacupuncture for the treatment of ischemic stroke: A preclinical meta-analysis and systematic review",
+          "year": 2025,
+          "cites": 25,
+          "venue": "Neural Regeneration Research",
+          "org": "Shanghai University of Sport",
+          "id": "https://openalex.org/W4407045396"
+        },
+        {
+          "title": "“The Dark Side of Musculoskeletal Care”: Why Do Ineffective Techniques Seem to Work? A Comprehensive Review of Complementary and Alternative Therapies",
+          "year": 2025,
+          "cites": 24,
+          "venue": "Biomedicines",
+          "org": "Universidad de Flores",
+          "id": "https://openalex.org/W4407196012"
+        }
+      ]
+    },
+    "General Dentistry": {
+      "br_total": 3,
+      "share_pct": 0.0,
+      "rank": 75,
+      "n_fields": 93,
+      "n_orgs": 3,
+      "logos": [
+        {
+          "org": "Universidade de São Paulo",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Oral Diseases",
+          "br": 1
+        },
+        {
+          "org": "Regenerative NanoMedicine",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "A Review of Early Childhood Caries: Risk Factors, Management, and Policy Recommendations",
+          "year": 2025,
+          "cites": 44,
+          "venue": "Cureus",
+          "org": "Karnavati University",
+          "id": "https://openalex.org/W4410244451"
+        },
+        {
+          "title": "Silver diamine fluoride: the science behind the action – a narrative review",
+          "year": 2025,
+          "cites": 22,
+          "venue": "BMC Oral Health",
+          "org": "King Abdulaziz University",
+          "id": "https://openalex.org/W4412491493"
+        },
+        {
+          "title": "The Areca Nut and Oral Submucosal Fibrosis: A Narrative Review",
+          "year": 2025,
+          "cites": 21,
+          "venue": "Dentistry Journal",
+          "org": "University of Saskatchewan",
+          "id": "https://openalex.org/W4413127961"
+        },
+        {
+          "title": "Metabolic support protects mucosa from ferroptosis in radiation-induced mucositis",
+          "year": 2025,
+          "cites": 20,
+          "venue": "Nature Communications",
+          "org": "Stomatology Hospital",
+          "id": "https://openalex.org/W4417107171"
+        }
+      ]
+    },
+    "Health": {
+      "br_total": 3,
+      "share_pct": 0.0,
+      "rank": 76,
+      "n_fields": 93,
+      "n_orgs": 3,
+      "logos": [
+        {
+          "org": "Tulane University",
+          "br": 1
+        },
+        {
+          "org": "London School of Hygiene & Tropical Medicine",
+          "br": 1
+        },
+        {
+          "org": "Statens Serum Institut",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Social isolation: an integrated molecular web that disrupts cellular homeostasis",
+          "year": 2025,
+          "cites": 187,
+          "venue": "Frontiers in Neuroscience",
+          "org": "Hebron University",
+          "id": "https://openalex.org/W4417123399"
+        },
+        {
+          "title": "Social disadvantage accelerates aging",
+          "year": 2025,
+          "cites": 65,
+          "venue": "Nature Medicine",
+          "org": "University of Helsinki",
+          "id": "https://openalex.org/W4408459495"
+        },
+        {
+          "title": "Social determinants of health, accelerated biological aging, and long-term health outcomes",
+          "year": 2025,
+          "cites": 30,
+          "venue": "Nature Communications",
+          "org": "Shanghai Jiao Tong University",
+          "id": "https://openalex.org/W7117133330"
+        },
+        {
+          "title": "Beyond Barriers: Achieving True Equity in Cancer Care",
+          "year": 2025,
+          "cites": 24,
+          "venue": "Current Oncology",
+          "org": "Peoria campus of the University of Illinois System",
+          "id": "https://openalex.org/W4411240930"
+        }
+      ]
+    },
+    "Biochemistry": {
+      "br_total": 3,
+      "share_pct": 0.0,
+      "rank": 77,
+      "n_fields": 93,
+      "n_orgs": 3,
+      "logos": [
+        {
+          "org": "Institute of Genetics and Developmental Biology",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Medical Neurobiology",
+          "br": 1
+        },
+        {
+          "org": "Center for Excellence in Molecular Cell Science",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Cholesterol metabolism: molecular mechanisms, biological functions, diseases, and therapeutic targets",
+          "year": 2025,
+          "cites": 156,
+          "venue": "Molecular Biomedicine",
+          "org": "Sichuan University",
+          "id": "https://openalex.org/W4414946444"
+        },
+        {
+          "title": "Proximity proteomics reveals a mechanism of fatty acid transfer at lipid droplet-mitochondria- endoplasmic reticulum contact sites",
+          "year": 2025,
+          "cites": 99,
+          "venue": "Nature Communications",
+          "org": "The University of Melbourne",
+          "id": "https://openalex.org/W4408113634"
+        },
+        {
+          "title": "Lipid metabolism in homeostasis and disease",
+          "year": 2026,
+          "cites": 83,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Macau University of Science and Technology",
+          "id": "https://openalex.org/W7128978051"
+        },
+        {
+          "title": "Lipid Metabolism–Signaling Crosstalk in Metabolic Disease and Aging: Mechanisms and Therapeutic Targets",
+          "year": 2025,
+          "cites": 58,
+          "venue": "Nutrients",
+          "org": "GloNeuro",
+          "id": "https://openalex.org/W4416723851"
+        }
+      ]
+    },
+    "Endocrine and Autonomic Systems": {
+      "br_total": 3,
+      "share_pct": 0.0,
+      "rank": 78,
+      "n_fields": 93,
+      "n_orgs": 3,
+      "logos": [
+        {
+          "org": "MRC Laboratory of Molecular Biology",
+          "br": 1
+        },
+        {
+          "org": "RIKEN Center for Brain Science",
+          "br": 1
+        },
+        {
+          "org": "Institute for Quantitative Biosciences, The University of Tokyo",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "The neurobiology of overeating",
+          "year": 2025,
+          "cites": 77,
+          "venue": "Neuron",
+          "org": "University of Washington",
+          "id": "https://openalex.org/W4409187632"
+        },
+        {
+          "title": "GLP-1 and the Neurobiology of Eating Control: Recent Advances",
+          "year": 2025,
+          "cites": 60,
+          "venue": "Endocrinology",
+          "org": "University College London",
+          "id": "https://openalex.org/W4406419586"
+        },
+        {
+          "title": "Phytomelatonin: Biosynthesis, Signaling, and Functions",
+          "year": 2025,
+          "cites": 48,
+          "venue": "Annual Review of Plant Biology",
+          "org": "Chinese Academy of Sciences",
+          "id": "https://openalex.org/W4408425708"
+        },
+        {
+          "title": "A hypothalamic circuit that modulates feeding and parenting behaviours",
+          "year": 2025,
+          "cites": 45,
+          "venue": "Nature",
+          "org": "National Institutes of Health",
+          "id": "https://openalex.org/W4412737305"
+        }
+      ]
+    },
+    "Agronomy and Crop Science": {
+      "br_total": 2,
+      "share_pct": 0.0,
+      "rank": 79,
+      "n_fields": 93,
+      "n_orgs": 2,
+      "logos": [
+        {
+          "org": "Huazhong Agricultural University",
+          "br": 1
+        },
+        {
+          "org": "Wageningen University & Research",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Review of research and innovation on novel fertilizers for crop nutrition",
+          "year": 2025,
+          "cites": 96,
+          "venue": "npj Sustainable Agriculture",
+          "org": "University of Hawaiʻi at Mānoa",
+          "id": "https://openalex.org/W4410253426"
+        },
+        {
+          "title": "Stomata-targeted nanocarriers enhance plant defense against pathogen colonization",
+          "year": 2025,
+          "cites": 56,
+          "venue": "Nature Communications",
+          "org": "National University of Singapore",
+          "id": "https://openalex.org/W4410631991"
+        },
+        {
+          "title": "Overcoming physiological trade-offs between flowering time and crop yield: strategies for a changing climate",
+          "year": 2025,
+          "cites": 48,
+          "venue": "Journal of Experimental Botany",
+          "org": "University College Cork",
+          "id": "https://openalex.org/W4408340387"
+        },
+        {
+          "title": "Application of nanoparticles for targeted management of pests, pathogens and disease of plants",
+          "year": 2025,
+          "cites": 42,
+          "venue": "Plant Nano Biology",
+          "org": "Federal University Birnin Kebbi",
+          "id": "https://openalex.org/W4412568896"
+        }
+      ]
+    },
+    "Oceanography": {
+      "br_total": 2,
+      "share_pct": 0.0,
+      "rank": 80,
+      "n_fields": 93,
+      "n_orgs": 2,
+      "logos": [
+        {
+          "org": "University of Cape Town",
+          "br": 1
+        },
+        {
+          "org": "Southern Marine Science and Engineering Guangdong Laboratory (Zhuhai)",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "The role of phytoplankton in structuring global oceanic dissolved organic carbon pools",
+          "year": 2025,
+          "cites": 33,
+          "venue": "Nature Communications",
+          "org": "Chinese Academy of Sciences",
+          "id": "https://openalex.org/W4413335116"
+        },
+        {
+          "title": "Multifunctionally diverse alkaline phosphatases of Alteromonas drive the phosphorus cycle in the ocean",
+          "year": 2025,
+          "cites": 17,
+          "venue": "Nature Communications",
+          "org": "University of Vienna",
+          "id": "https://openalex.org/W4415988342"
+        },
+        {
+          "title": "Taxonomically distinct diatom viruses differentially impact microbial processing of organic matter",
+          "year": 2025,
+          "cites": 12,
+          "venue": "Science Advances",
+          "org": "Rutgers, The State University of New Jersey",
+          "id": "https://openalex.org/W4410026898"
+        },
+        {
+          "title": "To die or not to die: how seaweed holobionts chemistry influences lifespan and stress resilience",
+          "year": 2025,
+          "cites": 8,
+          "venue": "Frontiers in Marine Science",
+          "org": "Centre National de la Recherche Scientifique",
+          "id": "https://openalex.org/W4416334548"
+        }
+      ]
+    },
+    "Pharmacology": {
+      "br_total": 2,
+      "share_pct": 0.0,
+      "rank": 81,
+      "n_fields": 93,
+      "n_orgs": 2,
+      "logos": [
+        {
+          "org": "China Pharmaceutical University",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Natural Medicine",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Mechanisms of drug induced liver injury",
+          "year": 2025,
+          "cites": 78,
+          "venue": "Cellular and Molecular Life Sciences",
+          "org": "University of Copenhagen",
+          "id": "https://openalex.org/W4410728853"
+        },
+        {
+          "title": "Transforming Pharmacogenomics and CRISPR Gene Editing with the Power of Artificial Intelligence for Precision Medicine",
+          "year": 2025,
+          "cites": 71,
+          "venue": "Pharmaceutics",
+          "org": "Morehouse School of Medicine",
+          "id": "https://openalex.org/W4409775906"
+        },
+        {
+          "title": "Gallic and glycyrrhetinic acids prevent azithromycin-induced liver damage in rats by mitigating oxidative stress and inflammation",
+          "year": 2025,
+          "cites": 64,
+          "venue": "Scientific Reports",
+          "org": "Ministry of Health and Population",
+          "id": "https://openalex.org/W4408672585"
+        },
+        {
+          "title": "α‐Lipoic Acid Ameliorates Arsenic‐Induced Lipid Disorders by Promoting Peroxisomal β‐Oxidation and Reducing Lipophagy in Chicken Hepatocyte",
+          "year": 2025,
+          "cites": 38,
+          "venue": "Advanced Science",
+          "org": "Shanxi Agricultural University",
+          "id": "https://openalex.org/W4406970698"
+        }
+      ]
+    },
+    "Environmental Chemistry": {
+      "br_total": 2,
+      "share_pct": 0.0,
+      "rank": 82,
+      "n_fields": 93,
+      "n_orgs": 2,
+      "logos": [
+        {
+          "org": "Yunnan University",
+          "br": 1
+        },
+        {
+          "org": "University of South Bohemia in České Budějovice",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Decoding per- and polyfluoroalkyl substances (PFAS) in hepatocellular carcinoma: a multi-omics and computational toxicology approach",
+          "year": 2025,
+          "cites": 76,
+          "venue": "Journal of Translational Medicine",
+          "org": "Wenzhou Medical University",
+          "id": "https://openalex.org/W4410029014"
+        },
+        {
+          "title": "Increased perfluorooctanoic acid accumulation facilitates the migration and invasion of lung cancer cells via remodeling cell mechanics",
+          "year": 2024,
+          "cites": 74,
+          "venue": "Proceedings of the National Academy of Sciences",
+          "org": "Chinese Academy of Sciences",
+          "id": "https://openalex.org/W4405318624"
+        },
+        {
+          "title": "Per- and polyfluoroalkyl substances (PFAS): immunotoxicity at the primary sites of exposure",
+          "year": 2025,
+          "cites": 39,
+          "venue": "Critical Reviews in Toxicology",
+          "org": "Luxembourg Institute of Science and Technology",
+          "id": "https://openalex.org/W4410604627"
+        },
+        {
+          "title": "Next Generation Risk Assessment of Emerging PFOA Alternatives Using Integrated New Approach Methodologies",
+          "year": 2025,
+          "cites": 20,
+          "venue": "Environmental Science & Technology",
+          "org": "Norwegian Institute for Water Research",
+          "id": "https://openalex.org/W4416541364"
+        }
+      ]
+    },
+    "Spectroscopy": {
+      "br_total": 2,
+      "share_pct": 0.0,
+      "rank": 83,
+      "n_fields": 93,
+      "n_orgs": 2,
+      "logos": [
+        {
+          "org": "Westlake University",
+          "br": 1
+        },
+        {
+          "org": "Delft University of Technology",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "NIR-II-excited off-on-off fluorescent nanoprobes for sensitive molecular imaging in vivo",
+          "year": 2025,
+          "cites": 116,
+          "venue": "Nature Communications",
+          "org": "National University of Singapore",
+          "id": "https://openalex.org/W4406016913"
+        },
+        {
+          "title": "Machine learning-powered activatable NIR-II fluorescent nanosensor for in vivo monitoring of plant stress responses",
+          "year": 2025,
+          "cites": 70,
+          "venue": "Nature Communications",
+          "org": "Zhejiang University",
+          "id": "https://openalex.org/W4410951297"
+        },
+        {
+          "title": "π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
+          "year": 2025,
+          "cites": 69,
+          "venue": "Nature Communications",
+          "org": "University of British Columbia",
+          "id": "https://openalex.org/W4406016843"
+        },
+        {
+          "title": "Spatial biology using single-cell mass spectrometry imaging and integrated microscopy",
+          "year": 2025,
+          "cites": 64,
+          "venue": "Nature Communications",
+          "org": "University of Münster",
+          "id": "https://openalex.org/W4415208950"
+        }
+      ]
+    },
+    "Drug Discovery": {
+      "br_total": 2,
+      "share_pct": 0.0,
+      "rank": 84,
+      "n_fields": 93,
+      "n_orgs": 2,
+      "logos": [
+        {
+          "org": "Amity University",
+          "br": 1
+        },
+        {
+          "org": "Nitte University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Leveraging network pharmacology for drug discovery: Integrative approaches and emerging insights",
+          "year": 2025,
+          "cites": 98,
+          "venue": "Medicine in Drug Discovery",
+          "org": "Kean University",
+          "id": "https://openalex.org/W4413000745"
+        },
+        {
+          "title": "Cancer chemoprevention: signaling pathways and strategic approaches",
+          "year": 2025,
+          "cites": 87,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Heilongjiang University of Chinese Medicine",
+          "id": "https://openalex.org/W4409534571"
+        },
+        {
+          "title": "Network Pharmacology as a Tool to Investigate the Antioxidant and Anti-Inflammatory Potential of Plant Secondary Metabolites—A Review and Perspectives",
+          "year": 2025,
+          "cites": 86,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "University of Łódź",
+          "id": "https://openalex.org/W4412200281"
+        },
+        {
+          "title": "From Serendipity to Precision: Integrating AI, Multi-Omics, and Human-Specific Models for Personalized Neuropsychiatric Care",
+          "year": 2025,
+          "cites": 65,
+          "venue": "Biomedicines",
+          "org": "University of Szeged",
+          "id": "https://openalex.org/W4406333690"
+        }
+      ]
+    },
+    "Physiology": {
+      "br_total": 2,
+      "share_pct": 0.0,
+      "rank": 85,
+      "n_fields": 93,
+      "n_orgs": 2,
+      "logos": [
+        {
+          "org": "University of South Bohemia in České Budějovice",
+          "br": 1
+        },
+        {
+          "org": "Georg Speyer Haus",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Reversing adenosine-mediated immunosuppression in triple-negative breast cancer by synergistic chemo-immunotherapy via stimuli-responsive nanomedicines",
+          "year": 2025,
+          "cites": 61,
+          "venue": "EBioMedicine",
+          "org": "Sichuan University",
+          "id": "https://openalex.org/W4417028563"
+        },
+        {
+          "title": "Microglia modulate the cerebrovascular reactivity through ectonucleotidase CD39",
+          "year": 2025,
+          "cites": 44,
+          "venue": "Nature Communications",
+          "org": "University of Virginia",
+          "id": "https://openalex.org/W4406727345"
+        },
+        {
+          "title": "MGAT1-Guided complex N-Glycans on CD73 regulate immune evasion in triple-negative breast cancer",
+          "year": 2025,
+          "cites": 31,
+          "venue": "Nature Communications",
+          "org": "Northwestern University",
+          "id": "https://openalex.org/W4409418797"
+        },
+        {
+          "title": "Therapeutic potential of adenosine receptor modulators in cancer treatment",
+          "year": 2025,
+          "cites": 27,
+          "venue": "RSC Advances",
+          "org": "Birla Institute of Technology, Mesra",
+          "id": "https://openalex.org/W4411383457"
+        }
+      ]
+    },
+    "Biotechnology": {
+      "br_total": 2,
+      "share_pct": 0.0,
+      "rank": 86,
+      "n_fields": 93,
+      "n_orgs": 2,
+      "logos": [
+        {
+          "org": "Max Planck Institute for Plant Breeding Research",
+          "br": 1
+        },
+        {
+          "org": "Leibniz-Institut für Pflanzengenetik und Kulturpflanzenforschung (IPK)",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Oral delivery of therapeutic proteins by engineered bacterial type zero secretion system",
+          "year": 2025,
+          "cites": 70,
+          "venue": "Nature Communications",
+          "org": "Beihang University",
+          "id": "https://openalex.org/W4407802973"
+        },
+        {
+          "title": "Programmable engineered bacteria as sustained-releasing antibody factory in situ for enhancing tumor immune checkpoint therapy",
+          "year": 2025,
+          "cites": 58,
+          "venue": "Science Advances",
+          "org": "Wuhan National Laboratory for Optoelectronics",
+          "id": "https://openalex.org/W4408865358"
+        },
+        {
+          "title": "Indole-3-lactic acid suppresses colorectal cancer via metabolic reprogramming",
+          "year": 2025,
+          "cites": 57,
+          "venue": "Gut Microbes",
+          "org": "Nanjing Drum Tower Hospital",
+          "id": "https://openalex.org/W4410636072"
+        },
+        {
+          "title": "Engineered bacteria as an orally administered anti-viral treatment and immunization system",
+          "year": 2025,
+          "cites": 45,
+          "venue": "Gut Microbes",
+          "org": "University of Cincinnati",
+          "id": "https://openalex.org/W4410248411"
+        }
+      ]
+    },
+    "Sociology and Political Science": {
+      "br_total": 1,
+      "share_pct": 0.0,
+      "rank": 87,
+      "n_fields": 93,
+      "n_orgs": 1,
+      "logos": [
+        {
+          "org": "London School of Hygiene & Tropical Medicine",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Sociobiology meets oncology: unraveling altruistic cooperation in cancer cells and its implications",
+          "year": 2025,
+          "cites": 10,
+          "venue": "Experimental & Molecular Medicine",
+          "org": "National University of Singapore",
+          "id": "https://openalex.org/W4406127765"
+        },
+        {
+          "title": "Injury and Poisoning Profile in Anabolic Steroid Users",
+          "year": 2025,
+          "cites": 6,
+          "venue": "Annals of Emergency Medicine",
+          "org": "University of Copenhagen",
+          "id": "https://openalex.org/W4408244590"
+        },
+        {
+          "title": "Impact of the COVID-19 pandemic on computational biology early career researchers: A global retrospective study",
+          "year": 2025,
+          "cites": 3,
+          "venue": "PLoS Computational Biology",
+          "org": "Inserm",
+          "id": "https://openalex.org/W4415223303"
+        },
+        {
+          "title": "Biological threat preparedness through vaccine development and stockpiling: challenges and strategic implications",
+          "year": 2025,
+          "cites": 2,
+          "venue": "Frontiers in Public Health",
+          "org": "Korea Research Institute for Defense Technology Planning and",
+          "id": "https://openalex.org/W4410972378"
+        }
+      ]
+    },
+    "Anesthesiology and Pain Medicine": {
+      "br_total": 1,
+      "share_pct": 0.0,
+      "rank": 88,
+      "n_fields": 93,
+      "n_orgs": 1,
+      "logos": [
+        {
+          "org": "The University of Texas Health Science Center at Houston",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Modulating neuroplasticity for chronic pain relief: noninvasive neuromodulation as a promising approach",
+          "year": 2025,
+          "cites": 112,
+          "venue": "Experimental & Molecular Medicine",
+          "org": "Chungnam National University",
+          "id": "https://openalex.org/W4408082216"
+        },
+        {
+          "title": "Latest Advancements in Transcutaneous Electrical Nerve Stimulation (TENS) and Electronic Muscle Stimulation (EMS): Revisiting an Established Therapy with New Po",
+          "year": 2025,
+          "cites": 78,
+          "venue": "Journal of Pain Research",
+          "org": "Houston Methodist",
+          "id": "https://openalex.org/W4406195402"
+        },
+        {
+          "title": "Cancer pain: molecular mechanisms and management",
+          "year": 2025,
+          "cites": 72,
+          "venue": "Molecular Biomedicine",
+          "org": "Sichuan University",
+          "id": "https://openalex.org/W4411721021"
+        },
+        {
+          "title": "Postoperative Sore Throat After Tracheal Intubation: An Updated Narrative Review and Call for Action",
+          "year": 2025,
+          "cites": 31,
+          "venue": "Journal of Pain Research",
+          "org": "Tongji University",
+          "id": "https://openalex.org/W4410089661"
+        }
+      ]
+    },
+    "Atomic and Molecular Physics, and Optics": {
+      "br_total": 1,
+      "share_pct": 0.0,
+      "rank": 89,
+      "n_fields": 93,
+      "n_orgs": 1,
+      "logos": [
+        {
+          "org": "Korea Advanced Institute of Science and Technology",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Cold Atmospheric Plasma for Water Disinfection: Mechanisms, Efficacy and Resistant Bacteria Inactivation",
+          "year": 2025,
+          "cites": 20,
+          "venue": "Plasma Processes and Polymers",
+          "org": "University of Ljubljana",
+          "id": "https://openalex.org/W4413056409"
+        },
+        {
+          "title": "Non-Thermal Plasma Attenuates TNF-α-Induced Endothelial Inflammation via ROS Modulation and NF-κB Inhibition",
+          "year": 2025,
+          "cites": 14,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "Chungnam National University Sejong Hospital",
+          "id": "https://openalex.org/W4410157134"
+        },
+        {
+          "title": "Label-free single-cell phenotyping to determine tumor cell heterogeneity in pancreatic cancer in real time",
+          "year": 2025,
+          "cites": 12,
+          "venue": "JCI Insight",
+          "org": "Technical University of Munich",
+          "id": "https://openalex.org/W4410773621"
+        },
+        {
+          "title": "Label-free three-dimensional subcellular phenotyping of mouse embryos by holotomography enables early prediction of blastocyst formation",
+          "year": 2026,
+          "cites": 7,
+          "venue": "Communications Biology",
+          "org": "Korea Advanced Institute of Science and Technology",
+          "id": "https://openalex.org/W7213429436"
+        }
+      ]
+    },
+    "Orthodontics": {
+      "br_total": 1,
+      "share_pct": 0.0,
+      "rank": 90,
+      "n_fields": 93,
+      "n_orgs": 1,
+      "logos": [
+        {
+          "org": "State Key Laboratory of Oral Diseases",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Temporary Anchorage Device: A Narrative Review",
+          "year": 2025,
+          "cites": 24,
+          "venue": "Cureus",
+          "org": "Karnavati University",
+          "id": "https://openalex.org/W4409095159"
+        },
+        {
+          "title": "Shaping Orthodontics of the Future: Concepts and Implications from a Cellular and Molecular Perspective",
+          "year": 2025,
+          "cites": 15,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "University of Freiburg",
+          "id": "https://openalex.org/W4413506056"
+        },
+        {
+          "title": "Diagnostic Accuracy and Agreement Between AI and Clinicians in Orthodontic 3D Model Analysis",
+          "year": 2025,
+          "cites": 9,
+          "venue": "Applied Sciences",
+          "org": "Inonu University",
+          "id": "https://openalex.org/W4412201724"
+        },
+        {
+          "title": "Identification of a Force‐Induced Sox9 + Acan + Transitional Subpopulation Linked to FGF2–FGFR2–ERK Signaling in Orthodontic Bone Remodeling",
+          "year": 2026,
+          "cites": 5,
+          "venue": "Advanced Science",
+          "org": "Chongqing Municipal Health Commission",
+          "id": "https://openalex.org/W7125507845"
+        }
+      ]
+    },
+    "Experimental and Cognitive Psychology": {
+      "br_total": 1,
+      "share_pct": 0.0,
+      "rank": 91,
+      "n_fields": 93,
+      "n_orgs": 1,
+      "logos": [
+        {
+          "org": "Forschungszentrum Jülich",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Sleep and Athletic Performance: A Multidimensional Review of Physiological and Molecular Mechanisms",
+          "year": 2025,
+          "cites": 61,
+          "venue": "Journal of Clinical Medicine",
+          "org": "Poznan University of Medical Sciences",
+          "id": "https://openalex.org/W4415656688"
+        },
+        {
+          "title": "Sleep Across the Lifespan: A Neurobehavioral Perspective",
+          "year": 2025,
+          "cites": 38,
+          "venue": "Current Sleep Medicine Reports",
+          "org": "Children's Hospital of Orange County",
+          "id": "https://openalex.org/W4407175208"
+        },
+        {
+          "title": "Sleep Disorders in Neurodegenerative Diseases with Dementia: A Comprehensive Review",
+          "year": 2025,
+          "cites": 21,
+          "venue": "Journal of Clinical Medicine",
+          "org": "Medical University of Lodz",
+          "id": "https://openalex.org/W4415047218"
+        },
+        {
+          "title": "Predictive biomarkers of performance under stress: a two-phase study protocol to develop a wearable monitoring system",
+          "year": 2025,
+          "cites": 16,
+          "venue": "BMJ Open Sport & Exercise Medicine",
+          "org": "Queensland University of Technology",
+          "id": "https://openalex.org/W4406684570"
+        }
+      ]
+    },
+    "Computer Vision and Pattern Recognition": {
+      "br_total": 1,
+      "share_pct": 0.0,
+      "rank": 92,
+      "n_fields": 93,
+      "n_orgs": 1,
+      "logos": [
+        {
+          "org": "Osmaniye Korkut Ata University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Multimodal integration strategies for clinical application in oncology",
+          "year": 2025,
+          "cites": 36,
+          "venue": "Frontiers in Pharmacology",
+          "org": "AbbVie (United States)",
+          "id": "https://openalex.org/W4413365666"
+        },
+        {
+          "title": "Real‐Time Guidewire Tip Tracking Using a Siamese Network for Image‐Guided Endovascular Procedures",
+          "year": 2025,
+          "cites": 25,
+          "venue": "Advanced Intelligent Systems",
+          "org": "Tongji University",
+          "id": "https://openalex.org/W4412379670"
+        },
+        {
+          "title": "Augmented Reality in Spine Surgery: A Narrative Review of Clinical Accuracy, Workflow Efficiency, and Barriers to Adoption",
+          "year": 2025,
+          "cites": 22,
+          "venue": "Cureus",
+          "org": "University of Nevada, Las Vegas",
+          "id": "https://openalex.org/W4411674504"
+        },
+        {
+          "title": "Synthetic bone marrow images augment real samples in developing acute myeloid leukemia microscopy classification models",
+          "year": 2025,
+          "cites": 17,
+          "venue": "npj Digital Medicine",
+          "org": "University Hospital Carl Gustav Carus",
+          "id": "https://openalex.org/W4408705738"
+        }
+      ]
+    },
+    "Condensed Matter Physics": {
+      "br_total": 1,
+      "share_pct": 0.0,
+      "rank": 93,
+      "n_fields": 93,
+      "n_orgs": 1,
+      "logos": [
+        {
+          "org": "Innovation Center of NanoMedicine",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Localized Microrobotic Delivery of Enzyme‐Responsive Hydrogel‐Immobilized Therapeutics to Suppress Triple‐Negative Breast Cancer",
+          "year": 2024,
+          "cites": 55,
+          "venue": "Small",
+          "org": "Shanghai Jiao Tong University",
+          "id": "https://openalex.org/W4405545042"
+        },
+        {
+          "title": "Micro/nanorobots in antimicrobial therapy: Addressing challenges of antibiotic resistance",
+          "year": 2025,
+          "cites": 21,
+          "venue": "Materials Today Bio",
+          "org": "Chinese Academy of Sciences",
+          "id": "https://openalex.org/W4410909444"
+        },
+        {
+          "title": "Dynamically Assembling Magnetic Nanochains as New Generation of Swarm‐Type Magneto‐Mechanical Nanorobots Affecting Biofilm Integrity",
+          "year": 2025,
+          "cites": 16,
+          "venue": "Advanced Healthcare Materials",
+          "org": "University of Ljubljana",
+          "id": "https://openalex.org/W4406081595"
+        },
+        {
+          "title": "Magnetic slippery microcatheter with artificial cilia for low-friction interventions",
+          "year": 2025,
+          "cites": 10,
+          "venue": "Science Advances",
+          "org": "Guangxi University",
+          "id": "https://openalex.org/W4415221138"
+        }
+      ]
     }
   },
   "weights": {

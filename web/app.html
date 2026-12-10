@@ -711,6 +711,23 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .ihflag .ihtxt{display:block;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
 .ihflag .ihtxt a{color:var(--accent-2);text-decoration:none}
 .ihflag .ihtxt a:hover{text-decoration:underline}
+/* field-level peer proof (head-to-head) */
+.pfnote{font-size:12px;line-height:1.5;color:var(--ink-soft);margin:7px 0 9px}
+.pfnote b{color:var(--ink)}
+.pfcard{margin:8px 0;padding:10px 12px;border-radius:11px;background:var(--chip);border:1px solid var(--border)}
+.pfhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-bottom:6px}
+.pfhead .pffield{font-size:13.5px;font-weight:700;color:var(--ink)}
+.pfhead .pfstat{font-size:11px;color:var(--accent-2);font-weight:600}
+.pfrow{display:flex;gap:7px;margin:5px 0;font-size:12px}
+.pfrow .pflab{flex:0 0 auto;color:var(--ink-faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.02em;padding-top:2px}
+.pfrow .pfvals{display:flex;flex-wrap:wrap;gap:5px}
+.pflogo{display:inline-block;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--border);font-size:11.5px;color:var(--ink)}
+.pflogo i{font-style:normal;color:var(--ink-faint);font-weight:600}
+.pfwin{margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:12px;line-height:1.45}
+.pfwin a{color:var(--accent-2);text-decoration:none}
+.pfwin a:hover{text-decoration:underline}
+.pfwin b{color:var(--ink)}
+.pfwin .pft{display:block;color:var(--ink-faint);font-size:11.5px;margin-top:1px}
 /* wins / peer proof */
 .winnote{font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin:8px 0 4px}
 .winnote b{color:var(--ink)}
@@ -1904,6 +1921,36 @@ function drawDrawer(i){
     penHtml=`<div class="sec" id="sec-pen"><h4>Where to expand</h4>${ihBanner}</div>`;
   }
 
+  /* ---------- field-level peer proof: how peers in THIS org's departments use
+     BioRender everywhere (category stat + competitor logos + real wins) ---------- */
+  let peerFieldHtml="";
+  const sfIdx=(SUM && SUM.subfield_index) || {};
+  if(dtx && Object.keys(sfIdx).length){
+    // the org's own departments, expansion first (the "go here next" story), then beachhead
+    const seen=new Set(), fields=[];
+    (dtx.expansion||[]).concat(dtx.beachhead||[]).forEach(s=>{
+      if(s && s.name && !seen.has(s.name)){ seen.add(s.name); fields.push(s.name); }
+    });
+    const selfName=(i.name||"").toLowerCase();
+    const cards=fields.slice(0,4).map(f=>{
+      const e=sfIdx[f]; if(!e) return "";
+      const logos=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==selfName).slice(0,4);
+      const logoHtml=logos.length
+        ? `<div class="pfrow"><span class="pflab">Peers leading here</span><span class="pfvals">${logos.map(l=>`<span class="pflogo">${esc(l.org)} <i>${nf(l.br)}</i></span>`).join("")}</span></div>` : "";
+      const w=(e.wins||[])[0];
+      const winHtml=w?`<div class="pfwin">${w.id?`<a href="${esc(w.id)}" target="_blank" rel="noopener">`:``}<b>${esc(w.venue||"")}</b>${w.cites?` &middot; ${nf(w.cites)} cites`:``}${w.org?` &middot; ${esc(w.org)}`:``}${w.id?`</a>`:``}<span class="pft">${esc((w.title||"").slice(0,80))}</span></div>`:"";
+      return `<div class="pfcard">
+        <div class="pfhead"><span class="pffield">${esc(f)}</span>
+          <span class="pfstat">${e.share_pct}% of all BioRender use &middot; #${e.rank} field &middot; ${nf(e.n_orgs)} orgs</span></div>
+        ${logoHtml}${winHtml}</div>`;
+    }).join("");
+    if(cards.trim())
+      peerFieldHtml=`<div class="sec" id="sec-peerfield"><h4>How peers in these fields use BioRender</h4>
+        <div class="pfnote">Category-level proof: for each of this org&rsquo;s departments, how big a slice of <b>all</b> BioRender usage that field is, the organisations that lead in it (your head-to-head), and a real, most-cited BioRender paper from the field. Use it to tell one department that its counterparts elsewhere already rely on BioRender.</div>
+        ${cards}
+        <div class="srcnote">Shares and logos aggregated across all mapped orgs (OpenAlex field tags + BioRender full-text credit); wins are the field&rsquo;s most-cited BioRender papers, last ~2 years.</div></div>`;
+  }
+
   /* ---------- wins / peer proof (association, not proven causation) ---------- */
   const wins=tx.wins||[], peers=tx.peer_papers||[];
   let winsHtml="";
@@ -1930,6 +1977,7 @@ function drawDrawer(i){
     modHtml&&["Hardest-to-draw science","they invest where figures keep failing — reach them first","sec-mod"],
     oppHtml&&["Seat opportunity","seats they have vs seats we can expand to","sec-opp"],
     penHtml&&["True penetration & where to expand","beachhead teams vs untapped departments","sec-pen"],
+    peerFieldHtml&&["How peers use BioRender","field-level logos & wins for a head-to-head pitch","sec-peerfield"],
     winsHtml&&["Wins to cite in the room","real public outcomes here, for peer proof","sec-wins"],
   ].filter(Boolean);
   const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li data-go="${t[2]}"><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
@@ -1948,6 +1996,7 @@ function drawDrawer(i){
     ${modHtml}
     ${oppHtml}
     ${penHtml}
+    ${peerFieldHtml}
     ${winsHtml}
   `;
   // TOC entries jump to their section inside the scrolling drawer

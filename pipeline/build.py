@@ -515,6 +515,40 @@ def texture_fields(i):
         out["in_house"] = ih
     return out
 
+def build_subfield_index():
+    """GLOBAL, category-level peer proof (not per-org): for each research field,
+    how big a share of all BioRender usage it is, which organisations lead in it
+    (logos), and the most-cited BioRender-crediting papers in it (wins). Lets the
+    UI tell one org's oncology group that peer oncology groups everywhere already
+    rely on BioRender. Built from ORG_TEXTURE (field adoption) + field_wins cache
+    (example papers). Empty-safe."""
+    from collections import defaultdict
+    br_by = defaultdict(int)
+    logos = defaultdict(list)
+    for rec in ORG_TEXTURE.values():
+        nm = rec.get("name") or ""
+        for s in (rec.get("subfields") or []):
+            if s.get("br", 0) > 0:
+                br_by[s["name"]] += s["br"]
+                logos[s["name"]].append((nm, s["br"]))
+    total_br = sum(br_by.values()) or 1
+    wins = load("field_wins.json", required=False) or {}
+    ranked = sorted(br_by.items(), key=lambda kv: -kv[1])
+    idx = {}
+    for rank, (field, br) in enumerate(ranked, 1):
+        top = sorted(logos[field], key=lambda x: -x[1])[:8]
+        idx[field] = {
+            "br_total": br,
+            "share_pct": round(100.0 * br / total_br, 1),
+            "rank": rank,
+            "n_fields": len(ranked),
+            "n_orgs": len(logos[field]),
+            "logos": [{"org": n, "br": c} for n, c in top],
+            "wins": (wins.get(field) or [])[:4],
+        }
+    return idx
+
+
 # tokens that mean a trial "contact" is an organisation or a placeholder, not a person
 _NOT_A_PERSON = {"inc", "llc", "ltd", "corp", "co", "company", "pharmaceuticals",
                  "pharmaceutical", "pharma", "biosciences", "therapeutics", "sciences",
@@ -1321,6 +1355,7 @@ def main():
                    "opportunity_size_usd": sum(i["opportunity_size_usd"] for i in institutions
                                                if i["tier"] == t["name"])} for t in C.TIERS],
         "segment_stats": segment_stats,
+        "subfield_index": build_subfield_index(),
         "weights": C.WEIGHTS, "segments": C.SEGMENTS, "economics": C.ECONOMICS,
         "supply": C.SUPPLY, "supply_demand": supply_demand,
         "grant_intel": load("grant_intel.json", required=False) or {},

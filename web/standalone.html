@@ -724,7 +724,7 @@ header .hrow{display:flex;align-items:center;gap:12px;padding:0 16px;height:52px
 /* top ribbon — search + legend key + tier toggles, pulled out of the left rail */
 .ribbon{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:8px 16px;
   border-top:1px solid var(--border);background:var(--panel-solid)}
-.rb-search{position:relative;flex:1 1 220px;min-width:170px;max-width:400px}
+.rb-search{position:relative;flex:0 1 230px;min-width:150px;max-width:250px}
 .rb-grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rb-ramp{width:84px;height:8px;border-radius:5px;background:linear-gradient(90deg,#2563eb,#807896,#dc2626);flex:none}
 .rb-lab{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-faint)}
@@ -15232,14 +15232,14 @@ function railRow(i, n){
 function renderTop(){
   const box=document.getElementById("topList"); if(!box) return;
   const list=railRanked();
-  const n=Math.min(topShown,list.length);
+  const n=Math.min(5,list.length);
   box.innerHTML="";
   list.slice(0,n).forEach((i,ix)=>box.appendChild(railRow(i,ix+1)));
   if(!list.length) box.innerHTML='<div class="hint">No targets match these filters.</div>';
   const sum=list.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
   const sub=document.getElementById("topSub"); if(sub) sub.textContent=list.length.toLocaleString()+" match · $"+shortUSD(sum)+"/yr";
   const mb=document.getElementById("moreBtn");
-  if(mb){ if(n<list.length){ mb.style.display=""; mb.textContent="See "+Math.min(10,list.length-n)+" more ("+(list.length-n).toLocaleString()+" left)"; } else mb.style.display="none"; }
+  if(mb){ if(list.length>n){ mb.style.display=""; mb.textContent="See all "+list.length.toLocaleString()+" targets"; } else mb.style.display="none"; }
 }
 function renderSearch(q){
   const wrap=document.getElementById("railSearchWrap"), res=document.getElementById("railSearchRes");
@@ -16447,7 +16447,7 @@ function initResizer(id,panel,side){
     });
     // sync the highlight to the actually-active sort on load (fixes opp/demand desync)
     document.querySelectorAll("#sortSeg button").forEach(b=>b.classList.toggle("on", b.dataset.sort===railSort));
-    const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=()=>{ topShown+=10; renderTop(); };
+    const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=openAllModal;
     const rx=document.getElementById("railExport"); if(rx) rx.onclick=exportRail;
     const ac=document.getElementById("allClose"); if(ac) ac.onclick=()=>document.getElementById("allModal").classList.remove("open");
     const am=document.getElementById("allModal"); if(am) am.onclick=(e)=>{if(e.target.id==="allModal")am.classList.remove("open");};

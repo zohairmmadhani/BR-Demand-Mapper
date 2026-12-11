@@ -1445,12 +1445,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .nnwhy p{font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin:6px 0}
 .nnwhy .nnplay{color:var(--ink)}
 .nnapprox{font-size:10px;color:var(--ink-faint);font-weight:400;cursor:help}
-.nnrail{padding:2px 2px 6px}
-.nnrailhead{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);margin-bottom:4px}
-.nndiag{width:11px;height:11px;flex:none;transform:rotate(45deg);background:rgba(255,255,255,.55);border:2px solid #22c55e;border-radius:2px}
-.nnrailnote{font-size:11.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:7px}
-.nntoggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);cursor:pointer;user-select:none}
-.nntoggle input{margin:0}
 /* score equation (header) */
 .scoreeq{margin:6px 0 2px;font-size:11.5px}
 .scoreeq summary{cursor:pointer;color:var(--accent-2);font-weight:600;list-style:none}
@@ -1489,6 +1483,12 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .nxbul a:hover{text-decoration:underline}
 .nxwins{margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)}
 .nxwinlab{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-bottom:4px}
+.nxinc{color:#7c3aed;font-weight:600}
+.txinc{font-size:10px;font-weight:700;color:#7c3aed;background:rgba(124,58,237,.1);border-radius:5px;padding:0 5px;margin:0 6px;white-space:nowrap}
+.nxroi{margin:6px 0 10px;padding:9px 11px;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.35);border-radius:10px;font-size:12px;line-height:1.5;color:var(--ink-soft)}
+.nxroi b{color:var(--ink)}
+.nxroilab{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:3px}
+.nxroisrc{display:block;margin-top:4px;font-size:10.5px;color:var(--ink-faint)}
 /* recent-win "reach out now" badge + callout */
 .rwbadge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ea580c,#f59e0b);
   border-radius:999px;padding:3px 9px;margin-right:6px;white-space:nowrap}
@@ -1639,15 +1639,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="railfoot">
       <button id="moreBtn" class="primary">See more</button>
       <button id="railExport">↓ Export</button>
-    </div>
-
-    <div class="rule"></div>
-
-    <!-- NET-NEW note: Form D raisers now live on the map as their own dots -->
-    <div class="nnrail">
-      <div class="nnrailhead"><span class="nndiag"></span><b id="nnCount">Net-new raises</b></div>
-      <div class="nnrailnote">Private biotech/pharma that just filed an <b>SEC Form D</b> (a capital raise) and have no papers yet are plotted as hollow diamonds &mdash; green = raised in the last 3 months. Click one for the raise, the filing, an est. seat count (from raise size) and the play. Their ARR is a separate net-new estimate, not in the headcount seat-expansion total.</div>
-      <label class="nntoggle"><input type="checkbox" id="nnToggle" checked> Show net-new raises on map</label>
     </div>
 
   </div>
@@ -14665,7 +14656,7 @@ const SIG_DEFAULT_HURDLE = 0;   // bracket index: loosest (any of this signal)
 const markers = new Map();           // ror_id -> circleMarker
 let ranked = [];                     // current live ranking
 let NETNEW = [];                     // net-new Form D biotechs (no papers), map dots
-let netNewLayer = null, selectedNetNew = null, netNewOn = true;
+let netNewLayer = null, selectedNetNew = null;
 
 // fixed display order for the region batches (CRM-style grouping)
 const REGION_ORDER = ["United States","Canada","Europe","Asia-Pacific","Middle East & Africa","Latin America","Other"];
@@ -14679,6 +14670,32 @@ function signalCount(i, key){
     default:        return i.total_triggers||0;   // "any" and non-layer tilts
   }
 }
+/* Curated crosswalk: each complex modality → the OpenAlex subfields (departments)
+   it typically lands in. Approximate by design (a modality can touch others), but
+   it lets us honestly connect an org's modality demand (preprints/trials) to its
+   not-yet-on-BioRender departments. Keys match config.MODALITY_TERMS. */
+const MODALITY_FIELDS = {
+  "Multispecific antibodies": ["Immunology","Oncology","Cancer Research","Hematology"],
+  "Antibody-drug conjugates (ADCs)": ["Oncology","Cancer Research","Hematology","Pharmacology"],
+  "In-vivo gene editing / CRISPR / base editors": ["Molecular Biology","Genetics","Cell Biology","Cellular and Molecular Neuroscience"],
+  "Cell therapies (CAR-T / TCR-T / in-vivo CAR)": ["Immunology","Oncology","Cancer Research","Hematology"],
+  "Radiopharmaceuticals & protein degraders (PROTACs)": ["Oncology","Cancer Research","Radiology, Nuclear Medicine and Imaging","Molecular Biology"],
+};
+// Given an org, return { subfieldName -> [ {modality, signals, trials, preprints} ] }
+// for the modalities it is actually active in — its "incoming figure demand" by dept.
+function incomingDemandByField(i){
+  const out={};
+  (i.modality_demand||[]).forEach(m=>{
+    const active=(m.signals||0)+(m.trials||0)+(m.preprints||0);
+    if(!active) return;
+    (MODALITY_FIELDS[m.field]||[]).forEach(f=>{
+      (out[f]=out[f]||[]).push({modality:m.field, trials:m.trials||0, preprints:m.preprints||0});
+    });
+  });
+  return out;
+}
+// short modality label (strip the parenthetical)
+function shortModality(m){ return (m||"").split(" (")[0].split(" / ")[0]; }
 function signalNoun(key){
   return {figure:"BioRender-fixable corrections",preprint:"complex-modality preprints",
           retract:"image-duplication retractions",clinical:"complex-modality trials"}[key] || "total signals";
@@ -15128,7 +15145,7 @@ let selBands = new Set();          // populated on load (see restore block); emp
 const BANDS=[
   {key:"ENT", label:"Enterprise", hint:"1,000+ addressable seats — large universities, top-tier pharma, big health systems."},
   {key:"MM",  label:"Mid-market", hint:"100–999 seats — sizeable departments, scaling biotechs, regional hospitals."},
-  {key:"SMB", label:"SMB",        hint:"Under 100 seats — small biotechs, single labs, early-stage trial sponsors."},
+  {key:"SMB", label:"SMB",        hint:"Under 100 seats — small biotechs, single labs, early-stage trial sponsors. Includes net-new Form D raisers (hollow diamonds): just-funded private biotechs with no papers yet."},
 ];
 function seatBand(i){ const s=((i.roi||{}).addressable_seats)||0; return s>=1000?"ENT":s>=100?"MM":"SMB"; }
 function bandMeta(k){ return BANDS.find(b=>b.key===k)||BANDS[2]; }
@@ -15178,7 +15195,7 @@ function railRow(i, n){
     <div class="meta">
       <div class="nm" title="${esc(i.name)}">${esc(i.name)}</div>
       <div class="sm">${esc(sub)}</div>
-      <div class="tags"><span class="ftag ent">${esc(band.label)}</span><span class="ftag">demand ${i._fit}</span>${(i.texture||{}).recent_win?`<span class="ftag rwtag" title="Recent win — reach out now">🔥 recent win</span>`:""}</div>
+      <div class="tags"><span class="ftag ent">${esc(band.label)}</span><span class="ftag">demand ${i._fit}</span></div>
     </div>
     <div class="right">
       <div class="pc" style="font-size:14px;color:var(--ink)">$${shortUSD(i.opportunity_size_usd)}</div>
@@ -15285,10 +15302,19 @@ function netNewColor(days){
   return "#94a3b8";                          // older → grey
 }
 function netNewSize(amt){ return Math.max(13,Math.min(30,13+Math.sqrt((amt||0)/700000))); }
+// Net-new firms are tiny (credit-card SMB), so they're folded into the SMB band:
+// they show when the Company shape is on AND the account-size filter includes SMB
+// (no band filter = all). Region filter applies too (they're ~all US-filed).
+function netNewVisible(){
+  if(!shapeOn("Company")) return false;
+  if(selBands.size && !selBands.has("SMB")) return false;
+  if(selRegions.size && !selRegions.has("United States")) return false;
+  return true;
+}
 function renderNetNew(){
   if(!netNewLayer) return;
   netNewLayer.clearLayers();
-  if(!netNewOn || !shapeOn("Company")){ return; }   // ride the Company shape toggle
+  if(!netNewVisible()){ return; }
   NETNEW.forEach((n,idx)=>{
     if(n.lat==null) return;
     const d=netNewSize(n.amount_usd), col=netNewColor(n.days_ago), sel=(selectedNetNew===idx);
@@ -15747,6 +15773,20 @@ function drawDrawer(i){
   /* ---------- true penetration + department texture (where to expand) ---------- */
   const tx=i.texture||{};
   const pen=tx.penetration, dtx=tx.dept_texture, ih=tx.in_house;
+  // incoming figure demand mapped to departments (modality → field crosswalk)
+  const incoming=incomingDemandByField(i);
+  /* ---------- ROI of time saved (BioRender's own published numbers) ----------
+     BioRender claims a complex figure takes ~10–20h by hand (Illustrator) vs
+     "minutes" / "6x faster". We take the conservative end (10h by hand, 6x faster
+     → ~8.3h saved per figure) and scale by the org's schematic papers (~1 complex
+     figure each). Clearly attributed + editable; not part of the demand score. */
+  const HAND_HOURS=10, SPEEDUP=6;                 // BioRender's own vs/alternatives + Tulane claims
+  const savedPerFig=Math.round((HAND_HOURS-HAND_HOURS/SPEEDUP)*10)/10;   // ~8.3h
+  const schemPapers=(pen&&pen.schematic_works)||0;
+  const roiHoursYr=Math.round(schemPapers*savedPerFig/ (SUM.window&&SUM.window.months?SUM.window.months/12:3));
+  const roiLine = schemPapers>0
+    ? `By BioRender&rsquo;s own numbers a complex figure takes <b>~10&ndash;20h by hand</b> vs minutes (<b>6&times; faster</b>) &mdash; across their ~${nf(Math.round(schemPapers/((SUM.window&&SUM.window.months||36)/12)))} schematic papers/yr that&rsquo;s roughly <b>${nf(roiHoursYr)} researcher-hours/yr</b> saved.`
+    : "";
   const ihBanner = ih ? `<div class="ihflag ${ih.kind==='accredited_program'?'prog':'core'}">
       <span class="ihtag">${ih.kind==='accredited_program'?'Trains its own illustrators':'In-house illustration team'}</span>
       <span class="ihtxt">${esc(ih.team)}.
@@ -15757,18 +15797,24 @@ function drawDrawer(i){
   let penHtml="";
   if(pen && pen.schematic_works){
     const truePct=(pen.true_pct!=null?pen.true_pct:0);
-    const txBar=(s)=>`<div class="txbar"><span class="txn">${esc(s.name)}</span>`
+    const txBar=(s)=>{
+      const inc=incoming[s.name];
+      const incTag=inc&&inc.length?`<span class="txinc" title="Incoming figure demand: this org's ${inc.map(x=>shortModality(x.modality)).join(', ')} work (preprints/trials) typically lands in ${esc(s.name)}">&#8599; incoming: ${esc(shortModality(inc[0].modality))}${inc.length>1?` +${inc.length-1}`:""}</span>`:"";
+      return `<div class="txbar"><span class="txn">${esc(s.name)}</span>`
       +`<span class="txsm">${nf(s.all)} papers</span>`
+      +incTag
       +`<span class="txp ${s.pct>=truePct*0.6?'up':'dn'}">${s.pct}%</span></div>`;
+    };
     let beach="",expand="";
     if(dtx && dtx.beachhead && dtx.beachhead.length)
       beach=`<div class="txlab have">&#10003; Already on BioRender</div>${dtx.beachhead.map(txBar).join("")}`;
     if(dtx && dtx.expansion && dtx.expansion.length)
       expand=`<div class="txlab miss">&#9711; Not yet &mdash; land here next</div>${dtx.expansion.map(txBar).join("")}`;
-    // honest tie-in: forward-demand signals land org-wide; point at the untapped depts
+    // honest tie-in: map the org's modality demand onto its untapped departments
     const fwd=(i.n_modality_preprints||0)+(i.n_ct_trials||0);
+    const expHit=(dtx&&dtx.expansion||[]).filter(s=>incoming[s.name]&&incoming[s.name].length).map(s=>s.name);
     const overlapNote=(fwd>0 && dtx && dtx.expansion && dtx.expansion.length)
-      ? `<div class="whypitch"><b>New demand incoming:</b> ${i.n_modality_preprints||0} complex-modality preprint${(i.n_modality_preprints||0)!==1?'s':''} + ${i.n_ct_trials||0} trial${(i.n_ct_trials||0)!==1?'s':''} org-wide &mdash; figure work is coming, and the untapped departments above are where to land it.</div>`
+      ? `<div class="whypitch"><b>New demand incoming:</b> ${i.n_modality_preprints||0} complex-modality preprint${(i.n_modality_preprints||0)!==1?'s':''} + ${i.n_ct_trials||0} trial${(i.n_ct_trials||0)!==1?'s':''} org-wide. ${expHit.length?`That work maps straight into <b>${expHit.map(esc).join(", ")}</b> &mdash; untapped departments above (&#8599;), so the demand and the whitespace line up.`:`Figure work is coming, and the untapped departments above are where to land it.`}</div>`
       : "";
     penHtml=`<div class="sec" id="sec-pen"><h4>Where we already are vs aren&rsquo;t</h4>
       ${ihBanner}
@@ -15799,6 +15845,14 @@ function drawDrawer(i){
     const bullets=[];
     // 1) the department itself: size + how little it's on BR yet (the opening)
     bullets.push(`<b>${nf(s.all)}</b> papers here, only <b>${s.pct}%</b> credit BioRender &mdash; ${isExp?"wide-open":"room to grow"}`);
+    // 1b) incoming modality demand that maps into this department (the "why now")
+    const inc=incoming[f];
+    if(inc&&inc.length){
+      const mods=[...new Set(inc.map(x=>shortModality(x.modality)))];
+      const nt=inc.reduce((a,x)=>a+x.trials,0), np=inc.reduce((a,x)=>a+x.preprints,0);
+      const bits=[]; if(np)bits.push(`${np} preprint${np!==1?'s':''}`); if(nt)bits.push(`${nt} trial${nt!==1?'s':''}`);
+      bullets.push(`<span class="nxinc">&#8599; Incoming demand: their ${mods.join(", ")} work${bits.length?` (${bits.join(", ")})`:""} lands here &mdash; figures coming due</span>`);
+    }
     // 2) the field is BioRender-heavy elsewhere (category proof)
     if(e.share_pct!=null) bullets.push(`${f} is <b>${e.share_pct}%</b> of all BioRender use (#${e.rank} field, ${nf(e.n_orgs)} orgs) &mdash; a BioRender-heavy field`);
     // 3) peers already in it (head-to-head)
@@ -15825,11 +15879,12 @@ function drawDrawer(i){
     winLis.push(`<li class="winli peer">${p.id?`<a href="${esc(p.id)}" target="_blank" rel="noopener">${inner}</a>`:inner}</li>`);
   });
   if(winLis.length) winBul=`<div class="nxwins"><div class="nxwinlab">Org wins to cite (peer proof &mdash; association, not proven cause):</div><ul class="winul">${winLis.join("")}</ul></div>`;
-  if(tgtCards.trim()||winBul)
+  const roiBox=roiLine?`<div class="nxroi"><span class="nxroilab">ROI to show them</span>${roiLine} <span class="nxroisrc">BioRender&rsquo;s own claims (vs/alternatives &amp; Tulane case study); editable.</span></div>`:"";
+  if(tgtCards.trim()||winBul||roiBox)
     nextHtml=`<div class="sec" id="sec-next"><h4>Most-likely next upsell targets</h4>
       <div class="pfnote">The untapped departments to land next &mdash; and the exact data points to put in front of each one.</div>
-      ${tgtCards}${winBul}
-      <div class="srcnote">Departments &amp; penetration from OpenAlex topic tags; field shares, peer logos &amp; papers aggregated across all mapped orgs (BioRender full-text credit).</div></div>`;
+      ${roiBox}${tgtCards}${winBul}
+      <div class="srcnote">Departments &amp; penetration from OpenAlex topic tags; field shares, peer logos &amp; papers aggregated across all mapped orgs (BioRender full-text credit). Modality&rarr;department links are an approximate curated crosswalk.</div></div>`;
 
 
   /* ---------- assemble ---------- */
@@ -16366,13 +16421,6 @@ function initResizer(id,panel,side){
       const t=document.getElementById(a.getAttribute("data-go"));
       if(t) t.scrollIntoView({behavior:"smooth",block:"start"});
     });
-  // net-new raises: show count + est. ARR, wire the show/hide toggle (dots render in refresh())
-    { const c=document.getElementById("nnCount");
-      const arr=(SUM&&SUM.net_new_est_arr_usd)||0;
-      const arrTxt=arr?` · ~$${arr>=1e9?(arr/1e9).toFixed(1)+"B":Math.round(arr/1e6)+"M"}/yr est.`:"";
-      if(c) c.textContent=`${NETNEW.length.toLocaleString()} net-new raises${arrTxt}`;
-      const tg=document.getElementById("nnToggle");
-      if(tg){ tg.checked=netNewOn; tg.onchange=()=>{ netNewOn=tg.checked; renderNetNew(); }; } }
     // close the search dropdown on an outside click
     document.addEventListener("click",e=>{ const w=document.getElementById("railSearchWrap");
       if(w && !e.target.closest("#railSearchWrap") && e.target.id!=="railSearch") w.classList.remove("open"); });

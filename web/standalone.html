@@ -1589,8 +1589,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
       <input id="railSearch" class="railsearch" type="search" placeholder="Search for an organization…" autocomplete="off" spellcheck="false">
       <div class="searchres" id="railSearchWrap"><div class="sres" id="railSearchRes"></div></div>
     </div>
-    <div class="rb-grp" title="Dot colour runs cold → hot with the demand score">
-      <span class="rb-lab">cold</span><div class="rb-ramp"></div><span class="rb-lab">hot</span>
+    <div class="rb-grp" title="Dot colour &amp; size run low → high with the seat-expansion $ opportunity">
+      <span class="rb-lab">low&nbsp;$</span><div class="rb-ramp"></div><span class="rb-lab">high&nbsp;$</span>
     </div>
     <div class="rb-sep"></div>
     <div class="lg-shapes" title="Click an entity type to hide or show it on the map">
@@ -1599,12 +1599,12 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
       <span data-shape="triangle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 11 L1 11 Z"/></svg>Hospital</span>
       <span data-shape="diamond"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 6.5 L6.5 12 L1 6.5 Z"/></svg>Gov / Inst</span>
     </div>
-    <div class="lg-size">shape = type · size = deal $/yr · colour = demand</div>
+    <div class="lg-size">shape = type · size &amp; colour = seat-expansion $/yr</div>
     <div class="rb-sep"></div>
     <div class="lg-filters">
-      <label class="lg-toggle" title="Score ≥ 75"><input type="checkbox" id="tgHot" checked> Hot</label>
-      <label class="lg-toggle" title="Score 45–74"><input type="checkbox" id="tgWarm" checked> Warm</label>
-      <label class="lg-toggle" title="Score &lt; 45"><input type="checkbox" id="tgCold" checked> Cold</label>
+      <label class="lg-toggle" title="Top third by expansion $ in view"><input type="checkbox" id="tgHot" checked> High&nbsp;$</label>
+      <label class="lg-toggle" title="Middle band by expansion $"><input type="checkbox" id="tgWarm" checked> Mid&nbsp;$</label>
+      <label class="lg-toggle" title="Lower band by expansion $"><input type="checkbox" id="tgCold" checked> Low&nbsp;$</label>
     </div>
   </div>
 </header>
@@ -1641,13 +1641,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
       <h2>Top targets</h2>
       <span class="sub" id="topSub"></span>
     </div>
-    <div class="toprow">
-      <span class="tlab">rank by</span>
-      <div class="seg2" id="sortSeg">
-        <button data-sort="opp" class="on" title="Biggest seat-expansion ARR">$ opportunity</button>
-        <button data-sort="demand" title="Strongest live demand signals">demand</button>
-      </div>
-    </div>
     <div class="toplist" id="topList"></div>
 
     <div class="railfoot">
@@ -1670,7 +1663,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="box card">
     <button class="dw-close" id="srcModalClose" style="position:sticky;float:right;top:0">✕</button>
     <h2>Sources &amp; methodology</h2>
-    <div class="how-h" style="padding-top:2px">How we score demand</div>
+    <div class="how-h" style="padding-top:2px">How we read demand signals <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint)">— context for the pitch, not a ranking score</span></div>
     <div class="how-body" id="howBody"></div>
     <div class="how-h" style="margin-top:18px">Dated sources</div>
     <div class="msub">Every signal, its public source and the dated range we pulled.</div>
@@ -14876,25 +14869,22 @@ function liveWeights(){
   return base;
 }
 function recompute(){
-  const w = liveWeights();
-  INST.forEach(i=>{
-    i._live = Object.keys(w).reduce((acc,k)=>acc + w[k]*(i.signals[k]||0), 0);
-  });
-  // percentile base = the current entity/region SCOPE (not the signal hurdle), so
-  // colour + tiers mean "hottest within what you're looking at". Scope to Company
-  // and the strongest biotech/pharma accounts rise to Hot among their own peers,
-  // instead of staying buried under correction-heavy universities. With no scope
-  // selected this is the whole map, exactly as before.
+  // DOLLAR evaluation — the one metric is each account's seat-expansion ARR
+  // (seats we can win x BioRender's list seat price). No composite demand score;
+  // the public signals below are context, not a number.
+  INST.forEach(i=>{ i._opp = i.opportunity_size_usd||0; });
+  // colour + size use the $-percentile WITHIN the current scope, so the ramp
+  // spreads across what you're looking at; tiers are $-percentile bands.
   const scope = INST.filter(inScope);
-  const vals = (scope.length ? scope : INST).map(i=>i._live).sort((a,b)=>a-b);
+  const vals = (scope.length ? scope : INST).map(i=>i._opp).sort((a,b)=>a-b);
   const n = vals.length;
   INST.forEach(i=>{
-    let a=0,b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<i._live)a=m+1;else b=m;} const lo=a;
-    a=0;b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<=i._live)a=m+1;else b=m;} const hi=a;
-    i._fit = Math.round(1000*((lo+hi)/2)/n)/10;
+    let a=0,b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<i._opp)a=m+1;else b=m;} const lo=a;
+    a=0;b=n; while(a<b){const m=(a+b)>>1; if(vals[m]<=i._opp)a=m+1;else b=m;} const hi=a;
+    i._fit = n?Math.round(1000*((lo+hi)/2)/n)/10:0;   // $-opportunity percentile (colour/size only)
     i._tier = tierOf(i._fit);
   });
-  ranked = INST.filter(passFilters).sort((a,b)=>b._fit-a._fit);
+  ranked = INST.filter(passFilters).sort((a,b)=>(b._opp-a._opp)||(b._fit-a._fit));
 }
 // entity + region scope — defines the peer group the demand score is ranked within
 function inScope(i){
@@ -15071,7 +15061,7 @@ function leadRow(i, maxSig){
     <div class="right">
       <div class="pips" title="${cnt} ${signalNoun(rl)}">${pips}</div>
       <div class="pc">${cnt} ${shortNoun(rl)}</div>
-      <div class="sc" title="Demand-signal strength (0–100 percentile)">fit ${i._fit}</div>
+      <div class="sc" title="Seat-expansion ARR = seats to win × list seat price">$${shortUSD(i.opportunity_size_usd||0)}/yr</div>
     </div>`;
   el.onclick=()=>select(i.ror_id,true);
   return el;
@@ -15209,7 +15199,7 @@ function railRow(i, n){
     <div class="meta">
       <div class="nm" title="${esc(i.name)}">${esc(i.name)}</div>
       <div class="sm">${esc(sub)}</div>
-      <div class="tags"><span class="ftag ent">${esc(band.label)}</span><span class="ftag">demand ${i._fit}</span></div>
+      <div class="tags"><span class="ftag ent">${esc(band.label)}</span><span class="ftag" title="Seats we can expand to (headroom)">${(((i.roi||{}).headroom_seats)||0).toLocaleString()} seats</span></div>
     </div>
     <div class="right">
       <div class="pc" style="font-size:14px;color:var(--ink)">$${shortUSD(i.opportunity_size_usd)}</div>
@@ -15298,7 +15288,7 @@ function renderMarkers(){
     const strokeCol=sel?"#2dd4bf":"rgba(255,255,255,.95)";   // selected = teal ring, never dark
     const html=`<div class="mk${sel?' mksel':''}">${shapeSVG(shape,d,rampColor(i._fit),strokeCol,sel?2.6:1.3)}</div>`;
     const m=L.marker([i.lat,i.lng],{icon:L.divIcon({html,className:"mkwrap",iconSize:[d,d],iconAnchor:[d/2,d/2]}),keyboard:false});
-    m.bindTooltip(`<b>${esc(i.name)}</b><br>Demand ${i._fit}/100 · ${i._tier}<br>$${shortUSD(i.opportunity_size_usd)}/yr seat-expansion ARR`,{direction:"top"});
+    m.bindTooltip(`<b>${esc(i.name)}</b><br>$${shortUSD(i.opportunity_size_usd)}/yr seat-expansion ARR<br>${(((i.roi||{}).headroom_seats)||0).toLocaleString()} seats to win`,{direction:"top"});
     m.on("click",()=>select(i.ror_id,false));
     m.addTo(markerLayer);
     markers.set(i.ror_id,m);
@@ -15448,12 +15438,13 @@ function drawDrawer(i){
   /* ---------- header ---------- */
   const N=INST.length||1;
   const pctl=Math.max(1,Math.round((i.rank/N)*100));   // "top X%" (rank 1 = top 1%)
-  const scoreBig=`<div class="scorebig" title="Demand score, 0–100: how many fresh, public reasons this account needs bespoke Full-Serve figures right now. The map dot's colour and this tier both follow this number.">
-    <div class="sb-num" style="color:${tierColor(i._tier)}">${i._fit}<span>/100</span></div>
+  const tierLabel={Hot:"High $",Warm:"Mid $",Cold:"Low $"}[i._tier]||i._tier;
+  const scoreBig=`<div class="scorebig" title="Seat-expansion opportunity = seats we can win × BioRender's list seat price. The map dot's colour and size follow this dollar figure. There is no demand score — the public signals below are context.">
+    <div class="sb-num" style="color:${tierColor(i._tier)};font-size:25px;line-height:1.04">$${shortUSD(i.opportunity_size_usd)}<span>/yr</span></div>
     <div class="sb-meta">
-      <span class="sb-tier" style="background:${tierColor(i._tier)}">${i._tier}</span>
-      <span class="sb-cap">demand score</span>
-      <span class="sb-rank">top ${pctl}% &middot; #${i.rank} of ${N.toLocaleString()}</span>
+      <span class="sb-tier" style="background:${tierColor(i._tier)}">${tierLabel} opportunity</span>
+      <span class="sb-cap">seat-expansion ARR</span>
+      <span class="sb-rank">#${i.rank} of ${N.toLocaleString()} by $</span>
     </div>
   </div>`;
   /* ---------- the actual score equation (weights × this org's signal percentiles) ----------
@@ -15906,7 +15897,6 @@ function drawDrawer(i){
       <div class="dw-name">${esc(i.name)}</div>
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
       ${scoreBig}
-      ${scoreEqHtml}
       <div class="badges">${brBadge}${flagChips}</div>
     </div>
     ${tocHtml}
@@ -15985,8 +15975,8 @@ const DV_COLS=[
   ["segment","Type","str",i=>shortSeg(i.segment),i=>i.segment],
   ["region","Region","str",i=>i.region||"",i=>i.region||""],
   ["country","Country","str",i=>i.country||"",i=>i.country||""],
-  ["score","Score","num",i=>Math.round(i.fit),i=>i.fit],
-  ["tier","Tier","tier",i=>i.tier,i=>({Hot:3,Warm:2,Cold:1}[i.tier]||0)],
+  ["score","Demand index","num",i=>Math.round(i.fit),i=>i.fit],
+  ["tier","Demand tier","tier",i=>i.tier,i=>({Hot:3,Warm:2,Cold:1}[i.tier]||0)],
   ["deal","Seat ARR $/yr","usd",i=>i.opportunity_size_usd,i=>i.opportunity_size_usd],
   ["corrections","Fig. corr. (BioRender)","num",i=>i.n_biorender_corrections||0,i=>i.n_biorender_corrections||0],
   ["retractions","Img-dup retractions","num",i=>i.n_figure_retractions||0,i=>i.n_figure_retractions||0],
@@ -16002,7 +15992,7 @@ const DV_COLS=[
   ["coaff_err","Co-auth. error papers","num",i=>i.n_coauthored_errors||0,i=>i.n_coauthored_errors||0],
   ["contacts","Named contacts","num",i=>(i.contacts||[]).length,i=>(i.contacts||[]).length],
 ];
-let dvSort={key:"score",dir:-1}, dvBuilt=false, dvRowSel=null;
+let dvSort={key:"deal",dir:-1}, dvBuilt=false, dvRowSel=null;
 const WLABEL={figure_corrections:"BR-fig-corr",retractions:"img-dup-retract",preprints:"cx-preprints",clinical_demand:"cx-trials",deal_size:"deal-size",trigger_recency:"recency",modality_fit:"modality",budget:"ability-to-pay",funding:"NIH&nbsp;$",publication_volume:"pub-volume",not_served:"untapped"};
 const DV_FILTERABLE=new Set(["segment","region","country","tier"]);
 let dvScoreMode=LS.get("dvScoreMode2","raw");         // "percentile" | "raw" (raw default)

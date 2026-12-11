@@ -164,6 +164,11 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .bfwin a:hover{text-decoration:underline}
 .bfwin b{color:var(--ink)}
 .bfempty{font-size:12px;color:var(--ink-faint);padding:6px 0}
+.bfrest{display:flex;flex-direction:column;gap:7px;margin-top:7px}
+.bfrest[hidden]{display:none}
+.bfmore{width:100%;margin-top:8px;padding:7px;border-radius:9px;border:1px solid var(--border);
+  background:var(--chip);color:var(--ink-soft);font-size:12px;font-weight:600;cursor:pointer}
+.bfmore:hover{color:var(--ink);border-color:var(--accent)}
 .step{font-size:12.5px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);font-weight:700;margin:2px 0 3px}
 .steplead{font-size:13px;color:var(--ink-faint);margin:0 0 12px;line-height:1.5}
 .q{font-size:14px;font-weight:700;margin:14px 0 7px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)}
@@ -645,6 +650,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 }
 .resizer{position:absolute;z-index:5}
 #drawer .resizer{top:0;bottom:0;left:-3px;width:8px;cursor:col-resize}
+#rail .resizer{top:0;bottom:0;right:0;width:8px;cursor:col-resize}
+#rail .resizer:hover{background:linear-gradient(90deg,transparent,rgba(13,148,136,.25))}
 
 /* ---- drawer v2 ---- */
 .whynow{display:flex;gap:10px;margin:12px 0 4px;padding:11px 13px;border-radius:12px;
@@ -831,6 +838,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 
 <!-- LEFT RAIL: search · legend key · region + size filters · top targets · more/export -->
 <aside id="rail" class="card">
+  <div class="resizer" id="railResizer" title="Drag to widen"></div>
   <div class="inner">
     <!-- JUMP NAV (general/left-panel sections) -->
     <nav class="railnav" id="railNav">
@@ -1560,14 +1568,28 @@ function renderByField(){
   const rows=Object.entries(idx).map(([name,e])=>({name,...e}))
     .filter(e=>e.br_total>0).sort((a,b)=>(a.rank||99)-(b.rank||99));
   if(!rows.length){ host.innerHTML=`<div class="bfempty">No field data available.</div>`; return; }
-  host.innerHTML=rows.map(e=>{
+  const TOP=10;
+  const rowHtml=e=>{
     const w=(e.wins||[])[0];
     const win=w?`<div class="bfwin">${w.id?`<a href="${esc(w.id)}" target="_blank" rel="noopener">`:``}<b>${esc(w.venue||"")}</b>${w.cites?` &middot; ${nf(w.cites)} cites`:``}${w.org?` &middot; ${esc(w.org)}`:``}${w.id?`</a>`:``}</div>`:"";
     return `<div class="bfrow">
       <div class="bftop"><span class="bfname">${esc(e.name)}</span><span class="bfpct">${e.share_pct}%</span></div>
       <div class="bfmeta">#${e.rank} field &middot; ${nf(e.n_orgs)} orgs use it &middot; ${nf(e.br_total)} papers</div>
       ${win}</div>`;
-  }).join("");
+  };
+  const top=rows.slice(0,TOP).map(rowHtml).join("");
+  const rest=rows.slice(TOP).map(rowHtml).join("");
+  const more=rows.length>TOP
+    ? `<div class="bfrest" id="bfRest" hidden>${rest}</div>
+       <button class="bfmore" id="bfMore">Show all ${rows.length} fields</button>`
+    : "";
+  host.innerHTML=top+more;
+  const btn=document.getElementById("bfMore"), box=document.getElementById("bfRest");
+  if(btn&&box) btn.onclick=()=>{
+    const open=!box.hasAttribute("hidden");
+    if(open){ box.setAttribute("hidden",""); btn.textContent=`Show all ${rows.length} fields`; }
+    else { box.removeAttribute("hidden"); btn.textContent="Show top 10 only"; }
+  };
 }
 function exportRail(){
   const cols=["rank","institution","city","country","segment","size_band","region","demand_fit","tier",
@@ -2609,6 +2631,7 @@ function initResizer(id,panel,side){
   }
 
   initResizer("drawerResizer","drawer","right");
+  initResizer("railResizer","rail","left");
   initHoverTips();
 })();
 

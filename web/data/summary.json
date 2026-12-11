@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-10T08:42:06",
+  "generated_at": "2026-12-11T02:35:50",
   "window": {
-    "start": "2023-12-12",
-    "end": "2026-12-10",
+    "start": "2023-12-13",
+    "end": "2026-12-11",
     "months": 36
   },
   "totals": {
@@ -60,7 +60,7 @@
       "median_deal_usd": 780360,
       "mean_nih_usd": 19086271,
       "pct_funded": 15.6,
-      "pct_accelerating": 81.9,
+      "pct_accelerating": 81.8,
       "pct_modality": 23.5,
       "mean_preprints": 24.41
     },
@@ -6411,7 +6411,7 @@
     "illustrator_years_of_work_on_map": 82523,
     "active_illustrators": 2000,
     "graduates_per_year": 75,
-    "accelerating_orgs": 812,
+    "accelerating_orgs": 811,
     "accelerating_share": 0.699,
     "by_modality": [
       {
@@ -6890,7 +6890,7 @@
       "key": "europepmc_corrections",
       "label": "Figure corrections BioRender could have made (schematic/diagram/pathway)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-12 to 2026-12-10",
+      "vintage": "2023-12-13 to 2026-12-11",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "Correction/erratum notices, filtered two ways: (1) the notice is about a FIGURE, and (2) the figure is BioRender-ADDRESSABLE — a schematic, mechanism/pathway diagram, graphical abstract or illustration. A doctored western blot or a mislabelled micrograph is excluded, because BioRender draws explanatory art, it can't fix an imaging/blot problem. The honest 'could BioRender have helped?' signal, and the primary demand trigger."
     },
@@ -6898,7 +6898,7 @@
       "key": "crossref_retractions",
       "label": "Figure-caused retractions (Retraction Watch reasons)",
       "org": "Retraction Watch Database (open via Crossref Labs)",
-      "vintage": "2023-12-12 to 2026-12-10",
+      "vintage": "2023-12-13 to 2026-12-11",
       "url": "https://api.labs.crossref.org/data/retractionwatch",
       "note": "Retractions joined by DOI to the Retraction Watch reason taxonomy; the score counts ONLY the single reason 'Duplication of/in Image' — a reused / copy-pasted / relabelled figure panel. That is a figure-WORKFLOW failure (sloppy hand-assembly, no source-of-truth), the most on-message and least accusatory image reason. Broader image reasons (manipulation, falsification) are tracked but NOT scored. Rare, so weighted modestly and framed as sensitive supporting evidence, never an opener."
     },
@@ -6922,7 +6922,7 @@
       "key": "europepmc_pubvolume",
       "label": "Publication volume per institution (deal size)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-12 to 2026-12-10",
+      "vintage": "2023-12-13 to 2026-12-11",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "hitCount of AFF:\"<institution>\" in the window — how many figures they produce."
     },
@@ -6930,7 +6930,7 @@
       "key": "europepmc_biorender",
       "label": "Existing BioRender usage (net-new vs. upsell)",
       "org": "Europe PMC (EMBL-EBI)",
-      "vintage": "2023-12-12 to 2026-12-10",
+      "vintage": "2023-12-13 to 2026-12-11",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "hitCount of 'BioRender' AND AFF:\"<institution>\"."
     },
@@ -6946,7 +6946,7 @@
       "key": "budget_model",
       "label": "Budget / ability to pay (incl. companies)",
       "org": "Derived: NIH RePORTER $ + publication & patent scale",
-      "vintage": "2023-12-12 to 2026-12-10",
+      "vintage": "2023-12-13 to 2026-12-11",
       "url": "https://api.reporter.nih.gov/",
       "note": "Blends NIH grant $ (where visible) with publication volume and patent activity so well-funded biotech/pharma companies (no NIH $) still score as high-value targets. Every cap and weight is editable in config.BUDGET_MODEL."
     },
@@ -6954,7 +6954,7 @@
       "key": "clinical_demand",
       "label": "Complex-modality clinical pipeline (demand momentum)",
       "org": "ClinicalTrials.gov (v2 API)",
-      "vintage": "2023-12-12 to 2026-12-10 (by trial start date)",
+      "vintage": "2023-12-13 to 2026-12-11 (by trial start date)",
       "url": "https://clinicaltrials.gov/",
       "note": "Trials in the high-complexity modalities (bispecifics, ADCs, CRISPR/base editing, CAR-T/TCR-T, radioligand/PROTAC) credited to their lead sponsor. An org launching these trials NOW is a rising-demand account — recent starts are recency-weighted, and a sponsor with enough recent trials but no publishing/patent trigger still enters the map as a forward-looking lead (how growing companies surface). Also feeds budget."
     },
@@ -6978,7 +6978,7 @@
       "key": "corresponding_author",
       "label": "Corresponding-author contact (public paper metadata)",
       "org": "Europe PMC author records",
-      "vintage": "2023-12-12 to 2026-12-10",
+      "vintage": "2023-12-13 to 2026-12-11",
       "url": "https://europepmc.org/RestfulWebService",
       "note": "Name + email of the corresponding author, read straight from the correction's own Europe PMC record. These are the contact details the authors themselves printed in the paper so readers can reach them — public publication metadata, not private data. Shown so a rep can reach the actual person behind the trigger, with the source DOI alongside it."
     },

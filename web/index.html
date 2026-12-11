@@ -164,6 +164,11 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .bfwin a:hover{text-decoration:underline}
 .bfwin b{color:var(--ink)}
 .bfempty{font-size:12px;color:var(--ink-faint);padding:6px 0}
+.bfrest{display:flex;flex-direction:column;gap:7px;margin-top:7px}
+.bfrest[hidden]{display:none}
+.bfmore{width:100%;margin-top:8px;padding:7px;border-radius:9px;border:1px solid var(--border);
+  background:var(--chip);color:var(--ink-soft);font-size:12px;font-weight:600;cursor:pointer}
+.bfmore:hover{color:var(--ink);border-color:var(--accent)}
 .step{font-size:12.5px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);font-weight:700;margin:2px 0 3px}
 .steplead{font-size:13px;color:var(--ink-faint);margin:0 0 12px;line-height:1.5}
 .q{font-size:14px;font-weight:700;margin:14px 0 7px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)}
@@ -645,6 +650,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 }
 .resizer{position:absolute;z-index:5}
 #drawer .resizer{top:0;bottom:0;left:-3px;width:8px;cursor:col-resize}
+#rail .resizer{top:0;bottom:0;right:0;width:8px;cursor:col-resize}
+#rail .resizer:hover{background:linear-gradient(90deg,transparent,rgba(13,148,136,.25))}
 
 /* ---- drawer v2 ---- */
 .whynow{display:flex;gap:10px;margin:12px 0 4px;padding:11px 13px;border-radius:12px;
@@ -749,6 +756,19 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .pfwin a:hover{text-decoration:underline}
 .pfwin b{color:var(--ink)}
 .pfwin .pft{display:block;color:var(--ink-faint);font-size:11.5px;margin-top:1px}
+/* recent-win "reach out now" badge + callout */
+.rwbadge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ea580c,#f59e0b);
+  border-radius:999px;padding:3px 9px;margin-right:6px;white-space:nowrap}
+.rwsec{background:linear-gradient(135deg,rgba(234,88,12,.12),rgba(245,158,11,.05));border:1px solid rgba(234,88,12,.35)}
+.rwflag{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#ea580c;margin-bottom:5px}
+.rwbody{font-size:13.5px;line-height:1.5;color:var(--ink)}
+.rwbody a{color:var(--accent-2);text-decoration:none}
+.rwbody a:hover{text-decoration:underline}
+.rwtitle{font-size:12px;color:var(--ink-faint);margin-top:3px;line-height:1.4}
+.rwplay{font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin-top:7px}
+.rwplay b{color:var(--ink)}
+.rwdot{color:#ea580c;font-size:11px;margin-left:4px}
+.ftag.rwtag{background:rgba(234,88,12,.12);border-color:rgba(234,88,12,.4);color:#ea580c;font-weight:700}
 /* wins / peer proof */
 .winnote{font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin:8px 0 4px}
 .winnote b{color:var(--ink)}
@@ -818,6 +838,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 
 <!-- LEFT RAIL: search · legend key · region + size filters · top targets · more/export -->
 <aside id="rail" class="card">
+  <div class="resizer" id="railResizer" title="Drag to widen"></div>
   <div class="inner">
     <!-- JUMP NAV (general/left-panel sections) -->
     <nav class="railnav" id="railNav">
@@ -1481,7 +1502,7 @@ function railRow(i, n){
     <div class="meta">
       <div class="nm" title="${esc(i.name)}">${esc(i.name)}</div>
       <div class="sm">${esc(sub)}</div>
-      <div class="tags"><span class="ftag ent">${esc(band.label)}</span><span class="ftag">demand ${i._fit}</span></div>
+      <div class="tags"><span class="ftag ent">${esc(band.label)}</span><span class="ftag">demand ${i._fit}</span>${(i.texture||{}).recent_win?`<span class="ftag rwtag" title="Recent win — reach out now">🔥 recent win</span>`:""}</div>
     </div>
     <div class="right">
       <div class="pc" style="font-size:14px;color:var(--ink)">$${shortUSD(i.opportunity_size_usd)}</div>
@@ -1547,25 +1568,44 @@ function renderByField(){
   const rows=Object.entries(idx).map(([name,e])=>({name,...e}))
     .filter(e=>e.br_total>0).sort((a,b)=>(a.rank||99)-(b.rank||99));
   if(!rows.length){ host.innerHTML=`<div class="bfempty">No field data available.</div>`; return; }
-  host.innerHTML=rows.map(e=>{
+  const TOP=10;
+  const rowHtml=e=>{
     const w=(e.wins||[])[0];
     const win=w?`<div class="bfwin">${w.id?`<a href="${esc(w.id)}" target="_blank" rel="noopener">`:``}<b>${esc(w.venue||"")}</b>${w.cites?` &middot; ${nf(w.cites)} cites`:``}${w.org?` &middot; ${esc(w.org)}`:``}${w.id?`</a>`:``}</div>`:"";
     return `<div class="bfrow">
       <div class="bftop"><span class="bfname">${esc(e.name)}</span><span class="bfpct">${e.share_pct}%</span></div>
       <div class="bfmeta">#${e.rank} field &middot; ${nf(e.n_orgs)} orgs use it &middot; ${nf(e.br_total)} papers</div>
       ${win}</div>`;
-  }).join("");
+  };
+  const top=rows.slice(0,TOP).map(rowHtml).join("");
+  const rest=rows.slice(TOP).map(rowHtml).join("");
+  const more=rows.length>TOP
+    ? `<div class="bfrest" id="bfRest" hidden>${rest}</div>
+       <button class="bfmore" id="bfMore">Show all ${rows.length} fields</button>`
+    : "";
+  host.innerHTML=top+more;
+  const btn=document.getElementById("bfMore"), box=document.getElementById("bfRest");
+  if(btn&&box) btn.onclick=()=>{
+    const open=!box.hasAttribute("hidden");
+    if(open){ box.setAttribute("hidden",""); btn.textContent=`Show all ${rows.length} fields`; }
+    else { box.removeAttribute("hidden"); btn.textContent="Show top 10 only"; }
+  };
 }
 function exportRail(){
   const cols=["rank","institution","city","country","segment","size_band","region","demand_fit","tier",
     "seat_expansion_arr_usd","addressable_seats","current_seats","headroom_seats","seats_source","ror_id",
-    "expansion_dept","expansion_field_pct_of_all_biorender","expansion_field_peer_logos","expansion_field_top_win"];
+    "expansion_dept","expansion_field_pct_of_all_biorender","expansion_field_peer_logos","expansion_field_top_win",
+    "recent_win"];
+  const rwStr=i=>{const w=(i.texture||{}).recent_win; if(!w) return "";
+    return w.kind==="paper"
+      ? `paper: ${w.venue||""} (${w.days_ago===0?"today":w.days_ago+"d ago"})`
+      : `recent capital raise`;};
   const list=railRanked(), rows=[cols.join(",")];
   list.forEach((i,ix)=>{const r=i.roi||{}; const pp=peerProofFor(i);
     rows.push([ix+1,q(i.name),q(i.city),q(i.country),q(i.segment),bandMeta(seatBand(i)).label,q(i.region||""),
       i._fit,i._tier,i.opportunity_size_usd||0,r.addressable_seats||0,r.current_seats||0,r.headroom_seats||0,
       q(r.seats_source||""),i.ror_id,
-      q(pp.field),q(pp.share),q(pp.peers),q(pp.win)].join(","));
+      q(pp.field),q(pp.share),q(pp.peers),q(pp.win),q(rwStr(i))].join(","));
   });
   const blob=new Blob([rows.join("\n")],{type:"text/csv"});
   const u=URL.createObjectURL(blob),link=document.createElement("a");
@@ -1973,6 +2013,23 @@ function drawDrawer(i){
   /* ---------- true penetration + department texture (where to expand) ---------- */
   const tx=i.texture||{};
   const pen=tx.penetration, dtx=tx.dept_texture, ih=tx.in_house;
+  /* ---------- recent-win timing badge ("reach out now") ---------- */
+  const rw=tx.recent_win;
+  let rwBadge="", recentWinHtml="";
+  if(rw){
+    const isPaper=rw.kind==="paper";
+    const when=isPaper?(rw.days_ago===0?"today":rw.days_ago+"d ago"):"recently";
+    rwBadge=`<span class="rwbadge" title="A fresh success milestone — the best moment to ask for a case study or referral and to expand">🔥 Recent win · ${when}</span>`;
+    const body=isPaper
+      ? `Just published a BioRender figure in <b>${esc(rw.venue)}</b>${rw.cites?` (${nf(rw.cites)} cites)`:""} &mdash; ${rw.days_ago===0?"today":rw.days_ago+" days ago"}.${rw.id?` <a href="${esc(rw.id)}" target="_blank" rel="noopener">paper</a>`:""}${rw.title?`<div class="rwtitle">${esc(rw.title.slice(0,96))}</div>`:""}`
+      : `Recently raised capital${rw.raised_usd?` (~$${shortUSD(rw.raised_usd)})`:""} &mdash; fresh budget just landed.`;
+    const play=isPaper
+      ? `<b>Play:</b> congratulate the win, ask for a case study or referral, and expand to the next lab while it&rsquo;s hot.`
+      : `<b>Play:</b> fresh budget &mdash; open the seat-expansion conversation now.`;
+    recentWinHtml=`<div class="sec rwsec" id="sec-rw"><div class="rwflag">Reach out now</div>
+      <div class="rwbody">${body}</div><div class="rwplay">${play}</div>
+      <div class="srcnote">${isPaper?"Most-recent BioRender-crediting paper (OpenAlex publication date).":"Recent SEC capital raise."} A timing cue, not a guarantee they&rsquo;re ready.</div></div>`;
+  }
   const ihBanner = ih ? `<div class="ihflag ${ih.kind==='accredited_program'?'prog':'core'}">
       <span class="ihtag">${ih.kind==='accredited_program'?'Trains its own illustrators':'In-house illustration team'}</span>
       <span class="ihtxt">${esc(ih.team)}.
@@ -2051,6 +2108,7 @@ function drawDrawer(i){
   const d=document.getElementById("drawerInner");
   // table of contents: each data block + the moment it points to for Full-Serve
   const tocItems=[
+    recentWinHtml&&["Reach out now","a fresh win — the moment to ask & expand","sec-rw"],
     bottleneckHtml&&["What flagged them","live public signals + who to email","sec-flagged"],
     trialsHtml&&["Clinical pipeline","pitch in the months before each readout","sec-trials"],
     provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble","sec-prov"],
@@ -2067,9 +2125,10 @@ function drawDrawer(i){
       <div class="dw-name">${esc(i.name)}</div>
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
       ${scoreBig}
-      <div class="badges">${brBadge}${flagChips}</div>
+      <div class="badges">${rwBadge}${brBadge}${flagChips}</div>
     </div>
     ${tocHtml}
+    ${recentWinHtml}
     ${bottleneckHtml}
     ${trialsHtml}
     ${provHtml}
@@ -2572,6 +2631,7 @@ function initResizer(id,panel,side){
   }
 
   initResizer("drawerResizer","drawer","right");
+  initResizer("railResizer","rail","left");
   initHoverTips();
 })();
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Demand Signal Mapper — Full-Serve Upsell Radar</title>
+<title>Demand Signal Mapper</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -1595,6 +1595,58 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .ribbon .lg-shapes{font-size:13px}
 .ribbon .lg-toggle{font-size:13px}
 .ribbon .railsearch{font-size:14.5px}
+/* ---------- right panel v2: tiles ---------- */
+.sec.v2 h4{letter-spacing:.06em}
+.v2-dim{color:var(--ink-faint);font-weight:500}
+.v2-note{font-size:11.5px;line-height:1.5;color:var(--ink-faint);margin:7px 0 0}
+.v2-legend{display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;font-size:12.5px;color:var(--ink-soft);margin:10px 0 6px}
+.v2-legend span{white-space:nowrap}
+.v2-legend b{color:var(--ink)}
+.v2-legend .dot,.v2-tl .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.dot.hv{background:#22c55e}.dot.ex{background:rgba(8,145,178,.75)}
+.v2-tot{margin-left:auto;color:var(--ink-faint);font-size:11.5px}
+.v2-seglab{display:block;max-width:100%;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v2-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.v2-chip{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--ink-soft);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v2-tile{border:1px solid var(--border);border-radius:11px;padding:11px 12px;margin:8px 0;background:rgba(148,163,184,.045)}
+.v2-tile.on{border-color:rgba(34,197,94,.28);background:rgba(34,197,94,.05)}
+.v2-tl{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.v2-tl.solo{margin:14px 0 0}
+.v2-row{display:flex;align-items:baseline;gap:10px;margin-top:7px;font-size:13px}
+.v2-rname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:600}
+.v2-rval{flex:0 0 auto;color:var(--ink-soft);font-size:12px;white-space:nowrap}
+.v2-rval b{color:var(--ink)}
+.v2-meter{height:5px;border-radius:3px;background:rgba(8,145,178,.28);overflow:hidden;margin-top:5px}
+.v2-meter i{display:block;height:100%;background:#22c55e;border-radius:3px}
+.v2-chead{display:flex;align-items:flex-start;gap:8px;margin-bottom:2px}
+.v2-cname{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:800;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
+.v2-fit{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:5px}
+.v2-fit.figures{background:rgba(124,58,237,.16);color:#a78bfa}
+.v2-fit.graphing{background:rgba(245,158,11,.15);color:#f59e0b}
+.v2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0 4px}
+.v2-stat{border-radius:8px;background:var(--chip);padding:7px 9px;min-width:0}
+.v2-stat b{display:block;font-size:17px;line-height:1.15;color:var(--ink)}
+.v2-stat span{display:block;font-size:11px;color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v2-line{font-size:12.5px;line-height:1.45;color:var(--ink-soft);margin-top:6px;overflow-wrap:anywhere}
+.v2-line b{color:var(--ink)}
+.v2-hot{color:#c4b5fd}
+.v2-line a{color:var(--accent-2);white-space:nowrap;text-decoration:none}
+.v2-line a:hover{text-decoration:underline}
+.v2-need{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-left-width:3px;border-radius:11px;padding:11px 12px;margin:8px 0;background:rgba(148,163,184,.045)}
+.v2-need.cx{border-left-color:#a78bfa}.v2-need.sl{border-left-color:#f59e0b}.v2-need.er{border-left-color:#f87171}
+.v2-nn{flex:0 0 62px;font-size:25px;font-weight:800;line-height:1.05;color:var(--ink);text-align:center}
+.v2-nn small{font-size:13px;font-weight:700;color:var(--ink-faint);margin-left:1px}
+.v2-nb{flex:1 1 auto;min-width:0}
+.v2-nt{font-size:13.5px;font-weight:800;color:var(--ink)}
+.v2-nt span{font-weight:600;font-size:12px;color:var(--ink-soft);margin-left:6px}
+.v2-nd{font-size:12px;line-height:1.45;color:var(--ink-faint);margin-top:3px}
+.v2-det{border:1px solid var(--border);border-radius:10px;margin:7px 0;background:rgba(148,163,184,.045)}
+.v2-det summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:13px;color:var(--ink);display:flex;align-items:baseline;gap:6px}
+.v2-det summary::-webkit-details-marker{display:none}
+.v2-det summary::after{content:"\25B8";margin-left:auto;color:var(--ink-faint)}
+.v2-det[open] summary::after{content:"\25BE"}
+.v2-det summary span{font-size:11.5px;color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.v2-detb{padding:0 12px 11px}
 /* uniform bump: scales every bit of drawer text ~13% */
 #drawerInner{zoom:1.13}
 #drawerInner .sec h4{font-size:15.5px}
@@ -14781,7 +14833,7 @@ const SIGNALS = [
 const BAKED = [
   {key:"budget",     label:"Ability to pay",   note:"composite 0–100 index — National Institutes of Health (NIH) + European Union (EU) grant $, company R&D (research & development), journal scale"},
   {key:"funding",    label:"NIH funding $",    note:"recent National Institutes of Health (NIH) grant dollars — table-stakes academic budget"},
-  {key:"not_served", label:"Untapped for Full-Serve", note:"how little they already lean on BioRender (share of their papers citing it) — more whitespace = more done-for-you figure work to win"},
+  {key:"not_served", label:"Untapped", note:"how little they already lean on BioRender (share of their papers citing it) — more whitespace = more seats to win"},
 ];
 function enabledSignals(){ return SIGNALS.filter(s=>signalState[s.key] && signalState[s.key].on); }
 // the account's RAW number for a signal (what the hurdle brackets compare against)
@@ -15003,7 +15055,7 @@ function renderSignals(){
   const baked=document.createElement("div"); baked.className="bakedbox";
   baked.innerHTML=`<div class="baked-h">Baked into every score &amp; dot colour <span>(not filters)</span></div>`
     + BAKED.map(b=>`<div class="bakedrow"><span class="bk">${esc(b.label)}</span><span class="bn">${esc(b.note)}</span><span class="bw">${Math.round(((SUM.weights||{})[b.key]||0)*100)}%</span></div>`).join("")
-    + `<div class="baked-f">This platform scores one thing: <b>Full-Serve</b> (done-for-you illustration) opportunity. These factors qualify <i>who can pay</i> and <i>how much done-for-you figure work is still up for grabs</i> — they tilt the ranking and dot colour so you don't have to filter on them.</div>`;
+    + `<div class="baked-f">This platform sizes one thing: seat-expansion opportunity. These factors qualify <i>who can pay</i> and <i>how much done-for-you figure work is still up for grabs</i> — they tilt the ranking and dot colour so you don't have to filter on them.</div>`;
   box.appendChild(baked);
 }
 function saveSignals(){ LS.set("signals", signalState); }
@@ -15084,7 +15136,7 @@ function leadRow(i, maxSig){
   const accel=i.accelerating?`<span class="acc-i" title="This signal's rate is accelerating">▲</span>`:"";
   const rising=i.rising_demand?`<span class="acc-r" title="Rising demand — live clinical pipeline, no visual trigger yet">◆</span>`:"";
   const bu=i.br_usage||{};
-  const motion = (bu.tag==="upsell")?`<span class="ftag up" title="Already cite BioRender — Full-Serve is an upgrade on their hardest figures">ON BIORENDER</span>`:"";
+  const motion = (bu.tag==="upsell")?`<span class="ftag up" title="Already cite BioRender — existing customer">ON BIORENDER</span>`:"";
   const topField=(i.fields&&i.fields[0])?`<span class="ftag">${esc(i.fields[0].field.split(" & ")[0].split(" (")[0])}</span>`:"";
   const el=document.createElement("div");
   el.className="lead"+(selected===i.ror_id?" active":"");
@@ -15112,7 +15164,7 @@ function modTip(field){
   if(f.includes("crispr")||f.includes("gene editing")||f.includes("base edit")) return "CRISPR gene editing: molecular find-and-replace for DNA — a guide finds the spot and an enzyme cuts it so a faulty gene can be fixed or switched off.";
   if(f.includes("car-t")||f.includes("cell therap")||f.includes("tcr")||f.includes("car t")) return "CAR-T / cell therapy: a patient's own immune cells are removed, reprogrammed in a lab to recognise their cancer, multiplied, and put back — a 'living drug'.";
   if(f.includes("protac")||f.includes("degrader")||f.includes("radiopharm")||f.includes("radio")) return "PROTACs / protein degraders: a two-ended molecule that grabs a disease protein and drags it to the cell's garbage disposal to be destroyed (not just blocked). Includes targeted radioactive drugs.";
-  return "High-complexity modality — off-the-shelf icons fail, so bespoke Full-Serve figures are needed.";
+  return "High-complexity modality — off-the-shelf icons fail, so figures are drawn from scratch.";
 }
 // "How this entity class behaves vs. every account" strip — peer-group context, computed
 // in build.py (summary.segment_stats). Each cell shows the class value + a lift vs. base.
@@ -15520,8 +15572,8 @@ function drawDrawer(i){
   const onBR=(i.biorender_mentions||0)>0;
   // explicit BioRender status for EVERY account — ✓ customer or ✗ net-new.
   const brBadge=onBR
-    ? `<span class="brbadge on" title="Their papers credit BioRender in the acknowledgements — already a customer, so Full-Serve is an upgrade on their hardest figures.">✓ On BioRender</span>`
-    : `<span class="brbadge off" title="No BioRender credit found in their public papers — a net-new Full-Serve opportunity.">✗ Not on BioRender</span>`;
+    ? `<span class="brbadge on" title="Their papers credit BioRender in the acknowledgements — existing customer; this is expansion.">✓ On BioRender</span>`
+    : `<span class="brbadge off" title="No BioRender credit found in their public papers — net-new.">✗ Not on BioRender</span>`;
   const flagChips=[
     i.rising_demand?`<span class="flagchip" style="background:rgba(124,58,237,.16);color:#a78bfa" title="A live complex-modality clinical pipeline, no published correction yet - the figure workload is coming">&#9670; PIPELINE BUILDING</span>`:"",
     i.recently_raised?`<span class="flagchip" style="background:rgba(180,83,9,.16);color:#f59e0b" title="Recently raised equity capital - budget now, about to spend">$ RAISED CAPITAL</span>`:""
@@ -15551,11 +15603,11 @@ function drawDrawer(i){
     </div>`;
   }).join("");
   // OVERLAP — shown ONLY when non-zero: a visual error that lands IN a complex modality
-  // is the premium Full-Serve bullseye (rare; most figure pain is general-biology).
+  // is rare; most figure pain is general-biology.
   if((i.n_visual_errors_in_modality||0)>0){
     sigCells+=`<div class="sig star">
       <div class="sig-top"><span class="sig-n">★ ${nf(i.n_visual_errors_in_modality)}</span><span class="sig-name">visual error${i.n_visual_errors_in_modality!==1?"s":""} in a complex modality</span><span class="sig-pct">premium fit</span></div>
-      <div class="sig-mean">A fixable figure error inside hard-to-draw science — the premium Full-Serve bullseye. Most accounts have zero.</div>
+      <div class="sig-mean">A fixable figure error inside hard-to-draw science — rare; most accounts have zero.</div>
     </div>`;
   }
 
@@ -15642,14 +15694,6 @@ function drawDrawer(i){
   // the account still appears, instead of padding with unrelated records.
   const noScored=!sigCells && !trigCards.length;
   const emptyNote=noScored?`<div class="modnote">No complex-modality preprints, trials or BioRender-fixable figure fixes in the window &mdash; which is why this account ranks low. ${i.n_coauthored_errors>0?`It surfaced only from the co-authored correction below (their scientists on another org&rsquo;s paper), so treat it as a long-shot, not a live signal.`:`It surfaced from weak baseline signals only &mdash; a long-shot, not a live signal.`}</div>`:"";
-  const bottleneckHtml=`<div class="subsec" id="sec-flagged"><h5 class="subh">Live signals that flagged them</h5>
-    ${risingNote?`<div class="modnote">${risingNote}</div>`:""}
-    ${rxCost}
-    ${sigCells?`<div class="siglist">${sigCells}</div>`:""}
-    ${trigCards.length?`<details class="collapse"><summary>&#9656; The ${trigCards.length} record${trigCards.length!==1?"s":""} that flagged them &mdash; titles, dates, DOIs &amp; who to contact</summary><div class="whypitch" style="margin-top:6px"><b>Why this is here:</b> the exact public papers behind the score &mdash; proof, not a guess. The corresponding author on each owns the figure work, so they&rsquo;re your outreach starting point.</div><div class="trigwrap" style="margin-top:6px">${trigCards.join("")}</div></details>`:""}
-    ${emptyNote}
-  </div>`;
-
   /* ---------- clinical pipeline: TWO figure-demand moments per trial ----------
      (1) EFFICACY readout (est.) = start date + a phase-based offset — the real,
          near-term crunch when publication / fundraising / launch figures are
@@ -15702,16 +15746,6 @@ function drawDrawer(i){
       <a class="dl" href="${esc(tr.link)}" target="_blank" rel="noopener">NCT &#8599;</a>
     </div>`;
   }).join("");
-  const trialsHtml=trials.length?`<div class="subsec" id="sec-trials"><h5 class="subh">Clinical pipeline &mdash; ${i.n_ct_trials} complex-modality trial${i.n_ct_trials!==1?'s':''}</h5>
-    <div class="modnote">Two figure-driving moments per trial:</div>
-    <ul class="modbul">
-      <li><b>Efficacy readout</b> (est.) &mdash; the real crunch: publications, fundraising, launch</li>
-      <li><b>Completion / long-term follow-up</b> &mdash; as registered on ClinicalTrials.gov</li>
-    </ul>
-    <div class="whypitch"><b>Best Full-Serve moment:</b> the months before each readout &mdash; mechanism, investor and regulatory figures all come due at once, fast, and stock art can&rsquo;t touch these modalities.</div>
-    <div class="ttable">${trialRows}</div>
-    <div class="srcnote" style="margin-top:6px">Contacts are the study contact &amp; principal investigator printed on each ClinicalTrials.gov record &mdash; open <b>NCT&nbsp;&#8599;</b> for the full site-by-site list. Where none shows, the sponsor lists no public contact.</div></div>`:"";
-
   /* ---------- provenance: error papers THIS company co-authored ----------
      Error records file under the corresponding author's (academic) lab, so a
      company that co-authored a corrected paper is invisible in normal
@@ -15728,262 +15762,213 @@ function drawDrawer(i){
         <span>${esc(e.affiliation||"")}</span>${e.figure?'<span class="flag fig">FIGURE</span>':''}${link}</div>
     </div>`;
   }).join("");
-  const provHtml=coErrs.length?`<div class="sec" id="sec-prov"><h4>Papers their scientists co-authored &mdash; that needed fixing</h4>
-    <div class="modnote">Errors file under the academic corresponding author, so these never show against ${esc(i.name.split(" (")[0])} in a normal search. Their people co-authored <b>${i.n_coauthored_errors} corrected paper${i.n_coauthored_errors!==1?'s':''}</b> &mdash; the printed affiliation proves it&rsquo;s them.</div>
-    ${provRows}</div>`:"";
-
-  /* ---------- per-modality: THIS ORG vs THIS FIELD (merged, clearly scoped) ---------- */
-  const bm=(SUM.supply_demand&&SUM.supply_demand.by_modality)||[];
-  const marketDem={}, fieldBy={}; bm.forEach(m=>{marketDem[m.field]=m.demand_figures_per_year; fieldBy[m.field]=m;});
-  const fppM=(i.roi&&i.roi.assumptions&&i.roi.assumptions.figures_per_paper)||6;
-  const md=(i.modality_demand||[]).filter(m=>m.signals>0||m.trials>0).slice(0,5);
-  const modRows=md.map(m=>{
-    const name=esc(m.field.split(" (")[0]);
-    const f=fieldBy[m.field]||{};
-    const dem=marketDem[m.field]||0;
-    const orgFigs=(m.signals||0)*fppM;   // this org's caught complex-modality figure load, same method as the field number
-    // THIS ORG — its own investing + its own errors
-    const oInv=[];
-    if(m.trials)    oInv.push(`${m.trials} trial${m.trials!==1?'s':''}`);
-    if(m.preprints) oInv.push(`${m.preprints} preprint${m.preprints!==1?'s':''}`);
-    // STRICT: only BioRender-fixable figure corrections + image-duplication
-    // retractions count as "errors" here — the same definition used everywhere
-    // else. Non-schematic / text corrections are not a figure-demand signal and
-    // are no longer shown (previously surfaced as a broad "other correction").
-    const oErr=[];
-    if(m.figure_corrections) oErr.push(`${m.figure_corrections} figure correction${m.figure_corrections!==1?'s':''}`);
-    if(m.retractions) oErr.push(`${m.retractions} retraction${m.retractions!==1?'s':''}`);
-    // THIS FIELD (all orgs) — error track record, same strict definition
-    const fErr=[];
-    if(f.figure_corrections) fErr.push(`${f.figure_corrections} figure correction${f.figure_corrections!==1?'s':''}`);
-    if(f.retractions) fErr.push(`${f.retractions} retraction${f.retractions!==1?'s':''}`);
-    const ownErrN=(m.figure_corrections||0)+(m.retractions||0);
-    const badge = ownErrN>0
-      ? `<span class="frbadge slipped">slipped ${ownErrN}&times; here</span>`
-      : (oInv.length?`<span class="frbadge ahead">invests &mdash; no error yet</span>`:"");
-    const orgLine=`<div class="u2row"><span class="u2sc">This org</span><span class="u2body">`
-      + (oInv.length?`<b class="inv-k">${oInv.join(" &middot; ")}</b>`:`<span class="u2dim">no trials / preprints caught</span>`)
-      + (oErr.length?` &middot; <b class="err-k">${oErr.join(" &middot; ")}</b>`:` &middot; <span class="u2dim">no figure errors of its own</span>`)
-      + `</span></div>`;
-    const fieldLine=`<div class="u2row"><span class="u2sc">This field<small>all orgs</small></span><span class="u2body">`
-      + `<b>${orgFigs}</b> of <b>~${shortUSD(dem)}</b> bespoke figs/yr`
-      + (fErr.length?` &middot; <b class="err-k">${fErr.join(" &middot; ")}</b> across ${f.orgs_with_error||0} org${(f.orgs_with_error||0)!==1?'s':''}`:``)
-      + `</span></div>`;
-    return `<div class="u2card">
-      <div class="u2top"><span class="uname modterm" title="${esc(modTip(m.field))}">${name}</span>${badge}</div>
-      ${orgLine}${fieldLine}
-    </div>`;
-  }).join("");
-  const modHtml=md.length?`<div class="subsec" id="sec-mod"><h5 class="subh">Hardest-to-draw science, per modality</h5>
-    <div class="modnote">For each hard modality this account touches &mdash; <b>its own</b> activity vs <b>the whole field&rsquo;s</b>:</div>
-    <ul class="modbul">
-      <li><b class="inv-k">Investing</b> = trials / preprints</li>
-      <li><b class="err-k">Errors</b> = published figure fixes &amp; image-duplication retractions</li>
-      <li><b>Figs/yr</b> = bespoke-figure demand (theirs vs field-wide)</li>
-    </ul>
-    <div class="whypitch"><b>Best Full-Serve moment:</b> they pour money into fields where figures keep needing fixing &mdash; reach them before they slip.</div>
-    <div class="u2table">${modRows}</div></div>`:"";
-
-
-  /* ---------- per-SEAT opportunity (seats they have -> seats we can expand to) ---------- */
-  // BioRender is per-seat SaaS, priced at their published list rate. The whole
-  // story: how many seats we think they have today, how many we think we can
-  // reach, and the gap x the list seat price.
-  const addrSeats=roi.addressable_seats||0;
-  const curSeats=roi.current_seats||0;
-  const headSeats=roi.headroom_seats||0;
+  /* =====================================================================
+     RIGHT PANEL v2 — four tiled sections, informative rather than directive:
+       1. Seat opportunity      ($, seats on / open, department bar)
+       2. Departments           (where seats are today, where they are open)
+       3. Why figures are hard  (complex · slow · error-prone)
+       4. Evidence              (dated records, collapsed)
+     ===================================================================== */
+  const addrSeats=roi.addressable_seats||0, curSeats=roi.current_seats||0, headSeats=roi.headroom_seats||0;
   const tx=i.texture||{};
   const pen=tx.penetration, dtx=tx.dept_texture, ih=tx.in_house;
-  // real org headcount apportioned to a dept by its share of the org's papers
-  const deptSeats=(dt)=>{
-    if(dt&&dt.seats&&(dt.seats.reach||0)>0){
-      const s=dt.seats, have=Math.min(s.have||0,s.reach);
-      return {reach:s.reach,have,flip:Math.max(s.reach-have,0),real:true,
-              preprints:s.preprints||0,reviews:s.reviews||0,capped:!!s.capped};
-    }
-    if(!pen||!pen.all_works||!(roi.addressable_seats>0)) return null;
-    const reach=Math.round(roi.addressable_seats*dt.all/pen.all_works);
-    let have=Math.round((roi.current_seats||0)*dt.br/Math.max(pen.br_works,1));
-    have=Math.min(have,reach);
-    return {reach,have,flip:Math.max(reach-have,0),real:false,preprints:0,reviews:0};
-  };
   const seatMo=Math.round(roi.seat_price_mo_usd||0);
   const seatYr=Math.round(roi.seat_price_yr_usd||(seatMo*12));
   const src=roi.seats_source||"estimate";
-  const isNew=(roi.deal_basis==="net-new");
   const nTrials=i.n_ct_trials||0;
-  const priceWhy=`<span class="oppwhy">Seat $${nf(seatYr)}/yr = BioRender&rsquo;s $${nf(seatMo)}/mo list. Editable.</span>`;
-  // each seat count is a REAL headcount, not an estimate — lead with the seat numbers
-  // (have / reachable / expand), keep the % as a small secondary context line.
-  let oppMini;
+  const pctOf=(a,b)=>b>0?Math.round(100*a/b):0;
+  // raw per-department seats: scraped distinct-author headcount, else paper-share apportionment
+  const rawDept=(dt)=>{
+    if(dt&&dt.seats&&(dt.seats.reach||0)>0){
+      const q=dt.seats;
+      return {reach:q.reach,have:Math.min(q.have||0,q.reach),preprints:q.preprints||0,reviews:q.reviews||0,scraped:true};
+    }
+    if(!pen||!pen.all_works||!(addrSeats>0)) return null;
+    const reach=Math.round(addrSeats*(dt.all||0)/pen.all_works);
+    const have=Math.min(Math.round(curSeats*(dt.br||0)/Math.max(pen.br_works||0,1)),reach);
+    return {reach,have,preprints:0,reviews:0,scraped:false};
+  };
+  // listed departments (already on BioRender first, then the 3 largest open ones), unique by name
+  const depts=[]; const seenD=new Set();
+  [["on",(dtx&&dtx.beachhead)||[]],["open",((dtx&&dtx.expansion)||[]).slice(0,3)]].forEach(([grp,arr])=>arr.forEach(d0=>{
+    if(seenD.has(d0.name)) return; seenD.add(d0.name);
+    depts.push({s:d0,grp,seats:rawDept(d0)});
+  }));
+  // NO OVERLAP: a researcher who publishes in two fields is in both raw counts. Papers
+  // belong to exactly one field, so the listed departments may hold at most their paper
+  // share of the org's researchers; counts above that are scaled down proportionally.
+  if(pen&&pen.all_works&&addrSeats>0){
+    const ws=depts.filter(d=>d.seats);
+    const capR=addrSeats*Math.min(1,ws.reduce((a,d)=>a+(d.s.all||0),0)/pen.all_works);
+    const sumR=ws.reduce((a,d)=>a+d.seats.reach,0);
+    // scale reach AND have together so each department keeps its own penetration rate
+    if(sumR>capR&&sumR>0){ const k=capR/sumR; ws.forEach(d=>{d.seats.reach=Math.round(d.seats.reach*k); d.seats.have=Math.round(d.seats.have*k);}); }
+    const capH=curSeats*Math.min(1,ws.reduce((a,d)=>a+(d.s.br||0),0)/Math.max(pen.br_works||0,1));
+    const sumH=ws.reduce((a,d)=>a+d.seats.have,0);
+    if(sumH>capH&&sumH>0){ const k=capH/sumH; ws.forEach(d=>{d.seats.have=Math.round(d.seats.have*k);}); }
+  }
+  depts.forEach(d=>{ if(d.seats){ d.seats.have=Math.min(d.seats.have,d.seats.reach); d.seats.open=Math.max(d.seats.reach-d.seats.have,0); } });
+  const onDepts=depts.filter(d=>d.grp==="on"), openDepts=depts.filter(d=>d.grp==="open");
+
+  /* ---------- 1. SEAT OPPORTUNITY ---------- */
+  const wins=tx.wins||[];
+  const moneyChips=wins.filter(w=>w.kind!=="paper").slice(0,3).map(w=>`<span class="v2-chip">${esc(w.label)}</span>`).join("");
+  let oppBody;
   if(src==="authors"){
-    const pctHave=addrSeats>0?Math.round(100*curSeats/addrSeats):0;
-    // Fold the department breakdown into the bar: the "have" side is split into the
-    // beachhead departments that already credit BioRender; the "to expand" side into
-    // the top untapped departments. Blocks are scaled to the real org have/headroom
-    // totals (so the overall split stays exact) and the tail is grouped as "other".
-    const shortDept=(s)=>{s=s||"";return s.length>15?s.slice(0,14)+"…":s;};
-    const beachSegs=((dtx&&dtx.beachhead)||[]).map(s=>({name:s.name,w:(deptSeats(s)||{}).have||0})).filter(x=>x.w>0);
-    const expSegs=((dtx&&dtx.expansion)||[]).map(s=>({name:s.name,w:(deptSeats(s)||{}).flip||0})).filter(x=>x.w>0);
-    const fit=(arr,cap)=>{const s=arr.reduce((a,x)=>a+x.w,0); if(s<=0)return{blocks:[],rem:cap}; if(s>cap){const k=cap/s;return{blocks:arr.map(x=>({name:x.name,w:x.w*k})),rem:0};} return{blocks:arr.slice(),rem:cap-s};};
-    const G=fit(beachSegs,curSeats), E=fit(expSegs,headSeats);
+    const fit=(arr,cap)=>{const t=arr.reduce((a,x)=>a+x.w,0); if(t<=0)return{blocks:[],rem:cap}; if(t>cap){const k=cap/t;return{blocks:arr.map(x=>({name:x.name,w:x.w*k})),rem:0};} return{blocks:arr.slice(),rem:cap-t};};
+    const G=fit(onDepts.filter(d=>d.seats&&d.seats.have>0).map(d=>({name:d.s.name,w:d.seats.have})),curSeats);
+    const E=fit(openDepts.filter(d=>d.seats&&d.seats.open>0).map(d=>({name:d.s.name,w:d.seats.open})),headSeats);
     const pcw=w=>addrSeats>0?(100*w/addrSeats):0;
-    const seg=(name,w,kind,shade,label)=>{const wp=pcw(w); if(wp<=0)return""; const lab=wp>=15?`${esc(shortDept(name))} ~${nf(Math.round(w))}`:""; return `<div class="sb-seg ${kind}" style="width:${wp.toFixed(2)}%;background:${shade}" title="${esc(name)}: ~${nf(Math.round(w))} ${label}">${lab}</div>`;};
+    // label only when the block is wide enough; CSS ellipsis guarantees long names never spill
+    const seg=(name,w,kind,shade,label)=>{const wp=pcw(w); if(wp<=0)return""; return `<div class="sb-seg ${kind}" style="width:${wp.toFixed(2)}%;background:${shade}" title="${esc(name)}: ~${nf(Math.round(w))} ${label}">${wp>=16?`<span class="v2-seglab">${esc(name)}</span>`:""}</div>`;};
     const gShade=ix=>`hsl(145,58%,${36+(ix%3)*8}%)`, eShade=ix=>`hsl(190,48%,${30+(ix%3)*9}%)`;
     let bar="";
     G.blocks.forEach((b,ix)=>bar+=seg(b.name,b.w,"hv",gShade(ix),"on BioRender"));
-    if(G.rem>0.5)bar+=seg("Other departments",G.rem,"hv","rgba(34,197,94,.45)","on BioRender");
-    E.blocks.forEach((b,ix)=>bar+=seg(b.name,b.w,"ex",eShade(ix),"to win"));
-    if(E.rem>0.5)bar+=seg("Other departments",E.rem,"ex","rgba(8,145,178,.24)","to win");
-    if(!bar){const hw=pcw(curSeats);bar=`<div class="sb-seg hv" style="width:${hw.toFixed(1)}%;background:rgba(34,197,94,.85)"></div><div class="sb-seg ex" style="width:${(100-hw).toFixed(1)}%;background:rgba(8,145,178,.3)"></div>`;}
-    oppMini=`<div class="sb-legend">
-        <span><i class="dot hv"></i><b>~${nf(curSeats)}</b> on BioRender</span>
-        <span><i class="dot ex"></i><b>~${nf(headSeats)}</b> to expand</span>
-        <span class="sb-tot">~${nf(addrSeats)} reachable</span>
+    if(G.rem>0.5) bar+=seg("Other departments",G.rem,"hv","rgba(34,197,94,.45)","on BioRender");
+    E.blocks.forEach((b,ix)=>bar+=seg(b.name,b.w,"ex",eShade(ix),"open"));
+    if(E.rem>0.5) bar+=seg("Other departments",E.rem,"ex","rgba(8,145,178,.24)","open");
+    oppBody=`<div class="v2-legend">
+        <span><i class="dot hv"></i><b>~${nf(curSeats)}</b>&nbsp;on BioRender</span>
+        <span><i class="dot ex"></i><b>~${nf(headSeats)}</b>&nbsp;open</span>
+        <span class="v2-tot">${pctOf(curSeats,addrSeats)}% of ~${nf(addrSeats)}</span>
       </div>
-      <div class="seatbar" title="${pctHave}% of ~${nf(addrSeats)} reachable researchers here already credit BioRender &mdash; blocks = departments">${bar}</div>
-      <div class="sbdept-note">Blocks = departments. Hover for each. Green = seats on BioRender today; teal = headroom to win.</div>
-      <div class="seatctx">Real researcher headcounts (last yr): ${pctHave}% already credit BioRender. ${priceWhy}</div>`;
+      <div class="seatbar">${bar}</div>
+      <div class="v2-note">Researchers = distinct authors of biology / medicine papers here in the last 12 months. &ldquo;On BioRender&rdquo; = credited it in a paper. Blocks are departments &mdash; hover for names.</div>`;
   } else if(src==="trials"){
-    oppMini = addrSeats>0
-      ? `<b>Net-new</b> &mdash; <b>~${nf(addrSeats)} named head${addrSeats!==1?'s':''}</b> (the public PIs &amp; contacts on their ${nf(nTrials)} trial${nTrials!==1?'s':''}). ${priceWhy}`
-      : `<b>Net-new</b> &mdash; ${nf(nTrials)} complex-modality trial${nTrials!==1?'s':''}, but no named public contact to count as a seat yet. ${priceWhy}`;
+    oppBody=`<div class="v2-note">${addrSeats>0
+      ? `Net-new. <b>~${nf(addrSeats)} named researcher${addrSeats!==1?'s':''}</b> &mdash; the public investigators and contacts on their ${nf(nTrials)} trial${nTrials!==1?'s':''}. No publications to count authors from.`
+      : `Net-new. ${nf(nTrials)} complex-modality trial${nTrials!==1?'s':''}, no named public contact to count as a seat yet.`}</div>`;
   } else {
-    oppMini=`<b>~${nf(addrSeats)} seats</b> (estimate from ${nf(i.pub_volume||0)} papers &mdash; author headcount pending). ${priceWhy}`;
+    oppBody=`<div class="v2-note"><b>~${nf(addrSeats)} seats</b> &mdash; estimated from ${nf(i.pub_volume||0)} papers; no author headcount available.</div>`;
   }
   const oppSub = headSeats>0
-    ? `${isNew?'land':'expand'} ~${nf(headSeats)} seat${headSeats!==1?'s':''} &times; $${nf(seatYr)}/seat/yr`
+    ? `~${nf(headSeats)} open seat${headSeats!==1?'s':''} &times; $${nf(seatYr)} / seat / yr <span class="v2-dim">(BioRender&rsquo;s $${nf(seatMo)}/mo list)</span>`
     : `no named seats to size yet`;
-
-  const oppHtml=`<div class="sec" id="sec-opp"><h4>Seat opportunity</h4>
+  const oppHtml=`<div class="sec v2" id="sec-opp"><h4>Seat opportunity</h4>
     <div class="opphero">
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
       <div class="oppsub">${oppSub}</div>
     </div>
-    <div class="oppmini">${oppMini}</div></div>`;
+    ${oppBody}
+    ${moneyChips?`<div class="v2-chips">${moneyChips}</div>`:""}
+  </div>`;
 
-  /* ---------- true penetration + department texture (where to expand) ---------- */
-  // incoming figure demand mapped to departments (modality → field crosswalk)
+  /* ---------- 2. DEPARTMENTS ---------- */
   const incoming=incomingDemandByField(i);
-  /* ---------- ROI of time saved (BioRender's own published numbers) ----------
-     BioRender claims a complex figure takes ~10–20h by hand (Illustrator) vs
-     "minutes" / "6x faster". We take the conservative end (10h by hand, 6x faster
-     → ~8.3h saved per figure) and scale by the org's schematic papers (~1 complex
-     figure each). Clearly attributed + editable; not part of the demand score. */
-  const HAND_HOURS=10, SPEEDUP=6;                 // BioRender's own vs/alternatives + Tulane claims
-  const savedPerFig=Math.round((HAND_HOURS-HAND_HOURS/SPEEDUP)*10)/10;   // ~8.3h
-  const schemPapers=(pen&&pen.schematic_works)||0;
-  const roiHoursYr=Math.round(schemPapers*savedPerFig/ (SUM.window&&SUM.window.months?SUM.window.months/12:3));
-  const roiLine = schemPapers>0
-    ? `By BioRender&rsquo;s own numbers a complex figure takes <b>~10&ndash;20h by hand</b> vs minutes (<b>6&times; faster</b>) &mdash; across their ~${nf(Math.round(schemPapers/((SUM.window&&SUM.window.months||36)/12)))} schematic papers/yr that&rsquo;s roughly <b>${nf(roiHoursYr)} researcher-hours/yr</b> saved.`
-    : "";
-  const ihBanner = ih ? `<div class="ihflag ${ih.kind==='accredited_program'?'prog':'core'}">
-      <span class="ihtag">${ih.kind==='accredited_program'?'Trains its own illustrators':'In-house illustration team'}</span>
-      <span class="ihtxt">${esc(ih.team)}.
-      ${ih.kind==='accredited_program'
-        ? 'Sell differently: faculty here lean on in-house art, so lead with self-serve speed for the rest of the org, not &ldquo;replace your freelancer.&rdquo;'
-        : 'They already value figure quality &mdash; position BioRender as leverage for that team, plus self-serve for everyone else.'}
-      <a href="${esc(ih.source)}" target="_blank" rel="noopener">source</a></span></div>` : "";
   const sfIdx=(SUM&&SUM.subfield_index)||{};
   const selfName=(i.name||"").toLowerCase();
-  // Product-fit routing: quantitative/data-heavy departments live in charts, so
-  // the right wedge is BioRender Graphing (displaces GraphPad Prism); every other
-  // life-science department is a Full-Serve figures pitch. Curated, editable.
+  // Data-heavy fields live in charts (BioRender Graphing); the rest draw mechanisms (figures). Curated, editable.
   const GRAPHING_FIELDS=new Set(["Public Health, Environmental and Occupational Health","Epidemiology","Health Policy","Biostatistics","Health Informatics","Pharmacology","Pharmacology (medical)","Pharmacology, Toxicology and Pharmaceutics (miscellaneous)","Statistics and Probability","Nutrition and Dietetics"]);
-  const productFit=(name)=> GRAPHING_FIELDS.has(name)
-    ? {mode:"graphing",tag:"Graphing fit",pitch:`Data-heavy field &mdash; lead with <b>BioRender Graphing</b> ($15/seat, undercuts GraphPad Prism), not figures.`}
-    : {mode:"figures",tag:"Figures fit",pitch:`Mechanism-heavy field &mdash; <b>Full-Serve figures</b>: pathways &amp; schematics stock art can&rsquo;t do.`};
-  const yrsW=((SUM.window&&SUM.window.months)||36)/12;
-  // per-dept ROI from BioRender's own 10h / 6x claims, scaled by est. complex figures here
-  const deptRoi=(dt)=>{
-    if(!pen||!pen.all_works||!pen.schematic_works) return null;
-    const figsYr=Math.round(dt.all*(pen.schematic_works/pen.all_works)/yrsW);
-    if(figsYr<5) return null;
-    return {figsYr,hrsYr:Math.round(figsYr*8.3)};
-  };
-  let attackHtml="";
-  if(pen && dtx){
-    // adjacency: the beachhead department with the most seats already on BioRender
-    const beachSeats=(dtx.beachhead||[]).map(s=>({name:s.name,have:(deptSeats(s)||{}).have||0}))
-      .filter(x=>x.have>0).sort((a,b)=>b.have-a.have);
-    const topBeach=beachSeats[0]||null;
-    const exp=(dtx.expansion||[]).slice(0,3);
-    const tgtCards=exp.map((s,ix)=>{
-      const seats=deptSeats(s), e=sfIdx[s.name]||{}, pf=productFit(s.name), bullets=[];
-      // 1) seats to flip — REAL distinct-author headcount if scraped, else apportioned
-      if(seats) bullets.push(`<b>~${nf(seats.flip)} seats to win here</b> &mdash; about ${nf(seats.have)} of this department&rsquo;s ~${nf(seats.reach)} researchers already credit BioRender <span class="nxest">${seats.real?`(real distinct-author headcount, last yr${seats.capped?`, floor`:``})`:`(&asymp; apportioned from their ${nf(s.all)}-paper share)`}</span>`);
-      else bullets.push(`<b>${nf(s.all)} papers here</b>, only ${nf(s.br)} credit BioRender &mdash; wide open`);
-      // 2) product fit — figures vs Graphing (Prism displacement)
-      bullets.push(`<span class="nxfit ${pf.mode}">${pf.tag}</span> ${pf.pitch}`);
-      // 3) imminent demand — REAL department-specific preprints preferred, else modality crosswalk
-      if(seats&&seats.preprints>0){
-        bullets.push(`<span class="nxinc">&#8599; <b>Imminent:</b> ${nf(seats.preprints)} preprint${seats.preprints!==1?'s':''} in ${esc(s.name)} here this past year &mdash; bespoke figures being drawn right now, ahead of the journal</span>`);
+  const isGraphing=n=>GRAPHING_FIELDS.has(n);
+  const HAND_HOURS=10;                              // BioRender's published low-end claim per complex figure
+  const schemRate=(pen&&pen.all_works)?(pen.schematic_works||0)/pen.all_works:0;   // share of papers with a schematic (12-mo window)
+  const meter=(have,reach)=>`<div class="v2-meter" title="${pctOf(have,reach)}% on BioRender"><i style="width:${Math.max(reach>0?100*have/reach:0,have>0?2:0).toFixed(1)}%"></i></div>`;
+  let deptHtml="";
+  if(pen&&dtx&&depts.length){
+    const onRows=onDepts.map(d=>{
+      const q=d.seats;
+      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<b>~${nf(q.have)}</b> of ~${nf(q.reach)}`:`<b>${nf(d.s.br)}</b> papers`}</span></div>${q?meter(q.have,q.reach):""}`;
+    }).join("");
+    const ownWin=(tx.peer_papers||[])[0];
+    const ownLine=ownWin?`<div class="v2-line">Their own BioRender figure: <b>${esc(ownWin.venue||"paper")}</b>${ownWin.cites?` &middot; ${nf(ownWin.cites)} cites`:""}${ownWin.id?` <a href="${esc(ownWin.id)}" target="_blank" rel="noopener">open &#8599;</a>`:""}</div>`:"";
+    const onTile=onRows?`<div class="v2-tile on">
+        <div class="v2-tl"><i class="dot hv"></i>On BioRender today</div>
+        ${onRows}
+        ${ownLine}
+        <div class="v2-line v2-dim">Same institution and licence as every open department below.</div>
+      </div>`:"";
+    const openCards=openDepts.map(d=>{
+      const q=d.seats, n=d.s.name, e=sfIdx[n]||{}, g=isGraphing(n), lines=[];
+      const stats=[];
+      if(q){ stats.push([`~${nf(q.open)}`,"open seats"]); stats.push([`${pctOf(q.have,q.reach)}%`,"on BioRender"]); }
+      else { stats.push([nf(d.s.all),"papers / yr"]); stats.push([nf(d.s.br),"credit BioRender"]); }
+      if(q&&q.preprints>0) stats.push([nf(q.preprints),"preprints / yr"]);
+      if(q&&q.reviews>0)   stats.push([nf(q.reviews),"reviews / yr"]);
+      if(g){
+        lines.push(`Data-heavy field &mdash; charts and statistics plots dominate. BioRender Graphing covers these.`);
       } else {
-        const inc=incoming[s.name];
+        const figs=Math.round((d.s.all||0)*schemRate);
+        if(figs>=5) lines.push(`~<b>${nf(figs)}</b> schematic figures / yr &asymp; <b>${nf(figs*HAND_HOURS)} h</b> by hand<sup>*</sup>`);
+        const inc=incoming[n];
         if(inc&&inc.length){
           const mods=[...new Set(inc.map(x=>shortModality(x.modality)))];
           const nt=inc.reduce((a,x)=>a+x.trials,0), np=inc.reduce((a,x)=>a+x.preprints,0);
           const bits=[]; if(np)bits.push(`${np} preprint${np!==1?'s':''}`); if(nt)bits.push(`${nt} trial${nt!==1?'s':''}`);
-          bullets.push(`<span class="nxinc">&#8599; <b>Imminent demand:</b> their ${mods.join(", ")} work${bits.length?` (${bits.join(", ")})`:""} maps into ${esc(s.name)} &mdash; hard-to-draw figures coming due</span>`);
+          lines.push(`<span class="v2-hot">Hard-to-draw work lands here: ${esc(mods.join(", "))}${bits.length?` (${bits.join(", ")})`:""}</span>`);
         }
       }
-      // 4) review density — the most schematic-dense output; a standing figure need
-      if(seats&&seats.reviews>0) bullets.push(`<b>${nf(seats.reviews)}</b> review article${seats.reviews!==1?'s':''}/yr in ${esc(s.name)} here &mdash; reviews are the most schematic-dense papers, a standing figure need`);
-      // 5) adjacency — the department next door already pays
-      if(topBeach&&topBeach.name!==s.name) bullets.push(`<span class="nxadj">Next door, your <b>${esc(topBeach.name)}</b> team already runs ~${nf(topBeach.have)} seats on BioRender &mdash; same institution, one license to extend</span>`);
-      // 6) peers already using it in this field (head-to-head)
       const logos=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==selfName).slice(0,3);
-      if(logos.length) bullets.push(`Peers already on BioRender in ${esc(s.name)}: ${logos.map(l=>`<b>${esc(l.org)}</b>`).join(", ")}${e.n_orgs?` <span class="nxdim">+ ${nf(Math.max(e.n_orgs-1,0))} more orgs</span>`:""}`);
-      // 7) a real paper to show them
-      const mw=s.win, w=mw||((e.wins||[])[0]);
+      if(logos.length) lines.push(`Peers on BioRender: ${logos.map(l=>`<b>${esc(l.org)}</b>`).join(", ")}${e.n_orgs?` <span class="v2-dim">+${nf(Math.max(e.n_orgs-1,0))} orgs</span>`:""}`);
+      const mw=d.s.win, w=mw||((e.wins||[])[0]);
       if(w){
-        const tag=(mw&&mw.matched)?` <span class="pfmatch" title="Matches this department&rsquo;s own recent topics${mw.terms&&mw.terms.length?' ('+mw.terms.map(esc).join(', ')+')':''}">&#9733; their topic</span>`:"";
-        const wlink=w.id?` <a href="${esc(w.id)}" target="_blank" rel="noopener">open &#8599;</a>`:"";
-        bullets.push(`Case study to show: <b>${esc(w.venue||"paper")}</b>${w.cites?` (${nf(w.cites)} cites)`:""}${tag} &mdash; &ldquo;${esc((w.title||"").slice(0,72))}&rdquo;${wlink}`);
+        const star=(mw&&mw.matched)?` <span class="pfmatch" title="Matches this department&rsquo;s own recent topics${mw.terms&&mw.terms.length?' ('+mw.terms.map(esc).join(', ')+')':''}">&#9733; topic match</span>`:"";
+        lines.push(`Example figure paper: <b>${esc(w.venue||"paper")}</b>${w.cites?` &middot; ${nf(w.cites)} cites`:""}${star}${w.id?` <a href="${esc(w.id)}" target="_blank" rel="noopener">open &#8599;</a>`:""}`);
       }
-      // 8) ROI — only for figures-fit departments with a material figure load
-      if(pf.mode==="figures"){ const r=deptRoi(s); if(r) bullets.push(`<span class="nxroi2">ROI (BioRender&rsquo;s own ~10h-by-hand, 6&times;-faster claims): ~${nf(r.figsYr)} complex figures/yr here &asymp; <b>~${nf(r.hrsYr)} researcher-hours/yr</b> saved</span>`); }
-      return `<div class="nxcard"><div class="nxhead"><span class="nxrank">${ix+1}</span><span class="nxfield">${esc(s.name)}</span><span class="nxtag">untapped</span></div><ul class="nxbul">${bullets.map(b=>`<li>${b}</li>`).join("")}</ul></div>`;
+      return `<div class="v2-tile">
+        <div class="v2-chead"><span class="v2-cname">${esc(n)}</span><span class="v2-fit ${g?'graphing':'figures'}" title="${g?'Data-heavy field: charts and stats plots (BioRender Graphing)':'Mechanism-heavy field: pathways, schematics and diagrams (BioRender figures)'}">${g?'Graphing':'Figures'}</span></div>
+        ${q?meter(q.have,q.reach):""}
+        <div class="v2-grid">${stats.map(t=>`<div class="v2-stat"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>
+        ${lines.map(l=>`<div class="v2-line">${l}</div>`).join("")}
+      </div>`;
     }).join("");
-    const beach=(dtx.beachhead||[]).slice(0,4).map(s=>{
-      const seats=deptSeats(s);
-      return `<span class="havchip" title="${seats?(seats.real?'':'&asymp; ')+nf(seats.have)+' of '+nf(seats.reach)+' researchers here on BioRender'+(seats.real?' (real headcount)':' (apportioned)'):s.br+' papers credit BioRender'}">&#10003; ${esc(s.name)} ${seats?`<b>~${nf(seats.have)}</b>`:`<b>${s.br}</b>`}</span>`;
-    }).join("");
-    const ownWin=(tx.peer_papers||[])[0];
-    const ownProof=ownWin?`<div class="havproof">They already make BioRender figures &mdash; e.g. <b>${esc(ownWin.venue)}</b>${ownWin.cites?` (${nf(ownWin.cites)} cites)`:""}${ownWin.id?` <a href="${esc(ownWin.id)}" target="_blank" rel="noopener">open &#8599;</a>`:""}. Cite internal adoption when expanding to the departments below.</div>`:"";
-    const haveBlock=beach?`<div class="havwrap"><div class="havlab">&#10003; Where you already are &mdash; seats on BioRender today</div><div class="havchips">${beach}</div>${ownProof}</div>`:"";
-    const nihWin=(tx.wins||[]).find(x=>x.kind==="grant");
-    const budgetLine=nihWin?`<div class="pfnote" style="margin-top:4px">Budget context: ${esc(nihWin.label)}.</div>`:"";
-    attackHtml=`<div class="sec" id="sec-attack"><h4>How to attack &mdash; next upsell targets</h4>
-      <div class="pfnote">${headSeats>0?`Where the ~${nf(headSeats)} expansion seats sit`:`Where the opportunity sits`}, and the exact pitch for each untapped department.</div>
+    const ihBanner = ih ? `<div class="ihflag ${ih.kind==='accredited_program'?'prog':'core'}">
+        <span class="ihtag">${ih.kind==='accredited_program'?'Trains its own illustrators':'In-house illustration team'}</span>
+        <span class="ihtxt">${esc(ih.team)}. Faculty here can draw on in-house art.
+        <a href="${esc(ih.source)}" target="_blank" rel="noopener">source</a></span></div>` : "";
+    deptHtml=`<div class="sec v2" id="sec-depts"><h4>Departments</h4>
       ${ihBanner}
-      ${haveBlock}
-      <div class="nxlab">&#9711; Untapped departments &mdash; land here next</div>
-      ${tgtCards||`<div class="modnote">No untapped departments surfaced for this org.</div>`}
-      ${budgetLine}
-      <div class="srcnote">Per-department seats are <b>real distinct-author headcounts</b> (OpenAlex, last yr) where scraped, else apportioned (labelled &asymp;). Preprints &amp; reviews are per-department OpenAlex counts; product-fit &amp; modality&rarr;department links are curated; peers, field papers &amp; ROI aggregate across all mapped orgs.</div>
+      ${onTile}
+      ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Open departments &middot; largest first</div>${openCards}`:""}
+      <div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: where people publish in several fields, counts are scaled to the department&rsquo;s share of papers. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.</div>
     </div>`;
   }
 
+  /* ---------- 3. WHY FIGURES ARE HARD HERE (complex · slow · error-prone) ---------- */
+  const md=(i.modality_demand||[]).filter(m=>m.signals>0||m.trials>0).slice(0,5);
+  const nComplex=(i.n_modality_preprints||0)+(i.n_ct_trials||0);
+  const nErr=(i.n_biorender_corrections||0)+(i.n_figure_retractions||0);
+  const nCo=i.n_coauthored_errors||0;
+  const needTiles=[];
+  {
+    const bits=[]; if(i.n_modality_preprints) bits.push(`${nf(i.n_modality_preprints)} preprint${i.n_modality_preprints!==1?'s':''}`); if(i.n_ct_trials) bits.push(`${nf(i.n_ct_trials)} trial${i.n_ct_trials!==1?'s':''}`);
+    const modChips=md.map(m=>`<span class="v2-chip modterm" title="${esc(modTip(m.field))}">${esc(shortModality(m.field))}</span>`).join("");
+    needTiles.push(`<div class="v2-need cx"><div class="v2-nn">${nf(nComplex)}</div><div class="v2-nb">
+        <div class="v2-nt">Complex <span>${bits.length?bits.join(" &middot; "):"no complex-modality work caught"}</span></div>
+        <div class="v2-nd">New drug classes with no stock art &mdash; every figure is drawn from scratch.</div>
+        ${modChips?`<div class="v2-chips">${modChips}</div>`:""}</div></div>`);
+  }
+  if(pen&&(pen.schematic_works||0)>0){
+    needTiles.push(`<div class="v2-need sl"><div class="v2-nn">${shortUSD(pen.schematic_works*HAND_HOURS)}<small> h</small></div><div class="v2-nb">
+        <div class="v2-nt">Slow <span>~${nf(pen.schematic_works)} schematic papers / yr</span></div>
+        <div class="v2-nd">Hours by hand at ~${HAND_HOURS} h per complex figure<sup>*</sup>. ${pen.true_pct!=null?`${pen.true_pct}% of these papers already credit BioRender.`:""}</div></div></div>`);
+  }
+  needTiles.push(`<div class="v2-need er"><div class="v2-nn">${nf(nErr+nCo)}</div><div class="v2-nb">
+      <div class="v2-nt">Error-prone <span>published figure fixes &middot; 36 mo</span></div>
+      <div class="v2-nd">${(nErr+nCo)>0
+        ? [i.n_biorender_corrections?`${nf(i.n_biorender_corrections)} schematic correction${i.n_biorender_corrections!==1?'s':''}`:"", i.n_figure_retractions?`${nf(i.n_figure_retractions)} image-duplication retraction${i.n_figure_retractions!==1?'s':''}`:"", nCo?`${nf(nCo)} corrected paper${nCo!==1?'s':''} co-authored`:""].filter(Boolean).join(" &middot; ")+"."
+        : "No schematic corrections or image-duplication retractions on record."}</div></div></div>`);
+  const needsHtml=`<div class="sec v2" id="sec-needs"><h4>Why figures are hard here</h4>
+    ${needTiles.join("")}
+    ${emptyNote}
+  </div>`;
 
+  /* ---------- 4. EVIDENCE (collapsed) ---------- */
+  const modRows=md.map(m=>{
+    const inv=[]; if(m.trials) inv.push(`${m.trials} trial${m.trials!==1?'s':''}`); if(m.preprints) inv.push(`${m.preprints} preprint${m.preprints!==1?'s':''}`);
+    const errN=(m.figure_corrections||0)+(m.retractions||0);
+    return `<div class="v2-row"><span class="v2-rname modterm" title="${esc(modTip(m.field))}">${esc(shortModality(m.field))}</span><span class="v2-rval">${inv.join(" &middot; ")||"&mdash;"} &middot; ${errN>0?`<b class="err-k">${errN} figure error${errN!==1?'s':''}</b>`:`<span class="v2-dim">no figure errors</span>`}</span></div>`;
+  }).join("");
+  const det=(n,label,hint,body)=>`<details class="v2-det"><summary><b>${nf(n)}</b> ${label}<span>${hint}</span></summary><div class="v2-detb">${body}</div></details>`;
+  const evid=[
+    trigCards.length?det(trigCards.length,`flagged record${trigCards.length!==1?'s':''}`,"titles, dates, DOIs, authors",`${rxCost}<div class="trigwrap">${trigCards.join("")}</div>`):"",
+    trials.length?det(i.n_ct_trials||trials.length,`complex-modality trial${(i.n_ct_trials||trials.length)!==1?'s':''}`,"phase, est. readout, contacts",`<div class="ttable">${trialRows}</div><div class="srcnote" style="margin-top:6px">Readout dates are estimated from phase + start date. Contacts are those printed on each ClinicalTrials.gov record.</div>`):"",
+    md.length?det(md.length,`complex modalit${md.length!==1?'ies':'y'}`,"activity and figure errors",modRows):"",
+    coErrs.length?det(coErrs.length,`corrected paper${coErrs.length!==1?'s':''} co-authored`,"filed under another org&rsquo;s lab",provRows):"",
+  ].filter(Boolean).join("");
+  const evidHtml=evid?`<div class="sec v2" id="sec-evidence"><h4>Evidence</h4>${evid}</div>`:"";
 
   /* ---------- assemble ---------- */
   const d=document.getElementById("drawerInner");
-  /* ---------- MERGED "Upcoming demand" — flagged signals + clinical pipeline +
-     per-modality, all under one heading, folded into the opportunity story ---------- */
-  const demandInner=[bottleneckHtml,trialsHtml,modHtml].filter(Boolean).join("");
-  const demandHtml=demandInner?`<div class="sec" id="sec-demand"><h4>Supporting records &mdash; the signals behind the pitch</h4>
-    <div class="pfnote">The dated public records that drive the demand above &mdash; what flagged them, their clinical pipeline, and the hardest-to-draw science. Proof, not the pitch itself.</div>
-    ${demandInner}</div>`:"";
-
-  // table of contents: each data block + the moment it points to for Full-Serve
-  const tocItems=[
-    oppHtml&&["Seat opportunity","$ and the seats to expand","sec-opp"],
-    attackHtml&&["How to attack","untapped departments + the pitch for each","sec-attack"],
-    demandHtml&&["Supporting records","the dated signals behind the pitch","sec-demand"],
-    provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble","sec-prov"],
-  ].filter(Boolean);
-  const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li data-go="${t[2]}"><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
   d.innerHTML=`
     <div class="dwhead">
       <div class="dw-seg">${esc(i.segment)} &middot; ${esc(i.region||i.country||"")}</div>
@@ -15992,19 +15977,11 @@ function drawDrawer(i){
       ${scoreBig}
       <div class="badges">${brBadge}${flagChips}</div>
     </div>
-    ${tocHtml}
     ${oppHtml}
-    ${attackHtml}
-    ${demandHtml}
-    ${provHtml}
+    ${deptHtml}
+    ${needsHtml}
+    ${evidHtml}
   `;
-  // TOC entries jump to their section inside the scrolling drawer
-  d.querySelectorAll(".tocbul li[data-go]").forEach(li=>{
-    li.addEventListener("click",()=>{
-      const tgt=document.getElementById(li.getAttribute("data-go"));
-      if(tgt) tgt.scrollIntoView({behavior:"smooth",block:"start"});
-    });
-  });
 }
 
 /* per-stat download: export one column for EVERY mapped org (like the reference tool) */
@@ -16257,7 +16234,7 @@ function openCalcPop(anchor,ror){
       <tbody>${rows}</tbody>
       <tfoot><tr><td class="l">Weighted blend (raw)</td><td></td><td></td><td><b>${(i.opportunity||0).toFixed(1)}</b></td></tr></tfoot></table>
     <div class="popnote">Percentile score: <b>${(i.fit||0).toFixed(1)}</b> · Raw (stretched 0–100): <b>${dvScoreStretch(i).toFixed(1)}</b>. Column shows <b>${dvScoreMode}</b>.</div>
-    <div class="popnote">Deal size — shown for context, <b>not</b> part of the score: <b>$${shortUSD(i.opportunity_size_usd)}/yr</b> Full-Serve seat-expansion ARR.</div>`, anchor);
+    <div class="popnote">Deal size — shown for context, <b>not</b> part of the score: <b>$${shortUSD(i.opportunity_size_usd)}/yr</b> seat-expansion ARR.</div>`, anchor);
 }
 function openFilterPop(k,anchor){
   const c=dvCol(k);

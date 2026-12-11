@@ -461,6 +461,12 @@ ECONOMICS = {
                  "headcount but authors overlap across an org's output, so this is well below authors/paper. "
                  "0.3 ~ one figure-making seat per ~3 papers. Applied to BOTH total output (seats we could reach) "
                  "and BioRender-acknowledging papers (seats they likely have today). Editable — biggest lever."},
+    "netnew_capital_per_seat_usd": {"value": 600000,
+        "basis": "Net-new Form D firms have no papers, so their seats can't be counted from author "
+                 "headcount. As a ROUGH, clearly-labelled proxy only, estimate figure-making seats from "
+                 "capital raised: ~$600K of raised capital per BioRender-relevant scientific seat (funds a "
+                 "few years of runway; only a fraction of staff make figures). Editable. Kept in a SEPARATE "
+                 "net-new estimate — never folded into the author-headcount seat-expansion total."},
     "seats_per_trial": {"value": 4,
         "basis": "Figure-making team seats implied per active complex-modality trial program — the only size "
                  "signal for pipeline-only pharma subs with no papers of their own (regulatory / medical-affairs "

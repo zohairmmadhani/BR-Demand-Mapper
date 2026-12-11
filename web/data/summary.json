@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T07:46:12",
+  "generated_at": "2026-12-11T07:58:21",
   "window": {
     "start": "2023-12-13",
     "end": "2026-12-11",
@@ -1330,7 +1330,10 @@
       "date": "2026-10-02",
       "days_ago": 70,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320017&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 587,
+      "est_arr_usd": 669180,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Ollin Biosciences, Inc.",
@@ -1343,7 +1346,10 @@
       "date": "2026-06-24",
       "days_ago": 170,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002141184&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 260,
+      "est_arr_usd": 296400,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Galvanize Therapeutics, Inc.",
@@ -1356,7 +1362,10 @@
       "date": "2026-11-18",
       "days_ago": 23,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001659073&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 227,
+      "est_arr_usd": 258780,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Jasper Therapeutics, Inc.  (JSPR, JSPRW)",
@@ -1369,7 +1378,10 @@
       "date": "2026-08-05",
       "days_ago": 128,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001788028&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 220,
+      "est_arr_usd": 250800,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Cambrian BioPharma Inc",
@@ -1382,7 +1394,10 @@
       "date": "2026-07-15",
       "days_ago": 149,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797409&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 206,
+      "est_arr_usd": 234840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Allotera Therapeutics, Inc.",
@@ -1395,7 +1410,10 @@
       "date": "2026-07-23",
       "days_ago": 141,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001874298&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 206,
+      "est_arr_usd": 234840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Quince Therapeutics, Inc.  (QNCX)",
@@ -1408,7 +1426,10 @@
       "date": "2026-06-11",
       "days_ago": 183,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001662774&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 191,
+      "est_arr_usd": 217740,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Climb Bio, Inc.  (CLYM)",
@@ -1421,7 +1442,10 @@
       "date": "2026-05-04",
       "days_ago": 221,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001768446&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 183,
+      "est_arr_usd": 208620,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Ensysce Biosciences, Inc.  (ENSC)",
@@ -1434,7 +1458,10 @@
       "date": "2026-08-20",
       "days_ago": 113,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001716947&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 129,
+      "est_arr_usd": 147060,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Dewpoint Therapeutics, Inc.",
@@ -1447,7 +1474,10 @@
       "date": "2026-07-13",
       "days_ago": 151,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001828893&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 129,
+      "est_arr_usd": 147060,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Quanta Therapeutics, Inc.",
@@ -1460,7 +1490,10 @@
       "date": "2026-06-24",
       "days_ago": 170,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001891891&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 127,
+      "est_arr_usd": 144780,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "BigHat Biosciences, Inc.",
@@ -1473,7 +1506,10 @@
       "date": "2026-10-26",
       "days_ago": 46,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797256&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 125,
+      "est_arr_usd": 142500,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Lycia Therapeutics, Inc.",
@@ -1486,7 +1522,10 @@
       "date": "2026-06-25",
       "days_ago": 169,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001806540&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 125,
+      "est_arr_usd": 142500,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Ratio Therapeutics, Inc.",
@@ -1499,7 +1538,10 @@
       "date": "2026-07-31",
       "days_ago": 133,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004792&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 117,
+      "est_arr_usd": 133380,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Matchpoint Therapeutics Inc.",
@@ -1512,7 +1554,10 @@
       "date": "2026-11-20",
       "days_ago": 21,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001950915&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 114,
+      "est_arr_usd": 129960,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Integrated Biosciences, Inc.",
@@ -1525,7 +1570,10 @@
       "date": "2026-08-05",
       "days_ago": 128,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002148371&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 114,
+      "est_arr_usd": 129960,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Iambic Therapeutics, Inc.",
@@ -1538,7 +1586,10 @@
       "date": "2026-09-09",
       "days_ago": 93,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001997038&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 110,
+      "est_arr_usd": 125400,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Moonwalk Biosciences, Inc.",
@@ -1551,7 +1602,10 @@
       "date": "2026-09-14",
       "days_ago": 88,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004362&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 100,
+      "est_arr_usd": 114000,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pelthos Therapeutics Inc.  (PTHS)",
@@ -1564,7 +1618,10 @@
       "date": "2026-11-16",
       "days_ago": 25,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001919246&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 96,
+      "est_arr_usd": 109440,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Dualitas Therapeutics, Inc.",
@@ -1577,7 +1634,10 @@
       "date": "2026-12-04",
       "days_ago": 7,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002091994&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 94,
+      "est_arr_usd": 107160,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Typewriter Therapeutics, Inc.",
@@ -1590,7 +1650,10 @@
       "date": "2026-09-21",
       "days_ago": 81,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156390&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 94,
+      "est_arr_usd": 107160,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Claris Biotherapeutics, Inc.",
@@ -1603,7 +1666,10 @@
       "date": "2026-08-12",
       "days_ago": 121,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001809726&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 93,
+      "est_arr_usd": 106020,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Dravite Therapeutics, Inc.",
@@ -1616,7 +1682,10 @@
       "date": "2026-09-03",
       "days_ago": 99,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133272&type=D",
-      "industry": "Other"
+      "industry": "Other",
+      "est_seats": 88,
+      "est_arr_usd": 100320,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Quoin Pharmaceuticals Ltd.  (QNRX)",
@@ -1629,7 +1698,10 @@
       "date": "2026-09-10",
       "days_ago": 92,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001671502&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 83,
+      "est_arr_usd": 94620,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Caspian Therapeutics, Inc.",
@@ -1642,7 +1714,10 @@
       "date": "2026-09-23",
       "days_ago": 79,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156247&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 83,
+      "est_arr_usd": 94620,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Traws Pharma, Inc.  (TRAW)",
@@ -1655,7 +1730,10 @@
       "date": "2026-11-05",
       "days_ago": 36,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001130598&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 83,
+      "est_arr_usd": 94620,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Click Therapeutics, Inc.",
@@ -1668,7 +1746,10 @@
       "date": "2026-10-01",
       "days_ago": 71,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001623326&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 83,
+      "est_arr_usd": 94620,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Cue Biopharma, Inc.  (CUE)",
@@ -1681,7 +1762,10 @@
       "date": "2026-07-22",
       "days_ago": 142,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001645460&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 83,
+      "est_arr_usd": 94620,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "AI3 Bio, Inc.",
@@ -1694,7 +1778,10 @@
       "date": "2026-11-04",
       "days_ago": 37,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002019875&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 81,
+      "est_arr_usd": 92340,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Airway Therapeutics, Inc.",
@@ -1707,7 +1794,10 @@
       "date": "2026-09-09",
       "days_ago": 93,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001733867&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 72,
+      "est_arr_usd": 82080,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Rgenta Therapeutics, Inc.",
@@ -1720,7 +1810,10 @@
       "date": "2026-11-03",
       "days_ago": 38,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001801266&type=D",
-      "industry": "Other Technology"
+      "industry": "Other Technology",
+      "est_seats": 70,
+      "est_arr_usd": 79800,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Terremoto Biosciences, Inc.",
@@ -1733,7 +1826,10 @@
       "date": "2026-04-22",
       "days_ago": 233,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002130748&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 68,
+      "est_arr_usd": 77520,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Estuary Biotherapeutics, Inc.",
@@ -1746,7 +1842,10 @@
       "date": "2026-10-16",
       "days_ago": 56,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138862&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 68,
+      "est_arr_usd": 77520,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Amani Therapeutics, Inc.",
@@ -1759,7 +1858,10 @@
       "date": "2026-10-01",
       "days_ago": 71,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002099941&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 58,
+      "est_arr_usd": 66120,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "NextPoint Therapeutics, Inc.",
@@ -1772,7 +1874,10 @@
       "date": "2026-07-30",
       "days_ago": 134,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959209&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 56,
+      "est_arr_usd": 63840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Life Biosciences LLC",
@@ -1785,7 +1890,10 @@
       "date": "2026-04-24",
       "days_ago": 231,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001751806&type=D",
-      "industry": "Other"
+      "industry": "Other",
+      "est_seats": 52,
+      "est_arr_usd": 59280,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Alloy Therapeutics, Inc.",
@@ -1798,7 +1906,10 @@
       "date": "2026-04-15",
       "days_ago": 240,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001851943&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 50,
+      "est_arr_usd": 57000,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Verismo Therapeutics, Inc.",
@@ -1811,7 +1922,10 @@
       "date": "2026-05-20",
       "days_ago": 205,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001855431&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 47,
+      "est_arr_usd": 53580,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Allyx Therapeutics, Inc.",
@@ -1824,7 +1938,10 @@
       "date": "2026-10-21",
       "days_ago": 51,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001865257&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 47,
+      "est_arr_usd": 53580,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Spiral Therapeutics Inc",
@@ -1837,7 +1954,10 @@
       "date": "2026-04-16",
       "days_ago": 239,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001761906&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 45,
+      "est_arr_usd": 51300,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Bonum Therapeutics, Inc.",
@@ -1850,7 +1970,10 @@
       "date": "2026-04-17",
       "days_ago": 238,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001898714&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 45,
+      "est_arr_usd": 51300,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Altido Therapeutics, Inc.",
@@ -1863,7 +1986,10 @@
       "date": "2026-11-23",
       "days_ago": 18,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162601&type=D",
-      "industry": "Other Technology"
+      "industry": "Other Technology",
+      "est_seats": 45,
+      "est_arr_usd": 51300,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Kayak Therapeutics, Inc.",
@@ -1876,7 +2002,10 @@
       "date": "2026-08-21",
       "days_ago": 112,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088831&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 42,
+      "est_arr_usd": 47880,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Nia Therapeutics, Inc.",
@@ -1889,7 +2018,10 @@
       "date": "2026-06-03",
       "days_ago": 191,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001758725&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 39,
+      "est_arr_usd": 44460,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Outer Biosciences Inc",
@@ -1902,7 +2034,10 @@
       "date": "2026-08-21",
       "days_ago": 112,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138797&type=D",
-      "industry": "Other"
+      "industry": "Other",
+      "est_seats": 39,
+      "est_arr_usd": 44460,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "CNS Pharmaceuticals, Inc.  (CNSP)",
@@ -1915,7 +2050,10 @@
       "date": "2026-05-19",
       "days_ago": 206,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001729427&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 38,
+      "est_arr_usd": 43320,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Artax Biopharma, Inc.",
@@ -1928,7 +2066,10 @@
       "date": "2026-05-05",
       "days_ago": 220,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001587661&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 32,
+      "est_arr_usd": 36480,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Land Therapeutics Inc.",
@@ -1941,7 +2082,10 @@
       "date": "2026-10-21",
       "days_ago": 51,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002051104&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 29,
+      "est_arr_usd": 33060,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Endlyz Therapeutics, Inc.",
@@ -1954,7 +2098,10 @@
       "date": "2026-05-07",
       "days_ago": 218,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001875514&type=D",
-      "industry": "Other"
+      "industry": "Other",
+      "est_seats": 29,
+      "est_arr_usd": 33060,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Shape Memory Medical Inc.",
@@ -1967,7 +2114,10 @@
       "date": "2026-05-18",
       "days_ago": 207,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001630786&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 28,
+      "est_arr_usd": 31920,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Neela Therapeutics, Inc.",
@@ -1980,7 +2130,10 @@
       "date": "2026-12-07",
       "days_ago": 4,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002090797&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 28,
+      "est_arr_usd": 31920,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "EIKONOKLASTES THERAPEUTICS, INC.",
@@ -1993,7 +2146,10 @@
       "date": "2026-10-06",
       "days_ago": 66,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001805698&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 27,
+      "est_arr_usd": 30780,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Altay Therapeutics, Inc.",
@@ -2006,7 +2162,10 @@
       "date": "2026-10-02",
       "days_ago": 70,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157551&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 26,
+      "est_arr_usd": 29640,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Lighthouse Pharmaceuticals, Inc.",
@@ -2019,7 +2178,10 @@
       "date": "2026-05-07",
       "days_ago": 218,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133359&type=D",
-      "industry": "Other"
+      "industry": "Other",
+      "est_seats": 25,
+      "est_arr_usd": 28500,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Flintspark Therapeutics, Inc.",
@@ -2032,7 +2194,10 @@
       "date": "2026-12-02",
       "days_ago": 9,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168047&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 25,
+      "est_arr_usd": 28500,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "TenNor Therapeutics (Suzhou) Ltd",
@@ -2045,7 +2210,10 @@
       "date": "2026-05-26",
       "days_ago": 199,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002136090&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 24,
+      "est_arr_usd": 27360,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pillar Therapeutics, Inc.",
@@ -2058,7 +2226,10 @@
       "date": "2026-05-13",
       "days_ago": 212,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133041&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 23,
+      "est_arr_usd": 26220,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Tempo Therapeutics, Inc.",
@@ -2071,7 +2242,10 @@
       "date": "2026-09-11",
       "days_ago": 91,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001813688&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 23,
+      "est_arr_usd": 26220,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "SONIRE Therapeutics Inc.",
@@ -2084,7 +2258,10 @@
       "date": "2026-04-15",
       "days_ago": 240,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129660&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 22,
+      "est_arr_usd": 25080,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Inflammasome Therapeutics, Inc.",
@@ -2097,7 +2274,10 @@
       "date": "2026-05-04",
       "days_ago": 221,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001989925&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 22,
+      "est_arr_usd": 25080,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Illexcor Therapeutics, Inc.",
@@ -2110,7 +2290,10 @@
       "date": "2026-05-08",
       "days_ago": 217,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002132799&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 22,
+      "est_arr_usd": 25080,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "ImmunoVec, Inc.",
@@ -2123,7 +2306,10 @@
       "date": "2026-07-14",
       "days_ago": 150,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914272&type=D",
-      "industry": "Other Technology"
+      "industry": "Other Technology",
+      "est_seats": 21,
+      "est_arr_usd": 23940,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Axiom Therapeutics Inc.",
@@ -2136,7 +2322,10 @@
       "date": "2026-08-25",
       "days_ago": 108,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147556&type=D",
-      "industry": "Other Technology"
+      "industry": "Other Technology",
+      "est_seats": 20,
+      "est_arr_usd": 22800,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "CeleCor Therapeutics, Inc.",
@@ -2149,7 +2338,10 @@
       "date": "2026-07-09",
       "days_ago": 155,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001705381&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 20,
+      "est_arr_usd": 22800,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Vetmab Biosciences, Inc.",
@@ -2162,7 +2354,10 @@
       "date": "2026-09-29",
       "days_ago": 73,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001932050&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 19,
+      "est_arr_usd": 21660,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Altrartis Therapeutics Inc.",
@@ -2175,7 +2370,10 @@
       "date": "2026-10-22",
       "days_ago": 50,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157050&type=D",
-      "industry": "Other"
+      "industry": "Other",
+      "est_seats": 18,
+      "est_arr_usd": 20520,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Accipiter Biosciences Inc.",
@@ -2188,7 +2386,10 @@
       "date": "2026-07-28",
       "days_ago": 136,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973963&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 17,
+      "est_arr_usd": 19380,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Athos Therapeutics, Inc.",
@@ -2201,7 +2402,10 @@
       "date": "2026-05-15",
       "days_ago": 210,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001885079&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 17,
+      "est_arr_usd": 19380,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Apollomics Inc.  (APLM, APLMW)",
@@ -2214,7 +2418,10 @@
       "date": "2026-08-19",
       "days_ago": 114,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001944885&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 17,
+      "est_arr_usd": 19380,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Grace Therapeutics, Inc.  (GRCE)",
@@ -2227,7 +2434,10 @@
       "date": "2026-08-11",
       "days_ago": 122,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001444192&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 17,
+      "est_arr_usd": 19380,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Rakuten Medical, Inc.",
@@ -2240,7 +2450,10 @@
       "date": "2026-10-06",
       "days_ago": 66,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001595215&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 15,
+      "est_arr_usd": 17100,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "BTB Therapeutics, Inc.",
@@ -2253,7 +2466,10 @@
       "date": "2026-08-12",
       "days_ago": 121,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002055053&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 15,
+      "est_arr_usd": 17100,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Focused Cryo, Inc",
@@ -2266,7 +2482,10 @@
       "date": "2026-04-23",
       "days_ago": 232,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001835523&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 15,
+      "est_arr_usd": 17100,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Cadrenal Therapeutics, Inc.  (CVKD)",
@@ -2279,7 +2498,10 @@
       "date": "2026-07-15",
       "days_ago": 149,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001937993&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 15,
+      "est_arr_usd": 17100,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "HYKU BIOSCIENCES INC.",
@@ -2292,7 +2514,10 @@
       "date": "2026-08-13",
       "days_ago": 120,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001980518&type=D",
-      "industry": "Other"
+      "industry": "Other",
+      "est_seats": 14,
+      "est_arr_usd": 15960,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "GridAI Technologies Corp.  (GRDX)",
@@ -2305,7 +2530,10 @@
       "date": "2026-07-15",
       "days_ago": 149,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001604191&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 14,
+      "est_arr_usd": 15960,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Avery Therapeutics, Inc.",
@@ -2318,7 +2546,10 @@
       "date": "2026-09-21",
       "days_ago": 81,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001708135&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 14,
+      "est_arr_usd": 15960,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Trace Biosciences Inc.",
@@ -2331,7 +2562,10 @@
       "date": "2026-08-12",
       "days_ago": 121,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147501&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 14,
+      "est_arr_usd": 15960,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Can-Fite BioPharma Ltd.  (CANF)",
@@ -2344,7 +2578,10 @@
       "date": "2026-09-10",
       "days_ago": 92,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001536196&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 14,
+      "est_arr_usd": 15960,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Nexo Therapeutics, Inc.",
@@ -2357,7 +2594,10 @@
       "date": "2026-12-01",
       "days_ago": 10,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001955319&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 13,
+      "est_arr_usd": 14820,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "GT Biopharma, Inc.  (GTBP)",
@@ -2370,7 +2610,10 @@
       "date": "2026-09-29",
       "days_ago": 73,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000109657&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 13,
+      "est_arr_usd": 14820,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Bond Biosciences, Inc.",
@@ -2383,7 +2626,10 @@
       "date": "2026-10-05",
       "days_ago": 67,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001824224&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 13,
+      "est_arr_usd": 14820,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Tempest Therapeutics, Inc.  (TPST)",
@@ -2396,7 +2642,10 @@
       "date": "2026-10-14",
       "days_ago": 58,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001544227&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 12,
+      "est_arr_usd": 13680,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Biostax Corp.",
@@ -2409,7 +2658,10 @@
       "date": "2026-06-08",
       "days_ago": 186,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001559356&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 12,
+      "est_arr_usd": 13680,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Ensho Therapeutics, Inc.",
@@ -2422,7 +2674,10 @@
       "date": "2026-10-15",
       "days_ago": 57,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002032849&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 12,
+      "est_arr_usd": 13680,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Auron Therapeutics, Inc.",
@@ -2435,7 +2690,10 @@
       "date": "2026-08-13",
       "days_ago": 120,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001746139&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 12,
+      "est_arr_usd": 13680,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "DalCor Pharmaceuticals US, LLC",
@@ -2448,7 +2706,10 @@
       "date": "2026-08-28",
       "days_ago": 105,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001673368&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 12,
+      "est_arr_usd": 13680,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Noveome Biotherapeutics, Inc.",
@@ -2461,7 +2722,10 @@
       "date": "2026-08-27",
       "days_ago": 106,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001478304&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 11,
+      "est_arr_usd": 12540,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "65 Therapeutics, Inc.",
@@ -2474,7 +2738,10 @@
       "date": "2026-07-06",
       "days_ago": 158,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002047647&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 11,
+      "est_arr_usd": 12540,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Neurofold Therapeutics Inc.",
@@ -2487,7 +2754,10 @@
       "date": "2026-07-14",
       "days_ago": 150,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145237&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 11,
+      "est_arr_usd": 12540,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Paterna BioSciences HoldCo Inc.",
@@ -2500,7 +2770,10 @@
       "date": "2026-08-12",
       "days_ago": 121,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001989862&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 11,
+      "est_arr_usd": 12540,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "PridCor Therapeutics, LLC",
@@ -2513,7 +2786,10 @@
       "date": "2026-05-08",
       "days_ago": 217,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002074593&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 10,
+      "est_arr_usd": 11400,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Insignis Therapeutics Inc.",
@@ -2526,7 +2802,10 @@
       "date": "2026-08-05",
       "days_ago": 128,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001981826&type=D",
-      "industry": "Other"
+      "industry": "Other",
+      "est_seats": 10,
+      "est_arr_usd": 11400,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Maxona Pharmaceuticals, Inc.",
@@ -2539,7 +2818,10 @@
       "date": "2026-08-14",
       "days_ago": 119,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001857448&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 10,
+      "est_arr_usd": 11400,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Crosslink Therapeutics Inc.",
@@ -2552,7 +2834,10 @@
       "date": "2026-10-20",
       "days_ago": 52,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002067583&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 9,
+      "est_arr_usd": 10260,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Concerto Biosciences, Inc.",
@@ -2565,7 +2850,10 @@
       "date": "2026-12-04",
       "days_ago": 7,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001918491&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 9,
+      "est_arr_usd": 10260,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Enveric Biosciences, Inc.  (ENVB)",
@@ -2578,7 +2866,10 @@
       "date": "2026-05-04",
       "days_ago": 221,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000890821&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 8,
+      "est_arr_usd": 9120,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Outlook Therapeutics, Inc.  (OTLK)",
@@ -2591,7 +2882,10 @@
       "date": "2026-05-07",
       "days_ago": 218,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001649989&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 8,
+      "est_arr_usd": 9120,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Reprogram Biosciences, Inc.",
@@ -2604,7 +2898,10 @@
       "date": "2026-05-26",
       "days_ago": 199,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002069701&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 8,
+      "est_arr_usd": 9120,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "KIORA PHARMACEUTICALS INC  (KPRX, KPHMW)",
@@ -2617,7 +2914,10 @@
       "date": "2026-04-21",
       "days_ago": 234,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001372514&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 8,
+      "est_arr_usd": 9120,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "CASI Pharmaceuticals, Inc.  (CASIF)",
@@ -2630,7 +2930,10 @@
       "date": "2026-04-28",
       "days_ago": 227,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001962738&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 8,
+      "est_arr_usd": 9120,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Acurx Pharmaceuticals, Inc.  (ACXP)",
@@ -2643,7 +2946,10 @@
       "date": "2026-04-29",
       "days_ago": 226,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001736243&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 8,
+      "est_arr_usd": 9120,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "BioGene Therapeutics Inc.",
@@ -2656,7 +2962,10 @@
       "date": "2026-07-23",
       "days_ago": 141,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002140719&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 8,
+      "est_arr_usd": 9120,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "GelSana Therapeutics, Inc.",
@@ -2669,7 +2978,10 @@
       "date": "2026-10-08",
       "days_ago": 64,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002002665&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 7,
+      "est_arr_usd": 7980,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Natsar Pharmaceuticals, Inc.",
@@ -2682,7 +2994,10 @@
       "date": "2026-05-08",
       "days_ago": 217,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002134002&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 7,
+      "est_arr_usd": 7980,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Unravel Biosciences, Inc.",
@@ -2695,7 +3010,10 @@
       "date": "2026-08-24",
       "days_ago": 109,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001876967&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 7,
+      "est_arr_usd": 7980,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "ASCENDIA PHARMACEUTICALS, INC.",
@@ -2708,7 +3026,10 @@
       "date": "2026-07-24",
       "days_ago": 140,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001855888&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 7,
+      "est_arr_usd": 7980,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "CAD Therapeutics, Inc.",
@@ -2721,7 +3042,10 @@
       "date": "2026-10-02",
       "days_ago": 70,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157566&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 7,
+      "est_arr_usd": 7980,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Arcadia Biosciences, Inc.  (RKDA)",
@@ -2734,7 +3058,10 @@
       "date": "2026-06-26",
       "days_ago": 168,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001469443&type=D",
-      "industry": "Other Technology"
+      "industry": "Other Technology",
+      "est_seats": 7,
+      "est_arr_usd": 7980,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Savannah Therapeutics, Inc",
@@ -2747,7 +3074,10 @@
       "date": "2026-09-11",
       "days_ago": 91,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149298&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 6,
+      "est_arr_usd": 6840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Linnaeus Therapeutics, Inc.",
@@ -2760,7 +3090,10 @@
       "date": "2026-11-18",
       "days_ago": 23,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001752026&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 6,
+      "est_arr_usd": 6840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pluri Inc.  (PLUR)",
@@ -2773,7 +3106,10 @@
       "date": "2026-09-04",
       "days_ago": 98,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001158780&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 6,
+      "est_arr_usd": 6840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Clover Biopharmaceuticals, Ltd.  (CBPHF)",
@@ -2786,7 +3122,10 @@
       "date": "2026-04-29",
       "days_ago": 226,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001856491&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 6,
+      "est_arr_usd": 6840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Adara Therapeutics, LLC",
@@ -2799,7 +3138,10 @@
       "date": "2026-12-04",
       "days_ago": 7,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168139&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 6,
+      "est_arr_usd": 6840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "BridgeHealth Pharmaceuticals, Inc.",
@@ -2812,7 +3154,10 @@
       "date": "2026-11-05",
       "days_ago": 36,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162724&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 6,
+      "est_arr_usd": 6840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Halia Therapeutics, Inc.",
@@ -2825,7 +3170,10 @@
       "date": "2026-08-31",
       "days_ago": 102,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001829255&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 6,
+      "est_arr_usd": 6840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Aptevo Therapeutics Inc.  (APVO)",
@@ -2838,7 +3186,10 @@
       "date": "2026-08-26",
       "days_ago": 107,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001671584&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 6,
+      "est_arr_usd": 6840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "ABVC BIOPHARMA, INC.  (ABVC, ECOC)",
@@ -2851,7 +3202,10 @@
       "date": "2026-11-10",
       "days_ago": 31,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001173313&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 6,
+      "est_arr_usd": 6840,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Goldenrod Therapeutics, Inc.",
@@ -2864,7 +3218,10 @@
       "date": "2026-06-03",
       "days_ago": 191,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002127885&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 5,
+      "est_arr_usd": 5700,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Rhoshan Pharmaceuticals, Inc.",
@@ -2877,7 +3234,10 @@
       "date": "2026-07-22",
       "days_ago": 142,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001756479&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 5,
+      "est_arr_usd": 5700,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Hepion Pharmaceuticals, Inc.  (HEPA, CTRVP)",
@@ -2890,7 +3250,10 @@
       "date": "2026-08-05",
       "days_ago": 128,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001583771&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 5,
+      "est_arr_usd": 5700,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Luminary Therapeutics, Inc.",
@@ -2903,7 +3266,10 @@
       "date": "2026-12-10",
       "days_ago": 1,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001793860&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 5,
+      "est_arr_usd": 5700,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "CERENOME, INC.  (CNSY)",
@@ -2916,7 +3282,10 @@
       "date": "2026-09-18",
       "days_ago": 84,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001095981&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 5,
+      "est_arr_usd": 5700,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Aer Therapeutics, Inc.",
@@ -2929,7 +3298,10 @@
       "date": "2026-08-19",
       "days_ago": 114,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959576&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 5,
+      "est_arr_usd": 5700,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Mosaic Biosciences, Inc.",
@@ -2942,7 +3314,10 @@
       "date": "2026-11-19",
       "days_ago": 22,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001526054&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 5,
+      "est_arr_usd": 5700,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Sinopia Biosciences, Inc.",
@@ -2955,7 +3330,10 @@
       "date": "2026-07-16",
       "days_ago": 148,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145708&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 5,
+      "est_arr_usd": 5700,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Prometheus Therapeutics Inc.",
@@ -2968,7 +3346,10 @@
       "date": "2026-04-15",
       "days_ago": 240,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001823161&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 5,
+      "est_arr_usd": 5700,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Maxymune Therapeutics, Inc.",
@@ -2981,7 +3362,10 @@
       "date": "2026-06-03",
       "days_ago": 191,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002058052&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Mati Therapeutics Inc.",
@@ -2994,7 +3378,10 @@
       "date": "2026-07-02",
       "days_ago": 162,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001574251&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Araceli Biosciences Inc.",
@@ -3007,7 +3394,10 @@
       "date": "2026-11-03",
       "days_ago": 38,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001975014&type=D",
-      "industry": "Other Technology"
+      "industry": "Other Technology",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Embold Therapeutics, Inc.",
@@ -3020,7 +3410,10 @@
       "date": "2026-07-24",
       "days_ago": 140,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002109643&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Mangrove Therapeutics Inc.",
@@ -3033,7 +3426,10 @@
       "date": "2026-07-31",
       "days_ago": 133,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002111089&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pierrepont Therapeutics, Inc.",
@@ -3046,7 +3442,10 @@
       "date": "2026-09-22",
       "days_ago": 80,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002019360&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Animal Biosciences, Inc.",
@@ -3059,7 +3458,10 @@
       "date": "2026-09-09",
       "days_ago": 93,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001826176&type=D",
-      "industry": "Other"
+      "industry": "Other",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Aegle Therapeutics Corp",
@@ -3072,7 +3474,10 @@
       "date": "2026-08-28",
       "days_ago": 105,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797825&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Tinos Therapeutics, Inc.",
@@ -3085,7 +3490,10 @@
       "date": "2026-04-17",
       "days_ago": 238,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088485&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Alume Biosciences Inc",
@@ -3098,7 +3506,10 @@
       "date": "2026-05-08",
       "days_ago": 217,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001782348&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Lineage Cell Therapeutics, Inc.  (LCTX)",
@@ -3111,7 +3522,10 @@
       "date": "2026-11-27",
       "days_ago": 14,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000876343&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 4,
+      "est_arr_usd": 4560,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "LUCIER PHARMACEUTICALS INC",
@@ -3124,7 +3538,10 @@
       "date": "2026-10-13",
       "days_ago": 59,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158290&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 3,
+      "est_arr_usd": 3420,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Gut-Brain-Axis Therapeutics Inc.",
@@ -3137,7 +3554,10 @@
       "date": "2026-10-27",
       "days_ago": 45,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001996678&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 3,
+      "est_arr_usd": 3420,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Akari Therapeutics Plc  (AKTX)",
@@ -3150,7 +3570,10 @@
       "date": "2026-06-03",
       "days_ago": 191,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001541157&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 3,
+      "est_arr_usd": 3420,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Platform Therapeutics, Inc.",
@@ -3163,7 +3586,10 @@
       "date": "2026-08-27",
       "days_ago": 106,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002152141&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 3,
+      "est_arr_usd": 3420,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "VST Operating Corp.",
@@ -3176,7 +3602,10 @@
       "date": "2026-05-15",
       "days_ago": 210,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002135476&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 3,
+      "est_arr_usd": 3420,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Turn Therapeutics Inc.  (TTRX)",
@@ -3189,7 +3618,10 @@
       "date": "2026-08-26",
       "days_ago": 107,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002023016&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 3,
+      "est_arr_usd": 3420,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Kaida BioPharma Inc.",
@@ -3202,7 +3634,10 @@
       "date": "2026-09-01",
       "days_ago": 101,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973954&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 3,
+      "est_arr_usd": 3420,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Biolexis Therapeutics Inc.",
@@ -3215,7 +3650,10 @@
       "date": "2026-06-03",
       "days_ago": 191,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914060&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 3,
+      "est_arr_usd": 3420,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Sialia Therapeutics, Inc.",
@@ -3228,7 +3666,10 @@
       "date": "2026-09-29",
       "days_ago": 73,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156754&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 2,
+      "est_arr_usd": 2280,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Aqur Biosciences, Inc.",
@@ -3241,7 +3682,10 @@
       "date": "2026-09-18",
       "days_ago": 84,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002094075&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 2,
+      "est_arr_usd": 2280,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Vimy Pharmaceuticals Corp.",
@@ -3254,7 +3698,10 @@
       "date": "2026-11-24",
       "days_ago": 17,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002159202&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 2,
+      "est_arr_usd": 2280,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Mitera Biosciences Inc.",
@@ -3267,7 +3714,10 @@
       "date": "2026-05-06",
       "days_ago": 219,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002022224&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 2,
+      "est_arr_usd": 2280,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "ESTRIGENIX THERAPEUTICS, INC.",
@@ -3280,7 +3730,10 @@
       "date": "2026-07-27",
       "days_ago": 137,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002141466&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 2,
+      "est_arr_usd": 2280,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "LifeCyte Innovations, Inc.",
@@ -3293,7 +3746,10 @@
       "date": "2026-08-20",
       "days_ago": 113,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002150601&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 2,
+      "est_arr_usd": 2280,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Guide Star Biosciences, Inc.",
@@ -3306,7 +3762,10 @@
       "date": "2026-08-18",
       "days_ago": 115,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002150891&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 2,
+      "est_arr_usd": 2280,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "CELESTIAL THERAPEUTICS INC.",
@@ -3319,7 +3778,10 @@
       "date": "2026-07-06",
       "days_ago": 158,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001804448&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "NVI Therapeutics, Inc.",
@@ -3332,7 +3794,10 @@
       "date": "2026-12-08",
       "days_ago": 3,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002165285&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Dignify Therapeutics, LLC",
@@ -3345,7 +3810,10 @@
       "date": "2026-09-25",
       "days_ago": 77,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001622906&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "JUPITER NEUROSCIENCES, INC.  (JUNS)",
@@ -3358,7 +3826,10 @@
       "date": "2026-09-04",
       "days_ago": 98,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001679628&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pike Therapeutics Inc.",
@@ -3371,7 +3842,10 @@
       "date": "2026-07-21",
       "days_ago": 143,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001884336&type=D",
-      "industry": "Other Technology"
+      "industry": "Other Technology",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Nok Therapeutics, Inc.",
@@ -3384,7 +3858,10 @@
       "date": "2026-05-01",
       "days_ago": 224,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002038166&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Cerium Pharmaceuticals, Inc.",
@@ -3397,7 +3874,10 @@
       "date": "2026-08-06",
       "days_ago": 127,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001677995&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Oncotelic Therapeutics, Inc.  (OTLC)",
@@ -3410,7 +3890,10 @@
       "date": "2026-07-22",
       "days_ago": 142,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000908259&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "ViCardia Therapeutics, Inc.",
@@ -3423,7 +3906,10 @@
       "date": "2026-05-21",
       "days_ago": 204,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002135564&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "MycoRx LLC",
@@ -3436,7 +3922,10 @@
       "date": "2026-05-08",
       "days_ago": 217,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133992&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Thetis Pharmaceuticals LLC",
@@ -3449,7 +3938,10 @@
       "date": "2026-10-13",
       "days_ago": 59,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001528491&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Piezo Therapeutics, Inc.",
@@ -3462,7 +3954,10 @@
       "date": "2026-12-04",
       "days_ago": 7,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001961262&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "511 Therapeutics, Inc.",
@@ -3475,7 +3970,10 @@
       "date": "2026-10-30",
       "days_ago": 42,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001946264&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Hexamer Therapeutics, Inc",
@@ -3488,7 +3986,10 @@
       "date": "2026-09-15",
       "days_ago": 87,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797915&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "PushCART Therapeutics, Inc.",
@@ -3501,7 +4002,10 @@
       "date": "2026-07-31",
       "days_ago": 133,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147621&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Myris Therapeutics, Inc.",
@@ -3514,7 +4018,10 @@
       "date": "2026-10-14",
       "days_ago": 58,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001924725&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Spine BioPharma, Inc.",
@@ -3527,7 +4034,10 @@
       "date": "2026-06-05",
       "days_ago": 189,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001852647&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Telemachus Therapeutics, Inc.",
@@ -3540,7 +4050,10 @@
       "date": "2026-10-28",
       "days_ago": 44,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002152986&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Voyageur Pharmaceuticals Ltd.",
@@ -3553,7 +4066,10 @@
       "date": "2026-08-10",
       "days_ago": 123,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147653&type=D",
-      "industry": "Other"
+      "industry": "Other",
+      "est_seats": 1,
+      "est_arr_usd": 1140,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "GOA Therapeutics Corp",
@@ -3566,7 +4082,10 @@
       "date": "2026-11-05",
       "days_ago": 36,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002131824&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "TAVRA BIOSCIENCES LLC",
@@ -3579,7 +4098,10 @@
       "date": "2026-04-15",
       "days_ago": 240,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129971&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "HAWKHILL THERAPEUTICS Ltd",
@@ -3592,7 +4114,10 @@
       "date": "2026-09-29",
       "days_ago": 73,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002140690&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "NK-One Therapeutics, Inc.",
@@ -3605,7 +4130,10 @@
       "date": "2026-04-27",
       "days_ago": 228,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002127553&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "AVSF - Integrated Biosciences 2026, LLC",
@@ -3618,7 +4146,10 @@
       "date": "2026-11-05",
       "days_ago": 36,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157959&type=D",
-      "industry": "Pooled Investment Fund"
+      "industry": "Pooled Investment Fund",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Medicenna Therapeutics Corp.  (MDNAF)",
@@ -3631,7 +4162,10 @@
       "date": "2026-07-06",
       "days_ago": 158,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001807983&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "GrittGene Therapeutics Inc.",
@@ -3644,7 +4178,10 @@
       "date": "2026-11-25",
       "days_ago": 16,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002167176&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "InterAct Therapeutics, Inc.",
@@ -3657,7 +4194,10 @@
       "date": "2026-07-21",
       "days_ago": 143,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002107143&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Cognos Therapeutics Inc",
@@ -3670,7 +4210,10 @@
       "date": "2026-07-02",
       "days_ago": 162,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001651490&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Potentiam Biosciences, Inc.",
@@ -3683,7 +4226,10 @@
       "date": "2026-11-16",
       "days_ago": 25,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002164266&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Aspicio Therapeutics, Inc.",
@@ -3696,7 +4242,10 @@
       "date": "2026-07-17",
       "days_ago": 147,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002025735&type=D",
-      "industry": "Other Health Care"
+      "industry": "Other Health Care",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Esanik Therapeutics, Inc.",
@@ -3709,7 +4258,10 @@
       "date": "2026-04-30",
       "days_ago": 225,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002044524&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Khaya Biosciences, Inc.",
@@ -3722,7 +4274,10 @@
       "date": "2026-08-13",
       "days_ago": 120,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002150248&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Niche Biopharmaceuticals LLC",
@@ -3735,7 +4290,10 @@
       "date": "2026-05-11",
       "days_ago": 214,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001846144&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Balsam Pharmaceuticals Co",
@@ -3748,7 +4306,10 @@
       "date": "2026-06-22",
       "days_ago": 172,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138514&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Monocacy Therapeutics Inc.",
@@ -3761,7 +4322,10 @@
       "date": "2026-08-28",
       "days_ago": 105,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002137361&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Vertical Longevity Pharmaceuticals, Inc.",
@@ -3774,7 +4338,10 @@
       "date": "2026-09-28",
       "days_ago": 74,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002087846&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Renovare Therapeutics, Inc.",
@@ -3787,7 +4354,10 @@
       "date": "2026-10-02",
       "days_ago": 70,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158361&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Uvantis Therapeutics, Inc.",
@@ -3800,7 +4370,10 @@
       "date": "2026-09-23",
       "days_ago": 79,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156954&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Barricade Therapeutics Corp",
@@ -3813,7 +4386,10 @@
       "date": "2026-06-10",
       "days_ago": 184,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002090859&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Intelligent Therapeutics, Inc.",
@@ -3826,7 +4402,10 @@
       "date": "2026-05-28",
       "days_ago": 197,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002136711&type=D",
-      "industry": "Other Technology"
+      "industry": "Other Technology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Majesty Therapeutics, Inc.",
@@ -3839,7 +4418,10 @@
       "date": "2026-05-15",
       "days_ago": 210,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002135155&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "PharmassetX Inc.",
@@ -3852,7 +4434,10 @@
       "date": "2026-05-04",
       "days_ago": 221,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002090938&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Laurentide Therapeutics Inc.",
@@ -3865,7 +4450,10 @@
       "date": "2026-09-28",
       "days_ago": 74,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157396&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Ventoux Biosciences, Inc",
@@ -3878,7 +4466,10 @@
       "date": "2026-11-12",
       "days_ago": 29,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002002904&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Inventure, LLC",
@@ -3891,7 +4482,10 @@
       "date": "2026-09-03",
       "days_ago": 99,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001706556&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Immuno Cancer Biotherapeutics, Inc.",
@@ -3904,7 +4498,10 @@
       "date": "2026-10-15",
       "days_ago": 57,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158173&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Sea Pharmaceuticals, LLC",
@@ -3917,7 +4514,10 @@
       "date": "2026-05-20",
       "days_ago": 205,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001667677&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Gaius Therapeutics, Inc,",
@@ -3930,7 +4530,10 @@
       "date": "2026-05-14",
       "days_ago": 211,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002132841&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Parabolica Therapeutics, Inc.",
@@ -3943,7 +4546,10 @@
       "date": "2026-04-30",
       "days_ago": 225,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002128979&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Matthias Therapeutics, LLC",
@@ -3956,7 +4562,10 @@
       "date": "2026-06-01",
       "days_ago": 193,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002104165&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Candor Therapeutics Inc.",
@@ -3969,7 +4578,10 @@
       "date": "2026-08-28",
       "days_ago": 105,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002152199&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pierogi Therapeutics, Inc",
@@ -3982,7 +4594,10 @@
       "date": "2026-06-17",
       "days_ago": 177,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002139858&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Ardego Therapeutics, Inc.",
@@ -3995,7 +4610,10 @@
       "date": "2026-06-03",
       "days_ago": 191,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138133&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pace Pharmaceuticals, Inc.",
@@ -4008,7 +4626,10 @@
       "date": "2026-09-28",
       "days_ago": 74,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157304&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Thiogenesis Therapeutics, Corp.  (TTIPF)",
@@ -4021,7 +4642,10 @@
       "date": "2026-06-09",
       "days_ago": 185,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001877778&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Marigold Biosciences Mar 2026 a Series of CGF2021 LLC",
@@ -4034,7 +4658,10 @@
       "date": "2026-05-11",
       "days_ago": 214,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002128805&type=D",
-      "industry": "Pooled Investment Fund"
+      "industry": "Pooled Investment Fund",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "AVSF - Alloy Therapeutics 2026, LLC",
@@ -4047,7 +4674,10 @@
       "date": "2026-07-17",
       "days_ago": 147,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002141066&type=D",
-      "industry": "Pooled Investment Fund"
+      "industry": "Pooled Investment Fund",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "LeanBio Therapeutics, Inc.",
@@ -4060,7 +4690,10 @@
       "date": "2026-10-22",
       "days_ago": 50,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002160802&type=D",
-      "industry": "Biotechnology"
+      "industry": "Biotechnology",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "PetraGen, LLC",
@@ -4073,7 +4706,10 @@
       "date": "2026-12-03",
       "days_ago": 8,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168367&type=D",
-      "industry": "Pharmaceuticals"
+      "industry": "Pharmaceuticals",
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "California Compounding Company, Inc.",
@@ -4086,7 +4722,10 @@
       "date": "2026-05-12",
       "days_ago": 213,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002134601&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Frontier Pharma, Inc.",
@@ -4099,7 +4738,10 @@
       "date": "2026-12-07",
       "days_ago": 4,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168827&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "EpiVario Inc.",
@@ -4112,7 +4754,10 @@
       "date": "2026-10-13",
       "days_ago": 59,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001753351&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Nutrivert Inc.",
@@ -4125,7 +4770,10 @@
       "date": "2026-04-29",
       "days_ago": 226,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001970591&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "ELLA LEROY Corp",
@@ -4138,7 +4786,10 @@
       "date": "2026-08-11",
       "days_ago": 122,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149028&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pagari Life Science Corp.",
@@ -4151,7 +4802,10 @@
       "date": "2026-05-12",
       "days_ago": 213,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001993125&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Crossject SA",
@@ -4164,7 +4818,10 @@
       "date": "2026-06-05",
       "days_ago": 189,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002136893&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Andros Medicines Inc.",
@@ -4177,7 +4834,10 @@
       "date": "2026-07-01",
       "days_ago": 163,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138776&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Spiritus, Inc.",
@@ -4190,7 +4850,10 @@
       "date": "2026-10-13",
       "days_ago": 59,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002159901&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Anvion Bio, Inc.",
@@ -4203,7 +4866,10 @@
       "date": "2026-10-07",
       "days_ago": 65,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158000&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "InnovoTEX Inc.",
@@ -4216,7 +4882,10 @@
       "date": "2026-08-06",
       "days_ago": 127,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001971887&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Jaguar Health, Inc.  (JAGX)",
@@ -4229,7 +4898,10 @@
       "date": "2026-07-01",
       "days_ago": 163,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001585608&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Research Discovery Innovation Inc.",
@@ -4242,7 +4914,10 @@
       "date": "2026-07-29",
       "days_ago": 135,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147879&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "LadeRx, LLC",
@@ -4255,7 +4930,10 @@
       "date": "2026-04-29",
       "days_ago": 226,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001970543&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Sentonix, Inc.",
@@ -4268,7 +4946,10 @@
       "date": "2026-08-20",
       "days_ago": 113,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002039609&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "MBQ PHARMA INC.",
@@ -4281,7 +4962,10 @@
       "date": "2026-08-14",
       "days_ago": 119,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002148840&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Ionetix Corp / DE /",
@@ -4294,7 +4978,10 @@
       "date": "2026-04-23",
       "days_ago": 232,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002108121&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "NextEvo, Inc.",
@@ -4307,7 +4994,10 @@
       "date": "2026-04-29",
       "days_ago": 226,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002053885&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "NOVAPHARM ENTERPRISES INC",
@@ -4320,7 +5010,10 @@
       "date": "2026-11-25",
       "days_ago": 16,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162841&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Intercure Ltd.  (INCR)",
@@ -4333,7 +5026,10 @@
       "date": "2026-08-19",
       "days_ago": 114,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001857030&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Eos SENOLYTIX, Inc.",
@@ -4346,7 +5042,10 @@
       "date": "2026-06-12",
       "days_ago": 182,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129803&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Duo Oncology Inc.",
@@ -4359,7 +5058,10 @@
       "date": "2026-06-09",
       "days_ago": 185,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001843372&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Neuvivo, Inc.",
@@ -4372,7 +5074,10 @@
       "date": "2026-11-13",
       "days_ago": 28,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002154992&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pneuma Respiratory, Inc.",
@@ -4385,7 +5090,10 @@
       "date": "2026-07-01",
       "days_ago": 163,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001701794&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "TelyRx Finco Inc.",
@@ -4398,7 +5106,10 @@
       "date": "2026-04-20",
       "days_ago": 235,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002125491&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "VST BIO Corp",
@@ -4411,7 +5122,10 @@
       "date": "2026-04-24",
       "days_ago": 231,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002093250&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Liminatus Pharma, Inc.  (LIMN, LIMNW)",
@@ -4424,7 +5138,10 @@
       "date": "2026-06-18",
       "days_ago": 176,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001971387&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pharmazz, Inc.",
@@ -4437,7 +5154,10 @@
       "date": "2026-07-28",
       "days_ago": 136,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001729963&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Dare Bioscience, Inc.  (DARE)",
@@ -4450,7 +5170,10 @@
       "date": "2026-08-20",
       "days_ago": 113,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001401914&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Silo Pharma, Inc.  (SILO)",
@@ -4463,7 +5186,10 @@
       "date": "2026-07-14",
       "days_ago": 150,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001514183&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Immunophotonics, Inc.",
@@ -4476,7 +5202,10 @@
       "date": "2026-09-04",
       "days_ago": 98,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001490953&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "CytoDyn Inc.  (CYDY)",
@@ -4489,7 +5218,10 @@
       "date": "2026-05-11",
       "days_ago": 214,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001175680&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "NBO Pharma Inc.",
@@ -4502,7 +5234,10 @@
       "date": "2026-11-09",
       "days_ago": 32,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002103906&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "General Oncology, Inc.",
@@ -4515,7 +5250,10 @@
       "date": "2026-04-23",
       "days_ago": 232,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001658021&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Waraba Gold Ltd",
@@ -4528,7 +5266,10 @@
       "date": "2026-04-22",
       "days_ago": 233,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002131079&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "FibroBiologics, Inc.  (FBLG)",
@@ -4541,7 +5282,10 @@
       "date": "2026-12-04",
       "days_ago": 7,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001958777&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "PLEOPHARMA, INC.",
@@ -4554,7 +5298,10 @@
       "date": "2026-08-10",
       "days_ago": 123,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001801323&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Lantern Pharma Inc.  (LTRN)",
@@ -4567,7 +5314,10 @@
       "date": "2026-05-21",
       "days_ago": 204,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001763950&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Grey Matters Health Inc.  (AGNPF)",
@@ -4580,7 +5330,10 @@
       "date": "2026-06-26",
       "days_ago": 168,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001642178&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Vesalius Longevity Labs Inc.",
@@ -4593,7 +5346,10 @@
       "date": "2026-11-03",
       "days_ago": 38,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002131865&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Kura Oncology, Inc.  (KURA)",
@@ -4606,7 +5362,10 @@
       "date": "2026-11-18",
       "days_ago": 23,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001422143&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "MODEL ONCOLOGY, LLC",
@@ -4619,7 +5378,10 @@
       "date": "2026-10-19",
       "days_ago": 53,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002050017&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Angelis Oncology, Inc.",
@@ -4632,7 +5394,10 @@
       "date": "2026-07-23",
       "days_ago": 141,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002146896&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Gibson Oncology, LLC",
@@ -4645,7 +5410,10 @@
       "date": "2026-12-08",
       "days_ago": 3,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002042777&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Oncology AI Fleet, Inc.",
@@ -4658,7 +5426,10 @@
       "date": "2026-10-28",
       "days_ago": 44,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002161717&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "EXUMA Biotech Corp.",
@@ -4671,7 +5442,10 @@
       "date": "2026-08-20",
       "days_ago": 113,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001698021&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "MicroPure Genomics, Inc.",
@@ -4684,7 +5458,10 @@
       "date": "2026-07-08",
       "days_ago": 156,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002143996&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Agen Genomics, Inc.",
@@ -4697,7 +5474,10 @@
       "date": "2026-09-02",
       "days_ago": 100,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002127436&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Aclarity Genomics, Inc.",
@@ -4710,7 +5490,10 @@
       "date": "2026-09-02",
       "days_ago": 100,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002153126&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Telo Genomics Corp.",
@@ -4723,7 +5506,10 @@
       "date": "2026-04-24",
       "days_ago": 231,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001872138&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Superior Genomics, Inc.",
@@ -4736,7 +5522,10 @@
       "date": "2026-08-14",
       "days_ago": 119,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002148532&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "InSitu Biologics, Inc.",
@@ -4749,7 +5538,10 @@
       "date": "2026-10-14",
       "days_ago": 58,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001723443&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "HCW Biologics Inc.  (HCWB)",
@@ -4762,7 +5554,10 @@
       "date": "2026-10-08",
       "days_ago": 64,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001828673&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Federated Biologics Inc.",
@@ -4775,7 +5570,10 @@
       "date": "2026-05-13",
       "days_ago": 212,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002130284&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "ORF Biologics, Inc.",
@@ -4788,7 +5586,10 @@
       "date": "2026-07-31",
       "days_ago": 133,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002048350&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Graviton BioScience Corp",
@@ -4801,7 +5602,10 @@
       "date": "2026-11-16",
       "days_ago": 25,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001847048&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "YEEO Eco-Safe, Inc.",
@@ -4814,7 +5618,10 @@
       "date": "2026-08-05",
       "days_ago": 128,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002080408&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Paralos Bioscience Inc.",
@@ -4827,7 +5634,10 @@
       "date": "2026-04-17",
       "days_ago": 238,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002080259&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Trellis Bioscience, Inc.",
@@ -4840,7 +5650,10 @@
       "date": "2026-10-21",
       "days_ago": 51,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001162015&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Primary Bioscience, Inc.",
@@ -4853,7 +5666,10 @@
       "date": "2026-06-23",
       "days_ago": 171,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002012695&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Antlia Bioscience, Inc.",
@@ -4866,7 +5682,10 @@
       "date": "2026-06-05",
       "days_ago": 189,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001829522&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Centile Bioscience Inc.",
@@ -4879,7 +5698,10 @@
       "date": "2026-04-16",
       "days_ago": 239,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129392&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "J3 BIOSCIENCE, INC.",
@@ -4892,7 +5714,10 @@
       "date": "2026-10-16",
       "days_ago": 56,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001408012&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Lexaria Bioscience Corp.  (LEXX)",
@@ -4905,7 +5730,10 @@
       "date": "2026-09-21",
       "days_ago": 81,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001348362&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "VARIANZA PLANT GENETICS INC",
@@ -4918,7 +5746,10 @@
       "date": "2026-08-26",
       "days_ago": 107,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149841&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Pressio, Inc.",
@@ -4931,7 +5762,10 @@
       "date": "2026-10-06",
       "days_ago": 66,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157147&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Talos Biotech",
@@ -4944,7 +5778,10 @@
       "date": "2026-11-19",
       "days_ago": 22,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156374&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Synap Biotech Inc.",
@@ -4957,7 +5794,10 @@
       "date": "2026-12-07",
       "days_ago": 4,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002143640&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Bellwether Biotech, Inc.",
@@ -4970,7 +5810,10 @@
       "date": "2026-11-25",
       "days_ago": 16,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002166443&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Human Biotech, Inc.",
@@ -4983,7 +5826,10 @@
       "date": "2026-11-17",
       "days_ago": 24,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002126389&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "SelSym Biotech, Inc.",
@@ -4996,7 +5842,10 @@
       "date": "2026-07-15",
       "days_ago": 149,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145518&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Corami Biotech Inc.",
@@ -5009,7 +5858,10 @@
       "date": "2026-04-22",
       "days_ago": 233,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002042505&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "X1 Biotech Inc.",
@@ -5022,7 +5874,10 @@
       "date": "2026-06-15",
       "days_ago": 179,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002068848&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Merlin Biotech, Inc.",
@@ -5035,7 +5890,10 @@
       "date": "2026-08-11",
       "days_ago": 122,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149714&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "beyondGREEN biotech Inc.",
@@ -5048,7 +5906,10 @@
       "date": "2026-05-21",
       "days_ago": 204,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001915801&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Edesa Biotech, Inc.  (EDSA)",
@@ -5061,7 +5922,10 @@
       "date": "2026-06-26",
       "days_ago": 168,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001540159&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Hera Biotech, Inc.",
@@ -5074,7 +5938,10 @@
       "date": "2026-09-23",
       "days_ago": 79,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001831293&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "801 West Biotech Opportunity Series 1",
@@ -5087,7 +5954,10 @@
       "date": "2026-08-13",
       "days_ago": 120,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002081340&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "Alpha Compute Corp  (ALP)",
@@ -5100,7 +5970,10 @@
       "date": "2026-05-29",
       "days_ago": 196,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001095435&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     },
     {
       "name": "PANGIA BIOTECH, INC.",
@@ -5113,9 +5986,14 @@
       "date": "2026-05-11",
       "days_ago": 214,
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002125789&type=D",
-      "industry": null
+      "industry": null,
+      "est_seats": 0,
+      "est_arr_usd": 0,
+      "seat_price_yr_usd": 1140
     }
   ],
+  "net_new_est_arr_usd": 7161480,
+  "net_new_capital_per_seat_usd": 600000,
   "private_radar_ipo_net_new": 127,
   "private_radar_ma_net_new": 84,
   "subfield_index": {
@@ -11385,6 +12263,10 @@
     "seats_per_paper": {
       "value": 0.3,
       "basis": "Figure-making scientists implied per paper in the 36-mo window. Papers scale with research headcount but authors overlap across an org's output, so this is well below authors/paper. 0.3 ~ one figure-making seat per ~3 papers. Applied to BOTH total output (seats we could reach) and BioRender-acknowledging papers (seats they likely have today). Editable — biggest lever."
+    },
+    "netnew_capital_per_seat_usd": {
+      "value": 600000,
+      "basis": "Net-new Form D firms have no papers, so their seats can't be counted from author headcount. As a ROUGH, clearly-labelled proxy only, estimate figure-making seats from capital raised: ~$600K of raised capital per BioRender-relevant scientific seat (funds a few years of runway; only a fraction of staff make figures). Editable. Kept in a SEPARATE net-new estimate — never folded into the author-headcount seat-expansion total."
     },
     "seats_per_trial": {
       "value": 4,

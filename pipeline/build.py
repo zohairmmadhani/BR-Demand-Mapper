@@ -1578,7 +1578,14 @@ def main():
     # no author-seat count), coloured by how recent the raise is. Deliberately kept
     # OUT of the seat-expansion ARR total (seats TBD until they publish/hire).
     _today = _dt.date.today()
+    # Net-new firms have no author headcount, so estimate figure-making seats from
+    # capital raised (a ROUGH, editable proxy — see config). All net-new companies
+    # are industry-priced ($95/mo). Kept in a SEPARATE total, never merged into the
+    # author-headcount seat-expansion ARR.
+    cap_per_seat = C.ECONOMICS["netnew_capital_per_seat_usd"]["value"]
+    industry_seat_yr = round(C.ECONOMICS["industry_seat_usd_mo"]["value"] * 12)
     net_new_dots = []
+    net_new_est_arr = 0
     for r in private_radar:
         g = netnew_geo.get(str(r.get("cik") or "").lstrip("0"))
         if not (g and g.get("lat") is not None):
@@ -1589,15 +1596,22 @@ def main():
             days = (_today - _dt.date.fromisoformat(d[:10])).days
         except Exception:
             pass
+        amt = r.get("amount_usd") or 0
+        est_seats = round(amt / cap_per_seat) if amt else 0
+        est_arr = est_seats * industry_seat_yr
+        net_new_est_arr += est_arr
         net_new_dots.append({
             "name": r["name"], "lat": g["lat"], "lng": g["lng"],
             "city": (g.get("city") or "").title() or None, "state": g.get("state"),
-            "located": g.get("located"), "amount_usd": r.get("amount_usd"),
+            "located": g.get("located"), "amount_usd": amt or None,
             "date": d or None, "days_ago": days, "url": r.get("url"),
             "industry": r.get("industry"),
+            "est_seats": est_seats, "est_arr_usd": est_arr,
+            "seat_price_yr_usd": industry_seat_yr,
         })
     print(f"  net-new map dots: {len(net_new_dots)} Form D biotechs geocoded from SEC HQ "
-          f"(of {len(private_radar)} net-new)")
+          f"(of {len(private_radar)} net-new); est. {_shortusd(net_new_est_arr)} net-new ARR "
+          f"(~$600K/seat proxy, separate from headcount total)")
     # fresh IPO / M&A issuers not on the map (context counts only)
     ipo_net_new = sum(1 for nn in IPO_FILINGS if nn not in on_map)
     ma_net_new = sum(1 for nn in MA_FILINGS if nn not in on_map)
@@ -1621,6 +1635,8 @@ def main():
         "private_radar": private_radar[:150],
         "private_radar_total": len(private_radar),
         "net_new_dots": net_new_dots,
+        "net_new_est_arr_usd": net_new_est_arr,
+        "net_new_capital_per_seat_usd": cap_per_seat,
         "private_radar_ipo_net_new": ipo_net_new,
         "private_radar_ma_net_new": ma_net_new,
         "subfield_index": build_subfield_index(),

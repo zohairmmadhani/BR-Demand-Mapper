@@ -289,6 +289,10 @@ LAYER_LABEL = {
 
 # Pre-lowercased modality vocabulary (built once from config).
 _MODALITY_TERMS = {field: [kw.lower() for kw in kws] for field, kws in C.MODALITY_TERMS.items()}
+# Whole-word matching: a keyword must not sit inside a longer word ("bite" must
+# not fire on "trilobite", "lnp" not on another token).
+_MODALITY_RX = {field: re.compile(r"(?<![a-z0-9])(?:%s)(?![a-z0-9])" % "|".join(
+    re.escape(kw.strip()) for kw in kws)) for field, kws in _MODALITY_TERMS.items()}
 
 
 def detect_modalities(*texts):
@@ -302,11 +306,9 @@ def detect_modalities(*texts):
     if not blob:
         return set()
     hits = set()
-    for field, kws in _MODALITY_TERMS.items():
-        for kw in kws:
-            if kw in blob:
-                hits.add(field)
-                break
+    for field, rx in _MODALITY_RX.items():
+        if rx.search(blob):
+            hits.add(field)
     return hits
 
 
@@ -456,6 +458,7 @@ EPMC_PEN = {}
 # for a given org's department, the peer win closest to what that group researches.
 DEPT_PAPERS = {}
 FIELD_WINS = {}
+DEPT_WINS = {}
 
 _WIN_STOP = set((
     "the a an of and or to in for with on by from into within via using use study "
@@ -583,12 +586,20 @@ def texture_fields(i):
                               "reviews": sd.get("reviews", 0), "capped": bool(sd.get("capped"))}
             win, terms, matched = match_field_win(i.get("ror_id"), s["name"])
             if win:
-                d["win"] = {k: win.get(k) for k in ("title", "venue", "org", "cites", "year")}
+                d["win"] = {k: win.get(k) for k in ("title", "venue", "org", "cites", "year",
+                                                    "id", "lead", "funders", "type") if win.get(k)}
                 d["win"]["matched"] = matched
                 if terms:
                     d["win"]["terms"] = terms
             return d
-        out["dept_texture"] = {"beachhead": [keep(s) for s in beach],
+        own = DEPT_WINS.get(i.get("ror_id")) or {}
+        def keep_on(s):
+            d = keep(s)
+            ow = [w for w in (own.get(s["name"]) or []) if w.get("venue")][:2]
+            if ow:
+                d["own_wins"] = ow
+            return d
+        out["dept_texture"] = {"beachhead": [keep_on(s) for s in beach],
                                "expansion": [keep(s) for s in expand]}
     papers = [p for p in (tx.get("top_br_papers") or []) if p.get("venue")]
     if papers:
@@ -1429,13 +1440,14 @@ def main():
     # popup as a "not scored" line) but is NOT a demand factor — the score ranks DEMAND
     # only. Compute the ROI here for display; it is intentionally never added to `raw`,
     # so it cannot enter the percentile blend, the score, or its breakdown.
-    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS, DEPT_SEATS
+    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS, DEPT_SEATS, DEPT_WINS
     DEPT_SEATS = load("dept_seats.json", required=False) or {}
     if DEPT_SEATS:
         _nds = sum(1 for v in DEPT_SEATS.values() if v.get("done"))
         print(f"  dept seats: {_nds} orgs with real per-department headcounts + dept preprints/reviews")
     FIELD_WINS = load("field_wins.json", required=False) or {}
     DEPT_PAPERS = load("dept_papers.json", required=False) or {}
+    DEPT_WINS = load("dept_wins.json", required=False) or {}
     if FIELD_WINS and DEPT_PAPERS:
         _ndp = sum(1 for v in DEPT_PAPERS.values() if (v.get("depts")))
         print(f"  field wins: {len(FIELD_WINS)} fields; dept papers: {_ndp} orgs for semantic case-study matching")

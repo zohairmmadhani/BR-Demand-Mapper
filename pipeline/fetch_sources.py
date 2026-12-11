@@ -639,12 +639,15 @@ def fetch_preprints():
 
 # --- complex-modality preprint enrichment: version history, dates, contact ---
 _PRE_MODALITY = {f: [k.lower() for k in kws] for f, kws in C.MODALITY_TERMS.items()}
+# whole-word matching, so "bite" does not fire on "trilobite"
+_PRE_MODALITY_RX = {f: re.compile(r"(?<![a-z0-9])(?:%s)(?![a-z0-9])" % "|".join(re.escape(k.strip()) for k in kws))
+                    for f, kws in _PRE_MODALITY.items()}
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 
 
 def _text_modalities(*texts):
     blob = " ".join(t for t in texts if t).lower()
-    return sorted({f for f, kws in _PRE_MODALITY.items() if any(k in blob for k in kws)})
+    return sorted(f for f, rx in _PRE_MODALITY_RX.items() if rx.search(blob))
 
 
 def _scrape_corr_email(jatsxml_url):

@@ -70,30 +70,42 @@ def subfield_id_map():
     return out
 
 
+def _paper(w):
+    """One BioRender-crediting paper as a mini case study: who, where, how cited,
+    and who funded it (OpenAlex `funders`)."""
+    loc = (w.get("primary_location") or {}).get("source") or {}
+    au = w.get("authorships") or []
+    org = ""
+    for a in au:
+        insts = a.get("institutions") or []
+        if insts:
+            org = insts[0].get("display_name") or ""
+            break
+    corr = [a for a in au if a.get("is_corresponding")]
+    lead = (corr[-1] if corr else (au[-1] if au else {})).get("author") or {}
+    return {
+        "title": (w.get("title") or "")[:160],
+        "year": w.get("publication_year"),
+        "cites": w.get("cited_by_count", 0),
+        "venue": (loc.get("display_name") or "")[:80],
+        "org": org[:60],
+        "id": w.get("doi") or w.get("id"),
+        "type": w.get("type") or "",
+        "lead": (lead.get("display_name") or "")[:40],
+        "funders": [f.get("display_name") for f in (w.get("funders") or []) if f.get("display_name")][:3],
+    }
+
+
+WIN_SELECT = ("id,doi,title,type,publication_year,cited_by_count,"
+              "primary_location,authorships,funders")
+
+
 def field_wins(subfield_id, n=6):
     base = ("from_publication_date:%s,concepts.id:%s,primary_topic.subfield.id:%s,"
             "fulltext.search:biorender" % (_window_start(), BIOMED, subfield_id))
     r = _get("/works", {"filter": base, "sort": "cited_by_count:desc", "per-page": n,
-                        "select": "id,title,publication_year,cited_by_count,"
-                                  "primary_location,authorships"})
-    papers = []
-    for w in (r.get("results") or []):
-        loc = (w.get("primary_location") or {}).get("source") or {}
-        org = ""
-        for a in (w.get("authorships") or []):
-            insts = a.get("institutions") or []
-            if insts:
-                org = insts[0].get("display_name") or ""
-                break
-        papers.append({
-            "title": (w.get("title") or "")[:160],
-            "year": w.get("publication_year"),
-            "cites": w.get("cited_by_count", 0),
-            "venue": (loc.get("display_name") or "")[:80],
-            "org": org[:60],
-            "id": w.get("id"),
-        })
-    return papers
+                        "select": WIN_SELECT})
+    return [_paper(w) for w in (r.get("results") or [])]
 
 
 def _load():

@@ -980,6 +980,23 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .v2-nt{font-size:13.5px;font-weight:800;color:var(--ink)}
 .v2-nt span{font-weight:600;font-size:12px;color:var(--ink-soft);margin-left:6px}
 .v2-nd{font-size:12px;line-height:1.45;color:var(--ink-faint);margin-top:3px}
+.v2-tile.er{border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.05)}
+.v2-sub{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint);margin:11px 0 3px;padding-top:9px;border-top:1px solid var(--border)}
+.v2-sub.hot{color:#fbbf24}
+.v2-due{display:flex;gap:9px;align-items:flex-start;margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--ink-soft)}
+.v2-when{flex:0 0 74px;font-weight:800;font-size:12px;color:var(--ink);line-height:1.2}
+.v2-when small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-faint);margin-top:1px}
+.v2-due.near .v2-when{color:#fbbf24}
+.v2-what{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.v2-what b{color:var(--ink)}
+.v2-what a,.v2-win a,.v2-case a{color:var(--accent-2);white-space:nowrap;text-decoration:none}
+.v2-more summary{cursor:pointer;font-size:11.5px;color:var(--ink-faint);margin-top:6px}
+.v2-win{margin:6px 0 2px;padding:7px 9px;border-radius:8px;background:rgba(34,197,94,.07);font-size:12.5px;color:var(--ink-soft)}
+.v2-win b,.v2-case b{color:var(--ink)}
+.v2-wt{font-size:12px;line-height:1.4;color:var(--ink-soft);margin-top:2px;overflow-wrap:anywhere}
+.v2-wm{font-size:11.5px;line-height:1.45;color:var(--ink-faint);margin-top:3px;overflow-wrap:anywhere}
+.v2-case{padding:8px 10px;border-radius:8px;background:var(--chip);font-size:12.5px;color:var(--ink-soft)}
+.v2-k{display:inline-block;min-width:78px;font-weight:700;color:var(--ink-soft)}
 .v2-det{border:1px solid var(--border);border-radius:10px;margin:7px 0;background:rgba(148,163,184,.045)}
 .v2-det summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:13px;color:var(--ink);display:flex;align-items:baseline;gap:6px}
 .v2-det summary::-webkit-details-marker{display:none}
@@ -988,7 +1005,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .v2-det summary span{font-size:11.5px;color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .v2-detb{padding:0 12px 11px}
 /* uniform bump: scales every bit of drawer text ~13% */
-#drawerInner{zoom:1.13}
 #drawerInner .sec h4{font-size:15.5px}
 #drawerInner .nxbul{font-size:13.5px}
 #drawerInner .nxfield{font-size:15px}
@@ -1190,6 +1206,95 @@ function incomingDemandByField(i){
     });
   });
   return out;
+}
+// bioRxiv / medRxiv category -> department (OpenAlex subfield) names. Curated, editable.
+const CATEGORY_FIELDS = {
+  "cancer biology":["Oncology","Cancer Research"], "oncology":["Oncology","Cancer Research"],
+  "immunology":["Immunology"], "allergy and immunology":["Immunology"],
+  "microbiology":["Microbiology","Microbiology (medical)","Infectious Diseases","Virology","Parasitology"],
+  "infectious diseases":["Infectious Diseases","Virology","Microbiology (medical)"], "hiv aids":["Infectious Diseases","Virology"],
+  "molecular biology":["Molecular Biology"], "biochemistry":["Biochemistry","Molecular Biology"],
+  "genomics":["Genetics","Molecular Biology"], "genetics":["Genetics"], "genetic and genomic medicine":["Genetics"],
+  "cell biology":["Cell Biology","Molecular Biology"], "developmental biology":["Developmental Biology","Cell Biology"],
+  "neuroscience":["Cellular and Molecular Neuroscience","Cognitive Neuroscience","Clinical Neurology","Neurology"], "neurology":["Clinical Neurology","Neurology"],
+  "pharmacology and toxicology":["Pharmacology","Pharmacology (medical)"], "pharmacology and therapeutics":["Pharmacology","Pharmacology (medical)"],
+  "bioengineering":["Biomedical Engineering","Biomaterials"], "plant biology":["Plant Science"],
+  "evolutionary biology":["Ecology, Evolution, Behavior and Systematics"], "ecology":["Ecology","Ecology, Evolution, Behavior and Systematics"],
+  "paleontology":["Paleontology"], "hematology":["Hematology"], "radiology and imaging":["Radiology, Nuclear Medicine and Imaging"],
+  "respiratory medicine":["Pulmonary and Respiratory Medicine"], "gastroenterology":["Gastroenterology","Hepatology"],
+  "cardiovascular medicine":["Cardiology and Cardiovascular Medicine"], "physiology":["Physiology (medical)","Physiology"],
+  "occupational and environmental health":["Public Health, Environmental and Occupational Health"], "public and global health":["Public Health, Environmental and Occupational Health"],
+  "epidemiology":["Epidemiology","Public Health, Environmental and Occupational Health"], "endocrinology":["Endocrinology, Diabetes and Metabolism"],
+  "rheumatology":["Rheumatology"], "nephrology":["Nephrology"], "ophthalmology":["Ophthalmology"], "dermatology":["Dermatology"],
+  "psychiatry and clinical psychology":["Psychiatry and Mental health","Clinical Psychology"], "surgery":["Surgery"], "pediatrics":["Pediatrics, Perinatology and Child Health"],
+};
+// Trial condition keywords -> department names (first rule that matches wins the priority). Curated, editable.
+const CONDITION_FIELDS = [
+  [/myeloma|leukemi|leukaemi|lymphoma|b[- ]cell|myelodysplas|hematolog|haematolog/i, ["Hematology","Oncology","Cancer Research"]],
+  [/glioma|glioblastoma|leptomeningeal|brain tumou?r|neuroblastoma/i, ["Oncology","Cancer Research","Clinical Neurology","Neurology"]],
+  [/cancer|tumou?r|carcinoma|sarcoma|melanoma|nsclc|neoplasm|metasta|malignan|mesothelioma/i, ["Oncology","Cancer Research"]],
+  [/lupus nephritis|renal|kidney/i, ["Nephrology","Rheumatology","Immunology"]],
+  [/lupus|autoimmun|arthritis|scleroderma|systemic sclerosis|myositis|sj[oö]gren|vasculitis/i, ["Rheumatology","Immunology"]],
+  [/alzheimer|parkinson|multiple sclerosis|myasthenia|amyotrophic|epilep|stroke|neuro/i, ["Clinical Neurology","Neurology","Cellular and Molecular Neuroscience"]],
+  [/sickle|thalass|hemophil|haemophil|anemia|anaemia/i, ["Hematology","Genetics"]],
+  [/heart|cardi|amyloid|cholesterol|hyperlipid/i, ["Cardiology and Cardiovascular Medicine"]],
+  [/hiv|hepatitis b|infection|virus|viral/i, ["Infectious Diseases","Virology"]],
+  [/liver|hepat/i, ["Hepatology","Gastroenterology"]],
+  [/lung|pulmon|asthma|cystic fibrosis/i, ["Pulmonary and Respiratory Medicine"]],
+  [/retin|macular|ocular|eye/i, ["Ophthalmology"]],
+  [/diabet|obesity/i, ["Endocrinology, Diabetes and Metabolism"]],
+];
+// Organ-specific fallbacks for cancers ("lung cancer" belongs to Oncology first, then the organ department).
+const ORGAN_FIELDS = [
+  [/lung|nsclc/i,"Pulmonary and Respiratory Medicine"], [/liver|hepato|cholangio/i,"Hepatology"], [/colorectal|gastric|esophag|pancrea/i,"Gastroenterology"],
+  [/prostate|bladder|urothelial|renal cell/i,"Urology"], [/breast|ovarian|cervical|endometri/i,"Obstetrics and Gynecology"], [/melanoma|skin/i,"Dermatology"],
+];
+// Records that create a figure deadline, placed in ONE of the org's listed departments.
+//   byDept[name] = [{sort, when, html, cls}]   more[name] = {n, since, cats}  (other recent preprints, by category)
+function deptDeadlines(i, names){
+  const have=new Set(names), byDept={}, more={}, now=new Date();
+  const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const pd=x=>{ if(!x) return null; const m=/^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(x); return m?new Date(+m[1],+m[2]-1,+(m[3]||1)):null; };
+  const my=d=>`${MON[d.getMonth()]} ${d.getFullYear()}`;
+  const mo=d=>Math.round((d-now)/2629800000);
+  const inMo=m=>m===0?"this month":(m>0?`in ${m} mo`:`${-m} mo ago`);
+  const pick=c=>c.find(f=>have.has(f));
+  const cut=(t,n)=>{ t=(t||"").trim(); return t.length>n?t.slice(0,n-1).trimEnd()+"…":t; };
+  const a=u=>u?` <a href="${esc(/^https?:/.test(u)?u:"https://doi.org/"+u)}" target="_blank" rel="noopener">open &#8599;</a>`:"";
+  const xwalk=mods=>{ const c=[]; (mods||[]).forEach(m=>(MODALITY_FIELDS[m]||[]).forEach(f=>c.push(f))); return c; };
+  const push=(n,x)=>(byDept[n]=byDept[n]||[]).push(x);
+  (i.ct_trials_list||[]).forEach(t=>{
+    if(/withdrawn|terminated|suspended/i.test(t.status||"")) return;
+    const cond=t.condition||""; let c=[];
+    CONDITION_FIELDS.forEach(r=>{ if(r[0].test(cond)) r[1].forEach(f=>c.push(f)); });
+    ORGAN_FIELDS.forEach(r=>{ if(r[0].test(cond)) c.push(r[1]); });
+    let n=pick(c), basis="condition";
+    if(!n&&!c.length){ n=pick(xwalk(t.modalities)); basis="modality"; }
+    if(!n) return;
+    const rd=pd(t.readout); if(!rd) return;
+    const m=mo(rd); if(m<-12||m>36) return;   // only dates close enough to act on
+    const mods=(t.modalities||[]).map(shortModality).join(", ");
+    const what={"Publication":"results paper and figures","Investor":"data readout for investors","Regulatory / commercial":"regulatory and launch material"}[t.moment]||"results figures";
+    const label=m<0?"Trial read out":(/completed/i.test(t.status||"")?"Trial completes":"Trial readout");
+    push(n,{sort:m<0?(-m)*0.5:m, cls:(m<=12?"near":"far"), when:`${my(rd)}<small>${inMo(m)}</small>`,
+      html:`<b>${label}</b> &middot; ${esc(t.phase&&t.phase!=="Na"?t.phase:"trial")}${mods?` &middot; ${esc(mods)}`:""} &mdash; ${esc(cut(cond,60))} <span class="v2-dim">&rarr; ${what}${basis==="modality"?"; placed by modality":""}</span>${a(t.link)}`});
+  });
+  (i.triggers||[]).forEach(t=>{
+    if(t.type!=="preprint") return;
+    const e=t.extra||{}; if(e.published_doi) return;
+    const cat=(e.category||"").toLowerCase(), cf=CATEGORY_FIELDS[cat];
+    const isMod=(t.modalities||[]).length>0;
+    let n=cf?pick(cf):null, basis="category";
+    if(!n&&!cf&&isMod){ n=pick(xwalk(t.modalities)); basis="modality"; }
+    if(!n) return;
+    const v1=pd(e.v1_date||t.date); if(!v1) return;
+    if(!isMod){ const x=(more[n]=more[n]||{n:0,since:v1,cats:[]}); x.n++; if(v1<x.since) x.since=v1; if(cat&&x.cats.indexOf(cat)<0&&x.cats.length<2) x.cats.push(cat); return; }
+    const dueD=new Date(v1.getFullYear(), v1.getMonth()+6, 1), m=mo(dueD), nv=+e.n_versions||1, ld=pd(e.latest_date);
+    const mods=t.modalities.map(shortModality).join(", ");
+    push(n,{sort:Math.abs(m)+0.25, cls:(m<=6?"near":"far"), when:`~${my(dueD)}<small>${m<0?"journal version due":inMo(m)}</small>`,
+      html:`<b>Preprint${nv>1?` in revision (v${nv}${ld?`, ${my(ld)}`:""})`:""}</b> &middot; ${esc(mods)} &mdash; ${esc(cut(t.title,85))} <span class="v2-dim">&rarr; journal figures; posted ${my(v1)}${basis==="modality"?"; placed by modality":""}</span>${a(e.link||t.ref)}`});
+  });
+  return {byDept, more};
 }
 // short modality label (strip the parenthetical)
 function shortModality(m){ return (m||"").split(" (")[0].split(" / ")[0]; }
@@ -2261,7 +2366,6 @@ function drawDrawer(i){
   </div>`;
 
   /* ---------- 2. DEPARTMENTS ---------- */
-  const incoming=incomingDemandByField(i);
   const sfIdx=(SUM&&SUM.subfield_index)||{};
   const selfName=(i.name||"").toLowerCase();
   // Data-heavy fields live in charts (BioRender Graphing); the rest draw mechanisms (figures). Curated, editable.
@@ -2270,24 +2374,46 @@ function drawDrawer(i){
   const HAND_HOURS=10;                              // BioRender's published low-end claim per complex figure
   const schemRate=(pen&&pen.all_works)?(pen.schematic_works||0)/pen.all_works:0;   // share of papers with a schematic (12-mo window)
   const meter=(have,reach)=>`<div class="v2-meter" title="${pctOf(have,reach)}% on BioRender"><i style="width:${Math.max(reach>0?100*have/reach:0,have>0?2:0).toFixed(1)}%"></i></div>`;
+  const cut=(t,n)=>{ t=(t||"").trim(); return t.length>n?t.slice(0,n-1).trimEnd()+"…":t; };
+  const lnk=u=>{ if(!u) return ""; const h=/^https?:/.test(u)?u:("https://doi.org/"+u); return ` <a href="${esc(h)}" target="_blank" rel="noopener">open &#8599;</a>`; };
+  const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const pd=x=>{ if(!x) return null; const m=/^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(x); return m?new Date(+m[1],+m[2]-1,+(m[3]||1)):null; };
+  const my=dt=>dt?`${MON[dt.getMonth()]} ${dt.getFullYear()}`:"";
+  const NOW=new Date();
+  const moTo=dt=>dt?Math.round((dt-NOW)/2629800000):null;          // whole months from today (negative = past)
+  // What is coming due, placed in the department it belongs to (deptDeadlines above the drawer).
+  const due=deptDeadlines(i, depts.map(d=>d.s.name));
+  const dueBlock=n=>{
+    const L=(due.byDept[n]||[]).slice().sort((x,y)=>x.sort-y.sort);
+    const extra=due.more[n];
+    if(!L.length&&!extra) return "";
+    const row=x=>`<div class="v2-due ${x.cls}"><span class="v2-when">${x.when}</span><span class="v2-what">${x.html}</span></div>`;
+    const head=L.slice(0,3).map(row).join("");
+    const rest=L.slice(3);
+    const moreRows=rest.length?`<details class="v2-more"><summary>+${rest.length} more</summary>${rest.map(row).join("")}</details>`:"";
+    const exLine=extra?`<div class="v2-due soft"><span class="v2-when">next ~6 mo</span><span class="v2-what"><b>${nf(extra.n)}</b> more preprint${extra.n!==1?'s':''} posted since ${esc(my(extra.since))} <span class="v2-dim">(${esc(extra.cats.join(", "))})</span> &mdash; journal versions follow<sup>&dagger;</sup></span></div>`:"";
+    return `<div class="v2-sub hot">Coming due</div>${head}${moreRows}${exLine}`;
+  };
+  const winLine=w=>{
+    const meta=[w.cites?`${nf(w.cites)} citations`:"", w.lead?`lead: ${esc(w.lead)}`:"", (w.funders&&w.funders.length)?`funded by ${w.funders.slice(0,2).map(esc).join(", ")}`:""].filter(Boolean).join(" &middot; ");
+    return `<div class="v2-win"><b>${esc(w.venue||"Paper")}</b>${w.year?` ${w.year}`:""}${w.type==="review"?` <span class="v2-dim">review</span>`:""}${lnk(w.id)}<div class="v2-wt" title="${esc(w.title||"")}">${esc(cut(w.title,110))}</div>${meta?`<div class="v2-wm">${meta}</div>`:""}</div>`;
+  };
   let deptHtml="";
   if(pen&&dtx&&depts.length){
     const onRows=onDepts.map(d=>{
-      const q=d.seats;
-      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<b>~${nf(q.have)}</b> of ~${nf(q.reach)}`:`<b>${nf(d.s.br)}</b> papers`}</span></div>${q?meter(q.have,q.reach):""}`;
+      const q=d.seats, ow=(d.s.own_wins||[]).slice(0,1);
+      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<b>~${nf(q.have)}</b> of ~${nf(q.reach)}`:`<b>${nf(d.s.br)}</b> papers`}</span></div>${q?meter(q.have,q.reach):""}${ow.map(winLine).join("")}`;
     }).join("");
-    const ownWin=(tx.peer_papers||[])[0];
-    const ownLine=ownWin?`<div class="v2-line">Their own BioRender figure: <b>${esc(ownWin.venue||"paper")}</b>${ownWin.cites?` &middot; ${nf(ownWin.cites)} cites`:""}${ownWin.id?` <a href="${esc(ownWin.id)}" target="_blank" rel="noopener">open &#8599;</a>`:""}</div>`:"";
+    const anyOwn=onDepts.some(d=>(d.s.own_wins||[]).length);
     const onTile=onRows?`<div class="v2-tile on">
-        <div class="v2-tl"><i class="dot hv"></i>On BioRender today</div>
+        <div class="v2-tl"><i class="dot hv"></i>On BioRender today${anyOwn?` <span class="v2-dim">&middot; with each department&rsquo;s most-cited BioRender paper</span>`:""}</div>
         ${onRows}
-        ${ownLine}
         <div class="v2-line v2-dim">Same institution and licence as every open department below.</div>
       </div>`:"";
     const openCards=openDepts.map(d=>{
       const q=d.seats, n=d.s.name, e=sfIdx[n]||{}, g=isGraphing(n), lines=[];
       const stats=[];
-      if(q){ stats.push([`~${nf(q.open)}`,"open seats"]); stats.push([`${pctOf(q.have,q.reach)}%`,"on BioRender"]); }
+      if(q){ stats.push([`~${nf(q.open)}`,"open seats"]); stats.push([`${pctOf(q.have,q.reach)}%`,"of people on BioRender"]); }
       else { stats.push([nf(d.s.all),"papers / yr"]); stats.push([nf(d.s.br),"credit BioRender"]); }
       if(q&&q.preprints>0) stats.push([nf(q.preprints),"preprints / yr"]);
       if(q&&q.reviews>0)   stats.push([nf(q.reviews),"reviews / yr"]);
@@ -2296,68 +2422,50 @@ function drawDrawer(i){
       } else {
         const figs=Math.round((d.s.all||0)*schemRate);
         if(figs>=5) lines.push(`~<b>${nf(figs)}</b> schematic figures / yr &asymp; <b>${nf(figs*HAND_HOURS)} h</b> by hand<sup>*</sup>`);
-        const inc=incoming[n];
-        if(inc&&inc.length){
-          const mods=[...new Set(inc.map(x=>shortModality(x.modality)))];
-          const nt=inc.reduce((a,x)=>a+x.trials,0), np=inc.reduce((a,x)=>a+x.preprints,0);
-          const bits=[]; if(np)bits.push(`${np} preprint${np!==1?'s':''}`); if(nt)bits.push(`${nt} trial${nt!==1?'s':''}`);
-          lines.push(`<span class="v2-hot">Hard-to-draw work lands here: ${esc(mods.join(", "))}${bits.length?` (${bits.join(", ")})`:""}</span>`);
-        }
       }
       const logos=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==selfName).slice(0,3);
-      if(logos.length) lines.push(`Peers on BioRender: ${logos.map(l=>`<b>${esc(l.org)}</b>`).join(", ")}${e.n_orgs?` <span class="v2-dim">+${nf(Math.max(e.n_orgs-1,0))} orgs</span>`:""}`);
+      const peers=logos.length?`<div class="v2-sub">Same department elsewhere, on BioRender</div><div class="v2-line">${logos.map(l=>`<b>${esc(l.org)}</b> <span class="v2-dim">${nf(l.br)}</span>`).join(" &middot; ")}${e.n_orgs?` <span class="v2-dim">+${nf(Math.max(e.n_orgs-logos.length,0))} more orgs</span>`:""}<div class="v2-wm">Number = ${esc(n)} papers from that institution crediting BioRender, last 12 mo.</div></div>`:"";
       const mw=d.s.win, w=mw||((e.wins||[])[0]);
+      let cs="";
       if(w){
-        const star=(mw&&mw.matched)?` <span class="pfmatch" title="Matches this department&rsquo;s own recent topics${mw.terms&&mw.terms.length?' ('+mw.terms.map(esc).join(', ')+')':''}">&#9733; topic match</span>`:"";
-        lines.push(`Example figure paper: <b>${esc(w.venue||"paper")}</b>${w.cites?` &middot; ${nf(w.cites)} cites`:""}${star}${w.id?` <a href="${esc(w.id)}" target="_blank" rel="noopener">open &#8599;</a>`:""}`);
+        const why=(mw&&mw.matched)?`Closest in topic to this department&rsquo;s own recent papers${mw.terms&&mw.terms.length?` (${mw.terms.slice(0,4).map(esc).join(", ")})`:""}.`:`Most-cited ${esc(n)} paper crediting BioRender, last 2 years.`;
+        const who=[w.org?esc(w.org):"", w.lead?`lead: ${esc(w.lead)}`:""].filter(Boolean).join(" &middot; ");
+        const out=[w.cites?`<b>${nf(w.cites)}</b> citations`:"", (w.funders&&w.funders.length)?`funded by ${w.funders.slice(0,2).map(esc).join(", ")}`:""].filter(Boolean).join(" &middot; ");
+        cs=`<div class="v2-sub">Case study</div><div class="v2-case">
+          <div class="v2-ct"><b>${esc(w.venue||"Paper")}</b>${w.year?` ${w.year}`:""}${w.type==="review"?` <span class="v2-dim">review</span>`:""}${lnk(w.id)}</div>
+          <div class="v2-wt" title="${esc(w.title||"")}">${esc(cut(w.title,130))}</div>
+          ${who?`<div class="v2-wm"><span class="v2-k">Who</span>${who}</div>`:""}
+          ${out?`<div class="v2-wm"><span class="v2-k">Outcome</span>${out}</div>`:""}
+          <div class="v2-wm"><span class="v2-k">Why this one</span>${why}</div>
+        </div>`;
       }
       return `<div class="v2-tile">
         <div class="v2-chead"><span class="v2-cname">${esc(n)}</span><span class="v2-fit ${g?'graphing':'figures'}" title="${g?'Data-heavy field: charts and stats plots (BioRender Graphing)':'Mechanism-heavy field: pathways, schematics and diagrams (BioRender figures)'}">${g?'Graphing':'Figures'}</span></div>
         ${q?meter(q.have,q.reach):""}
         <div class="v2-grid">${stats.map(t=>`<div class="v2-stat"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>
         ${lines.map(l=>`<div class="v2-line">${l}</div>`).join("")}
+        ${dueBlock(n)}
+        ${peers}
+        ${cs}
       </div>`;
     }).join("");
     const ihBanner = ih ? `<div class="ihflag ${ih.kind==='accredited_program'?'prog':'core'}">
         <span class="ihtag">${ih.kind==='accredited_program'?'Trains its own illustrators':'In-house illustration team'}</span>
         <span class="ihtxt">${esc(ih.team)}. Faculty here can draw on in-house art.
         <a href="${esc(ih.source)}" target="_blank" rel="noopener">source</a></span></div>` : "";
+    const nErrD=(i.n_biorender_corrections||0)+(i.n_figure_retractions||0), nCoD=i.n_coauthored_errors||0;
+    const errTile=(nErrD+nCoD)>0?`<div class="v2-tile er"><div class="v2-tl">Figure errors on record &middot; 36 mo</div><div class="v2-line">${[i.n_biorender_corrections?`<b>${nf(i.n_biorender_corrections)}</b> schematic correction${i.n_biorender_corrections!==1?'s':''}`:"", i.n_figure_retractions?`<b>${nf(i.n_figure_retractions)}</b> image-duplication retraction${i.n_figure_retractions!==1?'s':''}`:"", nCoD?`<b>${nf(nCoD)}</b> corrected paper${nCoD!==1?'s':''} co-authored`:""].filter(Boolean).join(" &middot; ")} <span class="v2-dim">&mdash; institution-wide; records below.</span></div></div>`:"";
+    const anyDue=openDepts.some(d=>(due.byDept[d.s.name]||[]).length||due.more[d.s.name]);
     deptHtml=`<div class="sec v2" id="sec-depts"><h4>Departments</h4>
       ${ihBanner}
       ${onTile}
       ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Open departments &middot; largest first</div>${openCards}`:""}
-      <div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: ${allExact?`assigned to the one department they publish in most`:`where people publish in several fields, counts are scaled to the department&rsquo;s share of papers`}. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.</div>
+      ${errTile}
+      <div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: ${allExact?`assigned to the one department they publish in most`:`where people publish in several fields, counts are scaled to the department&rsquo;s share of papers`}. &ldquo;On BioRender&rdquo; = authored a paper crediting BioRender in that window, so it undercounts quiet users. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.${anyDue?` <sup>&dagger;</sup>Trial dates are the primary-completion dates registered on ClinicalTrials.gov. Preprints that reach a journal do so a median of ~6 months after posting (Abdill &amp; Blekhman, eLife 2019); records are placed in a department by the preprint&rsquo;s own bioRxiv category or the trial&rsquo;s condition, else by modality.`:""} Case studies are association, not proof BioRender caused the outcome.</div>
     </div>`;
   }
-
-  /* ---------- 3. WHY FIGURES ARE HARD HERE (complex · slow · error-prone) ---------- */
   const md=(i.modality_demand||[]).filter(m=>m.signals>0||m.trials>0).slice(0,5);
-  const nComplex=(i.n_modality_preprints||0)+(i.n_ct_trials||0);
-  const nErr=(i.n_biorender_corrections||0)+(i.n_figure_retractions||0);
-  const nCo=i.n_coauthored_errors||0;
-  const needTiles=[];
-  {
-    const bits=[]; if(i.n_modality_preprints) bits.push(`${nf(i.n_modality_preprints)} preprint${i.n_modality_preprints!==1?'s':''}`); if(i.n_ct_trials) bits.push(`${nf(i.n_ct_trials)} trial${i.n_ct_trials!==1?'s':''}`);
-    const modChips=md.map(m=>`<span class="v2-chip modterm" title="${esc(modTip(m.field))}">${esc(shortModality(m.field))}</span>`).join("");
-    needTiles.push(`<div class="v2-need cx"><div class="v2-nn">${nf(nComplex)}</div><div class="v2-nb">
-        <div class="v2-nt">Complex <span>${bits.length?bits.join(" &middot; "):"no complex-modality work caught"}</span></div>
-        <div class="v2-nd">New drug classes with no stock art &mdash; every figure is drawn from scratch.</div>
-        ${modChips?`<div class="v2-chips">${modChips}</div>`:""}</div></div>`);
-  }
-  if(pen&&(pen.schematic_works||0)>0){
-    needTiles.push(`<div class="v2-need sl"><div class="v2-nn">${shortUSD(pen.schematic_works*HAND_HOURS)}<small> h</small></div><div class="v2-nb">
-        <div class="v2-nt">Slow <span>~${nf(pen.schematic_works)} schematic papers / yr</span></div>
-        <div class="v2-nd">Hours by hand at ~${HAND_HOURS} h per complex figure<sup>*</sup>. ${pen.true_pct!=null?`${pen.true_pct}% of these papers already credit BioRender.`:""}</div></div></div>`);
-  }
-  needTiles.push(`<div class="v2-need er"><div class="v2-nn">${nf(nErr+nCo)}</div><div class="v2-nb">
-      <div class="v2-nt">Error-prone <span>published figure fixes &middot; 36 mo</span></div>
-      <div class="v2-nd">${(nErr+nCo)>0
-        ? [i.n_biorender_corrections?`${nf(i.n_biorender_corrections)} schematic correction${i.n_biorender_corrections!==1?'s':''}`:"", i.n_figure_retractions?`${nf(i.n_figure_retractions)} image-duplication retraction${i.n_figure_retractions!==1?'s':''}`:"", nCo?`${nf(nCo)} corrected paper${nCo!==1?'s':''} co-authored`:""].filter(Boolean).join(" &middot; ")+"."
-        : "No schematic corrections or image-duplication retractions on record."}</div></div></div>`);
-  const needsHtml=`<div class="sec v2" id="sec-needs"><h4>Why figures are hard here</h4>
-    ${needTiles.join("")}
-    ${emptyNote}
-  </div>`;
+  const needsHtml="";
 
   /* ---------- 4. EVIDENCE (collapsed) ---------- */
   const modRows=md.map(m=>{
@@ -2368,11 +2476,11 @@ function drawDrawer(i){
   const det=(n,label,hint,body)=>`<details class="v2-det"><summary><b>${nf(n)}</b> ${label}<span>${hint}</span></summary><div class="v2-detb">${body}</div></details>`;
   const evid=[
     trigCards.length?det(trigCards.length,`flagged record${trigCards.length!==1?'s':''}`,"titles, dates, DOIs, authors",`${rxCost}<div class="trigwrap">${trigCards.join("")}</div>`):"",
-    trials.length?det(i.n_ct_trials||trials.length,`complex-modality trial${(i.n_ct_trials||trials.length)!==1?'s':''}`,"phase, est. readout, contacts",`<div class="ttable">${trialRows}</div><div class="srcnote" style="margin-top:6px">Readout dates are estimated from phase + start date. Contacts are those printed on each ClinicalTrials.gov record.</div>`):"",
+    trials.length?det(i.n_ct_trials||trials.length,`complex-modality trial${(i.n_ct_trials||trials.length)!==1?'s':''}`,"phase, est. readout, contacts",`<div class="ttable">${trialRows}</div><div class="srcnote" style="margin-top:6px">Readout = primary-completion date registered on ClinicalTrials.gov. Contacts are those printed on each ClinicalTrials.gov record.</div>`):"",
     md.length?det(md.length,`complex modalit${md.length!==1?'ies':'y'}`,"activity and figure errors",modRows):"",
     coErrs.length?det(coErrs.length,`corrected paper${coErrs.length!==1?'s':''} co-authored`,"filed under another org&rsquo;s lab",provRows):"",
   ].filter(Boolean).join("");
-  const evidHtml=evid?`<div class="sec v2" id="sec-evidence"><h4>Evidence</h4>${evid}</div>`:"";
+  const evidHtml=(evid||emptyNote)?`<div class="sec v2" id="sec-evidence"><h4>All records</h4>${evid}${emptyNote}</div>`:"";
 
   /* ---------- assemble ---------- */
   const d=document.getElementById("drawerInner");

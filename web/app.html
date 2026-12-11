@@ -774,6 +774,23 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .pfwin b{color:var(--ink)}
 .pfwin .pft{display:block;color:var(--ink-faint);font-size:11.5px;margin-top:1px}
 .pfwin .pfmatch{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;color:var(--accent);background:var(--chip2,rgba(0,0,0,.04));border:1px solid var(--border);border-radius:6px;padding:0 5px;vertical-align:middle;cursor:help}
+/* net-new (Form D) map dots: drawer + left-rail note */
+.nndot svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.nnbadge{display:inline-block;margin:2px 0 10px;font-size:11px;font-weight:700;color:#7c3aed;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);border-radius:999px;padding:2px 10px}
+.nnbadge.fresh{color:#15803d;background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.4)}
+.nnrow{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-bottom:1px solid var(--border)}
+.nnrow span{color:var(--ink-soft)} .nnrow b{color:var(--ink);text-align:right}
+.nnlink{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--accent-2);text-decoration:none;font-weight:600}
+.nnlink:hover{text-decoration:underline}
+.nnwhy p{font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin:6px 0}
+.nnwhy .nnplay{color:var(--ink)}
+.nnapprox{font-size:10px;color:var(--ink-faint);font-weight:400;cursor:help}
+.nnrail{padding:2px 2px 6px}
+.nnrailhead{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);margin-bottom:4px}
+.nndiag{width:11px;height:11px;flex:none;transform:rotate(45deg);background:rgba(255,255,255,.55);border:2px solid #22c55e;border-radius:2px}
+.nnrailnote{font-size:11.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:7px}
+.nntoggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);cursor:pointer;user-select:none}
+.nntoggle input{margin:0}
 /* recent-win "reach out now" badge + callout */
 .rwbadge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ea580c,#f59e0b);
   border-radius:999px;padding:3px 9px;margin-right:6px;white-space:nowrap}
@@ -888,7 +905,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <nav class="railnav" id="railNav">
       <a data-go="sec-filters">Filters</a>
       <a data-go="sec-top">Top targets</a>
-      <a data-go="sec-raises">Fresh raises</a>
     </nav>
 
     <span class="railanchor" id="sec-filters"></span>
@@ -929,15 +945,11 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 
     <div class="rule"></div>
 
-    <span class="railanchor" id="sec-raises"></span>
-    <!-- GENERAL: net-new private biotech discovery from SEC Form D raises -->
-    <div class="byfield">
-      <div class="listhead">
-        <h2>Fresh capital raises</h2>
-        <span class="sub">net-new · SEC Form D</span>
-      </div>
-      <div class="bfnote">Biotech/pharma companies that filed a recent <b>SEC Form D</b> (a capital-raise notice) and are <b>not on the map yet</b> &mdash; net-new accounts with fresh budget, exactly the private, early-stage firms a paper-based view misses. Skews private; a few are public placements (ticker in the name). Amount and date are each company's own filing.</div>
-      <div class="bflist" id="raisesList"></div>
+    <!-- NET-NEW note: Form D raisers now live on the map as their own dots -->
+    <div class="nnrail">
+      <div class="nnrailhead"><span class="nndiag"></span><b id="nnCount">Net-new raises</b></div>
+      <div class="nnrailnote">Private biotech/pharma that just filed an <b>SEC Form D</b> (a capital raise) and have no papers yet are plotted as hollow diamonds &mdash; green = raised in the last 3 months. Click one for the raise, the filing and the play. They&rsquo;re net-new, so they&rsquo;re not in the seat-expansion total.</div>
+      <label class="nntoggle"><input type="checkbox" id="nnToggle" checked> Show net-new raises on map</label>
     </div>
 
   </div>
@@ -1016,6 +1028,8 @@ let selEntities = new Set();          // empty = all entity types
 const SIG_DEFAULT_HURDLE = 0;   // bracket index: loosest (any of this signal)
 const markers = new Map();           // ror_id -> circleMarker
 let ranked = [];                     // current live ranking
+let NETNEW = [];                     // net-new Form D biotechs (no papers), map dots
+let netNewLayer = null, selectedNetNew = null, netNewOn = true;
 
 // fixed display order for the region batches (CRM-style grouping)
 const REGION_ORDER = ["United States","Canada","Europe","Asia-Pacific","Middle East & Africa","Latin America","Other"];
@@ -1517,7 +1531,7 @@ function updateBandHint(){
   h.textContent = selBands.size ? [...selBands].map(k=>bandMeta(k).hint).join("  ")
     : "BioRender sells per seat; size ≈ how many researchers here could use one.";
 }
-function refreshRail(){ updateBandHint(); renderMarkers(); renderList(); }
+function refreshRail(){ updateBandHint(); renderMarkers(); renderNetNew(); renderList(); }
 function afterFilter(){ refreshRail(); }
 function railRow(i, n){
   const el=document.createElement("div");
@@ -1584,39 +1598,6 @@ function peerProofFor(i){
   const win=w?`${w.venue||""}${w.cites?" · "+w.cites+" cites":""}${w.org?" · "+w.org:""} — ${w.title||""}`:"";
   return {field:pick.name, share:(e.share_pct!=null?e.share_pct+"%":""), peers, win};
 }
-// Reads SUM.private_radar: biotech/pharma Form D filers NOT already on the map
-// (net-new discovery), ranked by amount raised. Top 10 + expand-in-place.
-function renderRaises(){
-  const host=document.getElementById("raisesList");
-  if(!host) return;
-  const nf=v=>Math.round(v||0).toLocaleString();
-  const usd=v=> !v?"" : "$"+(v>=1e9?(v/1e9).toFixed(1)+"B":v>=1e6?Math.round(v/1e6)+"M":v>=1e3?Math.round(v/1e3)+"K":nf(v));
-  const rows=(SUM&&SUM.private_radar)||[];
-  if(!rows.length){ host.innerHTML=`<div class="bfempty">No Form D data available.</div>`; return; }
-  const tot=(SUM&&SUM.private_radar_total)||rows.length;
-  const TOP=10;
-  const rowHtml=e=>{
-    const amt=e.amount_usd?`<span class="bfpct">${usd(e.amount_usd)}</span>`:`<span class="bfpct" style="opacity:.45">—</span>`;
-    const link=e.url?` &middot; <a href="${esc(e.url)}" target="_blank" rel="noopener">EDGAR</a>`:"";
-    return `<div class="bfrow">
-      <div class="bftop"><span class="bfname">${esc(e.name)}</span>${amt}</div>
-      <div class="bfmeta">${esc(e.industry||"Biotech")} &middot; filed ${esc(e.date||"")}${link}</div></div>`;
-  };
-  const top=rows.slice(0,TOP).map(rowHtml).join("");
-  const rest=rows.slice(TOP).map(rowHtml).join("");
-  const lbl=`Show all ${rows.length}${tot>rows.length?` of ${nf(tot)}`:``}`;
-  const more=rows.length>TOP
-    ? `<div class="bfrest" id="raisesRest" hidden>${rest}</div>
-       <button class="bfmore" id="raisesMore">${lbl}</button>`
-    : "";
-  host.innerHTML=top+more;
-  const btn=document.getElementById("raisesMore"), box=document.getElementById("raisesRest");
-  if(btn&&box) btn.onclick=()=>{
-    const open=!box.hasAttribute("hidden");
-    if(open){ box.setAttribute("hidden",""); btn.textContent=lbl; }
-    else { box.removeAttribute("hidden"); btn.textContent="Show top 10 only"; }
-  };
-}
 function exportRail(){
   const cols=["rank","institution","city","country","segment","size_band","region","demand_fit","tier",
     "seat_expansion_arr_usd","addressable_seats","current_seats","headroom_seats","seats_source","ror_id",
@@ -1657,23 +1638,86 @@ function renderMarkers(){
   });
 }
 
+/* ---------- NET-NEW layer: Form D biotechs with fresh money but no papers ----------
+   These aren't scored orgs (no author-seat count), so they get their own hollow
+   diamond markers — sized by raise, coloured by how recent it is. A click opens a
+   lightweight drawer: the raise, the SEC filing, and an honest "seats TBD" note. */
+function netNewColor(days){
+  if(days==null) return "#8b5cf6";          // unknown date → violet
+  if(days<=90)  return "#22c55e";            // fresh (≤3 mo) → green "act now"
+  if(days<=365) return "#f59e0b";            // this year → amber
+  return "#94a3b8";                          // older → grey
+}
+function netNewSize(amt){ return Math.max(13,Math.min(30,13+Math.sqrt((amt||0)/700000))); }
+function renderNetNew(){
+  if(!netNewLayer) return;
+  netNewLayer.clearLayers();
+  if(!netNewOn || !shapeOn("Company")){ return; }   // ride the Company shape toggle
+  NETNEW.forEach((n,idx)=>{
+    if(n.lat==null) return;
+    const d=netNewSize(n.amount_usd), col=netNewColor(n.days_ago), sel=(selectedNetNew===idx);
+    const m=d/2, pts=`${m},${d*0.1} ${d*0.9},${m} ${m},${d*0.9} ${d*0.1},${m}`;
+    // hollow diamond (fill none) so it reads as a different class of thing from scored orgs
+    const svg=`<svg width="${d}" height="${d}" viewBox="0 0 ${d} ${d}" xmlns="http://www.w3.org/2000/svg">`+
+      `<polygon points="${pts}" fill="${sel?col:"rgba(255,255,255,.55)"}" stroke="${sel?"#0f172a":col}" stroke-width="${sel?3:2.2}" stroke-linejoin="round"/></svg>`;
+    const mk=L.marker([n.lat,n.lng],{icon:L.divIcon({html:`<div class="mk nndot">${svg}</div>`,className:"mkwrap",iconSize:[d,d],iconAnchor:[d/2,d/2]}),keyboard:false});
+    const usd=n.amount_usd?("$"+(n.amount_usd>=1e9?(n.amount_usd/1e9).toFixed(1)+"B":Math.round(n.amount_usd/1e6)+"M")):"undisclosed";
+    const ago=n.days_ago==null?"":(n.days_ago===0?"today":n.days_ago+"d ago");
+    mk.bindTooltip(`<b>${esc(n.name)}</b><br>Net-new · raised ${usd}${ago?" · "+ago:""}<br><i>no papers yet — seats TBD</i>`,{direction:"top"});
+    mk.on("click",()=>selectNetNew(idx,false));
+    mk.addTo(netNewLayer);
+  });
+}
+function selectNetNew(idx, pan){
+  selectedNetNew=idx; selected=null;              // clear any scored-org selection
+  const n=NETNEW[idx]; if(!n) return;
+  if(pan && n.lat!=null) MAP.setView([n.lat,n.lng], Math.max(MAP.getZoom(),5),{animate:true});
+  renderMarkers(); renderNetNew();
+  drawNetNewDrawer(n);
+  document.getElementById("drawer").classList.add("open");
+}
+function drawNetNewDrawer(n){
+  const usd=n.amount_usd?("$"+(n.amount_usd>=1e9?(n.amount_usd/1e9).toFixed(1)+"B":n.amount_usd>=1e6?Math.round(n.amount_usd/1e6)+"M":Math.round(n.amount_usd/1e3)+"K")):"undisclosed";
+  const ago=n.days_ago==null?"":(n.days_ago===0?"today":n.days_ago+" days ago");
+  const where=[n.city,n.state].filter(Boolean).join(", ");
+  const fresh=(n.days_ago!=null&&n.days_ago<=90);
+  const loc=where?`${esc(where)}${n.located===false?' <span class="nnapprox" title="Approximate — placed at the company&rsquo;s state/metro centroid from its SEC address">(approx)</span>':''}`:"location unknown";
+  const html=`
+    <div class="dwname">${esc(n.name)}</div>
+    <div class="nnbadge ${fresh?'fresh':''}">Net-new &middot; just raised${fresh?' &middot; reach out now':''}</div>
+    <div class="sec">
+      <div class="nnrow"><span>Capital raised</span><b>${usd}</b></div>
+      <div class="nnrow"><span>Filed</span><b>${n.date?esc(n.date)+(ago?` (${ago})`:""):"—"}</b></div>
+      <div class="nnrow"><span>HQ</span><b>${loc}</b></div>
+      <div class="nnrow"><span>Type</span><b>${esc(n.industry||"Biotech / pharma")} &middot; Company (industry pricing)</b></div>
+      ${n.url?`<a class="nnlink" href="${esc(n.url)}" target="_blank" rel="noopener">View SEC Form D filing &rarr;</a>`:""}
+    </div>
+    <div class="sec nnwhy">
+      <h4>Why it&rsquo;s here</h4>
+      <p>A biotech/pharma company that just filed an <b>SEC Form D</b> (a capital-raise notice) and has <b>no research footprint yet</b> &mdash; the kind of private, early-stage account a paper-based view can&rsquo;t see. Fresh money means hiring, a pipeline to communicate, and investor &amp; regulatory figures incoming.</p>
+      <p class="nnplay"><b>Play:</b> ${fresh?"land now while the budget is fresh":"warm net-new"} &mdash; self-serve seats first, expand as they publish and staff up.</p>
+      <div class="srcnote">No author-seat count (they haven&rsquo;t published), so this firm is <b>not</b> in the seat-expansion ARR total &mdash; seats TBD until they have a research footprint. Amount, date and HQ are from the company&rsquo;s own SEC filing.</div>
+    </div>`;
+  document.getElementById("drawerInner").innerHTML=html;
+}
+
 function refresh(){
   recompute();
   // keep stable ranks for display from the "any"-independent fit? use live rank
   ranked.forEach((i,ix)=>i.rank=ix+1);
-  renderList(); renderMarkers();
+  renderList(); renderMarkers(); renderNetNew();
 }
 
 /* ------- detail drawer ------- */
 function select(id, pan){
-  selected=id;
+  selected=id; selectedNetNew=null;
   const i = INST.find(x=>x.ror_id===id);
   if(!i) return;
   if(pan && i.lat!=null) MAP.setView([i.lat,i.lng], Math.max(MAP.getZoom(),5),{animate:true});
   // NB: do not force-open the marker tooltip here — a programmatically opened
   // tooltip stays stuck on the map after the drawer closes. Tooltips show on
   // hover only. Re-render so the selected marker gets its ring.
-  renderMarkers();
+  renderMarkers(); renderNetNew();
   drawDrawer(i);
   document.getElementById("drawer").classList.add("open");
   renderList();
@@ -2516,6 +2560,7 @@ function initMap(){
        .setView(saved?saved.c:[30,5], saved?saved.z:2);
   setTiles();
   markerLayer=L.layerGroup().addTo(MAP);
+  netNewLayer=L.layerGroup().addTo(MAP);
   MAP.on("moveend",()=>LS.set("view",{c:[MAP.getCenter().lat,MAP.getCenter().lng],z:MAP.getZoom()}));
 }
 
@@ -2582,6 +2627,7 @@ function initResizer(id,panel,side){
   document.documentElement.setAttribute("data-theme","dark"); LS.set("theme","dark");
 
   DATA=await loadData(); INST=DATA.institutions; SUM=DATA.summary;
+  NETNEW=(SUM&&SUM.net_new_dots)||[];   // net-new Form D biotechs (own map dots)
   computeMedians();
 
   // restore signal toggles/hurdles: start every signal off at the default
@@ -2638,11 +2684,11 @@ function initResizer(id,panel,side){
       const s=el.dataset.shape;
       if(shapeOff.has(s)){ shapeOff.delete(s); el.classList.remove("off"); }
       else { shapeOff.add(s); el.classList.add("off"); }
-      renderMarkers(); renderList();
+      renderMarkers(); renderNetNew(); renderList();
     };
   });
   document.getElementById("exportBtn").onclick=exportCSV;
-  document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;renderMarkers();renderList();};
+  document.getElementById("dwClose").onclick=()=>{document.getElementById("drawer").classList.remove("open");selected=null;selectedNetNew=null;renderMarkers();renderNetNew();renderList();};
   ["tgHot","tgWarm","tgCold"].forEach(id=>document.getElementById(id).onchange=()=>{renderMarkers();renderList();});
 
   // ---- rail wiring: search · sort · see-all · export ----
@@ -2667,7 +2713,11 @@ function initResizer(id,panel,side){
       const t=document.getElementById(a.getAttribute("data-go"));
       if(t) t.scrollIntoView({behavior:"smooth",block:"start"});
     });
-  renderRaises();    // populate the net-new "Fresh capital raises" (Form D) list
+  // net-new raises: show count + wire the show/hide toggle (dots render in refresh())
+    { const c=document.getElementById("nnCount");
+      if(c) c.textContent=`${NETNEW.length.toLocaleString()} net-new raises`;
+      const tg=document.getElementById("nnToggle");
+      if(tg){ tg.checked=netNewOn; tg.onchange=()=>{ netNewOn=tg.checked; renderNetNew(); }; } }
     // close the search dropdown on an outside click
     document.addEventListener("click",e=>{ const w=document.getElementById("railSearchWrap");
       if(w && !e.target.closest("#railSearchWrap") && e.target.id!=="railSearch") w.classList.remove("open"); });

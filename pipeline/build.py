@@ -1060,6 +1060,9 @@ def main():
 
     # NEW private-market + event layer (Form D / S-1 / 8-K) and Europe PMC recall.
     sec_filings = load("sec_filings.json", required=False) or {}
+    # Net-new company HQ geocodes (from each firm's SEC business address), keyed by
+    # un-padded CIK — lets Form D raisers become their own dots on the map.
+    netnew_geo = load("netnew_geo.json", required=False) or {}
     global PRIVATE_RAISE, IPO_FILINGS, MA_FILINGS, EPMC_PEN
     PRIVATE_RAISE, IPO_FILINGS, MA_FILINGS = {}, {}, {}
     for r in sec_filings.get("form_d", []):
@@ -1566,9 +1569,35 @@ def main():
         if prev is None or (r.get("amount_usd") or 0) > (prev.get("amount_usd") or 0):
             _radar[nn] = {"name": nm, "amount_usd": r.get("amount_usd"),
                           "date": r.get("date"), "industry": r.get("industry"),
-                          "url": r.get("url")}
+                          "url": r.get("url"), "cik": r.get("cik")}
     private_radar = sorted(_radar.values(),
                            key=lambda r: (r.get("amount_usd") or 0), reverse=True)
+
+    # Geocoded net-new dots: radar firms whose SEC HQ address we resolved. These
+    # join the map as their own markers — sized by raise (they have no papers, so
+    # no author-seat count), coloured by how recent the raise is. Deliberately kept
+    # OUT of the seat-expansion ARR total (seats TBD until they publish/hire).
+    _today = _dt.date.today()
+    net_new_dots = []
+    for r in private_radar:
+        g = netnew_geo.get(str(r.get("cik") or "").lstrip("0"))
+        if not (g and g.get("lat") is not None):
+            continue
+        d = r.get("date") or ""
+        days = None
+        try:
+            days = (_today - _dt.date.fromisoformat(d[:10])).days
+        except Exception:
+            pass
+        net_new_dots.append({
+            "name": r["name"], "lat": g["lat"], "lng": g["lng"],
+            "city": (g.get("city") or "").title() or None, "state": g.get("state"),
+            "located": g.get("located"), "amount_usd": r.get("amount_usd"),
+            "date": d or None, "days_ago": days, "url": r.get("url"),
+            "industry": r.get("industry"),
+        })
+    print(f"  net-new map dots: {len(net_new_dots)} Form D biotechs geocoded from SEC HQ "
+          f"(of {len(private_radar)} net-new)")
     # fresh IPO / M&A issuers not on the map (context counts only)
     ipo_net_new = sum(1 for nn in IPO_FILINGS if nn not in on_map)
     ma_net_new = sum(1 for nn in MA_FILINGS if nn not in on_map)
@@ -1591,6 +1620,7 @@ def main():
         "segment_stats": segment_stats,
         "private_radar": private_radar[:150],
         "private_radar_total": len(private_radar),
+        "net_new_dots": net_new_dots,
         "private_radar_ipo_net_new": ipo_net_new,
         "private_radar_ma_net_new": ma_net_new,
         "subfield_index": build_subfield_index(),

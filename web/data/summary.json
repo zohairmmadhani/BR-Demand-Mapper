@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T07:43:04",
+  "generated_at": "2026-12-11T07:46:12",
   "window": {
     "start": "2023-12-13",
     "end": "2026-12-11",
@@ -121,1053 +121,5001 @@
       "amount_usd": 351903103,
       "date": "2026-10-02",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320017&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320017&type=D",
+      "cik": "0000320017"
     },
     {
       "name": "Ollin Biosciences, Inc.",
       "amount_usd": 156249990,
       "date": "2026-06-24",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002141184&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002141184&type=D",
+      "cik": "0002141184"
     },
     {
       "name": "Galvanize Therapeutics, Inc.",
       "amount_usd": 136185232,
       "date": "2026-11-18",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001659073&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001659073&type=D",
+      "cik": "0001659073"
     },
     {
       "name": "Jasper Therapeutics, Inc.  (JSPR, JSPRW)",
       "amount_usd": 131999611,
       "date": "2026-08-05",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001788028&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001788028&type=D",
+      "cik": "0001788028"
     },
     {
       "name": "Cambrian BioPharma Inc",
       "amount_usd": 123751064,
       "date": "2026-07-15",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797409&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797409&type=D",
+      "cik": "0001797409"
     },
     {
       "name": "Allotera Therapeutics, Inc.",
       "amount_usd": 123313778,
       "date": "2026-07-23",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001874298&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001874298&type=D",
+      "cik": "0001874298"
     },
     {
       "name": "Quince Therapeutics, Inc.  (QNCX)",
       "amount_usd": 114720542,
       "date": "2026-06-11",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001662774&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001662774&type=D",
+      "cik": "0001662774"
     },
     {
       "name": "Climb Bio, Inc.  (CLYM)",
       "amount_usd": 110076289,
       "date": "2026-05-04",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001768446&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001768446&type=D",
+      "cik": "0001768446"
     },
     {
       "name": "Ensysce Biosciences, Inc.  (ENSC)",
       "amount_usd": 77200000,
       "date": "2026-08-20",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001716947&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001716947&type=D",
+      "cik": "0001716947"
     },
     {
       "name": "Dewpoint Therapeutics, Inc.",
       "amount_usd": 77164102,
       "date": "2026-07-13",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001828893&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001828893&type=D",
+      "cik": "0001828893"
     },
     {
       "name": "Quanta Therapeutics, Inc.",
       "amount_usd": 76192272,
       "date": "2026-06-24",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001891891&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001891891&type=D",
+      "cik": "0001891891"
     },
     {
       "name": "BigHat Biosciences, Inc.",
       "amount_usd": 75141086,
       "date": "2026-10-26",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797256&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797256&type=D",
+      "cik": "0001797256"
     },
     {
       "name": "Lycia Therapeutics, Inc.",
       "amount_usd": 75000000,
       "date": "2026-06-25",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001806540&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001806540&type=D",
+      "cik": "0001806540"
     },
     {
       "name": "Ratio Therapeutics, Inc.",
       "amount_usd": 69999974,
       "date": "2026-07-31",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004792&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004792&type=D",
+      "cik": "0002004792"
     },
     {
       "name": "Matchpoint Therapeutics Inc.",
       "amount_usd": 68399743,
       "date": "2026-11-20",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001950915&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001950915&type=D",
+      "cik": "0001950915"
     },
     {
       "name": "Integrated Biosciences, Inc.",
       "amount_usd": 68374977,
       "date": "2026-08-05",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002148371&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002148371&type=D",
+      "cik": "0002148371"
     },
     {
       "name": "Iambic Therapeutics, Inc.",
       "amount_usd": 65965000,
       "date": "2026-09-09",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001997038&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001997038&type=D",
+      "cik": "0001997038"
     },
     {
       "name": "Moonwalk Biosciences, Inc.",
       "amount_usd": 59999998,
       "date": "2026-09-14",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004362&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004362&type=D",
+      "cik": "0002004362"
     },
     {
       "name": "Pelthos Therapeutics Inc.  (PTHS)",
       "amount_usd": 57500000,
       "date": "2026-11-16",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001919246&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001919246&type=D",
+      "cik": "0001919246"
     },
     {
       "name": "Dualitas Therapeutics, Inc.",
       "amount_usd": 56599996,
       "date": "2026-12-04",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002091994&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002091994&type=D",
+      "cik": "0002091994"
     },
     {
       "name": "Typewriter Therapeutics, Inc.",
       "amount_usd": 56299999,
       "date": "2026-09-21",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156390&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156390&type=D",
+      "cik": "0002156390"
     },
     {
       "name": "Claris Biotherapeutics, Inc.",
       "amount_usd": 55737646,
       "date": "2026-08-12",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001809726&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001809726&type=D",
+      "cik": "0001809726"
     },
     {
       "name": "Dravite Therapeutics, Inc.",
       "amount_usd": 52999992,
       "date": "2026-09-03",
       "industry": "Other",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133272&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133272&type=D",
+      "cik": "0002133272"
     },
     {
       "name": "Quoin Pharmaceuticals Ltd.  (QNRX)",
       "amount_usd": 50000649,
       "date": "2026-09-10",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001671502&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001671502&type=D",
+      "cik": "0001671502"
     },
     {
       "name": "Caspian Therapeutics, Inc.",
       "amount_usd": 50000000,
       "date": "2026-09-23",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156247&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156247&type=D",
+      "cik": "0002156247"
     },
     {
       "name": "Traws Pharma, Inc.  (TRAW)",
       "amount_usd": 50000000,
       "date": "2026-11-05",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001130598&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001130598&type=D",
+      "cik": "0001130598"
     },
     {
       "name": "Click Therapeutics, Inc.",
       "amount_usd": 49999999,
       "date": "2026-10-01",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001623326&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001623326&type=D",
+      "cik": "0001623326"
     },
     {
       "name": "Cue Biopharma, Inc.  (CUE)",
       "amount_usd": 49999927,
       "date": "2026-07-22",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001645460&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001645460&type=D",
+      "cik": "0001645460"
     },
     {
       "name": "AI3 Bio, Inc.",
       "amount_usd": 48339490,
       "date": "2026-11-04",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002019875&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002019875&type=D",
+      "cik": "0002019875"
     },
     {
       "name": "Airway Therapeutics, Inc.",
       "amount_usd": 43496282,
       "date": "2026-09-09",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001733867&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001733867&type=D",
+      "cik": "0001733867"
     },
     {
       "name": "Rgenta Therapeutics, Inc.",
       "amount_usd": 41852307,
       "date": "2026-11-03",
       "industry": "Other Technology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001801266&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001801266&type=D",
+      "cik": "0001801266"
     },
     {
       "name": "Terremoto Biosciences, Inc.",
       "amount_usd": 40725000,
       "date": "2026-04-22",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002130748&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002130748&type=D",
+      "cik": "0002130748"
     },
     {
       "name": "Estuary Biotherapeutics, Inc.",
       "amount_usd": 40654685,
       "date": "2026-10-16",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138862&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138862&type=D",
+      "cik": "0002138862"
     },
     {
       "name": "Amani Therapeutics, Inc.",
       "amount_usd": 34999999,
       "date": "2026-10-01",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002099941&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002099941&type=D",
+      "cik": "0002099941"
     },
     {
       "name": "NextPoint Therapeutics, Inc.",
       "amount_usd": 33728772,
       "date": "2026-07-30",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959209&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959209&type=D",
+      "cik": "0001959209"
     },
     {
       "name": "Life Biosciences LLC",
       "amount_usd": 31000002,
       "date": "2026-04-24",
       "industry": "Other",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001751806&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001751806&type=D",
+      "cik": "0001751806"
     },
     {
       "name": "Alloy Therapeutics, Inc.",
       "amount_usd": 30020259,
       "date": "2026-04-15",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001851943&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001851943&type=D",
+      "cik": "0001851943"
     },
     {
       "name": "Verismo Therapeutics, Inc.",
       "amount_usd": 28000000,
       "date": "2026-05-20",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001855431&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001855431&type=D",
+      "cik": "0001855431"
     },
     {
       "name": "Allyx Therapeutics, Inc.",
       "amount_usd": 27927729,
       "date": "2026-10-21",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001865257&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001865257&type=D",
+      "cik": "0001865257"
     },
     {
       "name": "Spiral Therapeutics Inc",
       "amount_usd": 27089839,
       "date": "2026-04-16",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001761906&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001761906&type=D",
+      "cik": "0001761906"
     },
     {
       "name": "Bonum Therapeutics, Inc.",
       "amount_usd": 26907396,
       "date": "2026-04-17",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001898714&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001898714&type=D",
+      "cik": "0001898714"
     },
     {
       "name": "Altido Therapeutics, Inc.",
       "amount_usd": 26781471,
       "date": "2026-11-23",
       "industry": "Other Technology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162601&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162601&type=D",
+      "cik": "0002162601"
     },
     {
       "name": "Kayak Therapeutics, Inc.",
       "amount_usd": 24981000,
       "date": "2026-08-21",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088831&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088831&type=D",
+      "cik": "0002088831"
     },
     {
       "name": "Nia Therapeutics, Inc.",
       "amount_usd": 23573844,
       "date": "2026-06-03",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001758725&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001758725&type=D",
+      "cik": "0001758725"
     },
     {
       "name": "Outer Biosciences Inc",
       "amount_usd": 23291523,
       "date": "2026-08-21",
       "industry": "Other",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138797&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138797&type=D",
+      "cik": "0002138797"
     },
     {
       "name": "CNS Pharmaceuticals, Inc.  (CNSP)",
       "amount_usd": 22525000,
       "date": "2026-05-19",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001729427&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001729427&type=D",
+      "cik": "0001729427"
     },
     {
       "name": "Artax Biopharma, Inc.",
       "amount_usd": 19000000,
       "date": "2026-05-05",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001587661&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001587661&type=D",
+      "cik": "0001587661"
     },
     {
       "name": "Land Therapeutics Inc.",
       "amount_usd": 17511614,
       "date": "2026-10-21",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002051104&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002051104&type=D",
+      "cik": "0002051104"
     },
     {
       "name": "Endlyz Therapeutics, Inc.",
       "amount_usd": 17250395,
       "date": "2026-05-07",
       "industry": "Other",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001875514&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001875514&type=D",
+      "cik": "0001875514"
     },
     {
       "name": "Shape Memory Medical Inc.",
       "amount_usd": 17000000,
       "date": "2026-05-18",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001630786&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001630786&type=D",
+      "cik": "0001630786"
     },
     {
       "name": "Neela Therapeutics, Inc.",
       "amount_usd": 16921643,
       "date": "2026-12-07",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002090797&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002090797&type=D",
+      "cik": "0002090797"
     },
     {
       "name": "EIKONOKLASTES THERAPEUTICS, INC.",
       "amount_usd": 16055106,
       "date": "2026-10-06",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001805698&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001805698&type=D",
+      "cik": "0001805698"
     },
     {
       "name": "Altay Therapeutics, Inc.",
       "amount_usd": 15738155,
       "date": "2026-10-02",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157551&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157551&type=D",
+      "cik": "0002157551"
     },
     {
       "name": "Lighthouse Pharmaceuticals, Inc.",
       "amount_usd": 15206800,
       "date": "2026-05-07",
       "industry": "Other",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133359&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133359&type=D",
+      "cik": "0002133359"
     },
     {
       "name": "Flintspark Therapeutics, Inc.",
       "amount_usd": 15000000,
       "date": "2026-12-02",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168047&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168047&type=D",
+      "cik": "0002168047"
     },
     {
       "name": "TenNor Therapeutics (Suzhou) Ltd",
       "amount_usd": 14699667,
       "date": "2026-05-26",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002136090&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002136090&type=D",
+      "cik": "0002136090"
     },
     {
       "name": "Pillar Therapeutics, Inc.",
       "amount_usd": 14000000,
       "date": "2026-05-13",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133041&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133041&type=D",
+      "cik": "0002133041"
     },
     {
       "name": "Tempo Therapeutics, Inc.",
       "amount_usd": 14000000,
       "date": "2026-09-11",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001813688&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001813688&type=D",
+      "cik": "0001813688"
     },
     {
       "name": "SONIRE Therapeutics Inc.",
       "amount_usd": 13499802,
       "date": "2026-04-15",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129660&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129660&type=D",
+      "cik": "0002129660"
     },
     {
       "name": "Inflammasome Therapeutics, Inc.",
       "amount_usd": 13155645,
       "date": "2026-05-04",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001989925&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001989925&type=D",
+      "cik": "0001989925"
     },
     {
       "name": "Illexcor Therapeutics, Inc.",
       "amount_usd": 13000000,
       "date": "2026-05-08",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002132799&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002132799&type=D",
+      "cik": "0002132799"
     },
     {
       "name": "ImmunoVec, Inc.",
       "amount_usd": 12705822,
       "date": "2026-07-14",
       "industry": "Other Technology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914272&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914272&type=D",
+      "cik": "0001914272"
     },
     {
       "name": "Axiom Therapeutics Inc.",
       "amount_usd": 12287219,
       "date": "2026-08-25",
       "industry": "Other Technology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147556&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147556&type=D",
+      "cik": "0002147556"
     },
     {
       "name": "CeleCor Therapeutics, Inc.",
       "amount_usd": 11856325,
       "date": "2026-07-09",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001705381&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001705381&type=D",
+      "cik": "0001705381"
     },
     {
       "name": "Vetmab Biosciences, Inc.",
       "amount_usd": 11439990,
       "date": "2026-09-29",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001932050&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001932050&type=D",
+      "cik": "0001932050"
     },
     {
       "name": "Altrartis Therapeutics Inc.",
       "amount_usd": 10999977,
       "date": "2026-10-22",
       "industry": "Other",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157050&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157050&type=D",
+      "cik": "0002157050"
     },
     {
       "name": "Accipiter Biosciences Inc.",
       "amount_usd": 10492778,
       "date": "2026-07-28",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973963&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973963&type=D",
+      "cik": "0001973963"
     },
     {
       "name": "Athos Therapeutics, Inc.",
       "amount_usd": 10282887,
       "date": "2026-05-15",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001885079&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001885079&type=D",
+      "cik": "0001885079"
     },
     {
       "name": "Apollomics Inc.  (APLM, APLMW)",
       "amount_usd": 10000000,
       "date": "2026-08-19",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001944885&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001944885&type=D",
+      "cik": "0001944885"
     },
     {
       "name": "Grace Therapeutics, Inc.  (GRCE)",
       "amount_usd": 9999998,
       "date": "2026-08-11",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001444192&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001444192&type=D",
+      "cik": "0001444192"
     },
     {
       "name": "Rakuten Medical, Inc.",
       "amount_usd": 8974943,
       "date": "2026-10-06",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001595215&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001595215&type=D",
+      "cik": "0001595215"
     },
     {
       "name": "BTB Therapeutics, Inc.",
       "amount_usd": 8902204,
       "date": "2026-08-12",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002055053&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002055053&type=D",
+      "cik": "0002055053"
     },
     {
       "name": "Focused Cryo, Inc",
       "amount_usd": 8873601,
       "date": "2026-04-23",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001835523&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001835523&type=D",
+      "cik": "0001835523"
     },
     {
       "name": "Cadrenal Therapeutics, Inc.  (CVKD)",
       "amount_usd": 8843849,
       "date": "2026-07-15",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001937993&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001937993&type=D",
+      "cik": "0001937993"
     },
     {
       "name": "HYKU BIOSCIENCES INC.",
       "amount_usd": 8612446,
       "date": "2026-08-13",
       "industry": "Other",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001980518&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001980518&type=D",
+      "cik": "0001980518"
     },
     {
       "name": "GridAI Technologies Corp.  (GRDX)",
       "amount_usd": 8500000,
       "date": "2026-07-15",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001604191&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001604191&type=D",
+      "cik": "0001604191"
     },
     {
       "name": "Avery Therapeutics, Inc.",
       "amount_usd": 8468859,
       "date": "2026-09-21",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001708135&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001708135&type=D",
+      "cik": "0001708135"
     },
     {
       "name": "Trace Biosciences Inc.",
       "amount_usd": 8334499,
       "date": "2026-08-12",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147501&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147501&type=D",
+      "cik": "0002147501"
     },
     {
       "name": "Can-Fite BioPharma Ltd.  (CANF)",
       "amount_usd": 8306884,
       "date": "2026-09-10",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001536196&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001536196&type=D",
+      "cik": "0001536196"
     },
     {
       "name": "Nexo Therapeutics, Inc.",
       "amount_usd": 7800000,
       "date": "2026-12-01",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001955319&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001955319&type=D",
+      "cik": "0001955319"
     },
     {
       "name": "GT Biopharma, Inc.  (GTBP)",
       "amount_usd": 7750000,
       "date": "2026-09-29",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000109657&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000109657&type=D",
+      "cik": "0000109657"
     },
     {
       "name": "Bond Biosciences, Inc.",
       "amount_usd": 7614879,
       "date": "2026-10-05",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001824224&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001824224&type=D",
+      "cik": "0001824224"
     },
     {
       "name": "Tempest Therapeutics, Inc.  (TPST)",
       "amount_usd": 7500000,
       "date": "2026-10-14",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001544227&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001544227&type=D",
+      "cik": "0001544227"
     },
     {
       "name": "Biostax Corp.",
       "amount_usd": 7453728,
       "date": "2026-06-08",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001559356&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001559356&type=D",
+      "cik": "0001559356"
     },
     {
       "name": "Ensho Therapeutics, Inc.",
       "amount_usd": 7281948,
       "date": "2026-10-15",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002032849&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002032849&type=D",
+      "cik": "0002032849"
     },
     {
       "name": "Auron Therapeutics, Inc.",
       "amount_usd": 7118141,
       "date": "2026-08-13",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001746139&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001746139&type=D",
+      "cik": "0001746139"
     },
     {
       "name": "DalCor Pharmaceuticals US, LLC",
       "amount_usd": 6958236,
       "date": "2026-08-28",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001673368&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001673368&type=D",
+      "cik": "0001673368"
     },
     {
       "name": "Noveome Biotherapeutics, Inc.",
       "amount_usd": 6750503,
       "date": "2026-08-27",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001478304&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001478304&type=D",
+      "cik": "0001478304"
     },
     {
       "name": "65 Therapeutics, Inc.",
       "amount_usd": 6700000,
       "date": "2026-07-06",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002047647&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002047647&type=D",
+      "cik": "0002047647"
     },
     {
       "name": "Neurofold Therapeutics Inc.",
       "amount_usd": 6499987,
       "date": "2026-07-14",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145237&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145237&type=D",
+      "cik": "0002145237"
     },
     {
       "name": "Paterna BioSciences HoldCo Inc.",
       "amount_usd": 6322375,
       "date": "2026-08-12",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001989862&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001989862&type=D",
+      "cik": "0001989862"
     },
     {
       "name": "PridCor Therapeutics, LLC",
       "amount_usd": 6045000,
       "date": "2026-05-08",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002074593&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002074593&type=D",
+      "cik": "0002074593"
     },
     {
       "name": "Insignis Therapeutics Inc.",
       "amount_usd": 5999714,
       "date": "2026-08-05",
       "industry": "Other",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001981826&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001981826&type=D",
+      "cik": "0001981826"
     },
     {
       "name": "Maxona Pharmaceuticals, Inc.",
       "amount_usd": 5778673,
       "date": "2026-08-14",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001857448&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001857448&type=D",
+      "cik": "0001857448"
     },
     {
       "name": "Crosslink Therapeutics Inc.",
       "amount_usd": 5500000,
       "date": "2026-10-20",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002067583&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002067583&type=D",
+      "cik": "0002067583"
     },
     {
       "name": "Concerto Biosciences, Inc.",
       "amount_usd": 5225553,
       "date": "2026-12-04",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001918491&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001918491&type=D",
+      "cik": "0001918491"
     },
     {
       "name": "Enveric Biosciences, Inc.  (ENVB)",
       "amount_usd": 5000002,
       "date": "2026-05-04",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000890821&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000890821&type=D",
+      "cik": "0000890821"
     },
     {
       "name": "Outlook Therapeutics, Inc.  (OTLK)",
       "amount_usd": 5000000,
       "date": "2026-05-07",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001649989&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001649989&type=D",
+      "cik": "0001649989"
     },
     {
       "name": "Reprogram Biosciences, Inc.",
       "amount_usd": 5000000,
       "date": "2026-05-26",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002069701&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002069701&type=D",
+      "cik": "0002069701"
     },
     {
       "name": "KIORA PHARMACEUTICALS INC  (KPRX, KPHMW)",
       "amount_usd": 5000000,
       "date": "2026-04-21",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001372514&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001372514&type=D",
+      "cik": "0001372514"
     },
     {
       "name": "CASI Pharmaceuticals, Inc.  (CASIF)",
       "amount_usd": 5000000,
       "date": "2026-04-28",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001962738&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001962738&type=D",
+      "cik": "0001962738"
     },
     {
       "name": "Acurx Pharmaceuticals, Inc.  (ACXP)",
       "amount_usd": 4587473,
       "date": "2026-04-29",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001736243&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001736243&type=D",
+      "cik": "0001736243"
     },
     {
       "name": "BioGene Therapeutics Inc.",
       "amount_usd": 4550000,
       "date": "2026-07-23",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002140719&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002140719&type=D",
+      "cik": "0002140719"
     },
     {
       "name": "GelSana Therapeutics, Inc.",
       "amount_usd": 4352701,
       "date": "2026-10-08",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002002665&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002002665&type=D",
+      "cik": "0002002665"
     },
     {
       "name": "Natsar Pharmaceuticals, Inc.",
       "amount_usd": 4221000,
       "date": "2026-05-08",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002134002&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002134002&type=D",
+      "cik": "0002134002"
     },
     {
       "name": "Unravel Biosciences, Inc.",
       "amount_usd": 4100000,
       "date": "2026-08-24",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001876967&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001876967&type=D",
+      "cik": "0001876967"
     },
     {
       "name": "ASCENDIA PHARMACEUTICALS, INC.",
       "amount_usd": 4084536,
       "date": "2026-07-24",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001855888&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001855888&type=D",
+      "cik": "0001855888"
     },
     {
       "name": "CAD Therapeutics, Inc.",
       "amount_usd": 4000000,
       "date": "2026-10-02",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157566&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157566&type=D",
+      "cik": "0002157566"
     },
     {
       "name": "Arcadia Biosciences, Inc.  (RKDA)",
       "amount_usd": 3999613,
       "date": "2026-06-26",
       "industry": "Other Technology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001469443&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001469443&type=D",
+      "cik": "0001469443"
     },
     {
       "name": "Savannah Therapeutics, Inc",
       "amount_usd": 3855000,
       "date": "2026-09-11",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149298&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149298&type=D",
+      "cik": "0002149298"
     },
     {
       "name": "Linnaeus Therapeutics, Inc.",
       "amount_usd": 3734103,
       "date": "2026-11-18",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001752026&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001752026&type=D",
+      "cik": "0001752026"
     },
     {
       "name": "Pluri Inc.  (PLUR)",
       "amount_usd": 3677751,
       "date": "2026-09-04",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001158780&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001158780&type=D",
+      "cik": "0001158780"
     },
     {
       "name": "Clover Biopharmaceuticals, Ltd.  (CBPHF)",
       "amount_usd": 3642978,
       "date": "2026-04-29",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001856491&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001856491&type=D",
+      "cik": "0001856491"
     },
     {
       "name": "Adara Therapeutics, LLC",
       "amount_usd": 3544233,
       "date": "2026-12-04",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168139&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168139&type=D",
+      "cik": "0002168139"
     },
     {
       "name": "BridgeHealth Pharmaceuticals, Inc.",
       "amount_usd": 3500000,
       "date": "2026-11-05",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162724&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162724&type=D",
+      "cik": "0002162724"
     },
     {
       "name": "Halia Therapeutics, Inc.",
       "amount_usd": 3486474,
       "date": "2026-08-31",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001829255&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001829255&type=D",
+      "cik": "0001829255"
     },
     {
       "name": "Aptevo Therapeutics Inc.  (APVO)",
       "amount_usd": 3472683,
       "date": "2026-08-26",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001671584&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001671584&type=D",
+      "cik": "0001671584"
     },
     {
       "name": "ABVC BIOPHARMA, INC.  (ABVC, ECOC)",
       "amount_usd": 3387500,
       "date": "2026-11-10",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001173313&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001173313&type=D",
+      "cik": "0001173313"
     },
     {
       "name": "Goldenrod Therapeutics, Inc.",
       "amount_usd": 3245355,
       "date": "2026-06-03",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002127885&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002127885&type=D",
+      "cik": "0002127885"
     },
     {
       "name": "Rhoshan Pharmaceuticals, Inc.",
       "amount_usd": 3099969,
       "date": "2026-07-22",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001756479&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001756479&type=D",
+      "cik": "0001756479"
     },
     {
       "name": "Hepion Pharmaceuticals, Inc.  (HEPA, CTRVP)",
       "amount_usd": 3055000,
       "date": "2026-08-05",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001583771&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001583771&type=D",
+      "cik": "0001583771"
     },
     {
       "name": "Luminary Therapeutics, Inc.",
       "amount_usd": 3033564,
       "date": "2026-12-10",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001793860&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001793860&type=D",
+      "cik": "0001793860"
     },
     {
       "name": "CERENOME, INC.  (CNSY)",
       "amount_usd": 3000000,
       "date": "2026-09-18",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001095981&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001095981&type=D",
+      "cik": "0001095981"
     },
     {
       "name": "Aer Therapeutics, Inc.",
       "amount_usd": 3000000,
       "date": "2026-08-19",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959576&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959576&type=D",
+      "cik": "0001959576"
     },
     {
       "name": "Mosaic Biosciences, Inc.",
       "amount_usd": 3000000,
       "date": "2026-11-19",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001526054&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001526054&type=D",
+      "cik": "0001526054"
     },
     {
       "name": "Sinopia Biosciences, Inc.",
       "amount_usd": 2818079,
       "date": "2026-07-16",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145708&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145708&type=D",
+      "cik": "0002145708"
     },
     {
       "name": "Prometheus Therapeutics Inc.",
       "amount_usd": 2745000,
       "date": "2026-04-15",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001823161&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001823161&type=D",
+      "cik": "0001823161"
     },
     {
       "name": "Maxymune Therapeutics, Inc.",
       "amount_usd": 2675000,
       "date": "2026-06-03",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002058052&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002058052&type=D",
+      "cik": "0002058052"
     },
     {
       "name": "Mati Therapeutics Inc.",
       "amount_usd": 2649815,
       "date": "2026-07-02",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001574251&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001574251&type=D",
+      "cik": "0001574251"
     },
     {
       "name": "Araceli Biosciences Inc.",
       "amount_usd": 2526065,
       "date": "2026-11-03",
       "industry": "Other Technology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001975014&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001975014&type=D",
+      "cik": "0001975014"
     },
     {
       "name": "Embold Therapeutics, Inc.",
       "amount_usd": 2470587,
       "date": "2026-07-24",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002109643&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002109643&type=D",
+      "cik": "0002109643"
     },
     {
       "name": "Mangrove Therapeutics Inc.",
       "amount_usd": 2455000,
       "date": "2026-07-31",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002111089&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002111089&type=D",
+      "cik": "0002111089"
     },
     {
       "name": "Pierrepont Therapeutics, Inc.",
       "amount_usd": 2409876,
       "date": "2026-09-22",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002019360&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002019360&type=D",
+      "cik": "0002019360"
     },
     {
       "name": "Animal Biosciences, Inc.",
       "amount_usd": 2320000,
       "date": "2026-09-09",
       "industry": "Other",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001826176&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001826176&type=D",
+      "cik": "0001826176"
     },
     {
       "name": "Aegle Therapeutics Corp",
       "amount_usd": 2277698,
       "date": "2026-08-28",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797825&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797825&type=D",
+      "cik": "0001797825"
     },
     {
       "name": "Tinos Therapeutics, Inc.",
       "amount_usd": 2250000,
       "date": "2026-04-17",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088485&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088485&type=D",
+      "cik": "0002088485"
     },
     {
       "name": "Alume Biosciences Inc",
       "amount_usd": 2160000,
       "date": "2026-05-08",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001782348&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001782348&type=D",
+      "cik": "0001782348"
     },
     {
       "name": "Lineage Cell Therapeutics, Inc.  (LCTX)",
       "amount_usd": 2140260,
       "date": "2026-11-27",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000876343&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000876343&type=D",
+      "cik": "0000876343"
     },
     {
       "name": "LUCIER PHARMACEUTICALS INC",
       "amount_usd": 2000000,
       "date": "2026-10-13",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158290&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158290&type=D",
+      "cik": "0002158290"
     },
     {
       "name": "Gut-Brain-Axis Therapeutics Inc.",
       "amount_usd": 1965000,
       "date": "2026-10-27",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001996678&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001996678&type=D",
+      "cik": "0001996678"
     },
     {
       "name": "Akari Therapeutics Plc  (AKTX)",
       "amount_usd": 1833333,
       "date": "2026-06-03",
       "industry": "Other Health Care",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001541157&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001541157&type=D",
+      "cik": "0001541157"
     },
     {
       "name": "Platform Therapeutics, Inc.",
       "amount_usd": 1750000,
       "date": "2026-08-27",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002152141&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002152141&type=D",
+      "cik": "0002152141"
     },
     {
       "name": "VST Operating Corp.",
       "amount_usd": 1684732,
       "date": "2026-05-15",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002135476&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002135476&type=D",
+      "cik": "0002135476"
     },
     {
       "name": "Turn Therapeutics Inc.  (TTRX)",
       "amount_usd": 1650000,
       "date": "2026-08-26",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002023016&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002023016&type=D",
+      "cik": "0002023016"
     },
     {
       "name": "Kaida BioPharma Inc.",
       "amount_usd": 1600507,
       "date": "2026-09-01",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973954&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973954&type=D",
+      "cik": "0001973954"
     },
     {
       "name": "Biolexis Therapeutics Inc.",
       "amount_usd": 1600000,
       "date": "2026-06-03",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914060&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914060&type=D",
+      "cik": "0001914060"
     },
     {
       "name": "Sialia Therapeutics, Inc.",
       "amount_usd": 1500000,
       "date": "2026-09-29",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156754&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156754&type=D",
+      "cik": "0002156754"
     },
     {
       "name": "Aqur Biosciences, Inc.",
       "amount_usd": 1500000,
       "date": "2026-09-18",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002094075&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002094075&type=D",
+      "cik": "0002094075"
     },
     {
       "name": "Vimy Pharmaceuticals Corp.",
       "amount_usd": 1472743,
       "date": "2026-11-24",
       "industry": "Pharmaceuticals",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002159202&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002159202&type=D",
+      "cik": "0002159202"
     },
     {
       "name": "Mitera Biosciences Inc.",
       "amount_usd": 1100000,
       "date": "2026-05-06",
       "industry": "Biotechnology",
-      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002022224&type=D"
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002022224&type=D",
+      "cik": "0002022224"
     }
   ],
   "private_radar_total": 292,
+  "net_new_dots": [
+    {
+      "name": "LISATA THERAPEUTICS, INC.  (LSTA)",
+      "lat": 40.0405,
+      "lng": -74.53,
+      "city": "Basking Ridge",
+      "state": "NJ",
+      "located": true,
+      "amount_usd": 351903103,
+      "date": "2026-10-02",
+      "days_ago": 70,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320017&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Ollin Biosciences, Inc.",
+      "lat": 31.3945,
+      "lng": -99.351,
+      "city": "Austin",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 156249990,
+      "date": "2026-06-24",
+      "days_ago": 170,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002141184&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Galvanize Therapeutics, Inc.",
+      "lat": 37.16,
+      "lng": -119.0965,
+      "city": "Redwood City",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 136185232,
+      "date": "2026-11-18",
+      "days_ago": 23,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001659073&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Jasper Therapeutics, Inc.  (JSPR, JSPRW)",
+      "lat": 37.332,
+      "lng": -119.0525,
+      "city": "Redwood City",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 131999611,
+      "date": "2026-08-05",
+      "days_ago": 128,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001788028&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Cambrian BioPharma Inc",
+      "lat": 40.4725,
+      "lng": -74.066,
+      "city": "New York",
+      "state": "NY",
+      "located": true,
+      "amount_usd": 123751064,
+      "date": "2026-07-15",
+      "days_ago": 149,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797409&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Allotera Therapeutics, Inc.",
+      "lat": 38.473,
+      "lng": -92.3055,
+      "city": "St. Louis",
+      "state": "MO",
+      "located": true,
+      "amount_usd": 123313778,
+      "date": "2026-07-23",
+      "days_ago": 141,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001874298&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Quince Therapeutics, Inc.  (QNCX)",
+      "lat": 41.666,
+      "lng": -72.6205,
+      "city": "New Haven",
+      "state": "CT",
+      "located": true,
+      "amount_usd": 114720542,
+      "date": "2026-06-11",
+      "days_ago": 183,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001662774&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Climb Bio, Inc.  (CLYM)",
+      "lat": 42.375,
+      "lng": -71.899,
+      "city": "Wellesley Hills",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 110076289,
+      "date": "2026-05-04",
+      "days_ago": 221,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001768446&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Ensysce Biosciences, Inc.  (ENSC)",
+      "lat": 37.232,
+      "lng": -119.518,
+      "city": "La Jolla",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 77200000,
+      "date": "2026-08-20",
+      "days_ago": 113,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001716947&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Dewpoint Therapeutics, Inc.",
+      "lat": 42.561,
+      "lng": -70.8855,
+      "city": "Boston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 77164102,
+      "date": "2026-07-13",
+      "days_ago": 151,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001828893&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Quanta Therapeutics, Inc.",
+      "lat": 37.8605,
+      "lng": -122.2625,
+      "city": "South San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 76192272,
+      "date": "2026-06-24",
+      "days_ago": 170,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001891891&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "BigHat Biosciences, Inc.",
+      "lat": 37.227,
+      "lng": -119.1995,
+      "city": "San Mateo",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 75141086,
+      "date": "2026-10-26",
+      "days_ago": 46,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797256&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Lycia Therapeutics, Inc.",
+      "lat": 37.624,
+      "lng": -122.2835,
+      "city": "South San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 75000000,
+      "date": "2026-06-25",
+      "days_ago": 169,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001806540&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Ratio Therapeutics, Inc.",
+      "lat": 42.317,
+      "lng": -71.0045,
+      "city": "Boston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 69999974,
+      "date": "2026-07-31",
+      "days_ago": 133,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004792&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Matchpoint Therapeutics Inc.",
+      "lat": 42.45,
+      "lng": -71.031,
+      "city": "Cambridge",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 68399743,
+      "date": "2026-11-20",
+      "days_ago": 21,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001950915&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Integrated Biosciences, Inc.",
+      "lat": 37.11,
+      "lng": -119.316,
+      "city": "Redwood City",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 68374977,
+      "date": "2026-08-05",
+      "days_ago": 128,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002148371&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Iambic Therapeutics, Inc.",
+      "lat": 32.5645,
+      "lng": -117.314,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 65965000,
+      "date": "2026-09-09",
+      "days_ago": 93,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001997038&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Moonwalk Biosciences, Inc.",
+      "lat": 37.757,
+      "lng": -122.575,
+      "city": "South San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 59999998,
+      "date": "2026-09-14",
+      "days_ago": 88,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004362&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Pelthos Therapeutics Inc.  (PTHS)",
+      "lat": 36.062,
+      "lng": -78.989,
+      "city": "Durham",
+      "state": "NC",
+      "located": true,
+      "amount_usd": 57500000,
+      "date": "2026-11-16",
+      "days_ago": 25,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001919246&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Dualitas Therapeutics, Inc.",
+      "lat": 37.6785,
+      "lng": -122.3225,
+      "city": "South San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 56599996,
+      "date": "2026-12-04",
+      "days_ago": 7,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002091994&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Typewriter Therapeutics, Inc.",
+      "lat": 42.449,
+      "lng": -71.24,
+      "city": "Cambridge",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 56299999,
+      "date": "2026-09-21",
+      "days_ago": 81,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156390&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Claris Biotherapeutics, Inc.",
+      "lat": 37.4305,
+      "lng": -119.145,
+      "city": "Half Moon Bay",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 55737646,
+      "date": "2026-08-12",
+      "days_ago": 121,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001809726&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Dravite Therapeutics, Inc.",
+      "lat": 37.557,
+      "lng": -122.4835,
+      "city": "San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 52999992,
+      "date": "2026-09-03",
+      "days_ago": 99,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133272&type=D",
+      "industry": "Other"
+    },
+    {
+      "name": "Quoin Pharmaceuticals Ltd.  (QNRX)",
+      "lat": 37.5335,
+      "lng": -78.81,
+      "city": "Ashburn",
+      "state": "VA",
+      "located": true,
+      "amount_usd": 50000649,
+      "date": "2026-09-10",
+      "days_ago": 92,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001671502&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Caspian Therapeutics, Inc.",
+      "lat": 32.8845,
+      "lng": -117.0135,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 50000000,
+      "date": "2026-09-23",
+      "days_ago": 79,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156247&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Traws Pharma, Inc.  (TRAW)",
+      "lat": 40.7185,
+      "lng": -77.8175,
+      "city": "Newtown",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 50000000,
+      "date": "2026-11-05",
+      "days_ago": 36,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001130598&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Click Therapeutics, Inc.",
+      "lat": 40.699,
+      "lng": -74.24,
+      "city": "New York",
+      "state": "NY",
+      "located": true,
+      "amount_usd": 49999999,
+      "date": "2026-10-01",
+      "days_ago": 71,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001623326&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Cue Biopharma, Inc.  (CUE)",
+      "lat": 42.528,
+      "lng": -71.9525,
+      "city": "Somerville",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 49999927,
+      "date": "2026-07-22",
+      "days_ago": 142,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001645460&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "AI3 Bio, Inc.",
+      "lat": 42.3045,
+      "lng": -71.1575,
+      "city": "Watertown",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 48339490,
+      "date": "2026-11-04",
+      "days_ago": 37,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002019875&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Airway Therapeutics, Inc.",
+      "lat": 32.4995,
+      "lng": -83.3215,
+      "city": "Marietta",
+      "state": "GA",
+      "located": true,
+      "amount_usd": 43496282,
+      "date": "2026-09-09",
+      "days_ago": 93,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001733867&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Rgenta Therapeutics, Inc.",
+      "lat": 42.347,
+      "lng": -71.593,
+      "city": "Brookline",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 41852307,
+      "date": "2026-11-03",
+      "days_ago": 38,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001801266&type=D",
+      "industry": "Other Technology"
+    },
+    {
+      "name": "Terremoto Biosciences, Inc.",
+      "lat": 37.6195,
+      "lng": -122.5335,
+      "city": "South San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 40725000,
+      "date": "2026-04-22",
+      "days_ago": 233,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002130748&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Estuary Biotherapeutics, Inc.",
+      "lat": 37.2255,
+      "lng": -119.247,
+      "city": "Menlo Park",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 40654685,
+      "date": "2026-10-16",
+      "days_ago": 56,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138862&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Amani Therapeutics, Inc.",
+      "lat": 40.8335,
+      "lng": -74.0825,
+      "city": "New York",
+      "state": "NY",
+      "located": true,
+      "amount_usd": 34999999,
+      "date": "2026-10-01",
+      "days_ago": 71,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002099941&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "NextPoint Therapeutics, Inc.",
+      "lat": 42.45,
+      "lng": -71.1415,
+      "city": "Cambridge",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 33728772,
+      "date": "2026-07-30",
+      "days_ago": 134,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959209&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Life Biosciences LLC",
+      "lat": 42.443,
+      "lng": -71.269,
+      "city": "Boston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 31000002,
+      "date": "2026-04-24",
+      "days_ago": 231,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001751806&type=D",
+      "industry": "Other"
+    },
+    {
+      "name": "Alloy Therapeutics, Inc.",
+      "lat": 42.482,
+      "lng": -71.7445,
+      "city": "Lexington",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 30020259,
+      "date": "2026-04-15",
+      "days_ago": 240,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001851943&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Verismo Therapeutics, Inc.",
+      "lat": 40.028,
+      "lng": -74.48,
+      "city": "Mount Laurel",
+      "state": "NJ",
+      "located": true,
+      "amount_usd": 28000000,
+      "date": "2026-05-20",
+      "days_ago": 205,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001855431&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Allyx Therapeutics, Inc.",
+      "lat": 41.7745,
+      "lng": -72.8915,
+      "city": "New Haven",
+      "state": "CT",
+      "located": true,
+      "amount_usd": 27927729,
+      "date": "2026-10-21",
+      "days_ago": 51,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001865257&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Spiral Therapeutics Inc",
+      "lat": 37.4475,
+      "lng": -122.577,
+      "city": "South San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 27089839,
+      "date": "2026-04-16",
+      "days_ago": 239,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001761906&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Bonum Therapeutics, Inc.",
+      "lat": 47.5075,
+      "lng": -122.2905,
+      "city": "Seattle",
+      "state": "WA",
+      "located": true,
+      "amount_usd": 26907396,
+      "date": "2026-04-17",
+      "days_ago": 238,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001898714&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Altido Therapeutics, Inc.",
+      "lat": 42.532,
+      "lng": -71.0055,
+      "city": "Waltham",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 26781471,
+      "date": "2026-11-23",
+      "days_ago": 18,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162601&type=D",
+      "industry": "Other Technology"
+    },
+    {
+      "name": "Kayak Therapeutics, Inc.",
+      "lat": 31.6035,
+      "lng": -99.3395,
+      "city": "Austin",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 24981000,
+      "date": "2026-08-21",
+      "days_ago": 112,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088831&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Nia Therapeutics, Inc.",
+      "lat": 42.38,
+      "lng": -71.9195,
+      "city": "Allston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 23573844,
+      "date": "2026-06-03",
+      "days_ago": 191,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001758725&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Outer Biosciences Inc",
+      "lat": 42.3295,
+      "lng": -71.6645,
+      "city": "Malden",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 23291523,
+      "date": "2026-08-21",
+      "days_ago": 112,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138797&type=D",
+      "industry": "Other"
+    },
+    {
+      "name": "CNS Pharmaceuticals, Inc.  (CNSP)",
+      "lat": 29.8525,
+      "lng": -95.5235,
+      "city": "Houston",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 22525000,
+      "date": "2026-05-19",
+      "days_ago": 206,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001729427&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Artax Biopharma, Inc.",
+      "lat": 42.489,
+      "lng": -71.358,
+      "city": "Cambridge",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 19000000,
+      "date": "2026-05-05",
+      "days_ago": 220,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001587661&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Land Therapeutics Inc.",
+      "lat": 42.0965,
+      "lng": -71.5885,
+      "city": "Charlestown",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 17511614,
+      "date": "2026-10-21",
+      "days_ago": 51,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002051104&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Endlyz Therapeutics, Inc.",
+      "lat": 42.1745,
+      "lng": -71.0365,
+      "city": "Boston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 17250395,
+      "date": "2026-05-07",
+      "days_ago": 218,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001875514&type=D",
+      "industry": "Other"
+    },
+    {
+      "name": "Shape Memory Medical Inc.",
+      "lat": 37.072,
+      "lng": -119.3915,
+      "city": "San Jose",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 17000000,
+      "date": "2026-05-18",
+      "days_ago": 207,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001630786&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Neela Therapeutics, Inc.",
+      "lat": 42.3795,
+      "lng": -71.8815,
+      "city": "Lunenburg",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 16921643,
+      "date": "2026-12-07",
+      "days_ago": 4,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002090797&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "EIKONOKLASTES THERAPEUTICS, INC.",
+      "lat": 40.3465,
+      "lng": -82.918,
+      "city": "Cincinnati",
+      "state": "OH",
+      "located": true,
+      "amount_usd": 16055106,
+      "date": "2026-10-06",
+      "days_ago": 66,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001805698&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Altay Therapeutics, Inc.",
+      "lat": 37.4145,
+      "lng": -119.264,
+      "city": "San Carlos",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 15738155,
+      "date": "2026-10-02",
+      "days_ago": 70,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157551&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Lighthouse Pharmaceuticals, Inc.",
+      "lat": 37.343,
+      "lng": -119.362,
+      "city": "Novato",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 15206800,
+      "date": "2026-05-07",
+      "days_ago": 218,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133359&type=D",
+      "industry": "Other"
+    },
+    {
+      "name": "Flintspark Therapeutics, Inc.",
+      "lat": 32.7055,
+      "lng": -117.1925,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 15000000,
+      "date": "2026-12-02",
+      "days_ago": 9,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168047&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "TenNor Therapeutics (Suzhou) Ltd",
+      "lat": 39.704,
+      "lng": -98.6525,
+      "city": "Suzhou",
+      "state": "",
+      "located": true,
+      "amount_usd": 14699667,
+      "date": "2026-05-26",
+      "days_ago": 199,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002136090&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Pillar Therapeutics, Inc.",
+      "lat": 42.496,
+      "lng": -70.98,
+      "city": "Boston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 14000000,
+      "date": "2026-05-13",
+      "days_ago": 212,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133041&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Tempo Therapeutics, Inc.",
+      "lat": 32.5565,
+      "lng": -116.913,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 14000000,
+      "date": "2026-09-11",
+      "days_ago": 91,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001813688&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "SONIRE Therapeutics Inc.",
+      "lat": 37.284,
+      "lng": -122.0665,
+      "city": "Palo Alto",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 13499802,
+      "date": "2026-04-15",
+      "days_ago": 240,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129660&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Inflammasome Therapeutics, Inc.",
+      "lat": 42.369,
+      "lng": -71.732,
+      "city": "Newton",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 13155645,
+      "date": "2026-05-04",
+      "days_ago": 221,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001989925&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Illexcor Therapeutics, Inc.",
+      "lat": 37.494,
+      "lng": -79.0855,
+      "city": "Richmond",
+      "state": "VA",
+      "located": true,
+      "amount_usd": 13000000,
+      "date": "2026-05-08",
+      "days_ago": 217,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002132799&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "ImmunoVec, Inc.",
+      "lat": 37.1155,
+      "lng": -119.471,
+      "city": "Santa Monica",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 12705822,
+      "date": "2026-07-14",
+      "days_ago": 150,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914272&type=D",
+      "industry": "Other Technology"
+    },
+    {
+      "name": "Axiom Therapeutics Inc.",
+      "lat": 38.816,
+      "lng": -75.569,
+      "city": "Claymont",
+      "state": "DE",
+      "located": true,
+      "amount_usd": 12287219,
+      "date": "2026-08-25",
+      "days_ago": 108,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147556&type=D",
+      "industry": "Other Technology"
+    },
+    {
+      "name": "CeleCor Therapeutics, Inc.",
+      "lat": 37.118,
+      "lng": -119.1405,
+      "city": "Del Mar",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 11856325,
+      "date": "2026-07-09",
+      "days_ago": 155,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001705381&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Vetmab Biosciences, Inc.",
+      "lat": 32.562,
+      "lng": -117.393,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 11439990,
+      "date": "2026-09-29",
+      "days_ago": 73,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001932050&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Altrartis Therapeutics Inc.",
+      "lat": 40.806,
+      "lng": -73.956,
+      "city": "New York",
+      "state": "NY",
+      "located": true,
+      "amount_usd": 10999977,
+      "date": "2026-10-22",
+      "days_ago": 50,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157050&type=D",
+      "industry": "Other"
+    },
+    {
+      "name": "Accipiter Biosciences Inc.",
+      "lat": 47.383,
+      "lng": -122.3035,
+      "city": "Seattle",
+      "state": "WA",
+      "located": true,
+      "amount_usd": 10492778,
+      "date": "2026-07-28",
+      "days_ago": 136,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973963&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Athos Therapeutics, Inc.",
+      "lat": 37.247,
+      "lng": -119.3235,
+      "city": "Torrance",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 10282887,
+      "date": "2026-05-15",
+      "days_ago": 210,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001885079&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Apollomics Inc.  (APLM, APLMW)",
+      "lat": 37.269,
+      "lng": -119.084,
+      "city": "Covina",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 10000000,
+      "date": "2026-08-19",
+      "days_ago": 114,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001944885&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Grace Therapeutics, Inc.  (GRCE)",
+      "lat": 40.0045,
+      "lng": -74.9065,
+      "city": "Princeton",
+      "state": "NJ",
+      "located": true,
+      "amount_usd": 9999998,
+      "date": "2026-08-11",
+      "days_ago": 122,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001444192&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Rakuten Medical, Inc.",
+      "lat": 37.1315,
+      "lng": -119.144,
+      "city": "San Mateo",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 8974943,
+      "date": "2026-10-06",
+      "days_ago": 66,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001595215&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "BTB Therapeutics, Inc.",
+      "lat": 37.4275,
+      "lng": -119.3205,
+      "city": "Escondido",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 8902204,
+      "date": "2026-08-12",
+      "days_ago": 121,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002055053&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Focused Cryo, Inc",
+      "lat": 32.3675,
+      "lng": -83.3685,
+      "city": "Kennesaw",
+      "state": "GA",
+      "located": true,
+      "amount_usd": 8873601,
+      "date": "2026-04-23",
+      "days_ago": 232,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001835523&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Cadrenal Therapeutics, Inc.  (CVKD)",
+      "lat": 28.718,
+      "lng": -82.5185,
+      "city": "Ponte Vedra",
+      "state": "FL",
+      "located": true,
+      "amount_usd": 8843849,
+      "date": "2026-07-15",
+      "days_ago": 149,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001937993&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "HYKU BIOSCIENCES INC.",
+      "lat": 42.4415,
+      "lng": -71.8625,
+      "city": "Concord",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 8612446,
+      "date": "2026-08-13",
+      "days_ago": 120,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001980518&type=D",
+      "industry": "Other"
+    },
+    {
+      "name": "GridAI Technologies Corp.  (GRDX)",
+      "lat": 38.9695,
+      "lng": -105.447,
+      "city": "Denver",
+      "state": "CO",
+      "located": true,
+      "amount_usd": 8500000,
+      "date": "2026-07-15",
+      "days_ago": 149,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001604191&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Avery Therapeutics, Inc.",
+      "lat": 34.2395,
+      "lng": -111.7525,
+      "city": "Tucson",
+      "state": "AZ",
+      "located": true,
+      "amount_usd": 8468859,
+      "date": "2026-09-21",
+      "days_ago": 81,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001708135&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Trace Biosciences Inc.",
+      "lat": 44.0365,
+      "lng": -120.749,
+      "city": "Beaverton",
+      "state": "OR",
+      "located": true,
+      "amount_usd": 8334499,
+      "date": "2026-08-12",
+      "days_ago": 121,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147501&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Can-Fite BioPharma Ltd.  (CANF)",
+      "lat": 40.029,
+      "lng": -98.796,
+      "city": "Ramat Gan",
+      "state": "L3",
+      "located": true,
+      "amount_usd": 8306884,
+      "date": "2026-09-10",
+      "days_ago": 92,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001536196&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Nexo Therapeutics, Inc.",
+      "lat": 42.5065,
+      "lng": -71.111,
+      "city": "Watertown",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 7800000,
+      "date": "2026-12-01",
+      "days_ago": 10,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001955319&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "GT Biopharma, Inc.  (GTBP)",
+      "lat": 37.964,
+      "lng": -122.257,
+      "city": "San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 7750000,
+      "date": "2026-09-29",
+      "days_ago": 73,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000109657&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Bond Biosciences, Inc.",
+      "lat": 40.673,
+      "lng": -74.159,
+      "city": "New York",
+      "state": "NY",
+      "located": true,
+      "amount_usd": 7614879,
+      "date": "2026-10-05",
+      "days_ago": 67,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001824224&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Tempest Therapeutics, Inc.  (TPST)",
+      "lat": 37.0665,
+      "lng": -119.162,
+      "city": "Brisbane",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 7500000,
+      "date": "2026-10-14",
+      "days_ago": 58,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001544227&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Biostax Corp.",
+      "lat": 28.393,
+      "lng": -82.26,
+      "city": "Winter Park",
+      "state": "FL",
+      "located": true,
+      "amount_usd": 7453728,
+      "date": "2026-06-08",
+      "days_ago": 186,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001559356&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Ensho Therapeutics, Inc.",
+      "lat": 42.7565,
+      "lng": -75.325,
+      "city": "Morris Plains",
+      "state": "NY",
+      "located": true,
+      "amount_usd": 7281948,
+      "date": "2026-10-15",
+      "days_ago": 57,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002032849&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Auron Therapeutics, Inc.",
+      "lat": 42.184,
+      "lng": -71.58,
+      "city": "Wellesley",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 7118141,
+      "date": "2026-08-13",
+      "days_ago": 120,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001746139&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "DalCor Pharmaceuticals US, LLC",
+      "lat": 37.15,
+      "lng": -119.1155,
+      "city": "San Mateo",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 6958236,
+      "date": "2026-08-28",
+      "days_ago": 105,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001673368&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Noveome Biotherapeutics, Inc.",
+      "lat": 41.1425,
+      "lng": -77.7535,
+      "city": "Pittsburgh",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 6750503,
+      "date": "2026-08-27",
+      "days_ago": 106,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001478304&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "65 Therapeutics, Inc.",
+      "lat": 42.28,
+      "lng": -72.0225,
+      "city": "Somerville",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 6700000,
+      "date": "2026-07-06",
+      "days_ago": 158,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002047647&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Neurofold Therapeutics Inc.",
+      "lat": 38.9415,
+      "lng": -105.632,
+      "city": "Greenwood Village",
+      "state": "CO",
+      "located": true,
+      "amount_usd": 6499987,
+      "date": "2026-07-14",
+      "days_ago": 150,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145237&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Paterna BioSciences HoldCo Inc.",
+      "lat": 39.38,
+      "lng": -111.682,
+      "city": "Salt Lake City",
+      "state": "UT",
+      "located": true,
+      "amount_usd": 6322375,
+      "date": "2026-08-12",
+      "days_ago": 121,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001989862&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "PridCor Therapeutics, LLC",
+      "lat": 32.5915,
+      "lng": -86.686,
+      "city": "Tuscaloosa",
+      "state": "AL",
+      "located": true,
+      "amount_usd": 6045000,
+      "date": "2026-05-08",
+      "days_ago": 217,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002074593&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Insignis Therapeutics Inc.",
+      "lat": 41.494,
+      "lng": -72.4825,
+      "city": "North Haven",
+      "state": "CT",
+      "located": true,
+      "amount_usd": 5999714,
+      "date": "2026-08-05",
+      "days_ago": 128,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001981826&type=D",
+      "industry": "Other"
+    },
+    {
+      "name": "Maxona Pharmaceuticals, Inc.",
+      "lat": 41.1285,
+      "lng": -77.8015,
+      "city": "Malvern",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 5778673,
+      "date": "2026-08-14",
+      "days_ago": 119,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001857448&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Crosslink Therapeutics Inc.",
+      "lat": 42.4515,
+      "lng": -71.189,
+      "city": "Boston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 5500000,
+      "date": "2026-10-20",
+      "days_ago": 52,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002067583&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Concerto Biosciences, Inc.",
+      "lat": 42.5025,
+      "lng": -72.0155,
+      "city": "Allston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 5225553,
+      "date": "2026-12-04",
+      "days_ago": 7,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001918491&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Enveric Biosciences, Inc.  (ENVB)",
+      "lat": 42.305,
+      "lng": -71.206,
+      "city": "Cambridge",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 5000002,
+      "date": "2026-05-04",
+      "days_ago": 221,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000890821&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Outlook Therapeutics, Inc.  (OTLK)",
+      "lat": 39.9985,
+      "lng": -74.636,
+      "city": "Iselin",
+      "state": "NJ",
+      "located": true,
+      "amount_usd": 5000000,
+      "date": "2026-05-07",
+      "days_ago": 218,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001649989&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Reprogram Biosciences, Inc.",
+      "lat": 37.328,
+      "lng": -119.0735,
+      "city": "San Carlos",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 5000000,
+      "date": "2026-05-26",
+      "days_ago": 199,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002069701&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "KIORA PHARMACEUTICALS INC  (KPRX, KPHMW)",
+      "lat": 37.253,
+      "lng": -119.319,
+      "city": "Encinitas",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 5000000,
+      "date": "2026-04-21",
+      "days_ago": 234,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001372514&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "CASI Pharmaceuticals, Inc.  (CASIF)",
+      "lat": 39.769,
+      "lng": -98.5565,
+      "city": "Beijing",
+      "state": "F4",
+      "located": true,
+      "amount_usd": 5000000,
+      "date": "2026-04-28",
+      "days_ago": 227,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001962738&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Acurx Pharmaceuticals, Inc.  (ACXP)",
+      "lat": 42.769,
+      "lng": -75.4235,
+      "city": "Staten Island",
+      "state": "NY",
+      "located": true,
+      "amount_usd": 4587473,
+      "date": "2026-04-29",
+      "days_ago": 226,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001736243&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "BioGene Therapeutics Inc.",
+      "lat": 31.3175,
+      "lng": -99.166,
+      "city": "Austin",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 4550000,
+      "date": "2026-07-23",
+      "days_ago": 141,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002140719&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "GelSana Therapeutics, Inc.",
+      "lat": 39.1655,
+      "lng": -105.4,
+      "city": "Aurora",
+      "state": "CO",
+      "located": true,
+      "amount_usd": 4352701,
+      "date": "2026-10-08",
+      "days_ago": 64,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002002665&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Natsar Pharmaceuticals, Inc.",
+      "lat": 39.056,
+      "lng": -76.9725,
+      "city": "Ellicott City",
+      "state": "MD",
+      "located": true,
+      "amount_usd": 4221000,
+      "date": "2026-05-08",
+      "days_ago": 217,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002134002&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Unravel Biosciences, Inc.",
+      "lat": 42.159,
+      "lng": -71.2265,
+      "city": "Boston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 4100000,
+      "date": "2026-08-24",
+      "days_ago": 109,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001876967&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "ASCENDIA PHARMACEUTICALS, INC.",
+      "lat": 40.009,
+      "lng": -74.949,
+      "city": "North Brunswick",
+      "state": "NJ",
+      "located": true,
+      "amount_usd": 4084536,
+      "date": "2026-07-24",
+      "days_ago": 140,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001855888&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "CAD Therapeutics, Inc.",
+      "lat": 40.823,
+      "lng": -74.0945,
+      "city": "New York",
+      "state": "NY",
+      "located": true,
+      "amount_usd": 4000000,
+      "date": "2026-10-02",
+      "days_ago": 70,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157566&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Arcadia Biosciences, Inc.  (RKDA)",
+      "lat": 31.661,
+      "lng": -99.1035,
+      "city": "Dallas",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 3999613,
+      "date": "2026-06-26",
+      "days_ago": 168,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001469443&type=D",
+      "industry": "Other Technology"
+    },
+    {
+      "name": "Savannah Therapeutics, Inc",
+      "lat": 38.804,
+      "lng": -75.523,
+      "city": "Lewes",
+      "state": "DE",
+      "located": true,
+      "amount_usd": 3855000,
+      "date": "2026-09-11",
+      "days_ago": 91,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149298&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Linnaeus Therapeutics, Inc.",
+      "lat": 39.9735,
+      "lng": -74.5165,
+      "city": "Haddonfield",
+      "state": "NJ",
+      "located": true,
+      "amount_usd": 3734103,
+      "date": "2026-11-18",
+      "days_ago": 23,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001752026&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Pluri Inc.  (PLUR)",
+      "lat": 39.981,
+      "lng": -98.6745,
+      "city": "Haifa",
+      "state": null,
+      "located": true,
+      "amount_usd": 3677751,
+      "date": "2026-09-04",
+      "days_ago": 98,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001158780&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Clover Biopharmaceuticals, Ltd.  (CBPHF)",
+      "lat": 39.729,
+      "lng": -98.425,
+      "city": "Chengdu",
+      "state": "F4",
+      "located": true,
+      "amount_usd": 3642978,
+      "date": "2026-04-29",
+      "days_ago": 226,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001856491&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Adara Therapeutics, LLC",
+      "lat": 35.742,
+      "lng": -78.803,
+      "city": "Durham",
+      "state": "NC",
+      "located": true,
+      "amount_usd": 3544233,
+      "date": "2026-12-04",
+      "days_ago": 7,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168139&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "BridgeHealth Pharmaceuticals, Inc.",
+      "lat": 42.447,
+      "lng": -71.6765,
+      "city": "Woburn",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 3500000,
+      "date": "2026-11-05",
+      "days_ago": 36,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162724&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Halia Therapeutics, Inc.",
+      "lat": 39.224,
+      "lng": -111.528,
+      "city": "Salt Lake City",
+      "state": "UT",
+      "located": true,
+      "amount_usd": 3486474,
+      "date": "2026-08-31",
+      "days_ago": 102,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001829255&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Aptevo Therapeutics Inc.  (APVO)",
+      "lat": 47.707,
+      "lng": -122.4595,
+      "city": "Seattle",
+      "state": "WA",
+      "located": true,
+      "amount_usd": 3472683,
+      "date": "2026-08-26",
+      "days_ago": 107,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001671584&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "ABVC BIOPHARMA, INC.  (ABVC, ECOC)",
+      "lat": 37.074,
+      "lng": -119.43,
+      "city": "Fremont",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 3387500,
+      "date": "2026-11-10",
+      "days_ago": 31,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001173313&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Goldenrod Therapeutics, Inc.",
+      "lat": 29.8895,
+      "lng": -95.466,
+      "city": "Houston",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 3245355,
+      "date": "2026-06-03",
+      "days_ago": 191,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002127885&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Rhoshan Pharmaceuticals, Inc.",
+      "lat": 40.954,
+      "lng": -77.6985,
+      "city": "State College",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 3099969,
+      "date": "2026-07-22",
+      "days_ago": 142,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001756479&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Hepion Pharmaceuticals, Inc.  (HEPA, CTRVP)",
+      "lat": 40.061,
+      "lng": -74.638,
+      "city": "Red Bank",
+      "state": "NJ",
+      "located": true,
+      "amount_usd": 3055000,
+      "date": "2026-08-05",
+      "days_ago": 128,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001583771&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Luminary Therapeutics, Inc.",
+      "lat": 46.1155,
+      "lng": -94.1825,
+      "city": "Minneapolis",
+      "state": "MN",
+      "located": true,
+      "amount_usd": 3033564,
+      "date": "2026-12-10",
+      "days_ago": 1,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001793860&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "CERENOME, INC.  (CNSY)",
+      "lat": 29.951,
+      "lng": -95.1395,
+      "city": "Houston",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 3000000,
+      "date": "2026-09-18",
+      "days_ago": 84,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001095981&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Aer Therapeutics, Inc.",
+      "lat": 35.578,
+      "lng": -79.614,
+      "city": "Raleigh",
+      "state": "NC",
+      "located": true,
+      "amount_usd": 3000000,
+      "date": "2026-08-19",
+      "days_ago": 114,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959576&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Mosaic Biosciences, Inc.",
+      "lat": 39.079,
+      "lng": -105.4105,
+      "city": "Boulder",
+      "state": "CO",
+      "located": true,
+      "amount_usd": 3000000,
+      "date": "2026-11-19",
+      "days_ago": 22,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001526054&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Sinopia Biosciences, Inc.",
+      "lat": 32.4945,
+      "lng": -117.3335,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 2818079,
+      "date": "2026-07-16",
+      "days_ago": 148,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145708&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Prometheus Therapeutics Inc.",
+      "lat": 28.6885,
+      "lng": -82.202,
+      "city": "Miramar",
+      "state": "FL",
+      "located": true,
+      "amount_usd": 2745000,
+      "date": "2026-04-15",
+      "days_ago": 240,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001823161&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Maxymune Therapeutics, Inc.",
+      "lat": 37.0375,
+      "lng": -119.0855,
+      "city": "Los Altos",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 2675000,
+      "date": "2026-06-03",
+      "days_ago": 191,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002058052&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Mati Therapeutics Inc.",
+      "lat": 31.538,
+      "lng": -99.273,
+      "city": "Austin",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 2649815,
+      "date": "2026-07-02",
+      "days_ago": 162,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001574251&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Araceli Biosciences Inc.",
+      "lat": 44.0255,
+      "lng": -120.381,
+      "city": "Tigard",
+      "state": "OR",
+      "located": true,
+      "amount_usd": 2526065,
+      "date": "2026-11-03",
+      "days_ago": 38,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001975014&type=D",
+      "industry": "Other Technology"
+    },
+    {
+      "name": "Embold Therapeutics, Inc.",
+      "lat": 37.0475,
+      "lng": -119.463,
+      "city": "Redwood City",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 2470587,
+      "date": "2026-07-24",
+      "days_ago": 140,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002109643&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Mangrove Therapeutics Inc.",
+      "lat": 37.123,
+      "lng": -119.452,
+      "city": "Sacramento",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 2455000,
+      "date": "2026-07-31",
+      "days_ago": 133,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002111089&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Pierrepont Therapeutics, Inc.",
+      "lat": 42.852,
+      "lng": -75.3245,
+      "city": "Brooklyn",
+      "state": "NY",
+      "located": true,
+      "amount_usd": 2409876,
+      "date": "2026-09-22",
+      "days_ago": 80,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002019360&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Animal Biosciences, Inc.",
+      "lat": 42.605,
+      "lng": -70.8515,
+      "city": "Boston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 2320000,
+      "date": "2026-09-09",
+      "days_ago": 93,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001826176&type=D",
+      "industry": "Other"
+    },
+    {
+      "name": "Aegle Therapeutics Corp",
+      "lat": 42.459,
+      "lng": -71.793,
+      "city": "Woburn",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 2277698,
+      "date": "2026-08-28",
+      "days_ago": 105,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797825&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Tinos Therapeutics, Inc.",
+      "lat": 41.826,
+      "lng": -71.5765,
+      "city": "Barrington",
+      "state": "RI",
+      "located": true,
+      "amount_usd": 2250000,
+      "date": "2026-04-17",
+      "days_ago": 238,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088485&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Alume Biosciences Inc",
+      "lat": 37.442,
+      "lng": -119.4265,
+      "city": "La Jolla",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 2160000,
+      "date": "2026-05-08",
+      "days_ago": 217,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001782348&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Lineage Cell Therapeutics, Inc.  (LCTX)",
+      "lat": 36.996,
+      "lng": -119.335,
+      "city": "Carlsbad",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 2140260,
+      "date": "2026-11-27",
+      "days_ago": 14,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000876343&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "LUCIER PHARMACEUTICALS INC",
+      "lat": 31.552,
+      "lng": -99.199,
+      "city": "Cypress",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 2000000,
+      "date": "2026-10-13",
+      "days_ago": 59,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158290&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Gut-Brain-Axis Therapeutics Inc.",
+      "lat": 34.2495,
+      "lng": -111.556,
+      "city": "Tempe",
+      "state": "AZ",
+      "located": true,
+      "amount_usd": 1965000,
+      "date": "2026-10-27",
+      "days_ago": 45,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001996678&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Akari Therapeutics Plc  (AKTX)",
+      "lat": 28.799,
+      "lng": -82.461,
+      "city": "Tampa",
+      "state": "FL",
+      "located": true,
+      "amount_usd": 1833333,
+      "date": "2026-06-03",
+      "days_ago": 191,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001541157&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Platform Therapeutics, Inc.",
+      "lat": 42.4055,
+      "lng": -71.7195,
+      "city": "Andover",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 1750000,
+      "date": "2026-08-27",
+      "days_ago": 106,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002152141&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "VST Operating Corp.",
+      "lat": 44.84,
+      "lng": -90.111,
+      "city": "Mequon",
+      "state": "WI",
+      "located": true,
+      "amount_usd": 1684732,
+      "date": "2026-05-15",
+      "days_ago": 210,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002135476&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Turn Therapeutics Inc.  (TTRX)",
+      "lat": 37.4245,
+      "lng": -119.1575,
+      "city": "Westlake Village",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 1650000,
+      "date": "2026-08-26",
+      "days_ago": 107,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002023016&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Kaida BioPharma Inc.",
+      "lat": 28.482,
+      "lng": -82.2375,
+      "city": "Ft. Lauderdale",
+      "state": "FL",
+      "located": true,
+      "amount_usd": 1600507,
+      "date": "2026-09-01",
+      "days_ago": 101,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973954&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Biolexis Therapeutics Inc.",
+      "lat": 39.393,
+      "lng": -111.7315,
+      "city": "Lehi",
+      "state": "UT",
+      "located": true,
+      "amount_usd": 1600000,
+      "date": "2026-06-03",
+      "days_ago": 191,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914060&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Sialia Therapeutics, Inc.",
+      "lat": 37.328,
+      "lng": -119.215,
+      "city": "Irvine",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 1500000,
+      "date": "2026-09-29",
+      "days_ago": 73,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156754&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Aqur Biosciences, Inc.",
+      "lat": 37.343,
+      "lng": -119.3785,
+      "city": "Westlake Village",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 1500000,
+      "date": "2026-09-18",
+      "days_ago": 84,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002094075&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Vimy Pharmaceuticals Corp.",
+      "lat": 39.9005,
+      "lng": -98.5245,
+      "city": "Toronto",
+      "state": "",
+      "located": true,
+      "amount_usd": 1472743,
+      "date": "2026-11-24",
+      "days_ago": 17,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002159202&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Mitera Biosciences Inc.",
+      "lat": 47.357,
+      "lng": -120.524,
+      "city": "Bellevue",
+      "state": "WA",
+      "located": true,
+      "amount_usd": 1100000,
+      "date": "2026-05-06",
+      "days_ago": 219,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002022224&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "ESTRIGENIX THERAPEUTICS, INC.",
+      "lat": 44.748,
+      "lng": -89.73,
+      "city": "Wauwatosa",
+      "state": "WI",
+      "located": true,
+      "amount_usd": 1000000,
+      "date": "2026-07-27",
+      "days_ago": 137,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002141466&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "LifeCyte Innovations, Inc.",
+      "lat": 32.541,
+      "lng": -83.381,
+      "city": "Greensboro",
+      "state": "GA",
+      "located": true,
+      "amount_usd": 1000000,
+      "date": "2026-08-20",
+      "days_ago": 113,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002150601&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Guide Star Biosciences, Inc.",
+      "lat": 37.383,
+      "lng": -119.384,
+      "city": "Del Mar",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 925000,
+      "date": "2026-08-18",
+      "days_ago": 115,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002150891&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "CELESTIAL THERAPEUTICS INC.",
+      "lat": 37.0695,
+      "lng": -119.2495,
+      "city": "Irvine",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 850000,
+      "date": "2026-07-06",
+      "days_ago": 158,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001804448&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "NVI Therapeutics, Inc.",
+      "lat": 37.25,
+      "lng": -119.5115,
+      "city": "Hayward",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 800000,
+      "date": "2026-12-08",
+      "days_ago": 3,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002165285&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Dignify Therapeutics, LLC",
+      "lat": 35.5015,
+      "lng": -79.2655,
+      "city": "Research Triangle Park",
+      "state": "NC",
+      "located": true,
+      "amount_usd": 800000,
+      "date": "2026-09-25",
+      "days_ago": 77,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001622906&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "JUPITER NEUROSCIENCES, INC.  (JUNS)",
+      "lat": 28.5465,
+      "lng": -82.385,
+      "city": "Jupiter",
+      "state": "FL",
+      "located": true,
+      "amount_usd": 774787,
+      "date": "2026-09-04",
+      "days_ago": 98,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001679628&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Pike Therapeutics Inc.",
+      "lat": 40.0195,
+      "lng": -98.584,
+      "city": "Vancouver",
+      "state": "A1",
+      "located": true,
+      "amount_usd": 760000,
+      "date": "2026-07-21",
+      "days_ago": 143,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001884336&type=D",
+      "industry": "Other Technology"
+    },
+    {
+      "name": "Nok Therapeutics, Inc.",
+      "lat": 41.029,
+      "lng": -77.661,
+      "city": "Cranberry Twp",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 750500,
+      "date": "2026-05-01",
+      "days_ago": 224,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002038166&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Cerium Pharmaceuticals, Inc.",
+      "lat": 39.184,
+      "lng": -77.053,
+      "city": "Gaithersburg",
+      "state": "MD",
+      "located": true,
+      "amount_usd": 750000,
+      "date": "2026-08-06",
+      "days_ago": 127,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001677995&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Oncotelic Therapeutics, Inc.  (OTLC)",
+      "lat": 37.4145,
+      "lng": -119.2415,
+      "city": "Aguora Hills",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 711840,
+      "date": "2026-07-22",
+      "days_ago": 142,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000908259&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "ViCardia Therapeutics, Inc.",
+      "lat": 37.7915,
+      "lng": -122.3815,
+      "city": "San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 700000,
+      "date": "2026-05-21",
+      "days_ago": 204,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002135564&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "MycoRx LLC",
+      "lat": 33.8975,
+      "lng": -81.02,
+      "city": "Mount Pleasant",
+      "state": "SC",
+      "located": true,
+      "amount_usd": 600000,
+      "date": "2026-05-08",
+      "days_ago": 217,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133992&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Thetis Pharmaceuticals LLC",
+      "lat": 41.4945,
+      "lng": -72.4895,
+      "city": "Ridgefield",
+      "state": "CT",
+      "located": true,
+      "amount_usd": 560300,
+      "date": "2026-10-13",
+      "days_ago": 59,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001528491&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Piezo Therapeutics, Inc.",
+      "lat": 32.697,
+      "lng": -83.625,
+      "city": "Cumming",
+      "state": "GA",
+      "located": true,
+      "amount_usd": 500000,
+      "date": "2026-12-04",
+      "days_ago": 7,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001961262&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "511 Therapeutics, Inc.",
+      "lat": 42.1225,
+      "lng": -70.8795,
+      "city": "Cambridge",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 500000,
+      "date": "2026-10-30",
+      "days_ago": 42,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001946264&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Hexamer Therapeutics, Inc",
+      "lat": 47.253,
+      "lng": -120.393,
+      "city": "Pullman",
+      "state": "WA",
+      "located": true,
+      "amount_usd": 500000,
+      "date": "2026-09-15",
+      "days_ago": 87,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797915&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "PushCART Therapeutics, Inc.",
+      "lat": 39.0095,
+      "lng": -77.2755,
+      "city": "Rockville",
+      "state": "MD",
+      "located": true,
+      "amount_usd": 500000,
+      "date": "2026-07-31",
+      "days_ago": 133,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147621&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Myris Therapeutics, Inc.",
+      "lat": 40.9715,
+      "lng": -77.5565,
+      "city": "Sharpsburg",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 500000,
+      "date": "2026-10-14",
+      "days_ago": 58,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001924725&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Spine BioPharma, Inc.",
+      "lat": 40.8815,
+      "lng": -73.834,
+      "city": "New York",
+      "state": "NY",
+      "located": true,
+      "amount_usd": 384798,
+      "date": "2026-06-05",
+      "days_ago": 189,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001852647&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Telemachus Therapeutics, Inc.",
+      "lat": 41.1135,
+      "lng": -78.045,
+      "city": "Wexford",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 375000,
+      "date": "2026-10-28",
+      "days_ago": 44,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002152986&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Voyageur Pharmaceuticals Ltd.",
+      "lat": 39.5875,
+      "lng": -98.7635,
+      "city": "Calgary",
+      "state": "",
+      "located": true,
+      "amount_usd": 316002,
+      "date": "2026-08-10",
+      "days_ago": 123,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147653&type=D",
+      "industry": "Other"
+    },
+    {
+      "name": "GOA Therapeutics Corp",
+      "lat": 28.717,
+      "lng": -82.5625,
+      "city": "West Palm Beach",
+      "state": "FL",
+      "located": true,
+      "amount_usd": 300000,
+      "date": "2026-11-05",
+      "days_ago": 36,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002131824&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "TAVRA BIOSCIENCES LLC",
+      "lat": 31.563,
+      "lng": -99.5435,
+      "city": "Plano",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 300000,
+      "date": "2026-04-15",
+      "days_ago": 240,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129971&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "HAWKHILL THERAPEUTICS Ltd",
+      "lat": 39.9605,
+      "lng": -98.5815,
+      "city": "Dundee, Scotland",
+      "state": null,
+      "located": true,
+      "amount_usd": 290530,
+      "date": "2026-09-29",
+      "days_ago": 73,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002140690&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "NK-One Therapeutics, Inc.",
+      "lat": 41.052,
+      "lng": -77.8275,
+      "city": "Wayne",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 290000,
+      "date": "2026-04-27",
+      "days_ago": 228,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002127553&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "AVSF - Integrated Biosciences 2026, LLC",
+      "lat": 43.4885,
+      "lng": -71.738,
+      "city": "Manchester",
+      "state": "NH",
+      "located": true,
+      "amount_usd": 261500,
+      "date": "2026-11-05",
+      "days_ago": 36,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157959&type=D",
+      "industry": "Pooled Investment Fund"
+    },
+    {
+      "name": "Medicenna Therapeutics Corp.  (MDNAF)",
+      "lat": 40.021,
+      "lng": -98.775,
+      "city": "Toronto",
+      "state": null,
+      "located": true,
+      "amount_usd": 253458,
+      "date": "2026-07-06",
+      "days_ago": 158,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001807983&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "GrittGene Therapeutics Inc.",
+      "lat": 37.3905,
+      "lng": -119.497,
+      "city": "Pasadena",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 250000,
+      "date": "2026-11-25",
+      "days_ago": 16,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002167176&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "InterAct Therapeutics, Inc.",
+      "lat": 31.5795,
+      "lng": -99.2675,
+      "city": "Dallas",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 250000,
+      "date": "2026-07-21",
+      "days_ago": 143,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002107143&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Cognos Therapeutics Inc",
+      "lat": 36.9805,
+      "lng": -119.3505,
+      "city": "Inglewood",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 250000,
+      "date": "2026-07-02",
+      "days_ago": 162,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001651490&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Potentiam Biosciences, Inc.",
+      "lat": 31.3605,
+      "lng": -99.461,
+      "city": "Irving",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 250000,
+      "date": "2026-11-16",
+      "days_ago": 25,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002164266&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Aspicio Therapeutics, Inc.",
+      "lat": 40.872,
+      "lng": -77.992,
+      "city": "Downingtown",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 200000,
+      "date": "2026-07-17",
+      "days_ago": 147,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002025735&type=D",
+      "industry": "Other Health Care"
+    },
+    {
+      "name": "Esanik Therapeutics, Inc.",
+      "lat": 40.8735,
+      "lng": -77.6015,
+      "city": "Malvern",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 200000,
+      "date": "2026-04-30",
+      "days_ago": 225,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002044524&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Khaya Biosciences, Inc.",
+      "lat": 32.6055,
+      "lng": -86.952,
+      "city": "Dothan",
+      "state": "AL",
+      "located": true,
+      "amount_usd": 200000,
+      "date": "2026-08-13",
+      "days_ago": 120,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002150248&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Niche Biopharmaceuticals LLC",
+      "lat": 46.5015,
+      "lng": -94.5065,
+      "city": "Shorewood",
+      "state": "MN",
+      "located": true,
+      "amount_usd": 200000,
+      "date": "2026-05-11",
+      "days_ago": 214,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001846144&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Balsam Pharmaceuticals Co",
+      "lat": 37.661,
+      "lng": -78.7055,
+      "city": "Mclean",
+      "state": "VA",
+      "located": true,
+      "amount_usd": 200000,
+      "date": "2026-06-22",
+      "days_ago": 172,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138514&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Monocacy Therapeutics Inc.",
+      "lat": 38.9175,
+      "lng": -76.6,
+      "city": "Monrovia",
+      "state": "MD",
+      "located": true,
+      "amount_usd": 150000,
+      "date": "2026-08-28",
+      "days_ago": 105,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002137361&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Vertical Longevity Pharmaceuticals, Inc.",
+      "lat": 37.3175,
+      "lng": -119.3335,
+      "city": "Irvine",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 110000,
+      "date": "2026-09-28",
+      "days_ago": 74,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002087846&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Renovare Therapeutics, Inc.",
+      "lat": 39.24,
+      "lng": -105.644,
+      "city": "Boulder",
+      "state": "CO",
+      "located": true,
+      "amount_usd": 100000,
+      "date": "2026-10-02",
+      "days_ago": 70,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158361&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Uvantis Therapeutics, Inc.",
+      "lat": 38.997,
+      "lng": -77.035,
+      "city": "Columbia",
+      "state": "MD",
+      "located": true,
+      "amount_usd": 100000,
+      "date": "2026-09-23",
+      "days_ago": 79,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156954&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Barricade Therapeutics Corp",
+      "lat": 31.4995,
+      "lng": -99.0905,
+      "city": "Fort Worth",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 100000,
+      "date": "2026-06-10",
+      "days_ago": 184,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002090859&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Intelligent Therapeutics, Inc.",
+      "lat": 44.1705,
+      "lng": -120.705,
+      "city": "Eugene",
+      "state": "OR",
+      "located": true,
+      "amount_usd": 100000,
+      "date": "2026-05-28",
+      "days_ago": 197,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002136711&type=D",
+      "industry": "Other Technology"
+    },
+    {
+      "name": "Majesty Therapeutics, Inc.",
+      "lat": 28.511,
+      "lng": -82.4165,
+      "city": "Sea Ranch Lakes",
+      "state": "FL",
+      "located": true,
+      "amount_usd": 100000,
+      "date": "2026-05-15",
+      "days_ago": 210,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002135155&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "PharmassetX Inc.",
+      "lat": 37.599,
+      "lng": -85.185,
+      "city": "Louisville",
+      "state": "KY",
+      "located": true,
+      "amount_usd": 100000,
+      "date": "2026-05-04",
+      "days_ago": 221,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002090938&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Laurentide Therapeutics Inc.",
+      "lat": 32.694,
+      "lng": -83.6125,
+      "city": "Atlanta",
+      "state": "GA",
+      "located": true,
+      "amount_usd": 99999,
+      "date": "2026-09-28",
+      "days_ago": 74,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157396&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Ventoux Biosciences, Inc",
+      "lat": 37.2765,
+      "lng": -119.4965,
+      "city": "Encinitas",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 95000,
+      "date": "2026-11-12",
+      "days_ago": 29,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002002904&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Inventure, LLC",
+      "lat": 41.6205,
+      "lng": -72.7005,
+      "city": "Southbury",
+      "state": "CT",
+      "located": true,
+      "amount_usd": 82345,
+      "date": "2026-09-03",
+      "days_ago": 99,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001706556&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Immuno Cancer Biotherapeutics, Inc.",
+      "lat": 44.4235,
+      "lng": -100.327,
+      "city": "Canton",
+      "state": "SD",
+      "located": true,
+      "amount_usd": 75000,
+      "date": "2026-10-15",
+      "days_ago": 57,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158173&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Sea Pharmaceuticals, LLC",
+      "lat": 42.2855,
+      "lng": -70.959,
+      "city": "Cambridge",
+      "state": "MA",
+      "located": true,
+      "amount_usd": 71100,
+      "date": "2026-05-20",
+      "days_ago": 205,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001667677&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Gaius Therapeutics, Inc,",
+      "lat": 32.543,
+      "lng": -117.106,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 60000,
+      "date": "2026-05-14",
+      "days_ago": 211,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002132841&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Parabolica Therapeutics, Inc.",
+      "lat": 31.489,
+      "lng": -99.483,
+      "city": "Dallas",
+      "state": "TX",
+      "located": true,
+      "amount_usd": 50000,
+      "date": "2026-04-30",
+      "days_ago": 225,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002128979&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Matthias Therapeutics, LLC",
+      "lat": 40.358,
+      "lng": -74.598,
+      "city": "Basking Ridge",
+      "state": "NJ",
+      "located": true,
+      "amount_usd": 50000,
+      "date": "2026-06-01",
+      "days_ago": 193,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002104165&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Candor Therapeutics Inc.",
+      "lat": 39.2015,
+      "lng": -75.541,
+      "city": "Newark",
+      "state": "DE",
+      "located": true,
+      "amount_usd": 50000,
+      "date": "2026-08-28",
+      "days_ago": 105,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002152199&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Pierogi Therapeutics, Inc",
+      "lat": 40.709,
+      "lng": -77.871,
+      "city": "Pittsburgh",
+      "state": "PA",
+      "located": true,
+      "amount_usd": 50000,
+      "date": "2026-06-17",
+      "days_ago": 177,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002139858&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Ardego Therapeutics, Inc.",
+      "lat": 39.0175,
+      "lng": -76.9585,
+      "city": "Gaithersburg",
+      "state": "MD",
+      "located": true,
+      "amount_usd": 50000,
+      "date": "2026-06-03",
+      "days_ago": 191,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138133&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Pace Pharmaceuticals, Inc.",
+      "lat": 37.361,
+      "lng": -119.317,
+      "city": "Cupertino",
+      "state": "CA",
+      "located": true,
+      "amount_usd": 50000,
+      "date": "2026-09-28",
+      "days_ago": 74,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157304&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Thiogenesis Therapeutics, Corp.  (TTIPF)",
+      "lat": 40.0345,
+      "lng": -98.482,
+      "city": "Toronto",
+      "state": "A6",
+      "located": true,
+      "amount_usd": 28964,
+      "date": "2026-06-09",
+      "days_ago": 185,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001877778&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "Marigold Biosciences Mar 2026 a Series of CGF2021 LLC",
+      "lat": 38.873,
+      "lng": -75.3565,
+      "city": "Claymont",
+      "state": "DE",
+      "located": true,
+      "amount_usd": 26000,
+      "date": "2026-05-11",
+      "days_ago": 214,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002128805&type=D",
+      "industry": "Pooled Investment Fund"
+    },
+    {
+      "name": "AVSF - Alloy Therapeutics 2026, LLC",
+      "lat": 43.9065,
+      "lng": -71.421,
+      "city": "Manchester",
+      "state": "NH",
+      "located": true,
+      "amount_usd": 25000,
+      "date": "2026-07-17",
+      "days_ago": 147,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002141066&type=D",
+      "industry": "Pooled Investment Fund"
+    },
+    {
+      "name": "LeanBio Therapeutics, Inc.",
+      "lat": 42.403,
+      "lng": -71.5965,
+      "city": "Brookline",
+      "state": "MA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-22",
+      "days_ago": 50,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002160802&type=D",
+      "industry": "Biotechnology"
+    },
+    {
+      "name": "PetraGen, LLC",
+      "lat": 28.7075,
+      "lng": -82.4135,
+      "city": "Orlando",
+      "state": "FL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-12-03",
+      "days_ago": 8,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168367&type=D",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "California Compounding Company, Inc.",
+      "lat": 37.019,
+      "lng": -119.375,
+      "city": "Los Angeles",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-05-12",
+      "days_ago": 213,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002134601&type=D",
+      "industry": null
+    },
+    {
+      "name": "Frontier Pharma, Inc.",
+      "lat": 40.162,
+      "lng": -89.139,
+      "city": "Lake Forest",
+      "state": "IL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-12-07",
+      "days_ago": 4,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168827&type=D",
+      "industry": null
+    },
+    {
+      "name": "EpiVario Inc.",
+      "lat": 40.013,
+      "lng": -75.2385,
+      "city": "Philadelphia",
+      "state": "PA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-13",
+      "days_ago": 59,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001753351&type=D",
+      "industry": null
+    },
+    {
+      "name": "Nutrivert Inc.",
+      "lat": 32.35,
+      "lng": -83.417,
+      "city": "Atlanta",
+      "state": "GA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-29",
+      "days_ago": 226,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001970591&type=D",
+      "industry": null
+    },
+    {
+      "name": "ELLA LEROY Corp",
+      "lat": 38.8925,
+      "lng": -75.288,
+      "city": "Newark",
+      "state": "DE",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-11",
+      "days_ago": 122,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149028&type=D",
+      "industry": null
+    },
+    {
+      "name": "Pagari Life Science Corp.",
+      "lat": 39.9155,
+      "lng": -89.239,
+      "city": "Bethalta",
+      "state": "IL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-05-12",
+      "days_ago": 213,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001993125&type=D",
+      "industry": null
+    },
+    {
+      "name": "Crossject SA",
+      "lat": 40.0155,
+      "lng": -98.3895,
+      "city": "Dijon",
+      "state": "",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-06-05",
+      "days_ago": 189,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002136893&type=D",
+      "industry": null
+    },
+    {
+      "name": "Andros Medicines Inc.",
+      "lat": 42.1845,
+      "lng": -71.2145,
+      "city": "Boston",
+      "state": "MA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-07-01",
+      "days_ago": 163,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138776&type=D",
+      "industry": null
+    },
+    {
+      "name": "Spiritus, Inc.",
+      "lat": 43.7555,
+      "lng": -120.4035,
+      "city": "Milwaukie",
+      "state": "OR",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-13",
+      "days_ago": 59,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002159901&type=D",
+      "industry": null
+    },
+    {
+      "name": "Anvion Bio, Inc.",
+      "lat": 32.791,
+      "lng": -117.096,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-07",
+      "days_ago": 65,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158000&type=D",
+      "industry": null
+    },
+    {
+      "name": "InnovoTEX Inc.",
+      "lat": 31.3505,
+      "lng": -99.522,
+      "city": "Austin",
+      "state": "TX",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-06",
+      "days_ago": 127,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001971887&type=D",
+      "industry": null
+    },
+    {
+      "name": "Jaguar Health, Inc.  (JAGX)",
+      "lat": 37.703,
+      "lng": -122.5405,
+      "city": "San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-07-01",
+      "days_ago": 163,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001585608&type=D",
+      "industry": null
+    },
+    {
+      "name": "Research Discovery Innovation Inc.",
+      "lat": 41.9295,
+      "lng": -87.4985,
+      "city": "Chicago",
+      "state": "IL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-07-29",
+      "days_ago": 135,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147879&type=D",
+      "industry": null
+    },
+    {
+      "name": "LadeRx, LLC",
+      "lat": 35.9645,
+      "lng": -78.7785,
+      "city": "Durham",
+      "state": "NC",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-29",
+      "days_ago": 226,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001970543&type=D",
+      "industry": null
+    },
+    {
+      "name": "Sentonix, Inc.",
+      "lat": 42.351,
+      "lng": -71.591,
+      "city": "Arlington",
+      "state": "MA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-20",
+      "days_ago": 113,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002039609&type=D",
+      "industry": null
+    },
+    {
+      "name": "MBQ PHARMA INC.",
+      "lat": 39.61,
+      "lng": -98.6405,
+      "city": "San Juan",
+      "state": "PR",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-14",
+      "days_ago": 119,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002148840&type=D",
+      "industry": null
+    },
+    {
+      "name": "Ionetix Corp / DE /",
+      "lat": 44.339,
+      "lng": -85.3215,
+      "city": "Lansing",
+      "state": "MI",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-23",
+      "days_ago": 232,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002108121&type=D",
+      "industry": null
+    },
+    {
+      "name": "NextEvo, Inc.",
+      "lat": 41.1455,
+      "lng": -77.918,
+      "city": "Conshohocken",
+      "state": "PA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-29",
+      "days_ago": 226,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002053885&type=D",
+      "industry": null
+    },
+    {
+      "name": "NOVAPHARM ENTERPRISES INC",
+      "lat": 28.7385,
+      "lng": -82.497,
+      "city": "Miami",
+      "state": "FL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-11-25",
+      "days_ago": 16,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162841&type=D",
+      "industry": null
+    },
+    {
+      "name": "Intercure Ltd.  (INCR)",
+      "lat": 39.9785,
+      "lng": -98.808,
+      "city": "Herzliya",
+      "state": "L3",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-19",
+      "days_ago": 114,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001857030&type=D",
+      "industry": null
+    },
+    {
+      "name": "Eos SENOLYTIX, Inc.",
+      "lat": 29.9565,
+      "lng": -95.148,
+      "city": "Houston",
+      "state": "TX",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-06-12",
+      "days_ago": 182,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129803&type=D",
+      "industry": null
+    },
+    {
+      "name": "Duo Oncology Inc.",
+      "lat": 41.115,
+      "lng": -77.8585,
+      "city": "Pittsburgh",
+      "state": "PA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-06-09",
+      "days_ago": 185,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001843372&type=D",
+      "industry": null
+    },
+    {
+      "name": "Neuvivo, Inc.",
+      "lat": 37.3815,
+      "lng": -121.9715,
+      "city": "Palo Alto",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-11-13",
+      "days_ago": 28,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002154992&type=D",
+      "industry": null
+    },
+    {
+      "name": "Pneuma Respiratory, Inc.",
+      "lat": 35.5185,
+      "lng": -79.3005,
+      "city": "Boone",
+      "state": "NC",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-07-01",
+      "days_ago": 163,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001701794&type=D",
+      "industry": null
+    },
+    {
+      "name": "TelyRx Finco Inc.",
+      "lat": 39.578,
+      "lng": -98.801,
+      "city": "Toronto",
+      "state": "",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-20",
+      "days_ago": 235,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002125491&type=D",
+      "industry": null
+    },
+    {
+      "name": "VST BIO Corp",
+      "lat": 32.8225,
+      "lng": -117.256,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-24",
+      "days_ago": 231,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002093250&type=D",
+      "industry": null
+    },
+    {
+      "name": "Liminatus Pharma, Inc.  (LIMN, LIMNW)",
+      "lat": 37.0025,
+      "lng": -119.228,
+      "city": "Cerritos",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-06-18",
+      "days_ago": 176,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001971387&type=D",
+      "industry": null
+    },
+    {
+      "name": "Pharmazz, Inc.",
+      "lat": 40.1415,
+      "lng": -89.174,
+      "city": "Willowbrook",
+      "state": "IL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-07-28",
+      "days_ago": 136,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001729963&type=D",
+      "industry": null
+    },
+    {
+      "name": "Dare Bioscience, Inc.  (DARE)",
+      "lat": 32.746,
+      "lng": -117.173,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-20",
+      "days_ago": 113,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001401914&type=D",
+      "industry": null
+    },
+    {
+      "name": "Silo Pharma, Inc.  (SILO)",
+      "lat": 28.7445,
+      "lng": -82.1645,
+      "city": "Sarasota",
+      "state": "FL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-07-14",
+      "days_ago": 150,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001514183&type=D",
+      "industry": null
+    },
+    {
+      "name": "Immunophotonics, Inc.",
+      "lat": 38.6445,
+      "lng": -92.3915,
+      "city": "St. Louis",
+      "state": "MO",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-09-04",
+      "days_ago": 98,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001490953&type=D",
+      "industry": null
+    },
+    {
+      "name": "CytoDyn Inc.  (CYDY)",
+      "lat": 47.559,
+      "lng": -120.3035,
+      "city": "Vancouver",
+      "state": "WA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-05-11",
+      "days_ago": 214,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001175680&type=D",
+      "industry": null
+    },
+    {
+      "name": "NBO Pharma Inc.",
+      "lat": 42.7005,
+      "lng": -75.661,
+      "city": "Bedford",
+      "state": "NY",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-11-09",
+      "days_ago": 32,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002103906&type=D",
+      "industry": null
+    },
+    {
+      "name": "General Oncology, Inc.",
+      "lat": 42.4975,
+      "lng": -71.828,
+      "city": "Brookline",
+      "state": "MA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-23",
+      "days_ago": 232,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001658021&type=D",
+      "industry": null
+    },
+    {
+      "name": "Waraba Gold Ltd",
+      "lat": 40.004,
+      "lng": -98.5115,
+      "city": "Vancouver",
+      "state": "",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-22",
+      "days_ago": 233,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002131079&type=D",
+      "industry": null
+    },
+    {
+      "name": "FibroBiologics, Inc.  (FBLG)",
+      "lat": 29.5985,
+      "lng": -95.484,
+      "city": "Houston",
+      "state": "TX",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-12-04",
+      "days_ago": 7,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001958777&type=D",
+      "industry": null
+    },
+    {
+      "name": "PLEOPHARMA, INC.",
+      "lat": 41.061,
+      "lng": -78.0075,
+      "city": "Phoenixville",
+      "state": "PA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-10",
+      "days_ago": 123,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001801323&type=D",
+      "industry": null
+    },
+    {
+      "name": "Lantern Pharma Inc.  (LTRN)",
+      "lat": 31.3355,
+      "lng": -99.097,
+      "city": "Dallas",
+      "state": "TX",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-05-21",
+      "days_ago": 204,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001763950&type=D",
+      "industry": null
+    },
+    {
+      "name": "Grey Matters Health Inc.  (AGNPF)",
+      "lat": 39.82,
+      "lng": -98.7125,
+      "city": "Vancouver",
+      "state": null,
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-06-26",
+      "days_ago": 168,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001642178&type=D",
+      "industry": null
+    },
+    {
+      "name": "Vesalius Longevity Labs Inc.",
+      "lat": 39.6945,
+      "lng": -98.777,
+      "city": "Vancouver",
+      "state": null,
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-11-03",
+      "days_ago": 38,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002131865&type=D",
+      "industry": null
+    },
+    {
+      "name": "Kura Oncology, Inc.  (KURA)",
+      "lat": 32.9165,
+      "lng": -117.0565,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-11-18",
+      "days_ago": 23,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001422143&type=D",
+      "industry": null
+    },
+    {
+      "name": "MODEL ONCOLOGY, LLC",
+      "lat": 36.0425,
+      "lng": -86.266,
+      "city": "Nashville",
+      "state": "TN",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-19",
+      "days_ago": 53,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002050017&type=D",
+      "industry": null
+    },
+    {
+      "name": "Angelis Oncology, Inc.",
+      "lat": 37.9785,
+      "lng": -122.6335,
+      "city": "San Francisco",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-07-23",
+      "days_ago": 141,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002146896&type=D",
+      "industry": null
+    },
+    {
+      "name": "Gibson Oncology, LLC",
+      "lat": 28.6105,
+      "lng": -82.4655,
+      "city": "Miami",
+      "state": "FL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-12-08",
+      "days_ago": 3,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002042777&type=D",
+      "industry": null
+    },
+    {
+      "name": "Oncology AI Fleet, Inc.",
+      "lat": 39.12,
+      "lng": -75.6455,
+      "city": "Lewes",
+      "state": "DE",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-28",
+      "days_ago": 44,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002161717&type=D",
+      "industry": null
+    },
+    {
+      "name": "EXUMA Biotech Corp.",
+      "lat": 28.768,
+      "lng": -82.198,
+      "city": "West Palm Beach",
+      "state": "FL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-20",
+      "days_ago": 113,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001698021&type=D",
+      "industry": null
+    },
+    {
+      "name": "MicroPure Genomics, Inc.",
+      "lat": 32.9045,
+      "lng": -116.975,
+      "city": "San Diego",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-07-08",
+      "days_ago": 156,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002143996&type=D",
+      "industry": null
+    },
+    {
+      "name": "Agen Genomics, Inc.",
+      "lat": 37.097,
+      "lng": -119.2165,
+      "city": "Escondido",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-09-02",
+      "days_ago": 100,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002127436&type=D",
+      "industry": null
+    },
+    {
+      "name": "Aclarity Genomics, Inc.",
+      "lat": 35.472,
+      "lng": -79.359,
+      "city": "Morrisville",
+      "state": "NC",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-09-02",
+      "days_ago": 100,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002153126&type=D",
+      "industry": null
+    },
+    {
+      "name": "Telo Genomics Corp.",
+      "lat": 39.6385,
+      "lng": -98.6635,
+      "city": "Toronto",
+      "state": "A6",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-24",
+      "days_ago": 231,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001872138&type=D",
+      "industry": null
+    },
+    {
+      "name": "Superior Genomics, Inc.",
+      "lat": 44.2905,
+      "lng": -85.4555,
+      "city": "Norway",
+      "state": "MI",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-14",
+      "days_ago": 119,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002148532&type=D",
+      "industry": null
+    },
+    {
+      "name": "InSitu Biologics, Inc.",
+      "lat": 46.184,
+      "lng": -94.4545,
+      "city": "Oakdale",
+      "state": "MN",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-14",
+      "days_ago": 58,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001723443&type=D",
+      "industry": null
+    },
+    {
+      "name": "HCW Biologics Inc.  (HCWB)",
+      "lat": 28.564,
+      "lng": -82.548,
+      "city": "Miramar",
+      "state": "FL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-08",
+      "days_ago": 64,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001828673&type=D",
+      "industry": null
+    },
+    {
+      "name": "Federated Biologics Inc.",
+      "lat": 39.6805,
+      "lng": -98.433,
+      "city": "Alexandria",
+      "state": null,
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-05-13",
+      "days_ago": 212,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002130284&type=D",
+      "industry": null
+    },
+    {
+      "name": "ORF Biologics, Inc.",
+      "lat": 42.069,
+      "lng": -93.5585,
+      "city": "Tiffin",
+      "state": "IA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-07-31",
+      "days_ago": 133,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002048350&type=D",
+      "industry": null
+    },
+    {
+      "name": "Graviton BioScience Corp",
+      "lat": 40.778,
+      "lng": -74.0775,
+      "city": "New York",
+      "state": "NY",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-11-16",
+      "days_ago": 25,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001847048&type=D",
+      "industry": null
+    },
+    {
+      "name": "YEEO Eco-Safe, Inc.",
+      "lat": 34.3385,
+      "lng": -106.102,
+      "city": "Albuquerque",
+      "state": "NM",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-05",
+      "days_ago": 128,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002080408&type=D",
+      "industry": null
+    },
+    {
+      "name": "Paralos Bioscience Inc.",
+      "lat": 37.3535,
+      "lng": -119.324,
+      "city": "Los Angeles",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-17",
+      "days_ago": 238,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002080259&type=D",
+      "industry": null
+    },
+    {
+      "name": "Trellis Bioscience, Inc.",
+      "lat": 36.9705,
+      "lng": -119.413,
+      "city": "Menlo Park",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-21",
+      "days_ago": 51,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001162015&type=D",
+      "industry": null
+    },
+    {
+      "name": "Primary Bioscience, Inc.",
+      "lat": 47.3645,
+      "lng": -122.535,
+      "city": "Seattle",
+      "state": "WA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-06-23",
+      "days_ago": 171,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002012695&type=D",
+      "industry": null
+    },
+    {
+      "name": "Antlia Bioscience, Inc.",
+      "lat": 37.0395,
+      "lng": -119.086,
+      "city": "Encinitas",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-06-05",
+      "days_ago": 189,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001829522&type=D",
+      "industry": null
+    },
+    {
+      "name": "Centile Bioscience Inc.",
+      "lat": 38.9335,
+      "lng": -76.69,
+      "city": "Bethesda",
+      "state": "MD",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-16",
+      "days_ago": 239,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129392&type=D",
+      "industry": null
+    },
+    {
+      "name": "J3 BIOSCIENCE, INC.",
+      "lat": 39.513,
+      "lng": -111.76,
+      "city": "Salt Lake City",
+      "state": "UT",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-16",
+      "days_ago": 56,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001408012&type=D",
+      "industry": null
+    },
+    {
+      "name": "Lexaria Bioscience Corp.  (LEXX)",
+      "lat": 39.856,
+      "lng": -98.6065,
+      "city": "Kelowna",
+      "state": "A1",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-09-21",
+      "days_ago": 81,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001348362&type=D",
+      "industry": null
+    },
+    {
+      "name": "VARIANZA PLANT GENETICS INC",
+      "lat": 37.2215,
+      "lng": -119.072,
+      "city": "Sacramento",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-26",
+      "days_ago": 107,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149841&type=D",
+      "industry": null
+    },
+    {
+      "name": "Pressio, Inc.",
+      "lat": 31.448,
+      "lng": -99.3965,
+      "city": "San Antonio",
+      "state": "TX",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-10-06",
+      "days_ago": 66,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157147&type=D",
+      "industry": null
+    },
+    {
+      "name": "Talos Biotech",
+      "lat": 44.4575,
+      "lng": -114.4455,
+      "city": "Post Falls",
+      "state": "ID",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-11-19",
+      "days_ago": 22,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156374&type=D",
+      "industry": null
+    },
+    {
+      "name": "Synap Biotech Inc.",
+      "lat": 37.4635,
+      "lng": -78.809,
+      "city": "Norfolk",
+      "state": "VA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-12-07",
+      "days_ago": 4,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002143640&type=D",
+      "industry": null
+    },
+    {
+      "name": "Bellwether Biotech, Inc.",
+      "lat": 33.874,
+      "lng": -81.122,
+      "city": "Charleston",
+      "state": "SC",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-11-25",
+      "days_ago": 16,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002166443&type=D",
+      "industry": null
+    },
+    {
+      "name": "Human Biotech, Inc.",
+      "lat": 42.585,
+      "lng": -70.8805,
+      "city": "Cambridge",
+      "state": "MA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-11-17",
+      "days_ago": 24,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002126389&type=D",
+      "industry": null
+    },
+    {
+      "name": "SelSym Biotech, Inc.",
+      "lat": 35.779,
+      "lng": -78.691,
+      "city": "Durham",
+      "state": "NC",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-07-15",
+      "days_ago": 149,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145518&type=D",
+      "industry": null
+    },
+    {
+      "name": "Corami Biotech Inc.",
+      "lat": 36.134,
+      "lng": -86.3965,
+      "city": "Memphis",
+      "state": "TN",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-04-22",
+      "days_ago": 233,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002042505&type=D",
+      "industry": null
+    },
+    {
+      "name": "X1 Biotech Inc.",
+      "lat": 42.225,
+      "lng": -71.935,
+      "city": "Needham",
+      "state": "MA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-06-15",
+      "days_ago": 179,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002068848&type=D",
+      "industry": null
+    },
+    {
+      "name": "Merlin Biotech, Inc.",
+      "lat": 40.6575,
+      "lng": -77.684,
+      "city": "Doylestown",
+      "state": "PA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-11",
+      "days_ago": 122,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149714&type=D",
+      "industry": null
+    },
+    {
+      "name": "beyondGREEN biotech Inc.",
+      "lat": 37.1945,
+      "lng": -119.3435,
+      "city": "Santa Ana",
+      "state": "CA",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-05-21",
+      "days_ago": 204,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001915801&type=D",
+      "industry": null
+    },
+    {
+      "name": "Edesa Biotech, Inc.  (EDSA)",
+      "lat": 39.7625,
+      "lng": -98.704,
+      "city": "Toronto",
+      "state": null,
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-06-26",
+      "days_ago": 168,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001540159&type=D",
+      "industry": null
+    },
+    {
+      "name": "Hera Biotech, Inc.",
+      "lat": 31.331,
+      "lng": -99.5415,
+      "city": "San Antonio",
+      "state": "TX",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-09-23",
+      "days_ago": 79,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001831293&type=D",
+      "industry": null
+    },
+    {
+      "name": "801 West Biotech Opportunity Series 1",
+      "lat": 44.207,
+      "lng": -120.2555,
+      "city": "Lake Oswego",
+      "state": "OR",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-08-13",
+      "days_ago": 120,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002081340&type=D",
+      "industry": null
+    },
+    {
+      "name": "Alpha Compute Corp  (ALP)",
+      "lat": 39.5925,
+      "lng": -98.8225,
+      "city": "Tortola",
+      "state": null,
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-05-29",
+      "days_ago": 196,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001095435&type=D",
+      "industry": null
+    },
+    {
+      "name": "PANGIA BIOTECH, INC.",
+      "lat": 28.833,
+      "lng": -82.167,
+      "city": "Delray Beach",
+      "state": "FL",
+      "located": true,
+      "amount_usd": null,
+      "date": "2026-05-11",
+      "days_ago": 214,
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002125789&type=D",
+      "industry": null
+    }
+  ],
   "private_radar_ipo_net_new": 127,
   "private_radar_ma_net_new": 84,
   "subfield_index": {

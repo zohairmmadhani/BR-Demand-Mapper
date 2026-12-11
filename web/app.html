@@ -894,6 +894,20 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .cxdepts{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .cxdepts-k{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-faint);margin-right:2px}
 .dept{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel-solid);border:1px solid var(--border);color:var(--ink-soft)}
+
+/* --- synthesised attack section --- */
+.nxest{color:var(--ink-faint);font-weight:400;font-size:11px}
+.nxdim{color:var(--ink-faint);font-weight:400;font-size:11px}
+.nxroi2{display:block;color:var(--accent-2);font-size:11.5px;margin-top:2px}
+.havwrap{margin:8px 0 4px;padding:8px 10px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.18);border-radius:8px}
+.havlab{font-size:11px;font-weight:700;color:#10b981;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.havchips{display:flex;flex-wrap:wrap;gap:5px}
+.havchip{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,.12);color:var(--ink);border:1px solid rgba(16,185,129,.22)}
+.havchip b{color:#10b981}
+.havproof{margin-top:7px;font-size:11px;color:var(--ink-dim);line-height:1.5}
+.nxlab{font-size:11px;font-weight:700;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
+.eqpct{display:inline-block;min-width:1.7em;text-align:center;font-weight:700;color:var(--accent)}
+.eqnote2{font-size:11px;color:var(--ink-dim);margin-bottom:9px;line-height:1.55;padding:6px 9px;background:rgba(245,158,11,.08);border-left:2px solid #f59e0b;border-radius:4px}
 </style>
 </head>
 <body>
@@ -1849,17 +1863,26 @@ function drawDrawer(i){
      times its weight, summed to a raw demand index, then ranked against peers → the 0–100 score. */
   const scoreEqHtml=(()=>{
     const w=liveWeights();
-    const defs={preprints:"preprints",clinical_demand:"trials",figure_corrections:"fig. corrections",retractions:"retractions"};
+    const defs={
+      preprints:{lbl:"preprints",cnt:i.n_modality_preprints||0},
+      clinical_demand:{lbl:"trials",cnt:i.n_ct_trials||0},
+      figure_corrections:{lbl:"fig. fixes",cnt:i.n_biorender_corrections||0},
+      retractions:{lbl:"retractions",cnt:i.n_figure_retractions||0}
+    };
     const parts=Object.keys(defs).filter(k=>w[k]!=null).map(k=>{
-      const pct=Math.round(i.signals&&i.signals[k]||0);
-      return {k,lbl:defs[k],wt:Math.round(w[k]*100),pct,contrib:w[k]*pct};
+      const pct=Math.round((i.signals&&i.signals[k])||0);
+      return {k,lbl:defs[k].lbl,cnt:defs[k].cnt,wt:Math.round(w[k]*100),pct,contrib:w[k]*pct};
     });
     const raw=parts.reduce((a,p)=>a+p.contrib,0);
-    const terms=parts.map(p=>`<span class="eqt" title="${p.lbl}: this org ranks at the ${p.pct}th percentile of all orgs; weight ${p.wt}%"><b>${p.wt}%</b>&times;${p.pct}<small>${p.lbl}</small></span>`).join(`<span class="eqop">+</span>`);
+    const terms=parts.map(p=>`<span class="eqt" title="${p.lbl}: ${p.cnt} at this org, which ranks at the ${p.pct}th percentile of all mapped orgs; weight ${p.wt}%"><b>${p.wt}%</b>&times;<span class="eqpct">${p.pct}</span><small>${p.lbl} &middot; ${p.cnt} here</small></span>`).join(`<span class="eqop">+</span>`);
+    const ex=parts.filter(p=>p.cnt>0).sort((a,b)=>b.contrib-a.contrib)[0];
+    const exLine=ex?`For example, their <b>${ex.cnt} ${ex.lbl}</b> rank in the <b>top ${Math.max(1,Math.round(100-ex.pct))}%</b> &mdash; a small count ranks high because most orgs have zero.`:``;
+    const scope=(selEntities.size||selRegions.size)?"the accounts in view":"all orgs";
     return `<details class="scoreeq"><summary>How this ${i._fit} is calculated &#9662;</summary>
       <div class="eqbody">
+        <div class="eqnote2">This score is <b>not a count</b>. Each signal becomes a <b>percentile rank</b> (0&ndash;100 vs every mapped org) &mdash; most orgs have <b>zero</b> of these, so even a couple rank high. ${exLine}</div>
         <div class="eqrow">${terms}<span class="eqop">=</span><span class="eqraw">${raw.toFixed(1)}</span></div>
-        <div class="eqnote">Each signal is this org&rsquo;s <b>percentile</b> (0&ndash;100 vs every mapped org) &times; its <b>weight</b>. Summed to a raw demand index (<b>${raw.toFixed(1)}</b>), then ranked against ${selEntities.size||selRegions.size?"the accounts in view":"all orgs"} &rarr; <b>${i._fit}/100</b>. Weights shift live when you toggle a signal.</div>
+        <div class="eqnote">The big multiplied number is the <b>percentile rank</b>; the small number under each is the <b>real count</b> here. Weighted sum of the ranks = <b>${raw.toFixed(1)}</b>, then ranked against ${scope} &rarr; <b>${i._fit}/100</b>. Weights shift live when you toggle a signal.</div>
       </div></details>`;
   })();
   const onBR=(i.biorender_mentions||0)>0;
@@ -2196,97 +2219,70 @@ function drawDrawer(i){
         ? 'Sell differently: faculty here lean on in-house art, so lead with self-serve speed for the rest of the org, not &ldquo;replace your freelancer.&rdquo;'
         : 'They already value figure quality &mdash; position BioRender as leverage for that team, plus self-serve for everyone else.'}
       <a href="${esc(ih.source)}" target="_blank" rel="noopener">source</a></span></div>` : "";
-  let penHtml="";
-  if(pen && pen.schematic_works){
-    const truePct=(pen.true_pct!=null?pen.true_pct:0);
-    const txBar=(s)=>{
+  const sfIdx=(SUM&&SUM.subfield_index)||{};
+  const selfName=(i.name||"").toLowerCase();
+  const yrsW=((SUM.window&&SUM.window.months)||36)/12;
+  // real org headcount apportioned to a dept by its share of the org's papers
+  const deptSeats=(dt)=>{
+    if(!pen||!pen.all_works||!(roi.addressable_seats>0)) return null;
+    const reach=Math.round(roi.addressable_seats*dt.all/pen.all_works);
+    let have=Math.round((roi.current_seats||0)*dt.br/Math.max(pen.br_works,1));
+    have=Math.min(have,reach);
+    return {reach,have,flip:Math.max(reach-have,0)};
+  };
+  // per-dept ROI from BioRender's own 10h / 6x claims, scaled by est. complex figures here
+  const deptRoi=(dt)=>{
+    if(!pen||!pen.all_works||!pen.schematic_works) return null;
+    const figsYr=Math.round(dt.all*(pen.schematic_works/pen.all_works)/yrsW);
+    if(figsYr<5) return null;
+    return {figsYr,hrsYr:Math.round(figsYr*8.3)};
+  };
+  let attackHtml="";
+  if(pen && dtx){
+    const exp=(dtx.expansion||[]).slice(0,3);
+    const tgtCards=exp.map((s,ix)=>{
+      const seats=deptSeats(s), e=sfIdx[s.name]||{}, bullets=[];
+      if(seats) bullets.push(`<b>~${nf(seats.flip)} seats to win here</b> &mdash; about ${nf(seats.have)} of this department&rsquo;s ~${nf(seats.reach)} researchers already credit BioRender <span class="nxest">(&asymp; their real headcount split by this department&rsquo;s ${nf(s.all)}-paper share)</span>`);
+      else bullets.push(`<b>${nf(s.all)} papers here</b>, only ${nf(s.br)} credit BioRender &mdash; wide open`);
       const inc=incoming[s.name];
-      const incTag=inc&&inc.length?`<span class="txinc" title="Incoming figure demand: this org's ${inc.map(x=>shortModality(x.modality)).join(', ')} work (preprints/trials) typically lands in ${esc(s.name)}">&#8599; incoming: ${esc(shortModality(inc[0].modality))}${inc.length>1?` +${inc.length-1}`:""}</span>`:"";
-      return `<div class="txbar"><span class="txn">${esc(s.name)}</span>`
-      +`<span class="txsm">${nf(s.all)} papers</span>`
-      +incTag
-      +`<span class="txp ${s.pct>=truePct*0.6?'up':'dn'}">${s.pct}%</span></div>`;
-    };
-    let beach="",expand="";
-    if(dtx && dtx.beachhead && dtx.beachhead.length)
-      beach=`<div class="txlab have">&#10003; Already on BioRender</div>${dtx.beachhead.map(txBar).join("")}`;
-    if(dtx && dtx.expansion && dtx.expansion.length)
-      expand=`<div class="txlab miss">&#9711; Not yet &mdash; land here next</div>${dtx.expansion.map(txBar).join("")}`;
-    // honest tie-in: map the org's modality demand onto its untapped departments
-    const fwd=(i.n_modality_preprints||0)+(i.n_ct_trials||0);
-    const expHit=(dtx&&dtx.expansion||[]).filter(s=>incoming[s.name]&&incoming[s.name].length).map(s=>s.name);
-    const overlapNote=(fwd>0 && dtx && dtx.expansion && dtx.expansion.length)
-      ? `<div class="whypitch"><b>New demand incoming:</b> ${i.n_modality_preprints||0} complex-modality preprint${(i.n_modality_preprints||0)!==1?'s':''} + ${i.n_ct_trials||0} trial${(i.n_ct_trials||0)!==1?'s':''} org-wide. ${expHit.length?`That work maps straight into <b>${expHit.map(esc).join(", ")}</b> &mdash; untapped departments above (&#8599;), so the demand and the whitespace line up.`:`Figure work is coming, and the untapped departments above are where to land it.`}</div>`
-      : "";
-    penHtml=`<div class="sec" id="sec-pen"><h4>Where we already are vs aren&rsquo;t</h4>
+      if(inc&&inc.length){
+        const mods=[...new Set(inc.map(x=>shortModality(x.modality)))];
+        const nt=inc.reduce((a,x)=>a+x.trials,0), np=inc.reduce((a,x)=>a+x.preprints,0);
+        const bits=[]; if(np)bits.push(`${np} preprint${np!==1?'s':''}`); if(nt)bits.push(`${nt} trial${nt!==1?'s':''}`);
+        bullets.push(`<span class="nxinc">&#8599; <b>Imminent demand:</b> their ${mods.join(", ")} work${bits.length?` (${bits.join(", ")})`:""} lands in ${esc(s.name)} &mdash; hard-to-draw figures coming due, and no seats here yet</span>`);
+      }
+      const logos=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==selfName).slice(0,3);
+      if(logos.length) bullets.push(`Peers already on BioRender in ${esc(s.name)}: ${logos.map(l=>`<b>${esc(l.org)}</b>`).join(", ")}${e.n_orgs?` <span class="nxdim">+ ${nf(Math.max(e.n_orgs-1,0))} more orgs</span>`:""}`);
+      const mw=s.win, w=mw||((e.wins||[])[0]);
+      if(w){
+        const tag=(mw&&mw.matched)?` <span class="pfmatch" title="Matches this department&rsquo;s own recent topics${mw.terms&&mw.terms.length?' ('+mw.terms.map(esc).join(', ')+')':''}">&#9733; their topic</span>`:"";
+        const wlink=w.id?` <a href="${esc(w.id)}" target="_blank" rel="noopener">open &#8599;</a>`:"";
+        bullets.push(`Case study to show: <b>${esc(w.venue||"paper")}</b>${w.cites?` (${nf(w.cites)} cites)`:""}${tag} &mdash; &ldquo;${esc((w.title||"").slice(0,72))}&rdquo;${wlink}`);
+      }
+      const r=deptRoi(s);
+      if(r) bullets.push(`<span class="nxroi2">ROI (BioRender&rsquo;s own ~10h-by-hand, 6&times;-faster claims): ~${nf(r.figsYr)} complex figures/yr here &asymp; <b>~${nf(r.hrsYr)} researcher-hours/yr</b> saved</span>`);
+      return `<div class="nxcard"><div class="nxhead"><span class="nxrank">${ix+1}</span><span class="nxfield">${esc(s.name)}</span><span class="nxtag">untapped</span></div><ul class="nxbul">${bullets.map(b=>`<li>${b}</li>`).join("")}</ul></div>`;
+    }).join("");
+    const beach=(dtx.beachhead||[]).slice(0,4).map(s=>{
+      const seats=deptSeats(s);
+      return `<span class="havchip" title="${seats?'&asymp; '+nf(seats.have)+' of '+nf(seats.reach)+' researchers here on BioRender (apportioned)':s.br+' papers credit BioRender'}">&#10003; ${esc(s.name)} ${seats?`<b>~${nf(seats.have)}</b>`:`<b>${s.br}</b>`}</span>`;
+    }).join("");
+    const ownWin=(tx.peer_papers||[])[0];
+    const ownProof=ownWin?`<div class="havproof">They already make BioRender figures &mdash; e.g. <b>${esc(ownWin.venue)}</b>${ownWin.cites?` (${nf(ownWin.cites)} cites)`:""}${ownWin.id?` <a href="${esc(ownWin.id)}" target="_blank" rel="noopener">open &#8599;</a>`:""}. Cite internal adoption when expanding to the departments below.</div>`:"";
+    const haveBlock=beach?`<div class="havwrap"><div class="havlab">&#10003; Where you already are &mdash; seats on BioRender today</div><div class="havchips">${beach}</div>${ownProof}</div>`:"";
+    const nihWin=(tx.wins||[]).find(x=>x.kind==="grant");
+    const budgetLine=nihWin?`<div class="pfnote" style="margin-top:4px">Budget context: ${esc(nihWin.label)}.</div>`:"";
+    attackHtml=`<div class="sec" id="sec-attack"><h4>How to attack &mdash; next upsell targets</h4>
+      <div class="pfnote">${headSeats>0?`Where the ~${nf(headSeats)} expansion seats sit`:`Where the opportunity sits`}, and the exact pitch for each untapped department.</div>
       ${ihBanner}
-      <div class="penhero"><b>${nf(pen.br_works)}</b> of ~${nf(pen.schematic_works)} schematic papers credit BioRender <span class="penpct">(${truePct}%)</span></div>
-      <div class="pensub">Of ${nf(pen.all_works)} total papers &mdash; most carry no schematic, so this, not the ${pen.crude_pct}% across all papers, is the honest rate. Numbers below are papers per department (the activity &amp; people there).</div>
-      ${beach}${expand}${overlapNote}
-      <div class="srcnote">Departments from OpenAlex primary-topic tags; &ldquo;schematic&rdquo; detected in open full text (a proxy, partial coverage).</div></div>`;
-  } else if(ihBanner){
-    penHtml=`<div class="sec" id="sec-pen"><h4>Where to expand</h4>${ihBanner}</div>`;
+      ${haveBlock}
+      <div class="nxlab">&#9711; Untapped departments &mdash; land here next</div>
+      ${tgtCards||`<div class="modnote">No untapped departments surfaced for this org.</div>`}
+      ${budgetLine}
+      <div class="srcnote">Per-department seats are the org&rsquo;s <b>real researcher headcount</b> (last yr) split by each department&rsquo;s share of their papers &mdash; an apportionment, labelled &asymp;. Peers, field papers &amp; ROI aggregate across all mapped orgs (BioRender full-text credit); modality&rarr;department links are an approximate curated crosswalk.</div>
+    </div>`;
   }
 
-  /* ---------- NEXT UPSELL TARGETS (merged): the untapped departments to land next,
-     each with the exact, bulleted data points to bring into the room — the field's
-     BioRender weight, the peers already using it (head-to-head), and a real paper to
-     show — plus this org's own public wins for peer proof. ---------- */
-  const sfIdx=(SUM && SUM.subfield_index) || {};
-  const wins=tx.wins||[], peers=tx.peer_papers||[];
-  let nextHtml="";
-  // the next targets ARE the expansion (untapped) departments; fall back to beachhead
-  const targets=[]; const seenT=new Set();
-  (dtx&&dtx.expansion||[]).concat(dtx&&dtx.beachhead||[]).forEach(s=>{
-    if(s&&s.name&&!seenT.has(s.name)){ seenT.add(s.name); targets.push(s); }
-  });
-  const selfName=(i.name||"").toLowerCase();
-  const tgtCards=targets.slice(0,3).map((s,ix)=>{
-    const f=s.name, e=sfIdx[f]||{};
-    const isExp=(dtx&&dtx.expansion||[]).some(x=>x.name===f);
-    const bullets=[];
-    // 1) the department itself: size + how little it's on BR yet (the opening)
-    bullets.push(`<b>${nf(s.all)}</b> papers here, only <b>${s.pct}%</b> credit BioRender &mdash; ${isExp?"wide-open":"room to grow"}`);
-    // 1b) incoming modality demand that maps into this department (the "why now")
-    const inc=incoming[f];
-    if(inc&&inc.length){
-      const mods=[...new Set(inc.map(x=>shortModality(x.modality)))];
-      const nt=inc.reduce((a,x)=>a+x.trials,0), np=inc.reduce((a,x)=>a+x.preprints,0);
-      const bits=[]; if(np)bits.push(`${np} preprint${np!==1?'s':''}`); if(nt)bits.push(`${nt} trial${nt!==1?'s':''}`);
-      bullets.push(`<span class="nxinc">&#8599; Incoming demand: their ${mods.join(", ")} work${bits.length?` (${bits.join(", ")})`:""} lands here &mdash; figures coming due</span>`);
-    }
-    // 2) the field is BioRender-heavy elsewhere (category proof)
-    if(e.share_pct!=null) bullets.push(`${f} is <b>${e.share_pct}%</b> of all BioRender use (#${e.rank} field, ${nf(e.n_orgs)} orgs) &mdash; a BioRender-heavy field`);
-    // 3) peers already in it (head-to-head)
-    const logos=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==selfName).slice(0,4);
-    if(logos.length) bullets.push(`Peers already using it: ${logos.map(l=>`<b>${esc(l.org)}</b>`).join(", ")}`);
-    // 4) a real paper to show — matched to their work where possible
-    const mw=s.win, w=mw||((e.wins||[])[0]);
-    if(w){
-      const tag=(mw&&mw.matched)?` <span class="pfmatch" title="Matches this department&rsquo;s own recent topics${mw.terms&&mw.terms.length?' ('+mw.terms.map(esc).join(', ')+')':''}">&#9733; their topic</span>`:"";
-      const wlink=w.id?`<a href="${esc(w.id)}" target="_blank" rel="noopener"><b>${esc(w.venue||"paper")}</b></a>`:`<b>${esc(w.venue||"paper")}</b>`;
-      bullets.push(`Show them: ${wlink}${w.cites?` (${nf(w.cites)} cites)`:""}${tag} &mdash; ${esc((w.title||"").slice(0,64))}`);
-    }
-    return `<div class="nxcard">
-      <div class="nxhead"><span class="nxrank">${ix+1}</span><span class="nxfield">${esc(f)}</span>${isExp?`<span class="nxtag">untapped</span>`:`<span class="nxtag have">on BR</span>`}</div>
-      <ul class="nxbul">${bullets.map(b=>`<li>${b}</li>`).join("")}</ul></div>`;
-  }).join("");
-  // org-level public wins (peer proof) — shared across all targets
-  let winBul="";
-  const winLis=[];
-  (wins||[]).forEach(w=>winLis.push(`<li class="winli ${esc(w.kind)}">${esc(w.label)}</li>`));
-  (peers||[]).slice(0,3).forEach(p=>{
-    const cite=p.cites?` &middot; ${nf(p.cites)} cites`:``;
-    const inner=`<b>${esc(p.venue)}</b>${cite} &mdash; ${esc((p.title||"").slice(0,60))}`;
-    winLis.push(`<li class="winli peer">${p.id?`<a href="${esc(p.id)}" target="_blank" rel="noopener">${inner}</a>`:inner}</li>`);
-  });
-  if(winLis.length) winBul=`<div class="nxwins"><div class="nxwinlab">Org wins to cite (peer proof &mdash; association, not proven cause):</div><ul class="winul">${winLis.join("")}</ul></div>`;
-  const roiBox=roiLine?`<div class="nxroi"><span class="nxroilab">ROI to show them</span>${roiLine} <span class="nxroisrc">BioRender&rsquo;s own claims (vs/alternatives &amp; Tulane case study); editable.</span></div>`:"";
-  if(tgtCards.trim()||winBul||roiBox)
-    nextHtml=`<div class="sec" id="sec-next"><h4>Most-likely next upsell targets</h4>
-      <div class="pfnote">The untapped departments to land next &mdash; and the exact data points to put in front of each one.</div>
-      ${roiBox}${tgtCards}${winBul}
-      <div class="srcnote">Departments &amp; penetration from OpenAlex topic tags; field shares, peer logos &amp; papers aggregated across all mapped orgs (BioRender full-text credit). Modality&rarr;department links are an approximate curated crosswalk.</div></div>`;
 
 
   /* ---------- assemble ---------- */
@@ -2294,17 +2290,16 @@ function drawDrawer(i){
   /* ---------- MERGED "Upcoming demand" — flagged signals + clinical pipeline +
      per-modality, all under one heading, folded into the opportunity story ---------- */
   const demandInner=[bottleneckHtml,trialsHtml,modHtml].filter(Boolean).join("");
-  const demandHtml=demandInner?`<div class="sec" id="sec-demand"><h4>Upcoming demand &mdash; figures coming due</h4>
-    <div class="pfnote">The live, dated reasons this account will need figures soon &mdash; what flagged them, their clinical pipeline, and the hardest-to-draw science they work in.</div>
+  const demandHtml=demandInner?`<div class="sec" id="sec-demand"><h4>Supporting records &mdash; the signals behind the pitch</h4>
+    <div class="pfnote">The dated public records that drive the demand above &mdash; what flagged them, their clinical pipeline, and the hardest-to-draw science. Proof, not the pitch itself.</div>
     ${demandInner}</div>`:"";
 
   // table of contents: each data block + the moment it points to for Full-Serve
   const tocItems=[
-    oppHtml&&["Seat opportunity","seats they have vs seats to expand","sec-opp"],
-    demandHtml&&["Upcoming demand","signals, pipeline & hardest modalities in one","sec-demand"],
+    oppHtml&&["Seat opportunity","$ and the seats to expand","sec-opp"],
+    attackHtml&&["How to attack","untapped departments + the pitch for each","sec-attack"],
+    demandHtml&&["Supporting records","the dated signals behind the pitch","sec-demand"],
     provHtml&&["Co-authored fix-it papers","their scientists already hit figure trouble","sec-prov"],
-    penHtml&&["Where we are vs aren't","depts already on BioRender vs untapped","sec-pen"],
-    nextHtml&&["Next upsell targets","the departments to land next + what to show them","sec-next"],
   ].filter(Boolean);
   const tocHtml=`<div class="sec toc"><h4>In this profile</h4><ul class="tocbul">${tocItems.map(t=>`<li data-go="${t[2]}"><b>${t[0]}</b> &mdash; ${t[1]}</li>`).join("")}</ul></div>`;
   d.innerHTML=`
@@ -2318,10 +2313,9 @@ function drawDrawer(i){
     </div>
     ${tocHtml}
     ${oppHtml}
+    ${attackHtml}
     ${demandHtml}
     ${provHtml}
-    ${penHtml}
-    ${nextHtml}
   `;
   // TOC entries jump to their section inside the scrolling drawer
   d.querySelectorAll(".tocbul li[data-go]").forEach(li=>{

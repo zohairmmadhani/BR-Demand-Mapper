@@ -54,9 +54,21 @@ html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(
 .leaflet-container{background:var(--bg)}
 
 /* header */
-header{position:fixed;top:0;left:0;right:0;height:52px;z-index:500;display:flex;align-items:center;
-  gap:12px;padding:0 16px;background:var(--panel);backdrop-filter:blur(14px);
+header{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;flex-direction:column;
+  background:var(--panel);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+header .hrow{display:flex;align-items:center;gap:12px;padding:0 16px;height:52px;flex:none}
+/* top ribbon — search + legend key + tier toggles, pulled out of the left rail */
+.ribbon{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:8px 16px;
+  border-top:1px solid var(--border);background:var(--panel-solid)}
+.rb-search{position:relative;flex:1 1 220px;min-width:170px;max-width:400px}
+.rb-grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rb-ramp{width:84px;height:8px;border-radius:5px;background:linear-gradient(90deg,#2563eb,#807896,#dc2626);flex:none}
+.rb-lab{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-faint)}
+.ribbon .lg-shapes{display:flex;gap:4px 12px;margin:0}
+.ribbon .lg-size{margin:0;font-size:11px;color:var(--ink-faint)}
+.ribbon .lg-filters{margin:0}
+.rb-sep{width:1px;align-self:stretch;min-height:20px;background:var(--border)}
 .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
   display:grid;place-items:center;color:#fff;font-weight:700;font-family:"Space Grotesk";box-shadow:0 2px 10px rgba(8,145,178,.5)}
 header h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.2px}
@@ -67,7 +79,7 @@ header .spacer{flex:1}
 .vtab.on{background:var(--accent);color:#fff}
 
 /* data view — Excel-style table of every entity */
-#dataView{position:fixed;top:52px;left:0;right:0;bottom:0;z-index:420;background:var(--bg);display:none;flex-direction:column}
+#dataView{position:fixed;top:var(--hdrh,96px);left:0;right:0;bottom:0;z-index:420;background:var(--bg);display:none;flex-direction:column}
 #dataView.on{display:flex}
 body.datamode #legend,body.datamode #drawer{display:none!important}
 .dv-head{padding:14px 18px 10px;border-bottom:1px solid var(--border);background:var(--panel)}
@@ -140,7 +152,7 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
   border-radius:16px;box-shadow:var(--shadow)}
 
 /* left rail — region scope + demand-signal controls */
-#rail{position:fixed;top:64px;left:14px;bottom:14px;width:384px;max-width:92vw;z-index:420;
+#rail{position:fixed;top:calc(var(--hdrh,96px) + 10px);left:14px;bottom:14px;width:384px;max-width:92vw;z-index:420;
   display:flex;flex-direction:column;overflow:hidden}
 #rail .inner{padding:15px 15px 16px;overflow-y:auto}
 /* jump nav + general-section anchors */
@@ -149,7 +161,7 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .railnav a{font-size:11px;font-weight:600;color:var(--ink-soft);background:var(--chip);border:1px solid var(--border);
   border-radius:999px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .railnav a:hover{color:var(--ink);border-color:var(--accent)}
-.railanchor{display:block;height:0;scroll-margin-top:54px}
+.railanchor{display:block;height:0;scroll-margin-top:calc(var(--hdrh,96px) + 6px)}
 /* general: BioRender by field */
 .byfield{margin-top:4px}
 .bfnote{font-size:11.5px;color:var(--ink-faint);line-height:1.5;margin:4px 0 9px}
@@ -411,7 +423,7 @@ html[data-theme="dark"] .ftag.up{color:#93b4ff}
 #allBody{overflow-y:auto;margin-top:10px}
 
 /* right drawer */
-#drawer{position:fixed;top:64px;right:12px;bottom:12px;width:412px;max-width:94vw;z-index:440;
+#drawer{position:fixed;top:calc(var(--hdrh,96px) + 10px);right:12px;bottom:12px;width:412px;max-width:94vw;z-index:440;
   transform:translateX(calc(100% + 24px));transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
 #drawer.open{transform:none}
 #drawer .inner{padding:16px 16px 18px;flex:1;overflow-y:auto;overflow-x:hidden}
@@ -630,20 +642,21 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 @media (max-width:640px){
   /* tidy the cramped header: drop the long tagline and flagged-count pill, but
      KEEP the CSV download button — it is now the only way to the raw data. */
-  header{gap:8px;padding:0 10px}
+  header .hrow{gap:8px;padding:0 10px}
+  .ribbon{padding:7px 10px;gap:8px 12px}
   header h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   header .tag{display:none}
   header .count{display:none}
   #srcBtn .btn-txt{display:none}
   #srcBtn{padding:7px 10px;font-size:15px}
   /* drawer becomes a full-width sheet with a big, obvious close button */
-  #drawer{top:52px;right:0;left:0;bottom:0;width:auto;max-width:none;
+  #drawer{top:var(--hdrh,96px);right:0;left:0;bottom:0;width:auto;max-width:none;
     border-radius:16px 16px 0 0}
   #drawer .inner{padding:14px 14px 22px}
   .dw-close{width:36px;height:36px;font-size:20.5px;top:9px;right:9px}
   /* data table: let the instruction line collapse and the search fill the row
      so the grid itself owns the width and pans freely left/right + up/down */
-  #dataView{top:52px}
+  #dataView{top:var(--hdrh,96px)}
   .dv-head{padding:11px 12px 9px}
   .dv-eq{display:none}
   .dv-controls{flex-wrap:wrap;gap:8px}
@@ -828,13 +841,39 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <div id="map"></div>
 
 <header>
-  <button class="iconbtn hamburger" id="railToggle" title="Show / hide the target list" style="font-size:17px;line-height:1;padding:7px 11px">☰</button>
-  <div class="logo">◆</div>
-  <h1>Demand Signal Mapper <span class="tag">· Full-Serve Upsell Radar</span></h1>
-  <div class="spacer"></div>
-  <div class="count" id="countBtn" title="Flagged = ≥1 live public demand signal. $ = seat-expansion ARR (seats we can expand to × BioRender list seat price). Full method in the legend."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> seat-expansion ARR</div>
-  <button class="iconbtn" id="exportBtn" title="Full ranked dataset as CSV">↓ Download CSV</button>
-  <button class="iconbtn" id="srcBtn" title="Dated sources & links">ⓘ <span class="btn-txt">Sources</span></button>
+  <div class="hrow">
+    <button class="iconbtn hamburger" id="railToggle" title="Show / hide the target list" style="font-size:17px;line-height:1;padding:7px 11px">☰</button>
+    <div class="logo">◆</div>
+    <h1>Demand Signal Mapper <span class="tag">· Full-Serve Upsell Radar</span></h1>
+    <div class="spacer"></div>
+    <div class="count" id="countBtn" title="Flagged = ≥1 live public demand signal. $ = seat-expansion ARR (seats we can expand to × BioRender list seat price). Updates live with the filters. Full method in Sources & methodology."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> seat-expansion ARR</div>
+    <button class="iconbtn" id="exportBtn" title="Full ranked dataset as CSV">↓ Download CSV</button>
+    <button class="iconbtn" id="srcBtn" title="Dated sources & how we score demand">ⓘ <span class="btn-txt">Sources &amp; methodology</span></button>
+  </div>
+  <!-- TOP RIBBON: search · legend key · tier toggles (pulled out of the left rail) -->
+  <div class="ribbon">
+    <div class="rb-search">
+      <input id="railSearch" class="railsearch" type="search" placeholder="Search for an organization…" autocomplete="off" spellcheck="false">
+      <div class="searchres" id="railSearchWrap"><div class="sres" id="railSearchRes"></div></div>
+    </div>
+    <div class="rb-grp" title="Dot colour runs cold → hot with the demand score">
+      <span class="rb-lab">cold</span><div class="rb-ramp"></div><span class="rb-lab">hot</span>
+    </div>
+    <div class="rb-sep"></div>
+    <div class="lg-shapes" title="Click an entity type to hide or show it on the map">
+      <span data-shape="circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><circle cx="6.5" cy="6.5" r="5"/></svg>Academic</span>
+      <span data-shape="square"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><rect x="2" y="2" width="9" height="9" rx="1"/></svg>Company</span>
+      <span data-shape="triangle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 11 L1 11 Z"/></svg>Hospital</span>
+      <span data-shape="diamond"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 6.5 L6.5 12 L1 6.5 Z"/></svg>Gov / Inst</span>
+    </div>
+    <div class="lg-size">shape = type · size = deal $/yr · colour = demand</div>
+    <div class="rb-sep"></div>
+    <div class="lg-filters">
+      <label class="lg-toggle" title="Score ≥ 75"><input type="checkbox" id="tgHot" checked> Hot</label>
+      <label class="lg-toggle" title="Score 45–74"><input type="checkbox" id="tgWarm" checked> Warm</label>
+      <label class="lg-toggle" title="Score &lt; 45"><input type="checkbox" id="tgCold" checked> Cold</label>
+    </div>
+  </div>
 </header>
 
 <!-- LEFT RAIL: search · legend key · region + size filters · top targets · more/export -->
@@ -843,35 +882,11 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="inner">
     <!-- JUMP NAV (general/left-panel sections) -->
     <nav class="railnav" id="railNav">
-      <a data-go="sec-search">Search</a>
       <a data-go="sec-filters">Filters</a>
       <a data-go="sec-top">Top targets</a>
       <a data-go="sec-byfield">BioRender by field</a>
       <a data-go="sec-raises">Fresh raises</a>
     </nav>
-    <span class="railanchor" id="sec-search"></span>
-    <!-- SEARCH -->
-    <input id="railSearch" class="railsearch" type="search" placeholder="Search for an organization…" autocomplete="off" spellcheck="false">
-    <div class="searchres" id="railSearchWrap"><div class="sres" id="railSearchRes"></div></div>
-
-    <!-- LEGEND KEY -->
-    <div class="lg-ramp" style="margin-top:12px"></div>
-    <div class="lg-rowx"><span>cold</span><span>hot</span></div>
-    <div class="lg-shapes" title="Click an entity type to hide or show it on the map">
-      <span data-shape="circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><circle cx="6.5" cy="6.5" r="5"/></svg>Academic</span>
-      <span data-shape="square"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><rect x="2" y="2" width="9" height="9" rx="1"/></svg>Company</span>
-      <span data-shape="triangle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 11 L1 11 Z"/></svg>Hospital</span>
-      <span data-shape="diamond"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 6.5 L6.5 12 L1 6.5 Z"/></svg>Gov / Inst</span>
-    </div>
-    <div class="lg-size">shape = type (click to filter) · size = deal $/yr · colour = demand</div>
-    <div class="lg-rule"></div>
-    <div class="lg-filters">
-      <label class="lg-toggle" title="Score ≥ 75"><input type="checkbox" id="tgHot" checked> Hot</label>
-      <label class="lg-toggle" title="Score 45–74"><input type="checkbox" id="tgWarm" checked> Warm</label>
-      <label class="lg-toggle" title="Score &lt; 45"><input type="checkbox" id="tgCold" checked> Cold</label>
-    </div>
-
-    <div class="rule"></div>
 
     <span class="railanchor" id="sec-filters"></span>
     <!-- REGION + ACCOUNT SIZE — one compact dropdown row (multi-select preserved) -->
@@ -905,7 +920,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="toplist" id="topList"></div>
 
     <div class="railfoot">
-      <button id="moreBtn" class="primary">See all <span id="moreCount"></span> targets</button>
+      <button id="moreBtn" class="primary">See more</button>
       <button id="railExport">↓ Export</button>
     </div>
 
@@ -935,11 +950,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
       <div class="bflist" id="raisesList"></div>
     </div>
 
-    <!-- METHOD (always-open) -->
-    <div id="howsec">
-      <div class="how-h">How we score demand</div>
-      <div class="how-body" id="howBody"></div>
-    </div>
   </div>
 </aside>
 
@@ -950,11 +960,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="inner" id="drawerInner"></div>
 </div>
 
-<!-- SOURCES POPUP (compact: dated source table + links) -->
+<!-- SOURCES & METHODOLOGY POPUP (how we score + dated source table) -->
 <div id="srcModal">
   <div class="box card">
     <button class="dw-close" id="srcModalClose" style="position:sticky;float:right;top:0">✕</button>
-    <h2>Sources</h2>
+    <h2>Sources &amp; methodology</h2>
+    <div class="how-h" style="padding-top:2px">How we score demand</div>
+    <div class="how-body" id="howBody"></div>
+    <div class="how-h" style="margin-top:18px">Dated sources</div>
     <div class="msub">Every signal, its public source and the dated range we pulled.</div>
     <table><thead><tr><th>Signal</th><th>Source</th><th>Dated range</th></tr></thead><tbody id="srcRows"></tbody></table>
   </div>
@@ -991,6 +1004,16 @@ const LS = {
   get:(k,d)=>{try{const v=localStorage.getItem("brdm:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set:(k,v)=>{try{localStorage.setItem("brdm:"+k,JSON.stringify(v))}catch(e){}}
 };
+
+// The header is now two rows (title bar + control ribbon); its height varies with
+// wrapping, so publish it as --hdrh and let #rail / #drawer / #dataView offset off it.
+function syncHeaderHeight(){
+  const h=document.querySelector("header"); if(!h) return;
+  const set=()=>document.documentElement.style.setProperty("--hdrh", h.offsetHeight+"px");
+  set();
+  if(window.ResizeObserver){ new ResizeObserver(set).observe(h); }
+  window.addEventListener("resize", set);
+}
 
 /* ===================================================================
    State
@@ -1458,7 +1481,7 @@ function renderList(){
    reads first: a ranked list, filterable, one click to detail or export.
 =================================================================== */
 let railSort = LS.get("railSort","opp");          // "opp" (seat-expansion ARR) | "demand"
-let selBands = new Set(LS.get("bands",[])||[]);   // empty = all. values: SMB / MM / ENT
+let selBands = new Set();          // populated on load (see restore block); empty = all. values: SMB / MM / ENT
 
 // BioRender sells per seat, so "account size" ≈ how many researchers here could
 // use a seat (addressable seats). Thresholds are a transparent proxy, editable.
@@ -1528,7 +1551,7 @@ function renderTop(){
   const box=document.getElementById("topList"); if(!box) return;
   const list=railRanked();
   box.innerHTML="";
-  list.slice(0,10).forEach((i,ix)=>box.appendChild(railRow(i,ix+1)));
+  list.slice(0,5).forEach((i,ix)=>box.appendChild(railRow(i,ix+1)));
   if(!list.length) box.innerHTML='<div class="hint">No targets match these filters.</div>';
   const sum=list.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
   const sub=document.getElementById("topSub"); if(sub) sub.textContent=list.length.toLocaleString()+" match · $"+shortUSD(sum)+"/yr";
@@ -2606,10 +2629,16 @@ function initResizer(id,panel,side){
     const s=savedSig[sg.key]||{};
     signalState[sg.key]={ on:!!s.on, hurdle:clampHurdle(sg, s.hurdle) };
   });
-  // restore region + entity multi-selects (empty = all)
-  (LS.get("regions",[])||[]).forEach(r=>selRegions.add(r));
+  // restore region / account-size / entity filters. On a first-ever visit
+  // (nothing saved yet) default to the most actionable slice — United States +
+  // Enterprise — so a GTM leader lands on the biggest, nearest accounts. Any
+  // saved choice is respected, including an explicit "all" (empty array).
+  const savedRegions=LS.get("regions",null), savedBands=LS.get("bands",null);
+  if(savedRegions==null) selRegions.add("United States"); else savedRegions.forEach(r=>selRegions.add(r));
+  if(savedBands==null) selBands.add("ENT"); else savedBands.forEach(b=>selBands.add(b));
   (LS.get("entities",[])||[]).forEach(e=>selEntities.add(e));
 
+  syncHeaderHeight();   // keep layout offsets in step with the two-row header/ribbon
   initMap(); setTiles();
   fillHowCard();
 
@@ -2623,7 +2652,7 @@ function initResizer(id,panel,side){
   // (no map pan, so the full map stays in view behind the panel). On phones
   // the panel is a full sheet that would hide the map, so there we start on
   // the map and let a tap on a dot open the sheet.
-  if(ranked.length && window.innerWidth>640){ select(ranked[0].ror_id,false); }
+  { const top0=railRanked()[0]||ranked[0]; if(top0 && window.innerWidth>640){ select(top0.ror_id,false); } }
 
   // wiring — the method lives in the always-open legend section; the header
   // "Sources" button opens one compact popup: the dated source table + links.

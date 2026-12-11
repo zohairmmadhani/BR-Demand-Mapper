@@ -436,6 +436,20 @@ ORG_TEXTURE = {}
 RECENT_WINS = {}
 WIN_RECENT_DAYS = 120   # a BioRender paper this fresh = an actionable success milestone
 
+# SEC EDGAR filings beyond financials, scraped by fetch_sec_filings.py and indexed
+# by normalized company name in build(): private raises (Form D), IPO registrations
+# (S-1), M&A events (8-K). These are the private-market + event layer the public
+# XBRL frames miss.
+PRIVATE_RAISE = {}      # norm_name -> {name, amount_usd, date, industry, url}
+IPO_FILINGS = {}        # norm_name -> {name, date, url}
+MA_FILINGS = {}         # norm_name -> {name, date, url}
+RAISE_RECENT_DAYS = 200  # a private raise / IPO / M&A this fresh = actionable budget event
+
+# Europe PMC full-text penetration counts (recall booster over OpenAlex OA-only
+# full text), scraped by fetch_epmc_penetration.py. ror_id -> {epmc_all, epmc_br,
+# epmc_schematic}. Folded into texture penetration by taking the best recall.
+EPMC_PEN = {}
+
 
 def is_for_profit_health(i):
     """True only for a Hospital/medical org whose name clearly names a for-profit
@@ -477,11 +491,20 @@ def texture_fields(i):
     tx = ORG_TEXTURE.get(i.get("ror_id")) or {}
     out = {}
     allw, brw, schw = tx.get("all_works", 0), tx.get("br_works", 0), tx.get("schematic_works", 0)
+    # Europe PMC recall boost: EPMC reads more full text than OpenAlex (which only
+    # sees the open-access portion), so take the MORE COMPLETE count for the
+    # BioRender and schematic numerators. Denominator (all_works) stays OpenAlex's
+    # biomed count; clamp percentages at 100 since the two corpora differ slightly.
+    ep = EPMC_PEN.get(i.get("ror_id")) or {}
+    epbr, epsch = ep.get("epmc_br", 0), ep.get("epmc_schematic", 0)
+    brw_c, schw_c = max(brw, epbr), max(schw, epsch)
     if allw:
         out["penetration"] = {
-            "all_works": allw, "br_works": brw, "schematic_works": schw,
-            "true_pct": round(100.0 * brw / schw, 1) if schw else None,   # of schematic papers (honest)
-            "crude_pct": round(100.0 * brw / allw, 1),                    # of all papers (floor)
+            "all_works": allw, "br_works": brw_c, "schematic_works": schw_c,
+            "true_pct": min(100.0, round(100.0 * brw_c / schw_c, 1)) if schw_c else None,
+            "crude_pct": min(100.0, round(100.0 * brw_c / allw, 1)),
+            "epmc_boost": bool(epbr > brw or epsch > schw),   # EPMC found more than OpenAlex
+            "oa_br": brw, "epmc_br": epbr,
         }
     # department texture — beachhead (deepest) vs expansion (biggest, barely touched)
     subs = [dict(s) for s in (tx.get("subfields") or []) if s.get("all", 0) >= 15]
@@ -506,6 +529,16 @@ def texture_fields(i):
         wins.append({"kind": "capital", "label": "Raised capital recently"})
     if i.get("sec_rd_usd"):
         wins.append({"kind": "rd", "label": "~$%s annual R&D (SEC)" % _shortusd(i["sec_rd_usd"])})
+    if i.get("private_raise_usd"):
+        d = i.get("private_raise_date")
+        wins.append({"kind": "capital", "label": "Raised ~$%s (private round, SEC Form D%s)"
+                     % (_shortusd(i["private_raise_usd"]), " · " + d if d else "")})
+    elif i.get("private_raise_date"):
+        wins.append({"kind": "capital", "label": "Filed a private round (SEC Form D · %s)" % i["private_raise_date"]})
+    if i.get("ipo_filing_date"):
+        wins.append({"kind": "ipo", "label": "Filed to go public (SEC S-1 · %s)" % i["ipo_filing_date"]})
+    if i.get("ma_event_date"):
+        wins.append({"kind": "ma", "label": "M&A event (SEC 8-K · %s)" % i["ma_event_date"]})
     if i.get("nih_funding_usd"):
         wins.append({"kind": "grant", "label": "~$%s in NIH grants" % _shortusd(i["nih_funding_usd"])})
     if i.get("cordis_usd"):
@@ -548,6 +581,28 @@ def recent_win_field(i):
             break                               # papers are newest-first
     if best:
         return best
+    # A fresh private-market budget event (Form D raise / IPO filing / M&A) is a
+    # strong "reach out now" trigger for a private company with no recent paper.
+    events = []
+    for key, kind, lbl in (("private_raise_date", "private_raise", "Raised a private round"),
+                           ("ipo_filing_date", "ipo", "Filed to go public (S-1)"),
+                           ("ma_event_date", "ma", "M&A event (8-K)")):
+        d = i.get(key)
+        if not d:
+            continue
+        try:
+            days = max((today - _dt.date.fromisoformat(d)).days, 0)
+        except ValueError:
+            continue
+        if days <= RAISE_RECENT_DAYS:
+            events.append((days, kind, d, lbl))
+    if events:
+        events.sort()
+        days, kind, d, lbl = events[0]
+        rec = {"kind": kind, "days_ago": days, "date": d, "label": lbl}
+        if kind == "private_raise" and i.get("private_raise_usd"):
+            rec["raised_usd"] = i["private_raise_usd"]
+        return rec
     if i.get("recently_raised") or i.get("sec_raised_usd"):
         return {"kind": "capital",
                 "raised_usd": i.get("sec_raised_usd") or 0}
@@ -949,6 +1004,33 @@ def main():
     sec_by_name = load("sec_by_name.json", required=False) or {}
     cordis_by_name = load("cordis_by_name.json", required=False) or {}
 
+    # NEW private-market + event layer (Form D / S-1 / 8-K) and Europe PMC recall.
+    sec_filings = load("sec_filings.json", required=False) or {}
+    global PRIVATE_RAISE, IPO_FILINGS, MA_FILINGS, EPMC_PEN
+    PRIVATE_RAISE, IPO_FILINGS, MA_FILINGS = {}, {}, {}
+    for r in sec_filings.get("form_d", []):
+        nn = C.normalize_company_name(r.get("name") or "")
+        if not nn:
+            continue
+        prev = PRIVATE_RAISE.get(nn)
+        if prev is None or (r.get("amount_usd") or 0) > (prev.get("amount_usd") or 0):
+            PRIVATE_RAISE[nn] = r
+    for r in sec_filings.get("s1", []):
+        nn = C.normalize_company_name(r.get("name") or "")
+        if nn and (nn not in IPO_FILINGS or (r.get("date") or "") > (IPO_FILINGS[nn].get("date") or "")):
+            IPO_FILINGS[nn] = r
+    for r in sec_filings.get("m8k", []):
+        nn = C.normalize_company_name(r.get("name") or "")
+        if nn and (nn not in MA_FILINGS or (r.get("date") or "") > (MA_FILINGS[nn].get("date") or "")):
+            MA_FILINGS[nn] = r
+    if sec_filings:
+        print(f"  SEC filings: {len(PRIVATE_RAISE)} Form D issuers, "
+              f"{len(IPO_FILINGS)} S-1, {len(MA_FILINGS)} 8-K (by name)")
+    EPMC_PEN = load("epmc_penetration.json", required=False) or {}
+    if EPMC_PEN:
+        _nb = sum(1 for v in EPMC_PEN.values() if v.get("epmc_br"))
+        print(f"  EPMC penetration: {len(EPMC_PEN)} orgs ({_nb} with >=1 BioRender full-text hit)")
+
     institutions = []
     for ror_id, items in grouped.items():
         meta = items[0][0]
@@ -1171,14 +1253,21 @@ def main():
 
     # attach SEC EDGAR R&D $ + capital raised to company orgs (exact name match)
     sec_matched = 0
+    sec_filing_matched = 0
     for i in institutions:
         i["sec_rd_usd"] = None
         i["sec_raised_usd"] = None
         i["sec_ticker"] = None
         i["recently_raised"] = False
+        i["private_raise_usd"] = None
+        i["private_raise_date"] = None
+        i["private_raise_industry"] = None
+        i["ipo_filing_date"] = None
+        i["ma_event_date"] = None
         if not i["segment"].startswith("Company"):
             continue
-        rec = sec_by_name.get(C.normalize_company_name(i["name"]))
+        nn = C.normalize_company_name(i["name"])
+        rec = sec_by_name.get(nn)
         if rec:
             i["sec_rd_usd"] = rec.get("rd_usd")
             i["sec_raised_usd"] = rec.get("raised_usd")
@@ -1187,7 +1276,21 @@ def main():
             i["sec_raised_period"] = rec.get("raised_period")
             i["recently_raised"] = bool((rec.get("raised_usd") or 0) >= C.SEC_RAISE_FLAG_USD)
             sec_matched += 1
+        # private-market + event filings (Form D / S-1 / 8-K), by normalized name
+        pr = PRIVATE_RAISE.get(nn)
+        if pr:
+            i["private_raise_usd"] = pr.get("amount_usd")
+            i["private_raise_date"] = pr.get("date")
+            i["private_raise_industry"] = pr.get("industry")
+            sec_filing_matched += 1
+        ipo = IPO_FILINGS.get(nn)
+        if ipo:
+            i["ipo_filing_date"] = ipo.get("date")
+        ma = MA_FILINGS.get(nn)
+        if ma:
+            i["ma_event_date"] = ma.get("date")
     print(f"  SEC EDGAR: matched {sec_matched} company orgs to a public filer")
+    print(f"  SEC filings: matched {sec_filing_matched} orgs to a Form D private raise")
 
     # attach CORDIS EU funding (Horizon Europe/ERC) — the non-US counterpart to NIH.
     # Exact normalised-name match, and we require the country to agree when both are
@@ -1382,6 +1485,37 @@ def main():
     for seg in C.SEGMENTS:
         segment_stats[seg] = _seg_profile([i for i in institutions if i["segment"] == seg])
 
+    # ---- PRIVATE BIOTECH RADAR: net-new discovery from SEC Form D -----------
+    # Private companies that just raised (Form D) but are NOT already on the map
+    # (no papers, no trials) — exactly the Colossal-type accounts the paper-based
+    # pipeline is blind to. We drop obvious investment vehicles (funds/LPs), keep
+    # operating companies, dedupe by name keeping the largest raise, rank by $.
+    on_map = {C.normalize_company_name(i["name"]) for i in institutions}
+    _VEHICLE = (" lp", " l.p", " capital", " credit", " fund", " partners",
+                " ventures", " holdings", " management", " trust", " advisors",
+                " acquisition corp", " spv", " master fund", " co-invest")
+    def _is_vehicle(name):
+        n = " " + (name or "").lower()
+        return any(t in n for t in _VEHICLE)
+    _radar = {}
+    for r in sec_filings.get("form_d", []):
+        nm = r.get("name") or ""
+        nn = C.normalize_company_name(nm)
+        if not nn or nn in on_map or _is_vehicle(nm):
+            continue
+        prev = _radar.get(nn)
+        if prev is None or (r.get("amount_usd") or 0) > (prev.get("amount_usd") or 0):
+            _radar[nn] = {"name": nm, "amount_usd": r.get("amount_usd"),
+                          "date": r.get("date"), "industry": r.get("industry"),
+                          "url": r.get("url")}
+    private_radar = sorted(_radar.values(),
+                           key=lambda r: (r.get("amount_usd") or 0), reverse=True)
+    # fresh IPO / M&A issuers not on the map (context counts only)
+    ipo_net_new = sum(1 for nn in IPO_FILINGS if nn not in on_map)
+    ma_net_new = sum(1 for nn in MA_FILINGS if nn not in on_map)
+    print(f"  private radar: {len(private_radar)} net-new Form D biotechs "
+          f"(+{ipo_net_new} S-1, +{ma_net_new} 8-K not on map)")
+
     summary = {
         "generated_at": _dt.datetime.now().isoformat(timespec="seconds"),
         "window": {"start": C.WINDOW_START, "end": C.WINDOW_END, "months": C.WINDOW_MONTHS},
@@ -1396,6 +1530,10 @@ def main():
                    "opportunity_size_usd": sum(i["opportunity_size_usd"] for i in institutions
                                                if i["tier"] == t["name"])} for t in C.TIERS],
         "segment_stats": segment_stats,
+        "private_radar": private_radar[:150],
+        "private_radar_total": len(private_radar),
+        "private_radar_ipo_net_new": ipo_net_new,
+        "private_radar_ma_net_new": ma_net_new,
         "subfield_index": build_subfield_index(),
         "weights": C.WEIGHTS, "segments": C.SEGMENTS, "economics": C.ECONOMICS,
         "supply": C.SUPPLY, "supply_demand": supply_demand,
@@ -1505,6 +1643,7 @@ def main():
                     "visual_errors_in_modality", "recency_days", "pub_volume",
                     "biorender_mentions", "br_usage", "top_upsell_modality", "nih_funding_usd", "n_ct_trials", "accelerating",
                     "sec_ticker", "sec_rd_usd", "sec_raised_usd", "recently_raised",
+                    "private_raise_usd", "private_raise_date", "ipo_filing_date", "ma_event_date",
                     "cordis_eu_funding_usd", "cordis_projects", "play",
                     "contact_name", "contact_email", "contact_source_doi", "ror_id"])
         for i in institutions:
@@ -1523,6 +1662,8 @@ def main():
                         "yes" if i.get("accelerating") else "no",
                         i.get("sec_ticker") or "", i.get("sec_rd_usd") or "",
                         i.get("sec_raised_usd") or "", "yes" if i.get("recently_raised") else "no",
+                        i.get("private_raise_usd") or "", i.get("private_raise_date") or "",
+                        i.get("ipo_filing_date") or "", i.get("ma_event_date") or "",
                         i.get("cordis_usd") or "", i.get("cordis_projects") or 0,
                         i["play"], ct.get("name", ""), ct.get("email", ""), ct.get("source_ref", ""),
                         i["ror_id"]])

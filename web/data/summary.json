@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T02:35:50",
+  "generated_at": "2026-12-11T03:34:19",
   "window": {
     "start": "2023-12-13",
     "end": "2026-12-11",
@@ -115,6 +115,1061 @@
       "mean_preprints": 1.1
     }
   },
+  "private_radar": [
+    {
+      "name": "LISATA THERAPEUTICS, INC.  (LSTA)",
+      "amount_usd": 351903103,
+      "date": "2026-10-02",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320017&type=D"
+    },
+    {
+      "name": "Ollin Biosciences, Inc.",
+      "amount_usd": 156249990,
+      "date": "2026-06-24",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002141184&type=D"
+    },
+    {
+      "name": "Galvanize Therapeutics, Inc.",
+      "amount_usd": 136185232,
+      "date": "2026-11-18",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001659073&type=D"
+    },
+    {
+      "name": "Jasper Therapeutics, Inc.  (JSPR, JSPRW)",
+      "amount_usd": 131999611,
+      "date": "2026-08-05",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001788028&type=D"
+    },
+    {
+      "name": "Cambrian BioPharma Inc",
+      "amount_usd": 123751064,
+      "date": "2026-07-15",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797409&type=D"
+    },
+    {
+      "name": "Allotera Therapeutics, Inc.",
+      "amount_usd": 123313778,
+      "date": "2026-07-23",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001874298&type=D"
+    },
+    {
+      "name": "Quince Therapeutics, Inc.  (QNCX)",
+      "amount_usd": 114720542,
+      "date": "2026-06-11",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001662774&type=D"
+    },
+    {
+      "name": "Climb Bio, Inc.  (CLYM)",
+      "amount_usd": 110076289,
+      "date": "2026-05-04",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001768446&type=D"
+    },
+    {
+      "name": "Ensysce Biosciences, Inc.  (ENSC)",
+      "amount_usd": 77200000,
+      "date": "2026-08-20",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001716947&type=D"
+    },
+    {
+      "name": "Dewpoint Therapeutics, Inc.",
+      "amount_usd": 77164102,
+      "date": "2026-07-13",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001828893&type=D"
+    },
+    {
+      "name": "Quanta Therapeutics, Inc.",
+      "amount_usd": 76192272,
+      "date": "2026-06-24",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001891891&type=D"
+    },
+    {
+      "name": "BigHat Biosciences, Inc.",
+      "amount_usd": 75141086,
+      "date": "2026-10-26",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797256&type=D"
+    },
+    {
+      "name": "Lycia Therapeutics, Inc.",
+      "amount_usd": 75000000,
+      "date": "2026-06-25",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001806540&type=D"
+    },
+    {
+      "name": "Ratio Therapeutics, Inc.",
+      "amount_usd": 69999974,
+      "date": "2026-07-31",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004792&type=D"
+    },
+    {
+      "name": "Matchpoint Therapeutics Inc.",
+      "amount_usd": 68399743,
+      "date": "2026-11-20",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001950915&type=D"
+    },
+    {
+      "name": "Integrated Biosciences, Inc.",
+      "amount_usd": 68374977,
+      "date": "2026-08-05",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002148371&type=D"
+    },
+    {
+      "name": "Iambic Therapeutics, Inc.",
+      "amount_usd": 65965000,
+      "date": "2026-09-09",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001997038&type=D"
+    },
+    {
+      "name": "Moonwalk Biosciences, Inc.",
+      "amount_usd": 59999998,
+      "date": "2026-09-14",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004362&type=D"
+    },
+    {
+      "name": "Pelthos Therapeutics Inc.  (PTHS)",
+      "amount_usd": 57500000,
+      "date": "2026-11-16",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001919246&type=D"
+    },
+    {
+      "name": "Dualitas Therapeutics, Inc.",
+      "amount_usd": 56599996,
+      "date": "2026-12-04",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002091994&type=D"
+    },
+    {
+      "name": "Typewriter Therapeutics, Inc.",
+      "amount_usd": 56299999,
+      "date": "2026-09-21",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156390&type=D"
+    },
+    {
+      "name": "Claris Biotherapeutics, Inc.",
+      "amount_usd": 55737646,
+      "date": "2026-08-12",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001809726&type=D"
+    },
+    {
+      "name": "Dravite Therapeutics, Inc.",
+      "amount_usd": 52999992,
+      "date": "2026-09-03",
+      "industry": "Other",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133272&type=D"
+    },
+    {
+      "name": "Quoin Pharmaceuticals Ltd.  (QNRX)",
+      "amount_usd": 50000649,
+      "date": "2026-09-10",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001671502&type=D"
+    },
+    {
+      "name": "Caspian Therapeutics, Inc.",
+      "amount_usd": 50000000,
+      "date": "2026-09-23",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156247&type=D"
+    },
+    {
+      "name": "Traws Pharma, Inc.  (TRAW)",
+      "amount_usd": 50000000,
+      "date": "2026-11-05",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001130598&type=D"
+    },
+    {
+      "name": "Click Therapeutics, Inc.",
+      "amount_usd": 49999999,
+      "date": "2026-10-01",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001623326&type=D"
+    },
+    {
+      "name": "Cue Biopharma, Inc.  (CUE)",
+      "amount_usd": 49999927,
+      "date": "2026-07-22",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001645460&type=D"
+    },
+    {
+      "name": "AI3 Bio, Inc.",
+      "amount_usd": 48339490,
+      "date": "2026-11-04",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002019875&type=D"
+    },
+    {
+      "name": "Airway Therapeutics, Inc.",
+      "amount_usd": 43496282,
+      "date": "2026-09-09",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001733867&type=D"
+    },
+    {
+      "name": "Rgenta Therapeutics, Inc.",
+      "amount_usd": 41852307,
+      "date": "2026-11-03",
+      "industry": "Other Technology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001801266&type=D"
+    },
+    {
+      "name": "Terremoto Biosciences, Inc.",
+      "amount_usd": 40725000,
+      "date": "2026-04-22",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002130748&type=D"
+    },
+    {
+      "name": "Estuary Biotherapeutics, Inc.",
+      "amount_usd": 40654685,
+      "date": "2026-10-16",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138862&type=D"
+    },
+    {
+      "name": "Amani Therapeutics, Inc.",
+      "amount_usd": 34999999,
+      "date": "2026-10-01",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002099941&type=D"
+    },
+    {
+      "name": "NextPoint Therapeutics, Inc.",
+      "amount_usd": 33728772,
+      "date": "2026-07-30",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959209&type=D"
+    },
+    {
+      "name": "Life Biosciences LLC",
+      "amount_usd": 31000002,
+      "date": "2026-04-24",
+      "industry": "Other",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001751806&type=D"
+    },
+    {
+      "name": "Alloy Therapeutics, Inc.",
+      "amount_usd": 30020259,
+      "date": "2026-04-15",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001851943&type=D"
+    },
+    {
+      "name": "Verismo Therapeutics, Inc.",
+      "amount_usd": 28000000,
+      "date": "2026-05-20",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001855431&type=D"
+    },
+    {
+      "name": "Allyx Therapeutics, Inc.",
+      "amount_usd": 27927729,
+      "date": "2026-10-21",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001865257&type=D"
+    },
+    {
+      "name": "Spiral Therapeutics Inc",
+      "amount_usd": 27089839,
+      "date": "2026-04-16",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001761906&type=D"
+    },
+    {
+      "name": "Bonum Therapeutics, Inc.",
+      "amount_usd": 26907396,
+      "date": "2026-04-17",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001898714&type=D"
+    },
+    {
+      "name": "Altido Therapeutics, Inc.",
+      "amount_usd": 26781471,
+      "date": "2026-11-23",
+      "industry": "Other Technology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162601&type=D"
+    },
+    {
+      "name": "Kayak Therapeutics, Inc.",
+      "amount_usd": 24981000,
+      "date": "2026-08-21",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088831&type=D"
+    },
+    {
+      "name": "Nia Therapeutics, Inc.",
+      "amount_usd": 23573844,
+      "date": "2026-06-03",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001758725&type=D"
+    },
+    {
+      "name": "Outer Biosciences Inc",
+      "amount_usd": 23291523,
+      "date": "2026-08-21",
+      "industry": "Other",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002138797&type=D"
+    },
+    {
+      "name": "CNS Pharmaceuticals, Inc.  (CNSP)",
+      "amount_usd": 22525000,
+      "date": "2026-05-19",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001729427&type=D"
+    },
+    {
+      "name": "Artax Biopharma, Inc.",
+      "amount_usd": 19000000,
+      "date": "2026-05-05",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001587661&type=D"
+    },
+    {
+      "name": "Land Therapeutics Inc.",
+      "amount_usd": 17511614,
+      "date": "2026-10-21",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002051104&type=D"
+    },
+    {
+      "name": "Endlyz Therapeutics, Inc.",
+      "amount_usd": 17250395,
+      "date": "2026-05-07",
+      "industry": "Other",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001875514&type=D"
+    },
+    {
+      "name": "Shape Memory Medical Inc.",
+      "amount_usd": 17000000,
+      "date": "2026-05-18",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001630786&type=D"
+    },
+    {
+      "name": "Neela Therapeutics, Inc.",
+      "amount_usd": 16921643,
+      "date": "2026-12-07",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002090797&type=D"
+    },
+    {
+      "name": "EIKONOKLASTES THERAPEUTICS, INC.",
+      "amount_usd": 16055106,
+      "date": "2026-10-06",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001805698&type=D"
+    },
+    {
+      "name": "Altay Therapeutics, Inc.",
+      "amount_usd": 15738155,
+      "date": "2026-10-02",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157551&type=D"
+    },
+    {
+      "name": "Lighthouse Pharmaceuticals, Inc.",
+      "amount_usd": 15206800,
+      "date": "2026-05-07",
+      "industry": "Other",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133359&type=D"
+    },
+    {
+      "name": "Flintspark Therapeutics, Inc.",
+      "amount_usd": 15000000,
+      "date": "2026-12-02",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168047&type=D"
+    },
+    {
+      "name": "TenNor Therapeutics (Suzhou) Ltd",
+      "amount_usd": 14699667,
+      "date": "2026-05-26",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002136090&type=D"
+    },
+    {
+      "name": "Pillar Therapeutics, Inc.",
+      "amount_usd": 14000000,
+      "date": "2026-05-13",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002133041&type=D"
+    },
+    {
+      "name": "Tempo Therapeutics, Inc.",
+      "amount_usd": 14000000,
+      "date": "2026-09-11",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001813688&type=D"
+    },
+    {
+      "name": "SONIRE Therapeutics Inc.",
+      "amount_usd": 13499802,
+      "date": "2026-04-15",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002129660&type=D"
+    },
+    {
+      "name": "Inflammasome Therapeutics, Inc.",
+      "amount_usd": 13155645,
+      "date": "2026-05-04",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001989925&type=D"
+    },
+    {
+      "name": "Illexcor Therapeutics, Inc.",
+      "amount_usd": 13000000,
+      "date": "2026-05-08",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002132799&type=D"
+    },
+    {
+      "name": "ImmunoVec, Inc.",
+      "amount_usd": 12705822,
+      "date": "2026-07-14",
+      "industry": "Other Technology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914272&type=D"
+    },
+    {
+      "name": "Axiom Therapeutics Inc.",
+      "amount_usd": 12287219,
+      "date": "2026-08-25",
+      "industry": "Other Technology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147556&type=D"
+    },
+    {
+      "name": "CeleCor Therapeutics, Inc.",
+      "amount_usd": 11856325,
+      "date": "2026-07-09",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001705381&type=D"
+    },
+    {
+      "name": "Vetmab Biosciences, Inc.",
+      "amount_usd": 11439990,
+      "date": "2026-09-29",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001932050&type=D"
+    },
+    {
+      "name": "Altrartis Therapeutics Inc.",
+      "amount_usd": 10999977,
+      "date": "2026-10-22",
+      "industry": "Other",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157050&type=D"
+    },
+    {
+      "name": "Accipiter Biosciences Inc.",
+      "amount_usd": 10492778,
+      "date": "2026-07-28",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973963&type=D"
+    },
+    {
+      "name": "Athos Therapeutics, Inc.",
+      "amount_usd": 10282887,
+      "date": "2026-05-15",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001885079&type=D"
+    },
+    {
+      "name": "Apollomics Inc.  (APLM, APLMW)",
+      "amount_usd": 10000000,
+      "date": "2026-08-19",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001944885&type=D"
+    },
+    {
+      "name": "Grace Therapeutics, Inc.  (GRCE)",
+      "amount_usd": 9999998,
+      "date": "2026-08-11",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001444192&type=D"
+    },
+    {
+      "name": "Rakuten Medical, Inc.",
+      "amount_usd": 8974943,
+      "date": "2026-10-06",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001595215&type=D"
+    },
+    {
+      "name": "BTB Therapeutics, Inc.",
+      "amount_usd": 8902204,
+      "date": "2026-08-12",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002055053&type=D"
+    },
+    {
+      "name": "Focused Cryo, Inc",
+      "amount_usd": 8873601,
+      "date": "2026-04-23",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001835523&type=D"
+    },
+    {
+      "name": "Cadrenal Therapeutics, Inc.  (CVKD)",
+      "amount_usd": 8843849,
+      "date": "2026-07-15",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001937993&type=D"
+    },
+    {
+      "name": "HYKU BIOSCIENCES INC.",
+      "amount_usd": 8612446,
+      "date": "2026-08-13",
+      "industry": "Other",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001980518&type=D"
+    },
+    {
+      "name": "GridAI Technologies Corp.  (GRDX)",
+      "amount_usd": 8500000,
+      "date": "2026-07-15",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001604191&type=D"
+    },
+    {
+      "name": "Avery Therapeutics, Inc.",
+      "amount_usd": 8468859,
+      "date": "2026-09-21",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001708135&type=D"
+    },
+    {
+      "name": "Trace Biosciences Inc.",
+      "amount_usd": 8334499,
+      "date": "2026-08-12",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002147501&type=D"
+    },
+    {
+      "name": "Can-Fite BioPharma Ltd.  (CANF)",
+      "amount_usd": 8306884,
+      "date": "2026-09-10",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001536196&type=D"
+    },
+    {
+      "name": "Nexo Therapeutics, Inc.",
+      "amount_usd": 7800000,
+      "date": "2026-12-01",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001955319&type=D"
+    },
+    {
+      "name": "GT Biopharma, Inc.  (GTBP)",
+      "amount_usd": 7750000,
+      "date": "2026-09-29",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000109657&type=D"
+    },
+    {
+      "name": "Bond Biosciences, Inc.",
+      "amount_usd": 7614879,
+      "date": "2026-10-05",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001824224&type=D"
+    },
+    {
+      "name": "Tempest Therapeutics, Inc.  (TPST)",
+      "amount_usd": 7500000,
+      "date": "2026-10-14",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001544227&type=D"
+    },
+    {
+      "name": "Biostax Corp.",
+      "amount_usd": 7453728,
+      "date": "2026-06-08",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001559356&type=D"
+    },
+    {
+      "name": "Ensho Therapeutics, Inc.",
+      "amount_usd": 7281948,
+      "date": "2026-10-15",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002032849&type=D"
+    },
+    {
+      "name": "Auron Therapeutics, Inc.",
+      "amount_usd": 7118141,
+      "date": "2026-08-13",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001746139&type=D"
+    },
+    {
+      "name": "DalCor Pharmaceuticals US, LLC",
+      "amount_usd": 6958236,
+      "date": "2026-08-28",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001673368&type=D"
+    },
+    {
+      "name": "Noveome Biotherapeutics, Inc.",
+      "amount_usd": 6750503,
+      "date": "2026-08-27",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001478304&type=D"
+    },
+    {
+      "name": "65 Therapeutics, Inc.",
+      "amount_usd": 6700000,
+      "date": "2026-07-06",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002047647&type=D"
+    },
+    {
+      "name": "Neurofold Therapeutics Inc.",
+      "amount_usd": 6499987,
+      "date": "2026-07-14",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145237&type=D"
+    },
+    {
+      "name": "Paterna BioSciences HoldCo Inc.",
+      "amount_usd": 6322375,
+      "date": "2026-08-12",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001989862&type=D"
+    },
+    {
+      "name": "PridCor Therapeutics, LLC",
+      "amount_usd": 6045000,
+      "date": "2026-05-08",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002074593&type=D"
+    },
+    {
+      "name": "Insignis Therapeutics Inc.",
+      "amount_usd": 5999714,
+      "date": "2026-08-05",
+      "industry": "Other",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001981826&type=D"
+    },
+    {
+      "name": "Maxona Pharmaceuticals, Inc.",
+      "amount_usd": 5778673,
+      "date": "2026-08-14",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001857448&type=D"
+    },
+    {
+      "name": "Crosslink Therapeutics Inc.",
+      "amount_usd": 5500000,
+      "date": "2026-10-20",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002067583&type=D"
+    },
+    {
+      "name": "Concerto Biosciences, Inc.",
+      "amount_usd": 5225553,
+      "date": "2026-12-04",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001918491&type=D"
+    },
+    {
+      "name": "Enveric Biosciences, Inc.  (ENVB)",
+      "amount_usd": 5000002,
+      "date": "2026-05-04",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000890821&type=D"
+    },
+    {
+      "name": "Outlook Therapeutics, Inc.  (OTLK)",
+      "amount_usd": 5000000,
+      "date": "2026-05-07",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001649989&type=D"
+    },
+    {
+      "name": "Reprogram Biosciences, Inc.",
+      "amount_usd": 5000000,
+      "date": "2026-05-26",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002069701&type=D"
+    },
+    {
+      "name": "KIORA PHARMACEUTICALS INC  (KPRX, KPHMW)",
+      "amount_usd": 5000000,
+      "date": "2026-04-21",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001372514&type=D"
+    },
+    {
+      "name": "CASI Pharmaceuticals, Inc.  (CASIF)",
+      "amount_usd": 5000000,
+      "date": "2026-04-28",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001962738&type=D"
+    },
+    {
+      "name": "Acurx Pharmaceuticals, Inc.  (ACXP)",
+      "amount_usd": 4587473,
+      "date": "2026-04-29",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001736243&type=D"
+    },
+    {
+      "name": "BioGene Therapeutics Inc.",
+      "amount_usd": 4550000,
+      "date": "2026-07-23",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002140719&type=D"
+    },
+    {
+      "name": "GelSana Therapeutics, Inc.",
+      "amount_usd": 4352701,
+      "date": "2026-10-08",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002002665&type=D"
+    },
+    {
+      "name": "Natsar Pharmaceuticals, Inc.",
+      "amount_usd": 4221000,
+      "date": "2026-05-08",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002134002&type=D"
+    },
+    {
+      "name": "Unravel Biosciences, Inc.",
+      "amount_usd": 4100000,
+      "date": "2026-08-24",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001876967&type=D"
+    },
+    {
+      "name": "ASCENDIA PHARMACEUTICALS, INC.",
+      "amount_usd": 4084536,
+      "date": "2026-07-24",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001855888&type=D"
+    },
+    {
+      "name": "CAD Therapeutics, Inc.",
+      "amount_usd": 4000000,
+      "date": "2026-10-02",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002157566&type=D"
+    },
+    {
+      "name": "Arcadia Biosciences, Inc.  (RKDA)",
+      "amount_usd": 3999613,
+      "date": "2026-06-26",
+      "industry": "Other Technology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001469443&type=D"
+    },
+    {
+      "name": "Savannah Therapeutics, Inc",
+      "amount_usd": 3855000,
+      "date": "2026-09-11",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002149298&type=D"
+    },
+    {
+      "name": "Linnaeus Therapeutics, Inc.",
+      "amount_usd": 3734103,
+      "date": "2026-11-18",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001752026&type=D"
+    },
+    {
+      "name": "Pluri Inc.  (PLUR)",
+      "amount_usd": 3677751,
+      "date": "2026-09-04",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001158780&type=D"
+    },
+    {
+      "name": "Clover Biopharmaceuticals, Ltd.  (CBPHF)",
+      "amount_usd": 3642978,
+      "date": "2026-04-29",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001856491&type=D"
+    },
+    {
+      "name": "Adara Therapeutics, LLC",
+      "amount_usd": 3544233,
+      "date": "2026-12-04",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002168139&type=D"
+    },
+    {
+      "name": "BridgeHealth Pharmaceuticals, Inc.",
+      "amount_usd": 3500000,
+      "date": "2026-11-05",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002162724&type=D"
+    },
+    {
+      "name": "Halia Therapeutics, Inc.",
+      "amount_usd": 3486474,
+      "date": "2026-08-31",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001829255&type=D"
+    },
+    {
+      "name": "Aptevo Therapeutics Inc.  (APVO)",
+      "amount_usd": 3472683,
+      "date": "2026-08-26",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001671584&type=D"
+    },
+    {
+      "name": "ABVC BIOPHARMA, INC.  (ABVC, ECOC)",
+      "amount_usd": 3387500,
+      "date": "2026-11-10",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001173313&type=D"
+    },
+    {
+      "name": "Goldenrod Therapeutics, Inc.",
+      "amount_usd": 3245355,
+      "date": "2026-06-03",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002127885&type=D"
+    },
+    {
+      "name": "Rhoshan Pharmaceuticals, Inc.",
+      "amount_usd": 3099969,
+      "date": "2026-07-22",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001756479&type=D"
+    },
+    {
+      "name": "Hepion Pharmaceuticals, Inc.  (HEPA, CTRVP)",
+      "amount_usd": 3055000,
+      "date": "2026-08-05",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001583771&type=D"
+    },
+    {
+      "name": "Luminary Therapeutics, Inc.",
+      "amount_usd": 3033564,
+      "date": "2026-12-10",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001793860&type=D"
+    },
+    {
+      "name": "CERENOME, INC.  (CNSY)",
+      "amount_usd": 3000000,
+      "date": "2026-09-18",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001095981&type=D"
+    },
+    {
+      "name": "Aer Therapeutics, Inc.",
+      "amount_usd": 3000000,
+      "date": "2026-08-19",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001959576&type=D"
+    },
+    {
+      "name": "Mosaic Biosciences, Inc.",
+      "amount_usd": 3000000,
+      "date": "2026-11-19",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001526054&type=D"
+    },
+    {
+      "name": "Sinopia Biosciences, Inc.",
+      "amount_usd": 2818079,
+      "date": "2026-07-16",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002145708&type=D"
+    },
+    {
+      "name": "Prometheus Therapeutics Inc.",
+      "amount_usd": 2745000,
+      "date": "2026-04-15",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001823161&type=D"
+    },
+    {
+      "name": "Maxymune Therapeutics, Inc.",
+      "amount_usd": 2675000,
+      "date": "2026-06-03",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002058052&type=D"
+    },
+    {
+      "name": "Mati Therapeutics Inc.",
+      "amount_usd": 2649815,
+      "date": "2026-07-02",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001574251&type=D"
+    },
+    {
+      "name": "Araceli Biosciences Inc.",
+      "amount_usd": 2526065,
+      "date": "2026-11-03",
+      "industry": "Other Technology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001975014&type=D"
+    },
+    {
+      "name": "Embold Therapeutics, Inc.",
+      "amount_usd": 2470587,
+      "date": "2026-07-24",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002109643&type=D"
+    },
+    {
+      "name": "Mangrove Therapeutics Inc.",
+      "amount_usd": 2455000,
+      "date": "2026-07-31",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002111089&type=D"
+    },
+    {
+      "name": "Pierrepont Therapeutics, Inc.",
+      "amount_usd": 2409876,
+      "date": "2026-09-22",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002019360&type=D"
+    },
+    {
+      "name": "Animal Biosciences, Inc.",
+      "amount_usd": 2320000,
+      "date": "2026-09-09",
+      "industry": "Other",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001826176&type=D"
+    },
+    {
+      "name": "Aegle Therapeutics Corp",
+      "amount_usd": 2277698,
+      "date": "2026-08-28",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001797825&type=D"
+    },
+    {
+      "name": "Tinos Therapeutics, Inc.",
+      "amount_usd": 2250000,
+      "date": "2026-04-17",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088485&type=D"
+    },
+    {
+      "name": "Alume Biosciences Inc",
+      "amount_usd": 2160000,
+      "date": "2026-05-08",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001782348&type=D"
+    },
+    {
+      "name": "Lineage Cell Therapeutics, Inc.  (LCTX)",
+      "amount_usd": 2140260,
+      "date": "2026-11-27",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000876343&type=D"
+    },
+    {
+      "name": "LUCIER PHARMACEUTICALS INC",
+      "amount_usd": 2000000,
+      "date": "2026-10-13",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158290&type=D"
+    },
+    {
+      "name": "Gut-Brain-Axis Therapeutics Inc.",
+      "amount_usd": 1965000,
+      "date": "2026-10-27",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001996678&type=D"
+    },
+    {
+      "name": "Akari Therapeutics Plc  (AKTX)",
+      "amount_usd": 1833333,
+      "date": "2026-06-03",
+      "industry": "Other Health Care",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001541157&type=D"
+    },
+    {
+      "name": "Platform Therapeutics, Inc.",
+      "amount_usd": 1750000,
+      "date": "2026-08-27",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002152141&type=D"
+    },
+    {
+      "name": "VST Operating Corp.",
+      "amount_usd": 1684732,
+      "date": "2026-05-15",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002135476&type=D"
+    },
+    {
+      "name": "Turn Therapeutics Inc.  (TTRX)",
+      "amount_usd": 1650000,
+      "date": "2026-08-26",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002023016&type=D"
+    },
+    {
+      "name": "Kaida BioPharma Inc.",
+      "amount_usd": 1600507,
+      "date": "2026-09-01",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973954&type=D"
+    },
+    {
+      "name": "Biolexis Therapeutics Inc.",
+      "amount_usd": 1600000,
+      "date": "2026-06-03",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914060&type=D"
+    },
+    {
+      "name": "Sialia Therapeutics, Inc.",
+      "amount_usd": 1500000,
+      "date": "2026-09-29",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002156754&type=D"
+    },
+    {
+      "name": "Aqur Biosciences, Inc.",
+      "amount_usd": 1500000,
+      "date": "2026-09-18",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002094075&type=D"
+    },
+    {
+      "name": "Vimy Pharmaceuticals Corp.",
+      "amount_usd": 1472743,
+      "date": "2026-11-24",
+      "industry": "Pharmaceuticals",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002159202&type=D"
+    },
+    {
+      "name": "Mitera Biosciences Inc.",
+      "amount_usd": 1100000,
+      "date": "2026-05-06",
+      "industry": "Biotechnology",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002022224&type=D"
+    }
+  ],
+  "private_radar_total": 292,
+  "private_radar_ipo_net_new": 127,
+  "private_radar_ma_net_new": 84,
   "subfield_index": {
     "Molecular Biology": {
       "br_total": 7251,
@@ -6965,6 +8020,22 @@
       "vintage": "latest reported fiscal years",
       "url": "https://www.sec.gov/edgar",
       "note": "For public biotech/pharma companies on the map, their SEC-reported annual R&D spend (DIRECT budget evidence — real 10-K dollars, not a proxy) and recent equity raised (a company that just raised is about to spend, and has budget now). Matched to a company by EXACT normalised name, so a match is high-confidence. Feeds the budget score and a 'recently raised' flag."
+    },
+    {
+      "key": "sec_form_d_s1_8k",
+      "label": "Private raises, IPOs & M&A — net-new discovery + fresh budget (Form D / S-1 / 8-K)",
+      "org": "SEC EDGAR full-text search (efts.sec.gov)",
+      "vintage": "Form D / S-1 last ~8 months, 8-K last ~6 months",
+      "url": "https://efts.sec.gov/LATEST/search-index",
+      "note": "Beyond public-company financials: biotech/pharma FILINGS. Form D is a private company's capital-raise notice (we parse the actual dollar amount + the issuer's own industry tag from the filing) — this surfaces freshly-funded PRIVATE biotechs that have no papers and no public financials (the 'Fresh capital raises' list). S-1 = IPO registration (about to get cash); 8-K with a merger clause = M&A event. On-map company orgs matched by exact name get a dated raise/IPO/M&A 'reach out now' signal; the rest become net-new leads. Keyword name-match catches most biotechs, not all; Form D reports amount raised, not valuation. Investment vehicles (funds/LPs) are filtered out."
+    },
+    {
+      "key": "europepmc_penetration",
+      "label": "BioRender/schematic full-text recall booster (deeper than OpenAlex OA-only)",
+      "org": "Europe PMC (EMBL-EBI) search API",
+      "vintage": "2023-12-13 to 2026-12-11",
+      "url": "https://europepmc.org/RestfulWebService",
+      "note": "OpenAlex full-text search only reads the open-access portion of a paper, so it undercounts BioRender credits and schematic figures. Europe PMC searches a larger full-text corpus; per org we re-run the same BioRender + schematic counts and take the MORE COMPLETE number, making the penetration rate more honest. Affiliation match is a best-effort name match, so these counts are a complementary recall boost, not a census."
     },
     {
       "key": "cordis_eu_funding",

@@ -846,6 +846,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
       <a data-go="sec-filters">Filters</a>
       <a data-go="sec-top">Top targets</a>
       <a data-go="sec-byfield">BioRender by field</a>
+      <a data-go="sec-raises">Fresh raises</a>
     </nav>
     <span class="railanchor" id="sec-search"></span>
     <!-- SEARCH -->
@@ -914,6 +915,19 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
       </div>
       <div class="bfnote">Across every mapped org: how big a slice of all BioRender usage each research field is, how many orgs use it there, and the field's most-cited BioRender paper. General reference &mdash; pick any org on the map for its own numbers.</div>
       <div class="bflist" id="byFieldList"></div>
+    </div>
+
+    <div class="rule"></div>
+
+    <span class="railanchor" id="sec-raises"></span>
+    <!-- GENERAL: net-new private biotech discovery from SEC Form D raises -->
+    <div class="byfield">
+      <div class="listhead">
+        <h2>Fresh capital raises</h2>
+        <span class="sub">net-new · SEC Form D</span>
+      </div>
+      <div class="bfnote">Biotech/pharma companies that filed a recent <b>SEC Form D</b> (a capital-raise notice) and are <b>not on the map yet</b> &mdash; net-new accounts with fresh budget, exactly the private, early-stage firms a paper-based view misses. Skews private; a few are public placements (ticker in the name). Amount and date are each company's own filing.</div>
+      <div class="bflist" id="raisesList"></div>
     </div>
 
     <!-- METHOD (always-open) -->
@@ -1588,6 +1602,39 @@ function renderByField(){
   if(btn&&box) btn.onclick=()=>{
     const open=!box.hasAttribute("hidden");
     if(open){ box.setAttribute("hidden",""); btn.textContent=`Show all ${rows.length} fields`; }
+    else { box.removeAttribute("hidden"); btn.textContent="Show top 10 only"; }
+  };
+}
+// Reads SUM.private_radar: biotech/pharma Form D filers NOT already on the map
+// (net-new discovery), ranked by amount raised. Top 10 + expand-in-place.
+function renderRaises(){
+  const host=document.getElementById("raisesList");
+  if(!host) return;
+  const nf=v=>Math.round(v||0).toLocaleString();
+  const usd=v=> !v?"" : "$"+(v>=1e9?(v/1e9).toFixed(1)+"B":v>=1e6?Math.round(v/1e6)+"M":v>=1e3?Math.round(v/1e3)+"K":nf(v));
+  const rows=(SUM&&SUM.private_radar)||[];
+  if(!rows.length){ host.innerHTML=`<div class="bfempty">No Form D data available.</div>`; return; }
+  const tot=(SUM&&SUM.private_radar_total)||rows.length;
+  const TOP=10;
+  const rowHtml=e=>{
+    const amt=e.amount_usd?`<span class="bfpct">${usd(e.amount_usd)}</span>`:`<span class="bfpct" style="opacity:.45">—</span>`;
+    const link=e.url?` &middot; <a href="${esc(e.url)}" target="_blank" rel="noopener">EDGAR</a>`:"";
+    return `<div class="bfrow">
+      <div class="bftop"><span class="bfname">${esc(e.name)}</span>${amt}</div>
+      <div class="bfmeta">${esc(e.industry||"Biotech")} &middot; filed ${esc(e.date||"")}${link}</div></div>`;
+  };
+  const top=rows.slice(0,TOP).map(rowHtml).join("");
+  const rest=rows.slice(TOP).map(rowHtml).join("");
+  const lbl=`Show all ${rows.length}${tot>rows.length?` of ${nf(tot)}`:``}`;
+  const more=rows.length>TOP
+    ? `<div class="bfrest" id="raisesRest" hidden>${rest}</div>
+       <button class="bfmore" id="raisesMore">${lbl}</button>`
+    : "";
+  host.innerHTML=top+more;
+  const btn=document.getElementById("raisesMore"), box=document.getElementById("raisesRest");
+  if(btn&&box) btn.onclick=()=>{
+    const open=!box.hasAttribute("hidden");
+    if(open){ box.setAttribute("hidden",""); btn.textContent=lbl; }
     else { box.removeAttribute("hidden"); btn.textContent="Show top 10 only"; }
   };
 }
@@ -2624,6 +2671,7 @@ function initResizer(id,panel,side){
       if(t) t.scrollIntoView({behavior:"smooth",block:"start"});
     });
     renderByField();   // populate the general "BioRender by field" reference
+  renderRaises();    // populate the net-new "Fresh capital raises" (Form D) list
     // close the search dropdown on an outside click
     document.addEventListener("click",e=>{ const w=document.getElementById("railSearchWrap");
       if(w && !e.target.closest("#railSearchWrap") && e.target.id!=="railSearch") w.classList.remove("open"); });

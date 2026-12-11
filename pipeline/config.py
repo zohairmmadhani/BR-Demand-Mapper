@@ -183,6 +183,27 @@ SOURCES = [
              "raised (a company that just raised is about to spend, and has budget now). Matched "
              "to a company by EXACT normalised name, so a match is high-confidence. Feeds the "
              "budget score and a 'recently raised' flag."},
+    {"key": "sec_form_d_s1_8k",
+     "label": "Private raises, IPOs & M&A — net-new discovery + fresh budget (Form D / S-1 / 8-K)",
+     "org": "SEC EDGAR full-text search (efts.sec.gov)", "vintage": "Form D / S-1 last ~8 months, 8-K last ~6 months",
+     "url": "https://efts.sec.gov/LATEST/search-index",
+     "note": "Beyond public-company financials: biotech/pharma FILINGS. Form D is a private "
+             "company's capital-raise notice (we parse the actual dollar amount + the issuer's own "
+             "industry tag from the filing) — this surfaces freshly-funded PRIVATE biotechs that "
+             "have no papers and no public financials (the 'Fresh capital raises' list). S-1 = IPO "
+             "registration (about to get cash); 8-K with a merger clause = M&A event. On-map company "
+             "orgs matched by exact name get a dated raise/IPO/M&A 'reach out now' signal; the rest "
+             "become net-new leads. Keyword name-match catches most biotechs, not all; Form D reports "
+             "amount raised, not valuation. Investment vehicles (funds/LPs) are filtered out."},
+    {"key": "europepmc_penetration",
+     "label": "BioRender/schematic full-text recall booster (deeper than OpenAlex OA-only)",
+     "org": "Europe PMC (EMBL-EBI) search API", "vintage": f"{WINDOW_START} to {WINDOW_END}",
+     "url": "https://europepmc.org/RestfulWebService",
+     "note": "OpenAlex full-text search only reads the open-access portion of a paper, so it "
+             "undercounts BioRender credits and schematic figures. Europe PMC searches a larger "
+             "full-text corpus; per org we re-run the same BioRender + schematic counts and take the "
+             "MORE COMPLETE number, making the penetration rate more honest. Affiliation match is a "
+             "best-effort name match, so these counts are a complementary recall boost, not a census."},
     {"key": "cordis_eu_funding",
      "label": "EU research funding — Horizon Europe / ERC (non-US ability to pay)",
      "org": "European Commission / CORDIS", "vintage": "Horizon Europe 2021-2027 (dataset dated 2026-11)",

@@ -430,6 +430,12 @@ AUTHOR_SEATS = {}
 # scraped from OpenAlex by fetch_org_texture.py. Populated in build().
 ORG_TEXTURE = {}
 
+# Most-recent BioRender-crediting paper per org (ror_id -> [{date, title, venue,
+# cites, id}, ...]), scraped by fetch_recent_wins.py. Drives the "recent win ->
+# reach out now" timing badge. Populated in build().
+RECENT_WINS = {}
+WIN_RECENT_DAYS = 120   # a BioRender paper this fresh = an actionable success milestone
+
 
 def is_for_profit_health(i):
     """True only for a Hospital/medical org whose name clearly names a for-profit
@@ -513,7 +519,39 @@ def texture_fields(i):
     ih = in_house_illustration(i)
     if ih:
         out["in_house"] = ih
+    rw = recent_win_field(i)
+    if rw:
+        out["recent_win"] = rw
     return out
+
+
+def recent_win_field(i):
+    """A dated, actionable 'reach out now' signal. Prefers a just-published
+    BioRender paper (success milestone -> case study / referral / expand); falls
+    back to a recent capital raise (fresh budget -> expand seats). Empty-safe."""
+    papers = RECENT_WINS.get(i.get("ror_id")) or []
+    today = _dt.date.today()
+    best = None
+    for p in papers:
+        d = p.get("date")
+        if not d:
+            continue
+        try:
+            days = (today - _dt.date.fromisoformat(d)).days
+        except ValueError:
+            continue
+        days = max(days, 0)                     # early-access dates can be "future"
+        if days <= WIN_RECENT_DAYS and p.get("venue"):
+            best = {"kind": "paper", "days_ago": days, "date": d,
+                    "venue": p["venue"], "title": p.get("title", ""),
+                    "cites": p.get("cites", 0), "id": p.get("id", "")}
+            break                               # papers are newest-first
+    if best:
+        return best
+    if i.get("recently_raised") or i.get("sec_raised_usd"):
+        return {"kind": "capital",
+                "raised_usd": i.get("sec_raised_usd") or 0}
+    return None
 
 def build_subfield_index():
     """GLOBAL, category-level peer proof (not per-org): for each research field,
@@ -1212,11 +1250,14 @@ def main():
     # popup as a "not scored" line) but is NOT a demand factor — the score ranks DEMAND
     # only. Compute the ROI here for display; it is intentionally never added to `raw`,
     # so it cannot enter the percentile blend, the score, or its breakdown.
-    global AUTHOR_SEATS, ORG_TEXTURE
+    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS
     AUTHOR_SEATS = load("author_seats.json", required=False) or {}
     if AUTHOR_SEATS:
         _ns = sum(1 for v in AUTHOR_SEATS.values() if v.get("done"))
         print(f"  author-seat headcounts: {_ns} orgs with real unique-author counts")
+    RECENT_WINS = load("recent_wins.json", required=False) or {}
+    if RECENT_WINS:
+        print(f"  recent wins: {len(RECENT_WINS)} orgs with most-recent BioRender-paper dates")
     ORG_TEXTURE = load("org_texture.json", required=False) or {}
     if ORG_TEXTURE:
         _nt = sum(1 for v in ORG_TEXTURE.values() if v.get("done"))

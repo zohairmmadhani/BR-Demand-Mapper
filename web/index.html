@@ -908,6 +908,33 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .nxlab{font-size:11px;font-weight:700;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
 .eqpct{display:inline-block;min-width:1.7em;text-align:center;font-weight:700;color:var(--accent)}
 .eqnote2{font-size:11px;color:var(--ink-dim);margin-bottom:9px;line-height:1.55;padding:6px 9px;background:rgba(245,158,11,.08);border-left:2px solid #f59e0b;border-radius:4px}
+
+.nxfit{display:inline-block;font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:.03em;padding:1px 5px;border-radius:5px;margin-right:4px;vertical-align:1px}
+.nxfit.figures{color:#0891b2;background:rgba(8,145,178,.13)}
+.nxfit.graphing{color:#7c3aed;background:rgba(124,58,237,.13)}
+.nxadj{color:#15803d}
+
+/* --- readability: larger ribbon + right-drawer text --- */
+.ribbon{font-size:13px}
+.ribbon .rb-lab{font-size:11px}
+.ribbon .lg-size{font-size:12.5px}
+.ribbon .lg-shapes{font-size:13px}
+.ribbon .lg-toggle{font-size:13px}
+.ribbon .railsearch{font-size:14.5px}
+#drawerInner .sec h4{font-size:15.5px}
+#drawerInner .nxbul{font-size:13.5px}
+#drawerInner .nxfield{font-size:15px}
+#drawerInner .pfnote{font-size:13.5px}
+#drawerInner .seatctx{font-size:12.5px}
+#drawerInner .srcnote{font-size:11.5px}
+#drawerInner .opphero .oppsub{font-size:14.5px}
+#drawerInner .pensub{font-size:13px}
+#drawerInner .havchip{font-size:12px}
+#drawerInner .havlab{font-size:12px}
+#drawerInner .nxest,#drawerInner .nxdim{font-size:11.5px}
+#drawerInner .seatstat .ssn{font-size:19px}
+#drawerInner .seatstat .ssl{font-size:11.5px}
+#drawerInner .nxlab{font-size:12px}
 </style>
 </head>
 <body>
@@ -953,12 +980,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <aside id="rail" class="card">
   <div class="resizer" id="railResizer" title="Drag to widen"></div>
   <div class="inner">
-    <!-- JUMP NAV (general/left-panel sections) -->
-    <nav class="railnav" id="railNav">
-      <a data-go="sec-filters">Filters</a>
-      <a data-go="sec-top">Top targets</a>
-    </nav>
-
     <span class="railanchor" id="sec-filters"></span>
     <!-- REGION + ACCOUNT SIZE — one compact dropdown row (multi-select preserved) -->
     <div class="filters">
@@ -985,7 +1006,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 
     <div class="railfoot">
       <button id="moreBtn" class="primary">See more</button>
-      <button id="railExport">↓ Export</button>
     </div>
 
   </div>
@@ -1544,6 +1564,7 @@ function renderList(){
    reads first: a ranked list, filterable, one click to detail or export.
 =================================================================== */
 let railSort = LS.get("railSort","opp");          // "opp" (seat-expansion ARR) | "demand"
+let topShown = 5;   // rows shown in the rail Top-targets list; "See more" adds 10
 let selBands = new Set();          // populated on load (see restore block); empty = all. values: SMB / MM / ENT
 
 // BioRender sells per seat, so "account size" ≈ how many researchers here could
@@ -1590,7 +1611,7 @@ function updateBandHint(){
   h.textContent = selBands.size ? [...selBands].map(k=>bandMeta(k).hint).join("  ")
     : "BioRender sells per seat; size ≈ how many researchers here could use one.";
 }
-function refreshRail(){ updateBandHint(); renderMarkers(); renderNetNew(); renderList(); }
+function refreshRail(){ topShown=5; updateBandHint(); renderMarkers(); renderNetNew(); renderList(); }
 function afterFilter(){ refreshRail(); }
 function railRow(i, n){
   const el=document.createElement("div");
@@ -1613,12 +1634,14 @@ function railRow(i, n){
 function renderTop(){
   const box=document.getElementById("topList"); if(!box) return;
   const list=railRanked();
+  const n=Math.min(topShown,list.length);
   box.innerHTML="";
-  list.slice(0,5).forEach((i,ix)=>box.appendChild(railRow(i,ix+1)));
+  list.slice(0,n).forEach((i,ix)=>box.appendChild(railRow(i,ix+1)));
   if(!list.length) box.innerHTML='<div class="hint">No targets match these filters.</div>';
   const sum=list.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
   const sub=document.getElementById("topSub"); if(sub) sub.textContent=list.length.toLocaleString()+" match · $"+shortUSD(sum)+"/yr";
-  const mc=document.getElementById("moreCount"); if(mc) mc.textContent=list.length.toLocaleString();
+  const mb=document.getElementById("moreBtn");
+  if(mb){ if(n<list.length){ mb.style.display=""; mb.textContent="See "+Math.min(10,list.length-n)+" more ("+(list.length-n).toLocaleString()+" left)"; } else mb.style.display="none"; }
 }
 function renderSearch(q){
   const wrap=document.getElementById("railSearchWrap"), res=document.getElementById("railSearchRes");
@@ -2212,14 +2235,26 @@ function drawDrawer(i){
       <a href="${esc(ih.source)}" target="_blank" rel="noopener">source</a></span></div>` : "";
   const sfIdx=(SUM&&SUM.subfield_index)||{};
   const selfName=(i.name||"").toLowerCase();
+  // Product-fit routing: quantitative/data-heavy departments live in charts, so
+  // the right wedge is BioRender Graphing (displaces GraphPad Prism); every other
+  // life-science department is a Full-Serve figures pitch. Curated, editable.
+  const GRAPHING_FIELDS=new Set(["Public Health, Environmental and Occupational Health","Epidemiology","Health Policy","Biostatistics","Health Informatics","Pharmacology","Pharmacology (medical)","Pharmacology, Toxicology and Pharmaceutics (miscellaneous)","Statistics and Probability","Nutrition and Dietetics"]);
+  const productFit=(name)=> GRAPHING_FIELDS.has(name)
+    ? {mode:"graphing",tag:"Graphing fit",pitch:`Data-heavy field &mdash; lead with <b>BioRender Graphing</b> ($15/seat, undercuts GraphPad Prism), not figures.`}
+    : {mode:"figures",tag:"Figures fit",pitch:`Mechanism-heavy field &mdash; <b>Full-Serve figures</b>: pathways &amp; schematics stock art can&rsquo;t do.`};
   const yrsW=((SUM.window&&SUM.window.months)||36)/12;
   // real org headcount apportioned to a dept by its share of the org's papers
   const deptSeats=(dt)=>{
+    if(dt&&dt.seats&&(dt.seats.reach||0)>0){
+      const s=dt.seats, have=Math.min(s.have||0,s.reach);
+      return {reach:s.reach,have,flip:Math.max(s.reach-have,0),real:true,
+              preprints:s.preprints||0,reviews:s.reviews||0,capped:!!s.capped};
+    }
     if(!pen||!pen.all_works||!(roi.addressable_seats>0)) return null;
     const reach=Math.round(roi.addressable_seats*dt.all/pen.all_works);
     let have=Math.round((roi.current_seats||0)*dt.br/Math.max(pen.br_works,1));
     have=Math.min(have,reach);
-    return {reach,have,flip:Math.max(reach-have,0)};
+    return {reach,have,flip:Math.max(reach-have,0),real:false,preprints:0,reviews:0};
   };
   // per-dept ROI from BioRender's own 10h / 6x claims, scaled by est. complex figures here
   const deptRoi=(dt)=>{
@@ -2230,33 +2265,51 @@ function drawDrawer(i){
   };
   let attackHtml="";
   if(pen && dtx){
+    // adjacency: the beachhead department with the most seats already on BioRender
+    const beachSeats=(dtx.beachhead||[]).map(s=>({name:s.name,have:(deptSeats(s)||{}).have||0}))
+      .filter(x=>x.have>0).sort((a,b)=>b.have-a.have);
+    const topBeach=beachSeats[0]||null;
     const exp=(dtx.expansion||[]).slice(0,3);
     const tgtCards=exp.map((s,ix)=>{
-      const seats=deptSeats(s), e=sfIdx[s.name]||{}, bullets=[];
-      if(seats) bullets.push(`<b>~${nf(seats.flip)} seats to win here</b> &mdash; about ${nf(seats.have)} of this department&rsquo;s ~${nf(seats.reach)} researchers already credit BioRender <span class="nxest">(&asymp; their real headcount split by this department&rsquo;s ${nf(s.all)}-paper share)</span>`);
+      const seats=deptSeats(s), e=sfIdx[s.name]||{}, pf=productFit(s.name), bullets=[];
+      // 1) seats to flip — REAL distinct-author headcount if scraped, else apportioned
+      if(seats) bullets.push(`<b>~${nf(seats.flip)} seats to win here</b> &mdash; about ${nf(seats.have)} of this department&rsquo;s ~${nf(seats.reach)} researchers already credit BioRender <span class="nxest">${seats.real?`(real distinct-author headcount, last yr${seats.capped?`, floor`:``})`:`(&asymp; apportioned from their ${nf(s.all)}-paper share)`}</span>`);
       else bullets.push(`<b>${nf(s.all)} papers here</b>, only ${nf(s.br)} credit BioRender &mdash; wide open`);
-      const inc=incoming[s.name];
-      if(inc&&inc.length){
-        const mods=[...new Set(inc.map(x=>shortModality(x.modality)))];
-        const nt=inc.reduce((a,x)=>a+x.trials,0), np=inc.reduce((a,x)=>a+x.preprints,0);
-        const bits=[]; if(np)bits.push(`${np} preprint${np!==1?'s':''}`); if(nt)bits.push(`${nt} trial${nt!==1?'s':''}`);
-        bullets.push(`<span class="nxinc">&#8599; <b>Imminent demand:</b> their ${mods.join(", ")} work${bits.length?` (${bits.join(", ")})`:""} lands in ${esc(s.name)} &mdash; hard-to-draw figures coming due, and no seats here yet</span>`);
+      // 2) product fit — figures vs Graphing (Prism displacement)
+      bullets.push(`<span class="nxfit ${pf.mode}">${pf.tag}</span> ${pf.pitch}`);
+      // 3) imminent demand — REAL department-specific preprints preferred, else modality crosswalk
+      if(seats&&seats.preprints>0){
+        bullets.push(`<span class="nxinc">&#8599; <b>Imminent:</b> ${nf(seats.preprints)} preprint${seats.preprints!==1?'s':''} in ${esc(s.name)} here this past year &mdash; bespoke figures being drawn right now, ahead of the journal</span>`);
+      } else {
+        const inc=incoming[s.name];
+        if(inc&&inc.length){
+          const mods=[...new Set(inc.map(x=>shortModality(x.modality)))];
+          const nt=inc.reduce((a,x)=>a+x.trials,0), np=inc.reduce((a,x)=>a+x.preprints,0);
+          const bits=[]; if(np)bits.push(`${np} preprint${np!==1?'s':''}`); if(nt)bits.push(`${nt} trial${nt!==1?'s':''}`);
+          bullets.push(`<span class="nxinc">&#8599; <b>Imminent demand:</b> their ${mods.join(", ")} work${bits.length?` (${bits.join(", ")})`:""} maps into ${esc(s.name)} &mdash; hard-to-draw figures coming due</span>`);
+        }
       }
+      // 4) review density — the most schematic-dense output; a standing figure need
+      if(seats&&seats.reviews>0) bullets.push(`<b>${nf(seats.reviews)}</b> review article${seats.reviews!==1?'s':''}/yr in ${esc(s.name)} here &mdash; reviews are the most schematic-dense papers, a standing figure need`);
+      // 5) adjacency — the department next door already pays
+      if(topBeach&&topBeach.name!==s.name) bullets.push(`<span class="nxadj">Next door, your <b>${esc(topBeach.name)}</b> team already runs ~${nf(topBeach.have)} seats on BioRender &mdash; same institution, one license to extend</span>`);
+      // 6) peers already using it in this field (head-to-head)
       const logos=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==selfName).slice(0,3);
       if(logos.length) bullets.push(`Peers already on BioRender in ${esc(s.name)}: ${logos.map(l=>`<b>${esc(l.org)}</b>`).join(", ")}${e.n_orgs?` <span class="nxdim">+ ${nf(Math.max(e.n_orgs-1,0))} more orgs</span>`:""}`);
+      // 7) a real paper to show them
       const mw=s.win, w=mw||((e.wins||[])[0]);
       if(w){
         const tag=(mw&&mw.matched)?` <span class="pfmatch" title="Matches this department&rsquo;s own recent topics${mw.terms&&mw.terms.length?' ('+mw.terms.map(esc).join(', ')+')':''}">&#9733; their topic</span>`:"";
         const wlink=w.id?` <a href="${esc(w.id)}" target="_blank" rel="noopener">open &#8599;</a>`:"";
         bullets.push(`Case study to show: <b>${esc(w.venue||"paper")}</b>${w.cites?` (${nf(w.cites)} cites)`:""}${tag} &mdash; &ldquo;${esc((w.title||"").slice(0,72))}&rdquo;${wlink}`);
       }
-      const r=deptRoi(s);
-      if(r) bullets.push(`<span class="nxroi2">ROI (BioRender&rsquo;s own ~10h-by-hand, 6&times;-faster claims): ~${nf(r.figsYr)} complex figures/yr here &asymp; <b>~${nf(r.hrsYr)} researcher-hours/yr</b> saved</span>`);
+      // 8) ROI — only for figures-fit departments with a material figure load
+      if(pf.mode==="figures"){ const r=deptRoi(s); if(r) bullets.push(`<span class="nxroi2">ROI (BioRender&rsquo;s own ~10h-by-hand, 6&times;-faster claims): ~${nf(r.figsYr)} complex figures/yr here &asymp; <b>~${nf(r.hrsYr)} researcher-hours/yr</b> saved</span>`); }
       return `<div class="nxcard"><div class="nxhead"><span class="nxrank">${ix+1}</span><span class="nxfield">${esc(s.name)}</span><span class="nxtag">untapped</span></div><ul class="nxbul">${bullets.map(b=>`<li>${b}</li>`).join("")}</ul></div>`;
     }).join("");
     const beach=(dtx.beachhead||[]).slice(0,4).map(s=>{
       const seats=deptSeats(s);
-      return `<span class="havchip" title="${seats?'&asymp; '+nf(seats.have)+' of '+nf(seats.reach)+' researchers here on BioRender (apportioned)':s.br+' papers credit BioRender'}">&#10003; ${esc(s.name)} ${seats?`<b>~${nf(seats.have)}</b>`:`<b>${s.br}</b>`}</span>`;
+      return `<span class="havchip" title="${seats?(seats.real?'':'&asymp; ')+nf(seats.have)+' of '+nf(seats.reach)+' researchers here on BioRender'+(seats.real?' (real headcount)':' (apportioned)'):s.br+' papers credit BioRender'}">&#10003; ${esc(s.name)} ${seats?`<b>~${nf(seats.have)}</b>`:`<b>${s.br}</b>`}</span>`;
     }).join("");
     const ownWin=(tx.peer_papers||[])[0];
     const ownProof=ownWin?`<div class="havproof">They already make BioRender figures &mdash; e.g. <b>${esc(ownWin.venue)}</b>${ownWin.cites?` (${nf(ownWin.cites)} cites)`:""}${ownWin.id?` <a href="${esc(ownWin.id)}" target="_blank" rel="noopener">open &#8599;</a>`:""}. Cite internal adoption when expanding to the departments below.</div>`:"";
@@ -2270,7 +2323,7 @@ function drawDrawer(i){
       <div class="nxlab">&#9711; Untapped departments &mdash; land here next</div>
       ${tgtCards||`<div class="modnote">No untapped departments surfaced for this org.</div>`}
       ${budgetLine}
-      <div class="srcnote">Per-department seats are the org&rsquo;s <b>real researcher headcount</b> (last yr) split by each department&rsquo;s share of their papers &mdash; an apportionment, labelled &asymp;. Peers, field papers &amp; ROI aggregate across all mapped orgs (BioRender full-text credit); modality&rarr;department links are an approximate curated crosswalk.</div>
+      <div class="srcnote">Per-department seats are <b>real distinct-author headcounts</b> (OpenAlex, last yr) where scraped, else apportioned (labelled &asymp;). Preprints &amp; reviews are per-department OpenAlex counts; product-fit &amp; modality&rarr;department links are curated; peers, field papers &amp; ROI aggregate across all mapped orgs.</div>
     </div>`;
   }
 
@@ -2796,7 +2849,7 @@ function initResizer(id,panel,side){
     });
     // sync the highlight to the actually-active sort on load (fixes opp/demand desync)
     document.querySelectorAll("#sortSeg button").forEach(b=>b.classList.toggle("on", b.dataset.sort===railSort));
-    const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=openAllModal;
+    const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=()=>{ topShown+=10; renderTop(); };
     const rx=document.getElementById("railExport"); if(rx) rx.onclick=exportRail;
     const ac=document.getElementById("allClose"); if(ac) ac.onclick=()=>document.getElementById("allModal").classList.remove("open");
     const am=document.getElementById("allModal"); if(am) am.onclick=(e)=>{if(e.target.id==="allModal")am.classList.remove("open");};

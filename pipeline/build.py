@@ -429,6 +429,7 @@ AUTHOR_SEATS = {}
 # (ror_id -> {all_works, br_works, schematic_works, subfields[], top_br_papers[]}),
 # scraped from OpenAlex by fetch_org_texture.py. Populated in build().
 ORG_TEXTURE = {}
+DEPT_SEATS = {}
 
 # Most-recent BioRender-crediting paper per org (ror_id -> [{date, title, venue,
 # cites, id}, ...]), scraped by fetch_recent_wins.py. Drives the "recent win ->
@@ -560,8 +561,17 @@ def texture_fields(i):
         beach = sorted([s for s in subs if s.get("br", 0) >= 1], key=lambda s: -s["pct"])[:3]
         bn = {s["name"] for s in beach}
         expand = sorted([s for s in subs if s["name"] not in bn], key=lambda s: -s["all"])[:3]
+        _ds = (DEPT_SEATS.get(i.get("ror_id")) or {}).get("depts") or {}
+
         def keep(s):
             d = {"name": s["name"], "all": s["all"], "br": s["br"], "pct": s["pct"]}
+            sd = _ds.get(s["name"])
+            if sd and (sd.get("reach") or 0) > 0:
+                # REAL distinct-author headcounts + department-specific preprint/review
+                # counts (fetch_dept_seats.py) — replaces the apportionment in the UI.
+                d["seats"] = {"reach": sd.get("reach", 0), "have": min(sd.get("have", 0), sd.get("reach", 0)),
+                              "flip": sd.get("flip", 0), "preprints": sd.get("preprints", 0),
+                              "reviews": sd.get("reviews", 0), "capped": bool(sd.get("capped"))}
             win, terms, matched = match_field_win(i.get("ror_id"), s["name"])
             if win:
                 d["win"] = {k: win.get(k) for k in ("title", "venue", "org", "cites", "year")}
@@ -1410,7 +1420,11 @@ def main():
     # popup as a "not scored" line) but is NOT a demand factor — the score ranks DEMAND
     # only. Compute the ROI here for display; it is intentionally never added to `raw`,
     # so it cannot enter the percentile blend, the score, or its breakdown.
-    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS
+    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS, DEPT_SEATS
+    DEPT_SEATS = load("dept_seats.json", required=False) or {}
+    if DEPT_SEATS:
+        _nds = sum(1 for v in DEPT_SEATS.values() if v.get("done"))
+        print(f"  dept seats: {_nds} orgs with real per-department headcounts + dept preprints/reviews")
     FIELD_WINS = load("field_wins.json", required=False) or {}
     DEPT_PAPERS = load("dept_papers.json", required=False) or {}
     if FIELD_WINS and DEPT_PAPERS:

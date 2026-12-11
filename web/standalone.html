@@ -1507,7 +1507,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   <div class="hrow">
     <button class="iconbtn hamburger" id="railToggle" title="Show / hide the target list" style="font-size:17px;line-height:1;padding:7px 11px">☰</button>
     <div class="logo">◆</div>
-    <h1>Demand Signal Mapper <span class="tag">· Full-Serve Upsell Radar</span></h1>
+    <h1>Demand Signal Mapper</h1>
     <div class="spacer"></div>
     <div class="count" id="countBtn" title="Flagged = ≥1 live public demand signal. $ = seat-expansion ARR (seats we can expand to × BioRender list seat price). Updates live with the filters. Full method in Sources & methodology."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> seat-expansion ARR</div>
     <button class="iconbtn" id="exportBtn" title="Full ranked dataset as CSV">↓ Download CSV</button>
@@ -11400,13 +11400,18 @@ function initResizer(id,panel,side){
     const s=savedSig[sg.key]||{};
     signalState[sg.key]={ on:!!s.on, hurdle:clampHurdle(sg, s.hurdle) };
   });
-  // restore region / account-size / entity filters. On a first-ever visit
-  // (nothing saved yet) default to the most actionable slice — United States +
-  // Enterprise — so a GTM leader lands on the biggest, nearest accounts. Any
-  // saved choice is respected, including an explicit "all" (empty array).
-  const savedRegions=LS.get("regions",null), savedBands=LS.get("bands",null);
-  if(savedRegions==null) selRegions.add("United States"); else savedRegions.forEach(r=>selRegions.add(r));
-  if(savedBands==null) selBands.add("ENT"); else savedBands.forEach(b=>selBands.add(b));
+  // Default landing view = United States + Enterprise, ranked by $ opportunity.
+  // Applied once per browser via a version sentinel so existing users (who may
+  // have "all" saved from the old chip UI) are migrated to it too; after that
+  // their own filter/sort choices persist normally.
+  if(LS.get("filtDefaults")!=="v2"){
+    selRegions.add("United States"); selBands.add("ENT"); railSort="opp";
+    LS.set("regions",[...selRegions]); LS.set("bands",[...selBands]);
+    LS.set("railSort",railSort); LS.set("filtDefaults","v2");
+  } else {
+    (LS.get("regions",[])||[]).forEach(r=>selRegions.add(r));
+    (LS.get("bands",[])||[]).forEach(b=>selBands.add(b));
+  }
   (LS.get("entities",[])||[]).forEach(e=>selEntities.add(e));
 
   syncHeaderHeight();   // keep layout offsets in step with the two-row header/ribbon
@@ -11458,6 +11463,8 @@ function initResizer(id,panel,side){
       document.querySelectorAll("#sortSeg button").forEach(x=>x.classList.toggle("on",x===b));
       renderTop();
     });
+    // sync the highlight to the actually-active sort on load (fixes opp/demand desync)
+    document.querySelectorAll("#sortSeg button").forEach(b=>b.classList.toggle("on", b.dataset.sort===railSort));
     const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=openAllModal;
     const rx=document.getElementById("railExport"); if(rx) rx.onclick=exportRail;
     const ac=document.getElementById("allClose"); if(ac) ac.onclick=()=>document.getElementById("allModal").classList.remove("open");

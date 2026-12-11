@@ -143,6 +143,27 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 #rail{position:fixed;top:64px;left:14px;bottom:14px;width:384px;max-width:92vw;z-index:420;
   display:flex;flex-direction:column;overflow:hidden}
 #rail .inner{padding:15px 15px 16px;overflow-y:auto}
+/* jump nav + general-section anchors */
+.railnav{position:sticky;top:-15px;z-index:5;display:flex;flex-wrap:wrap;gap:4px;margin:-4px -4px 10px;
+  padding:7px 4px;background:var(--panel-solid);border-bottom:1px solid var(--border)}
+.railnav a{font-size:11px;font-weight:600;color:var(--ink-soft);background:var(--chip);border:1px solid var(--border);
+  border-radius:999px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.railnav a:hover{color:var(--ink);border-color:var(--accent)}
+.railanchor{display:block;height:0;scroll-margin-top:54px}
+/* general: BioRender by field */
+.byfield{margin-top:4px}
+.bfnote{font-size:11.5px;color:var(--ink-faint);line-height:1.5;margin:4px 0 9px}
+.bflist{display:flex;flex-direction:column;gap:7px}
+.bfrow{padding:8px 10px;border-radius:10px;background:var(--chip);border:1px solid var(--border)}
+.bftop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.bftop .bfname{font-size:13px;font-weight:700;color:var(--ink)}
+.bftop .bfpct{font-family:"Space Grotesk";font-size:14px;font-weight:700;color:var(--accent-2)}
+.bfmeta{font-size:11px;color:var(--ink-faint);margin-top:2px}
+.bfwin{font-size:11.5px;line-height:1.4;margin-top:5px;padding-top:5px;border-top:1px dashed var(--border)}
+.bfwin a{color:var(--accent-2);text-decoration:none}
+.bfwin a:hover{text-decoration:underline}
+.bfwin b{color:var(--ink)}
+.bfempty{font-size:12px;color:var(--ink-faint);padding:6px 0}
 .step{font-size:12.5px;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);font-weight:700;margin:2px 0 3px}
 .steplead{font-size:13px;color:var(--ink-faint);margin:0 0 12px;line-height:1.5}
 .q{font-size:14px;font-weight:700;margin:14px 0 7px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)}
@@ -798,6 +819,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 <!-- LEFT RAIL: search · legend key · region + size filters · top targets · more/export -->
 <aside id="rail" class="card">
   <div class="inner">
+    <!-- JUMP NAV (general/left-panel sections) -->
+    <nav class="railnav" id="railNav">
+      <a data-go="sec-search">Search</a>
+      <a data-go="sec-filters">Filters</a>
+      <a data-go="sec-top">Top targets</a>
+      <a data-go="sec-byfield">BioRender by field</a>
+    </nav>
+    <span class="railanchor" id="sec-search"></span>
     <!-- SEARCH -->
     <input id="railSearch" class="railsearch" type="search" placeholder="Search for an organization…" autocomplete="off" spellcheck="false">
     <div class="searchres" id="railSearchWrap"><div class="sres" id="railSearchRes"></div></div>
@@ -821,6 +850,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 
     <div class="rule"></div>
 
+    <span class="railanchor" id="sec-filters"></span>
     <!-- REGION -->
     <div class="q">Region</div>
     <div class="chips" id="geoChips"></div>
@@ -832,6 +862,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 
     <div class="rule"></div>
 
+    <span class="railanchor" id="sec-top"></span>
     <!-- TOP TARGETS -->
     <div class="listhead">
       <h2>Top targets</h2>
@@ -849,6 +880,19 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="railfoot">
       <button id="moreBtn" class="primary">See all <span id="moreCount"></span> targets</button>
       <button id="railExport">↓ Export</button>
+    </div>
+
+    <div class="rule"></div>
+
+    <span class="railanchor" id="sec-byfield"></span>
+    <!-- GENERAL: BioRender usage by field/industry (global, not org-specific) -->
+    <div class="byfield">
+      <div class="listhead">
+        <h2>BioRender by field</h2>
+        <span class="sub">share of all usage · top win</span>
+      </div>
+      <div class="bfnote">Across every mapped org: how big a slice of all BioRender usage each research field is, how many orgs use it there, and the field's most-cited BioRender paper. General reference &mdash; pick any org on the map for its own numbers.</div>
+      <div class="bflist" id="byFieldList"></div>
     </div>
 
     <!-- METHOD (always-open) -->
@@ -1492,6 +1536,25 @@ function peerProofFor(i){
   const w=(e.wins||[])[0];
   const win=w?`${w.venue||""}${w.cites?" · "+w.cites+" cites":""}${w.org?" · "+w.org:""} — ${w.title||""}`:"";
   return {field:pick.name, share:(e.share_pct!=null?e.share_pct+"%":""), peers, win};
+}
+// GENERAL left-panel reference: BioRender usage by research field, globally.
+// Reads SUM.subfield_index (share of all usage, org count, top win per field).
+function renderByField(){
+  const host=document.getElementById("byFieldList");
+  if(!host) return;
+  const nf=v=>Math.round(v||0).toLocaleString();
+  const idx=(SUM&&SUM.subfield_index)||{};
+  const rows=Object.entries(idx).map(([name,e])=>({name,...e}))
+    .filter(e=>e.br_total>0).sort((a,b)=>(a.rank||99)-(b.rank||99));
+  if(!rows.length){ host.innerHTML=`<div class="bfempty">No field data available.</div>`; return; }
+  host.innerHTML=rows.map(e=>{
+    const w=(e.wins||[])[0];
+    const win=w?`<div class="bfwin">${w.id?`<a href="${esc(w.id)}" target="_blank" rel="noopener">`:``}<b>${esc(w.venue||"")}</b>${w.cites?` &middot; ${nf(w.cites)} cites`:``}${w.org?` &middot; ${esc(w.org)}`:``}${w.id?`</a>`:``}</div>`:"";
+    return `<div class="bfrow">
+      <div class="bftop"><span class="bfname">${esc(e.name)}</span><span class="bfpct">${e.share_pct}%</span></div>
+      <div class="bfmeta">#${e.rank} field &middot; ${nf(e.n_orgs)} orgs use it &middot; ${nf(e.br_total)} papers</div>
+      ${win}</div>`;
+  }).join("");
 }
 function exportRail(){
   const cols=["rank","institution","city","country","segment","size_band","region","demand_fit","tier",
@@ -2495,6 +2558,13 @@ function initResizer(id,panel,side){
     const ac=document.getElementById("allClose"); if(ac) ac.onclick=()=>document.getElementById("allModal").classList.remove("open");
     const am=document.getElementById("allModal"); if(am) am.onclick=(e)=>{if(e.target.id==="allModal")am.classList.remove("open");};
     const ht=document.getElementById("railToggle"); if(ht) ht.onclick=()=>document.getElementById("rail").classList.toggle("open");
+    // jump-nav: scroll the rail to a general section
+    document.querySelectorAll("#railNav a[data-go]").forEach(a=>a.onclick=(e)=>{
+      e.preventDefault();
+      const t=document.getElementById(a.getAttribute("data-go"));
+      if(t) t.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    renderByField();   // populate the general "BioRender by field" reference
     // close the search dropdown on an outside click
     document.addEventListener("click",e=>{ const w=document.getElementById("railSearchWrap");
       if(w && !e.target.closest("#railSearchWrap") && e.target.id!=="railSearch") w.classList.remove("open"); });

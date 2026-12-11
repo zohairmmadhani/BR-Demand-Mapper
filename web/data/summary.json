@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-11T23:40:18",
+  "generated_at": "2026-12-11T23:51:00",
   "window": {
     "start": "2023-12-13",
     "end": "2026-12-11",
     "months": 36
   },
   "totals": {
-    "institutions": 1161,
+    "institutions": 1191,
     "trigger_events": 19267,
     "attributed": 18329,
     "unattributed": 938,
@@ -18,41 +18,41 @@
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 986731020
+    "opportunity_size_usd": 1031149740
   },
   "tiers": [
     {
       "name": "Hot",
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
-      "count": 291,
-      "opportunity_size_usd": 415857960
+      "count": 298,
+      "opportunity_size_usd": 452518140
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 115,
-      "opportunity_size_usd": 86229000
+      "count": 125,
+      "opportunity_size_usd": 90488880
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 755,
-      "opportunity_size_usd": 484644060
+      "count": 768,
+      "opportunity_size_usd": 488142720
     }
   ],
   "segment_stats": {
     "_all": {
-      "n": 1161,
-      "hot_rate": 25.1,
-      "median_deal_usd": 215040,
-      "mean_nih_usd": 14878572,
-      "pct_funded": 10.2,
-      "pct_accelerating": 69.9,
-      "pct_modality": 21.3,
-      "mean_preprints": 14.36
+      "n": 1191,
+      "hot_rate": 25.0,
+      "median_deal_usd": 236460,
+      "mean_nih_usd": 14503797,
+      "pct_funded": 9.9,
+      "pct_accelerating": 68.0,
+      "pct_modality": 22.0,
+      "mean_preprints": 13.99
     },
     "University": {
       "n": 570,
@@ -66,7 +66,7 @@
     },
     "Hospital / medical": {
       "n": 220,
-      "hot_rate": 31.4,
+      "hot_rate": 30.9,
       "median_deal_usd": 74340,
       "mean_nih_usd": 10697902,
       "pct_funded": 5.0,
@@ -75,14 +75,14 @@
       "mean_preprints": 6.25
     },
     "Research institute": {
-      "n": 237,
-      "hot_rate": 14.8,
-      "median_deal_usd": 44100,
-      "mean_nih_usd": 16228882,
+      "n": 236,
+      "hot_rate": 14.4,
+      "median_deal_usd": 44940,
+      "mean_nih_usd": 16297649,
       "pct_funded": 6.8,
-      "pct_accelerating": 59.1,
-      "pct_modality": 13.5,
-      "mean_preprints": 4.08
+      "pct_accelerating": 58.9,
+      "pct_modality": 13.1,
+      "mean_preprints": 4.1
     },
     "Government lab": {
       "n": 44,
@@ -95,24 +95,24 @@
       "mean_preprints": 8.61
     },
     "Company (biotech / pharma)": {
-      "n": 80,
-      "hot_rate": 67.5,
-      "median_deal_usd": 2280,
+      "n": 112,
+      "hot_rate": 58.0,
+      "median_deal_usd": 9120,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
-      "pct_accelerating": 61.2,
-      "pct_modality": 63.8,
-      "mean_preprints": 0.26
+      "pct_accelerating": 44.6,
+      "pct_modality": 60.7,
+      "mean_preprints": 0.19
     },
     "Other": {
-      "n": 10,
-      "hot_rate": 30.0,
+      "n": 9,
+      "hot_rate": 11.1,
       "median_deal_usd": 19740,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
-      "pct_accelerating": 50.0,
-      "pct_modality": 20.0,
-      "mean_preprints": 1.1
+      "pct_accelerating": 44.4,
+      "pct_modality": 11.1,
+      "mean_preprints": 1.22
     }
   },
   "private_radar": [
@@ -5995,14 +5995,14 @@
   "net_new_est_arr_usd": 7161480,
   "net_new_capital_per_seat_usd": 600000,
   "private_radar_ipo_net_new": 127,
-  "private_radar_ma_net_new": 84,
+  "private_radar_ma_net_new": 82,
   "subfield_index": {
     "Molecular Biology": {
-      "br_total": 7251,
+      "br_total": 7316,
       "share_pct": 28.6,
       "rank": 1,
       "n_fields": 93,
-      "n_orgs": 612,
+      "n_orgs": 632,
       "logos": [
         {
           "org": "Harvard University",
@@ -6096,11 +6096,11 @@
       ]
     },
     "Oncology": {
-      "br_total": 3546,
+      "br_total": 3582,
       "share_pct": 14.0,
       "rank": 2,
       "n_fields": 93,
-      "n_orgs": 465,
+      "n_orgs": 477,
       "logos": [
         {
           "org": "Harvard University",
@@ -6194,11 +6194,11 @@
       ]
     },
     "Immunology": {
-      "br_total": 1677,
-      "share_pct": 6.6,
+      "br_total": 1720,
+      "share_pct": 6.7,
       "rank": 3,
       "n_fields": 93,
-      "n_orgs": 295,
+      "n_orgs": 312,
       "logos": [
         {
           "org": "Harvard University",
@@ -6294,11 +6294,11 @@
       ]
     },
     "Clinical Neurology": {
-      "br_total": 1612,
+      "br_total": 1629,
       "share_pct": 6.4,
       "rank": 4,
       "n_fields": 93,
-      "n_orgs": 383,
+      "n_orgs": 394,
       "logos": [
         {
           "org": "Harvard University",
@@ -6392,11 +6392,11 @@
       ]
     },
     "Genetics": {
-      "br_total": 1260,
+      "br_total": 1274,
       "share_pct": 5.0,
       "rank": 5,
       "n_fields": 93,
-      "n_orgs": 329,
+      "n_orgs": 337,
       "logos": [
         {
           "org": "Harvard University",
@@ -6495,11 +6495,11 @@
       ]
     },
     "Infectious Diseases": {
-      "br_total": 1098,
+      "br_total": 1100,
       "share_pct": 4.3,
       "rank": 6,
       "n_fields": 93,
-      "n_orgs": 278,
+      "n_orgs": 280,
       "logos": [
         {
           "org": "Harvard University",
@@ -6592,11 +6592,11 @@
       ]
     },
     "Cardiology and Cardiovascular Medicine": {
-      "br_total": 1042,
+      "br_total": 1051,
       "share_pct": 4.1,
       "rank": 7,
       "n_fields": 93,
-      "n_orgs": 306,
+      "n_orgs": 311,
       "logos": [
         {
           "org": "Harvard University",
@@ -6687,11 +6687,11 @@
       ]
     },
     "Surgery": {
-      "br_total": 874,
-      "share_pct": 3.5,
+      "br_total": 876,
+      "share_pct": 3.4,
       "rank": 8,
       "n_fields": 93,
-      "n_orgs": 306,
+      "n_orgs": 308,
       "logos": [
         {
           "org": "Shanghai Jiao Tong University",
@@ -6787,11 +6787,11 @@
       ]
     },
     "Cancer Research": {
-      "br_total": 731,
+      "br_total": 751,
       "share_pct": 2.9,
       "rank": 9,
       "n_fields": 93,
-      "n_orgs": 178,
+      "n_orgs": 187,
       "logos": [
         {
           "org": "Dana-Farber Cancer Institute",
@@ -6886,11 +6886,11 @@
       ]
     },
     "Pulmonary and Respiratory Medicine": {
-      "br_total": 716,
+      "br_total": 721,
       "share_pct": 2.8,
       "rank": 10,
       "n_fields": 93,
-      "n_orgs": 236,
+      "n_orgs": 240,
       "logos": [
         {
           "org": "Harvard University",
@@ -6985,11 +6985,11 @@
       ]
     },
     "Public Health, Environmental and Occupational Health": {
-      "br_total": 591,
+      "br_total": 595,
       "share_pct": 2.3,
       "rank": 11,
       "n_fields": 93,
-      "n_orgs": 232,
+      "n_orgs": 235,
       "logos": [
         {
           "org": "Université Paris Cité",
@@ -7174,11 +7174,11 @@
       ]
     },
     "Hematology": {
-      "br_total": 523,
+      "br_total": 530,
       "share_pct": 2.1,
       "rank": 13,
       "n_fields": 93,
-      "n_orgs": 173,
+      "n_orgs": 176,
       "logos": [
         {
           "org": "Harvard University",
@@ -7275,11 +7275,11 @@
       ]
     },
     "Endocrinology, Diabetes and Metabolism": {
-      "br_total": 354,
+      "br_total": 356,
       "share_pct": 1.4,
       "rank": 14,
       "n_fields": 93,
-      "n_orgs": 134,
+      "n_orgs": 136,
       "logos": [
         {
           "org": "Harvard University",
@@ -7376,11 +7376,11 @@
       ]
     },
     "Cellular and Molecular Neuroscience": {
-      "br_total": 325,
+      "br_total": 327,
       "share_pct": 1.3,
       "rank": 15,
       "n_fields": 93,
-      "n_orgs": 94,
+      "n_orgs": 96,
       "logos": [
         {
           "org": "University College London",
@@ -7477,11 +7477,11 @@
       ]
     },
     "Epidemiology": {
-      "br_total": 313,
-      "share_pct": 1.2,
+      "br_total": 320,
+      "share_pct": 1.3,
       "rank": 16,
       "n_fields": 93,
-      "n_orgs": 121,
+      "n_orgs": 125,
       "logos": [
         {
           "org": "The University of Melbourne",
@@ -7671,11 +7671,11 @@
       ]
     },
     "Hepatology": {
-      "br_total": 261,
+      "br_total": 262,
       "share_pct": 1.0,
       "rank": 18,
       "n_fields": 93,
-      "n_orgs": 104,
+      "n_orgs": 105,
       "logos": [
         {
           "org": "Zhejiang University",
@@ -7971,11 +7971,11 @@
       ]
     },
     "Ophthalmology": {
-      "br_total": 181,
+      "br_total": 186,
       "share_pct": 0.7,
       "rank": 21,
       "n_fields": 93,
-      "n_orgs": 71,
+      "n_orgs": 74,
       "logos": [
         {
           "org": "Harvard University",
@@ -8066,12 +8066,111 @@
         }
       ]
     },
-    "Cell Biology": {
-      "br_total": 161,
+    "Rheumatology": {
+      "br_total": 162,
       "share_pct": 0.6,
       "rank": 22,
       "n_fields": 93,
-      "n_orgs": 77,
+      "n_orgs": 72,
+      "logos": [
+        {
+          "org": "Karolinska Institutet",
+          "br": 7
+        },
+        {
+          "org": "University of Zurich",
+          "br": 7
+        },
+        {
+          "org": "Karolinska University Hospital",
+          "br": 6
+        },
+        {
+          "org": "University Hospital Zurich",
+          "br": 6
+        },
+        {
+          "org": "University of Toronto",
+          "br": 5
+        },
+        {
+          "org": "University College London",
+          "br": 5
+        },
+        {
+          "org": "Charité – Universitätsmedizin Berlin",
+          "br": 4
+        },
+        {
+          "org": "University of Manchester",
+          "br": 4
+        }
+      ],
+      "wins": [
+        {
+          "title": "Systemic lupus erythematosus: updated insights on the pathogenesis, diagnosis, prevention and therapeutics",
+          "year": 2025,
+          "cites": 348,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "First Affiliated Hospital of Xi'an Jiaotong University",
+          "id": "https://doi.org/10.1038/s41392-025-02168-0",
+          "type": "review",
+          "lead": "Xing Zhao",
+          "funders": []
+        },
+        {
+          "title": "Translational genomics of osteoarthritis in 1,962,069 individuals",
+          "year": 2025,
+          "cites": 139,
+          "venue": "Nature",
+          "org": "Helmholtz Munich",
+          "id": "https://doi.org/10.1038/s41586-025-08771-z",
+          "type": "review",
+          "lead": "Tyler Barker",
+          "funders": [
+            "U.S. Department of Veterans Affairs",
+            "Japan Society for the Promotion of Science",
+            "Helmholtz Zentrum München"
+          ]
+        },
+        {
+          "title": "Single cell immunoprofile of synovial fluid in rheumatoid arthritis with TNF/JAK inhibitor treatment",
+          "year": 2025,
+          "cites": 92,
+          "venue": "Nature Communications",
+          "org": "Sichuan University",
+          "id": "https://doi.org/10.1038/s41467-025-57361-0",
+          "type": "article",
+          "lead": "Qibing Xie",
+          "funders": [
+            "National Natural Science Foundation of China",
+            "China Postdoctoral Science Foundation",
+            "Sichuan University"
+          ]
+        },
+        {
+          "title": "Osteocyte-derived extracellular vesicles mediate the bone-to-cartilage crosstalk and promote osteoarthritis progression",
+          "year": 2025,
+          "cites": 87,
+          "venue": "Nature Communications",
+          "org": "Nanjing Drum Tower Hospital",
+          "id": "https://doi.org/10.1038/s41467-025-59861-5",
+          "type": "article",
+          "lead": "Baosheng Guo",
+          "funders": [
+            "National Natural Science Foundation of China",
+            "Government of Jiangsu Province",
+            "Natural Science Foundation of Jiangsu Province"
+          ]
+        }
+      ]
+    },
+    "Cell Biology": {
+      "br_total": 162,
+      "share_pct": 0.6,
+      "rank": 23,
+      "n_fields": 93,
+      "n_orgs": 78,
       "logos": [
         {
           "org": "Centre National de la Recherche Scientifique",
@@ -8162,105 +8261,6 @@
           "lead": "Quan Cheng",
           "funders": [
             "National Natural Science Foundation of China"
-          ]
-        }
-      ]
-    },
-    "Rheumatology": {
-      "br_total": 159,
-      "share_pct": 0.6,
-      "rank": 23,
-      "n_fields": 93,
-      "n_orgs": 70,
-      "logos": [
-        {
-          "org": "Karolinska Institutet",
-          "br": 7
-        },
-        {
-          "org": "University of Zurich",
-          "br": 7
-        },
-        {
-          "org": "Karolinska University Hospital",
-          "br": 6
-        },
-        {
-          "org": "University Hospital Zurich",
-          "br": 6
-        },
-        {
-          "org": "University of Toronto",
-          "br": 5
-        },
-        {
-          "org": "University College London",
-          "br": 5
-        },
-        {
-          "org": "Charité – Universitätsmedizin Berlin",
-          "br": 4
-        },
-        {
-          "org": "University of Manchester",
-          "br": 4
-        }
-      ],
-      "wins": [
-        {
-          "title": "Systemic lupus erythematosus: updated insights on the pathogenesis, diagnosis, prevention and therapeutics",
-          "year": 2025,
-          "cites": 348,
-          "venue": "Signal Transduction and Targeted Therapy",
-          "org": "First Affiliated Hospital of Xi'an Jiaotong University",
-          "id": "https://doi.org/10.1038/s41392-025-02168-0",
-          "type": "review",
-          "lead": "Xing Zhao",
-          "funders": []
-        },
-        {
-          "title": "Translational genomics of osteoarthritis in 1,962,069 individuals",
-          "year": 2025,
-          "cites": 139,
-          "venue": "Nature",
-          "org": "Helmholtz Munich",
-          "id": "https://doi.org/10.1038/s41586-025-08771-z",
-          "type": "review",
-          "lead": "Tyler Barker",
-          "funders": [
-            "U.S. Department of Veterans Affairs",
-            "Japan Society for the Promotion of Science",
-            "Helmholtz Zentrum München"
-          ]
-        },
-        {
-          "title": "Single cell immunoprofile of synovial fluid in rheumatoid arthritis with TNF/JAK inhibitor treatment",
-          "year": 2025,
-          "cites": 92,
-          "venue": "Nature Communications",
-          "org": "Sichuan University",
-          "id": "https://doi.org/10.1038/s41467-025-57361-0",
-          "type": "article",
-          "lead": "Qibing Xie",
-          "funders": [
-            "National Natural Science Foundation of China",
-            "China Postdoctoral Science Foundation",
-            "Sichuan University"
-          ]
-        },
-        {
-          "title": "Osteocyte-derived extracellular vesicles mediate the bone-to-cartilage crosstalk and promote osteoarthritis progression",
-          "year": 2025,
-          "cites": 87,
-          "venue": "Nature Communications",
-          "org": "Nanjing Drum Tower Hospital",
-          "id": "https://doi.org/10.1038/s41467-025-59861-5",
-          "type": "article",
-          "lead": "Baosheng Guo",
-          "funders": [
-            "National Natural Science Foundation of China",
-            "Government of Jiangsu Province",
-            "Natural Science Foundation of Jiangsu Province"
           ]
         }
       ]
@@ -8362,11 +8362,11 @@
       ]
     },
     "Gastroenterology": {
-      "br_total": 94,
+      "br_total": 97,
       "share_pct": 0.4,
       "rank": 25,
       "n_fields": 93,
-      "n_orgs": 49,
+      "n_orgs": 51,
       "logos": [
         {
           "org": "University of Gothenburg",
@@ -8658,11 +8658,11 @@
       ]
     },
     "Dermatology": {
-      "br_total": 78,
+      "br_total": 81,
       "share_pct": 0.3,
       "rank": 28,
       "n_fields": 93,
-      "n_orgs": 38,
+      "n_orgs": 40,
       "logos": [
         {
           "org": "Icahn School of Medicine at Mount Sinai",
@@ -8749,11 +8749,11 @@
       ]
     },
     "Nephrology": {
-      "br_total": 76,
+      "br_total": 80,
       "share_pct": 0.3,
       "rank": 29,
       "n_fields": 93,
-      "n_orgs": 50,
+      "n_orgs": 53,
       "logos": [
         {
           "org": "Peking University",
@@ -8844,11 +8844,11 @@
       ]
     },
     "Virology": {
-      "br_total": 76,
+      "br_total": 77,
       "share_pct": 0.3,
       "rank": 30,
       "n_fields": 93,
-      "n_orgs": 27,
+      "n_orgs": 28,
       "logos": [
         {
           "org": "Howard Hughes Medical Institute",
@@ -9437,105 +9437,12 @@
         }
       ]
     },
-    "Cognitive Neuroscience": {
-      "br_total": 34,
+    "Parasitology": {
+      "br_total": 36,
       "share_pct": 0.1,
       "rank": 36,
       "n_fields": 93,
-      "n_orgs": 27,
-      "logos": [
-        {
-          "org": "Howard Hughes Medical Institute",
-          "br": 4
-        },
-        {
-          "org": "University of Cambridge",
-          "br": 2
-        },
-        {
-          "org": "University of Electronic Science and Technology of China",
-          "br": 2
-        },
-        {
-          "org": "University of California, Berkeley",
-          "br": 2
-        },
-        {
-          "org": "University of Colorado Boulder",
-          "br": 2
-        },
-        {
-          "org": "McGill University",
-          "br": 1
-        },
-        {
-          "org": "Soochow University",
-          "br": 1
-        },
-        {
-          "org": "Shahid Beheshti University",
-          "br": 1
-        }
-      ],
-      "wins": [
-        {
-          "title": "Stable cortical body maps before and after arm amputation",
-          "year": 2025,
-          "cites": 68,
-          "venue": "Nature Neuroscience",
-          "org": "National Institutes of Health",
-          "id": "https://doi.org/10.1038/s41593-025-02037-7",
-          "type": "article",
-          "lead": "Tamar R. Makin",
-          "funders": [
-            "U.S. Department of Health and Human Services",
-            "Wellcome Trust",
-            "National Institutes of Health"
-          ]
-        },
-        {
-          "title": "Structural covariance analysis for neurodegenerative and neuroinflammatory brain disorders",
-          "year": 2025,
-          "cites": 36,
-          "venue": "Brain",
-          "org": "Universitat Autònoma de Barcelona",
-          "id": "https://doi.org/10.1093/brain/awaf151",
-          "type": "review",
-          "lead": "Sergiu Groppa",
-          "funders": []
-        },
-        {
-          "title": "Systematic review of functional magnetic resonance imaging (fMRI) applications in the preoperative planning and treatment assessment of brain tumors",
-          "year": 2025,
-          "cites": 31,
-          "venue": "Heliyon",
-          "org": "Universiti Sains Malaysia",
-          "id": "https://doi.org/10.1016/j.heliyon.2025.e42464",
-          "type": "review",
-          "lead": "Hanan Akhdar",
-          "funders": []
-        },
-        {
-          "title": "Delineating network integration and segregation in the pathophysiology of functional neurological disorder",
-          "year": 2025,
-          "cites": 30,
-          "venue": "Brain Communications",
-          "org": "Harvard University",
-          "id": "https://doi.org/10.1093/braincomms/fcaf195",
-          "type": "article",
-          "lead": "David L. Perez",
-          "funders": [
-            "National Institute of Mental Health"
-          ]
-        }
-      ]
-    },
-    "Parasitology": {
-      "br_total": 33,
-      "share_pct": 0.1,
-      "rank": 37,
-      "n_fields": 93,
-      "n_orgs": 17,
+      "n_orgs": 19,
       "logos": [
         {
           "org": "Chinese Academy of Agricultural Sciences",
@@ -9629,6 +9536,99 @@
             "National Science Foundation",
             "Johns Hopkins University",
             "University of Otago"
+          ]
+        }
+      ]
+    },
+    "Cognitive Neuroscience": {
+      "br_total": 34,
+      "share_pct": 0.1,
+      "rank": 37,
+      "n_fields": 93,
+      "n_orgs": 27,
+      "logos": [
+        {
+          "org": "Howard Hughes Medical Institute",
+          "br": 4
+        },
+        {
+          "org": "University of Cambridge",
+          "br": 2
+        },
+        {
+          "org": "University of Electronic Science and Technology of China",
+          "br": 2
+        },
+        {
+          "org": "University of California, Berkeley",
+          "br": 2
+        },
+        {
+          "org": "University of Colorado Boulder",
+          "br": 2
+        },
+        {
+          "org": "McGill University",
+          "br": 1
+        },
+        {
+          "org": "Soochow University",
+          "br": 1
+        },
+        {
+          "org": "Shahid Beheshti University",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Stable cortical body maps before and after arm amputation",
+          "year": 2025,
+          "cites": 68,
+          "venue": "Nature Neuroscience",
+          "org": "National Institutes of Health",
+          "id": "https://doi.org/10.1038/s41593-025-02037-7",
+          "type": "article",
+          "lead": "Tamar R. Makin",
+          "funders": [
+            "U.S. Department of Health and Human Services",
+            "Wellcome Trust",
+            "National Institutes of Health"
+          ]
+        },
+        {
+          "title": "Structural covariance analysis for neurodegenerative and neuroinflammatory brain disorders",
+          "year": 2025,
+          "cites": 36,
+          "venue": "Brain",
+          "org": "Universitat Autònoma de Barcelona",
+          "id": "https://doi.org/10.1093/brain/awaf151",
+          "type": "review",
+          "lead": "Sergiu Groppa",
+          "funders": []
+        },
+        {
+          "title": "Systematic review of functional magnetic resonance imaging (fMRI) applications in the preoperative planning and treatment assessment of brain tumors",
+          "year": 2025,
+          "cites": 31,
+          "venue": "Heliyon",
+          "org": "Universiti Sains Malaysia",
+          "id": "https://doi.org/10.1016/j.heliyon.2025.e42464",
+          "type": "review",
+          "lead": "Hanan Akhdar",
+          "funders": []
+        },
+        {
+          "title": "Delineating network integration and segregation in the pathophysiology of functional neurological disorder",
+          "year": 2025,
+          "cites": 30,
+          "venue": "Brain Communications",
+          "org": "Harvard University",
+          "id": "https://doi.org/10.1093/braincomms/fcaf195",
+          "type": "article",
+          "lead": "David L. Perez",
+          "funders": [
+            "National Institute of Mental Health"
           ]
         }
       ]
@@ -11552,10 +11552,108 @@
         }
       ]
     },
-    "Periodontics": {
+    "Genetics (clinical)": {
       "br_total": 8,
       "share_pct": 0.0,
       "rank": 58,
+      "n_fields": 93,
+      "n_orgs": 7,
+      "logos": [
+        {
+          "org": "Nationwide Children's Hospital",
+          "br": 2
+        },
+        {
+          "org": "Children's Hospital of Philadelphia",
+          "br": 1
+        },
+        {
+          "org": "St. Jude Children's Research Hospital",
+          "br": 1
+        },
+        {
+          "org": "Bambino Gesù Children's Hospital",
+          "br": 1
+        },
+        {
+          "org": "Hertie Institute for Clinical Brain Research",
+          "br": 1
+        },
+        {
+          "org": "IFOM",
+          "br": 1
+        },
+        {
+          "org": "Biogen",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "PLA2G15 is a BMP hydrolase and its targeting ameliorates lysosomal disease",
+          "year": 2025,
+          "cites": 58,
+          "venue": "Nature",
+          "org": "Stanford University",
+          "id": "https://doi.org/10.1038/s41586-025-08942-y",
+          "type": "article",
+          "lead": "Monther Abu-Remaileh",
+          "funders": [
+            "Howard Hughes Medical Institute",
+            "Pew Charitable Trusts",
+            "Alexander and Margaret Stewart Trust"
+          ]
+        },
+        {
+          "title": "STING mediates lysosomal quality control and recovery through its proton channel function and TFEB activation in lysosomal storage disorders",
+          "year": 2025,
+          "cites": 47,
+          "venue": "Molecular Cell",
+          "org": "The University of Texas Southwestern Medical Center",
+          "id": "https://doi.org/10.1016/j.molcel.2025.03.008",
+          "type": "article",
+          "lead": "Nan Yan",
+          "funders": [
+            "University of Texas Southwestern Medical Center",
+            "National Cancer Center",
+            "National Institutes of Health"
+          ]
+        },
+        {
+          "title": "Treating neuromuscular diseases: unveiling gene therapy breakthroughs and pioneering future applications",
+          "year": 2025,
+          "cites": 34,
+          "venue": "Journal of Biomedical Science",
+          "org": "Institute of Molecular Biology, Academia Sinica",
+          "id": "https://doi.org/10.1186/s12929-025-01123-z",
+          "type": "review",
+          "lead": "Yuh‐Jyh Jong",
+          "funders": [
+            "National Science and Technology Council",
+            "Academia Sinica",
+            "National Health Research Institutes"
+          ]
+        },
+        {
+          "title": "Fabry Disease: Insights into Pathophysiology and Novel Therapeutic Strategies",
+          "year": 2025,
+          "cites": 25,
+          "venue": "Biomedicines",
+          "org": "University Hospitals Birmingham NHS Foundation Trust",
+          "id": "https://doi.org/10.3390/biomedicines13030624",
+          "type": "review",
+          "lead": "S. Thompson",
+          "funders": [
+            "British Heart Foundation",
+            "Medical Research Council"
+          ]
+        }
+      ]
+    },
+    "Periodontics": {
+      "br_total": 8,
+      "share_pct": 0.0,
+      "rank": 59,
       "n_fields": 93,
       "n_orgs": 3,
       "logos": [
@@ -11631,7 +11729,7 @@
     "Critical Care and Intensive Care Medicine": {
       "br_total": 7,
       "share_pct": 0.0,
-      "rank": 59,
+      "rank": 60,
       "n_fields": 93,
       "n_orgs": 5,
       "logos": [
@@ -11715,7 +11813,7 @@
     "Applied Microbiology and Biotechnology": {
       "br_total": 7,
       "share_pct": 0.0,
-      "rank": 60,
+      "rank": 61,
       "n_fields": 93,
       "n_orgs": 6,
       "logos": [
@@ -11806,7 +11904,7 @@
     "Small Animals": {
       "br_total": 7,
       "share_pct": 0.0,
-      "rank": 61,
+      "rank": 62,
       "n_fields": 93,
       "n_orgs": 6,
       "logos": [
@@ -11884,104 +11982,89 @@
         }
       ]
     },
-    "Genetics (clinical)": {
-      "br_total": 7,
+    "Pharmacology (medical)": {
+      "br_total": 6,
       "share_pct": 0.0,
-      "rank": 62,
+      "rank": 63,
       "n_fields": 93,
-      "n_orgs": 6,
+      "n_orgs": 5,
       "logos": [
         {
-          "org": "Nationwide Children's Hospital",
+          "org": "Eli Lilly",
           "br": 2
         },
         {
-          "org": "Children's Hospital of Philadelphia",
+          "org": "Leiden University",
           "br": 1
         },
         {
-          "org": "St. Jude Children's Research Hospital",
+          "org": "Fujian Agriculture and Forestry University",
           "br": 1
         },
         {
-          "org": "Bambino Gesù Children's Hospital",
+          "org": "VA Connecticut Healthcare System",
           "br": 1
         },
         {
-          "org": "Hertie Institute for Clinical Brain Research",
-          "br": 1
-        },
-        {
-          "org": "IFOM",
+          "org": "National Institute on Alcohol Abuse and Alcoholism",
           "br": 1
         }
       ],
       "wins": [
         {
-          "title": "PLA2G15 is a BMP hydrolase and its targeting ameliorates lysosomal disease",
+          "title": "Aspirin prevents metastasis by limiting platelet TXA2 suppression of T cell immunity",
           "year": 2025,
-          "cites": 58,
+          "cites": 182,
           "venue": "Nature",
-          "org": "Stanford University",
-          "id": "https://doi.org/10.1038/s41586-025-08942-y",
+          "org": "University of Cambridge",
+          "id": "https://doi.org/10.1038/s41586-025-08626-7",
           "type": "article",
-          "lead": "Monther Abu-Remaileh",
+          "lead": "Rahul Roychoudhuri",
           "funders": [
-            "Howard Hughes Medical Institute",
-            "Pew Charitable Trusts",
-            "Alexander and Margaret Stewart Trust"
+            "Wellcome Trust",
+            "University of Cambridge",
+            "Lister Institute of Preventive Medicine"
           ]
         },
         {
-          "title": "STING mediates lysosomal quality control and recovery through its proton channel function and TFEB activation in lysosomal storage disorders",
+          "title": "Prunin: An Emerging Anticancer Flavonoid",
           "year": 2025,
-          "cites": 47,
-          "venue": "Molecular Cell",
-          "org": "The University of Texas Southwestern Medical Center",
-          "id": "https://doi.org/10.1016/j.molcel.2025.03.008",
-          "type": "article",
-          "lead": "Nan Yan",
-          "funders": [
-            "University of Texas Southwestern Medical Center",
-            "National Cancer Center",
-            "National Institutes of Health"
-          ]
-        },
-        {
-          "title": "Treating neuromuscular diseases: unveiling gene therapy breakthroughs and pioneering future applications",
-          "year": 2025,
-          "cites": 34,
-          "venue": "Journal of Biomedical Science",
-          "org": "Institute of Molecular Biology, Academia Sinica",
-          "id": "https://doi.org/10.1186/s12929-025-01123-z",
+          "cites": 105,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "Temple University",
+          "id": "https://doi.org/10.3390/ijms26062678",
           "type": "review",
-          "lead": "Yuh‐Jyh Jong",
-          "funders": [
-            "National Science and Technology Council",
-            "Academia Sinica",
-            "National Health Research Institutes"
-          ]
+          "lead": "Sohail Mumtaz",
+          "funders": []
         },
         {
-          "title": "Fabry Disease: Insights into Pathophysiology and Novel Therapeutic Strategies",
-          "year": 2025,
-          "cites": 25,
-          "venue": "Biomedicines",
-          "org": "University Hospitals Birmingham NHS Foundation Trust",
-          "id": "https://doi.org/10.3390/biomedicines13030624",
+          "title": "Mechanistic and Therapeutic Insights into Flavonoid-Based Inhibition of Acetylcholinesterase: Implications for Neurodegenerative Diseases",
+          "year": 2024,
+          "cites": 95,
+          "venue": "Nutrients",
+          "org": "University of Łódź",
+          "id": "https://doi.org/10.3390/nu17010078",
           "type": "review",
-          "lead": "S. Thompson",
-          "funders": [
-            "British Heart Foundation",
-            "Medical Research Council"
-          ]
+          "lead": "Natalia Cichoń",
+          "funders": []
+        },
+        {
+          "title": "Isorhamnetin: Reviewing Recent Developments in Anticancer Mechanisms and Nanoformulation-Driven Delivery",
+          "year": 2025,
+          "cites": 92,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "Temple University",
+          "id": "https://doi.org/10.3390/ijms26157381",
+          "type": "review",
+          "lead": "Sohail Mumtaz",
+          "funders": []
         }
       ]
     },
     "Radiation": {
       "br_total": 6,
       "share_pct": 0.0,
-      "rank": 63,
+      "rank": 64,
       "n_fields": 93,
       "n_orgs": 6,
       "logos": [
@@ -12075,7 +12158,7 @@
     "Immunology and Allergy": {
       "br_total": 6,
       "share_pct": 0.0,
-      "rank": 64,
+      "rank": 65,
       "n_fields": 93,
       "n_orgs": 3,
       "logos": [
@@ -12154,7 +12237,7 @@
     "Urology": {
       "br_total": 5,
       "share_pct": 0.0,
-      "rank": 65,
+      "rank": 66,
       "n_fields": 93,
       "n_orgs": 4,
       "logos": [
@@ -12233,7 +12316,7 @@
     "Sensory Systems": {
       "br_total": 5,
       "share_pct": 0.0,
-      "rank": 66,
+      "rank": 67,
       "n_fields": 93,
       "n_orgs": 5,
       "logos": [
@@ -12320,7 +12403,7 @@
     "Aging": {
       "br_total": 5,
       "share_pct": 0.0,
-      "rank": 67,
+      "rank": 68,
       "n_fields": 93,
       "n_orgs": 4,
       "logos": [
@@ -12403,10 +12486,95 @@
         }
       ]
     },
+    "Endocrine and Autonomic Systems": {
+      "br_total": 5,
+      "share_pct": 0.0,
+      "rank": 69,
+      "n_fields": 93,
+      "n_orgs": 4,
+      "logos": [
+        {
+          "org": "Novo Nordisk",
+          "br": 2
+        },
+        {
+          "org": "MRC Laboratory of Molecular Biology",
+          "br": 1
+        },
+        {
+          "org": "RIKEN Center for Brain Science",
+          "br": 1
+        },
+        {
+          "org": "Institute for Quantitative Biosciences, The University of Tokyo",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "The neurobiology of overeating",
+          "year": 2025,
+          "cites": 76,
+          "venue": "Neuron",
+          "org": "University of Washington",
+          "id": "https://doi.org/10.1016/j.neuron.2025.03.010",
+          "type": "review",
+          "lead": "Christian Lüscher",
+          "funders": [
+            "National Science Foundation",
+            "National Institute of Mental Health and Neurosciences",
+            "Schweizerischer Nationalfonds zur Förderung der Wissenschaftlichen Forschung"
+          ]
+        },
+        {
+          "title": "GLP-1 and the Neurobiology of Eating Control: Recent Advances",
+          "year": 2025,
+          "cites": 61,
+          "venue": "Endocrinology",
+          "org": "University College London",
+          "id": "https://doi.org/10.1210/endocr/bqae167",
+          "type": "review",
+          "lead": "Daniel I. Brierley",
+          "funders": [
+            "Wellcome Trust"
+          ]
+        },
+        {
+          "title": "Phytomelatonin: Biosynthesis, Signaling, and Functions",
+          "year": 2025,
+          "cites": 48,
+          "venue": "Annual Review of Plant Biology",
+          "org": "Chinese Academy of Sciences",
+          "id": "https://doi.org/10.1146/annurev-arplant-053124-045147",
+          "type": "review",
+          "lead": "Zed Rengel",
+          "funders": [
+            "National Natural Science Foundation of China",
+            "Chinese Academy of Sciences",
+            "Natural Science Foundation of Yunnan Province"
+          ]
+        },
+        {
+          "title": "A hypothalamic circuit that modulates feeding and parenting behaviours",
+          "year": 2025,
+          "cites": 46,
+          "venue": "Nature",
+          "org": "National Institutes of Health",
+          "id": "https://doi.org/10.1038/s41586-025-09268-5",
+          "type": "article",
+          "lead": "Michael J. Krashes",
+          "funders": [
+            "National Institutes of Health",
+            "National Institute of Diabetes and Digestive and Kidney Diseases",
+            "National Institute of Environmental Health Sciences"
+          ]
+        }
+      ]
+    },
     "Otorhinolaryngology": {
       "br_total": 4,
       "share_pct": 0.0,
-      "rank": 68,
+      "rank": 70,
       "n_fields": 93,
       "n_orgs": 4,
       "logos": [
@@ -12485,7 +12653,7 @@
     "Education": {
       "br_total": 4,
       "share_pct": 0.0,
-      "rank": 69,
+      "rank": 71,
       "n_fields": 93,
       "n_orgs": 3,
       "logos": [
@@ -12557,85 +12725,10 @@
         }
       ]
     },
-    "Pharmacology (medical)": {
-      "br_total": 4,
-      "share_pct": 0.0,
-      "rank": 70,
-      "n_fields": 93,
-      "n_orgs": 4,
-      "logos": [
-        {
-          "org": "Leiden University",
-          "br": 1
-        },
-        {
-          "org": "Fujian Agriculture and Forestry University",
-          "br": 1
-        },
-        {
-          "org": "VA Connecticut Healthcare System",
-          "br": 1
-        },
-        {
-          "org": "National Institute on Alcohol Abuse and Alcoholism",
-          "br": 1
-        }
-      ],
-      "wins": [
-        {
-          "title": "Aspirin prevents metastasis by limiting platelet TXA2 suppression of T cell immunity",
-          "year": 2025,
-          "cites": 182,
-          "venue": "Nature",
-          "org": "University of Cambridge",
-          "id": "https://doi.org/10.1038/s41586-025-08626-7",
-          "type": "article",
-          "lead": "Rahul Roychoudhuri",
-          "funders": [
-            "Wellcome Trust",
-            "University of Cambridge",
-            "Lister Institute of Preventive Medicine"
-          ]
-        },
-        {
-          "title": "Prunin: An Emerging Anticancer Flavonoid",
-          "year": 2025,
-          "cites": 105,
-          "venue": "International Journal of Molecular Sciences",
-          "org": "Temple University",
-          "id": "https://doi.org/10.3390/ijms26062678",
-          "type": "review",
-          "lead": "Sohail Mumtaz",
-          "funders": []
-        },
-        {
-          "title": "Mechanistic and Therapeutic Insights into Flavonoid-Based Inhibition of Acetylcholinesterase: Implications for Neurodegenerative Diseases",
-          "year": 2024,
-          "cites": 95,
-          "venue": "Nutrients",
-          "org": "University of Łódź",
-          "id": "https://doi.org/10.3390/nu17010078",
-          "type": "review",
-          "lead": "Natalia Cichoń",
-          "funders": []
-        },
-        {
-          "title": "Isorhamnetin: Reviewing Recent Developments in Anticancer Mechanisms and Nanoformulation-Driven Delivery",
-          "year": 2025,
-          "cites": 92,
-          "venue": "International Journal of Molecular Sciences",
-          "org": "Temple University",
-          "id": "https://doi.org/10.3390/ijms26157381",
-          "type": "review",
-          "lead": "Sohail Mumtaz",
-          "funders": []
-        }
-      ]
-    },
     "Aquatic Science": {
       "br_total": 4,
       "share_pct": 0.0,
-      "rank": 71,
+      "rank": 72,
       "n_fields": 93,
       "n_orgs": 4,
       "logos": [
@@ -12715,7 +12808,7 @@
     "Geriatrics and Gerontology": {
       "br_total": 4,
       "share_pct": 0.0,
-      "rank": 72,
+      "rank": 73,
       "n_fields": 93,
       "n_orgs": 4,
       "logos": [
@@ -12799,7 +12892,7 @@
     "Transplantation": {
       "br_total": 4,
       "share_pct": 0.0,
-      "rank": 73,
+      "rank": 74,
       "n_fields": 93,
       "n_orgs": 1,
       "logos": [
@@ -12865,7 +12958,7 @@
     "Complementary and alternative medicine": {
       "br_total": 4,
       "share_pct": 0.0,
-      "rank": 74,
+      "rank": 75,
       "n_fields": 93,
       "n_orgs": 1,
       "logos": [
@@ -12935,7 +13028,7 @@
     "General Dentistry": {
       "br_total": 3,
       "share_pct": 0.0,
-      "rank": 75,
+      "rank": 76,
       "n_fields": 93,
       "n_orgs": 3,
       "logos": [
@@ -13006,10 +13099,91 @@
         }
       ]
     },
+    "Pharmacology": {
+      "br_total": 3,
+      "share_pct": 0.0,
+      "rank": 77,
+      "n_fields": 93,
+      "n_orgs": 3,
+      "logos": [
+        {
+          "org": "China Pharmaceutical University",
+          "br": 1
+        },
+        {
+          "org": "State Key Laboratory of Natural Medicine",
+          "br": 1
+        },
+        {
+          "org": "Merck KGaA",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Mechanisms of drug induced liver injury",
+          "year": 2025,
+          "cites": 79,
+          "venue": "Cellular and Molecular Life Sciences",
+          "org": "University of Copenhagen",
+          "id": "https://doi.org/10.1007/s00018-025-05744-3",
+          "type": "review",
+          "lead": "Pernille Tveden‐Nyborg",
+          "funders": [
+            "Copenhagen Graduate School for Nanoscience and Nanotechnology",
+            "Novo Nordisk Fonden",
+            "Det Sundhedsvidenskabelige Fakultet, Københavns Universitet"
+          ]
+        },
+        {
+          "title": "Transforming Pharmacogenomics and CRISPR Gene Editing with the Power of Artificial Intelligence for Precision Medicine",
+          "year": 2025,
+          "cites": 72,
+          "venue": "Pharmaceutics",
+          "org": "Morehouse School of Medicine",
+          "id": "https://doi.org/10.3390/pharmaceutics17050555",
+          "type": "review",
+          "lead": "Rajesh Singh",
+          "funders": [
+            "U.S. Department of Defense",
+            "American Cancer Society",
+            "National Institutes of Health"
+          ]
+        },
+        {
+          "title": "Gallic and glycyrrhetinic acids prevent azithromycin-induced liver damage in rats by mitigating oxidative stress and inflammation",
+          "year": 2025,
+          "cites": 64,
+          "venue": "Scientific Reports",
+          "org": "Ministry of Health and Population",
+          "id": "https://doi.org/10.1038/s41598-025-93120-3",
+          "type": "article",
+          "lead": "Amr Amin",
+          "funders": [
+            "University of Sharjah"
+          ]
+        },
+        {
+          "title": "α‐Lipoic Acid Ameliorates Arsenic‐Induced Lipid Disorders by Promoting Peroxisomal β‐Oxidation and Reducing Lipophagy in Chicken Hepatocyte",
+          "year": 2025,
+          "cites": 38,
+          "venue": "Advanced Science",
+          "org": "Shanxi Agricultural University",
+          "id": "https://doi.org/10.1002/advs.202413255",
+          "type": "article",
+          "lead": "Jianhai Zhang",
+          "funders": [
+            "National Natural Science Foundation of China",
+            "Shanxi Scholarship Council of China",
+            "Earmarked Fund for Modern Agro-industry Technology Research System"
+          ]
+        }
+      ]
+    },
     "Health": {
       "br_total": 3,
       "share_pct": 0.0,
-      "rank": 76,
+      "rank": 78,
       "n_fields": 93,
       "n_orgs": 3,
       "logos": [
@@ -13086,10 +13260,91 @@
         }
       ]
     },
+    "Spectroscopy": {
+      "br_total": 3,
+      "share_pct": 0.0,
+      "rank": 79,
+      "n_fields": 93,
+      "n_orgs": 3,
+      "logos": [
+        {
+          "org": "Westlake University",
+          "br": 1
+        },
+        {
+          "org": "Delft University of Technology",
+          "br": 1
+        },
+        {
+          "org": "BioNTech",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "NIR-II-excited off-on-off fluorescent nanoprobes for sensitive molecular imaging in vivo",
+          "year": 2025,
+          "cites": 117,
+          "venue": "Nature Communications",
+          "org": "National University of Singapore",
+          "id": "https://doi.org/10.1038/s41467-024-55096-y",
+          "type": "article",
+          "lead": "Bin Liu",
+          "funders": [
+            "National Research Foundation",
+            "National University of Singapore",
+            "National Research Foundation Singapore"
+          ]
+        },
+        {
+          "title": "Machine learning-powered activatable NIR-II fluorescent nanosensor for in vivo monitoring of plant stress responses",
+          "year": 2025,
+          "cites": 69,
+          "venue": "Nature Communications",
+          "org": "Zhejiang University",
+          "id": "https://doi.org/10.1038/s41467-025-60182-w",
+          "type": "article",
+          "lead": "Yixian Wang",
+          "funders": [
+            "National Natural Science Foundation of China",
+            "Natural Science Foundation of Zhejiang Province"
+          ]
+        },
+        {
+          "title": "π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
+          "year": 2025,
+          "cites": 69,
+          "venue": "Nature Communications",
+          "org": "University of British Columbia",
+          "id": "https://doi.org/10.1038/s41467-024-55021-3",
+          "type": "article",
+          "lead": "Siqi Sun",
+          "funders": [
+            "Canada Research Chairs",
+            "National Natural Science Foundation of China",
+            "Fudan University"
+          ]
+        },
+        {
+          "title": "Spatial biology using single-cell mass spectrometry imaging and integrated microscopy",
+          "year": 2025,
+          "cites": 64,
+          "venue": "Nature Communications",
+          "org": "University of Münster",
+          "id": "https://doi.org/10.1038/s41467-025-64603-8",
+          "type": "article",
+          "lead": "Jens Soltwisch",
+          "funders": [
+            "Deutsche Forschungsgemeinschaft",
+            "Westfälische Wilhelms-Universität Münster"
+          ]
+        }
+      ]
+    },
     "Biochemistry": {
       "br_total": 3,
       "share_pct": 0.0,
-      "rank": 77,
+      "rank": 80,
       "n_fields": 93,
       "n_orgs": 3,
       "logos": [
@@ -13163,91 +13418,10 @@
         }
       ]
     },
-    "Endocrine and Autonomic Systems": {
-      "br_total": 3,
-      "share_pct": 0.0,
-      "rank": 78,
-      "n_fields": 93,
-      "n_orgs": 3,
-      "logos": [
-        {
-          "org": "MRC Laboratory of Molecular Biology",
-          "br": 1
-        },
-        {
-          "org": "RIKEN Center for Brain Science",
-          "br": 1
-        },
-        {
-          "org": "Institute for Quantitative Biosciences, The University of Tokyo",
-          "br": 1
-        }
-      ],
-      "wins": [
-        {
-          "title": "The neurobiology of overeating",
-          "year": 2025,
-          "cites": 76,
-          "venue": "Neuron",
-          "org": "University of Washington",
-          "id": "https://doi.org/10.1016/j.neuron.2025.03.010",
-          "type": "review",
-          "lead": "Christian Lüscher",
-          "funders": [
-            "National Science Foundation",
-            "National Institute of Mental Health and Neurosciences",
-            "Schweizerischer Nationalfonds zur Förderung der Wissenschaftlichen Forschung"
-          ]
-        },
-        {
-          "title": "GLP-1 and the Neurobiology of Eating Control: Recent Advances",
-          "year": 2025,
-          "cites": 61,
-          "venue": "Endocrinology",
-          "org": "University College London",
-          "id": "https://doi.org/10.1210/endocr/bqae167",
-          "type": "review",
-          "lead": "Daniel I. Brierley",
-          "funders": [
-            "Wellcome Trust"
-          ]
-        },
-        {
-          "title": "Phytomelatonin: Biosynthesis, Signaling, and Functions",
-          "year": 2025,
-          "cites": 48,
-          "venue": "Annual Review of Plant Biology",
-          "org": "Chinese Academy of Sciences",
-          "id": "https://doi.org/10.1146/annurev-arplant-053124-045147",
-          "type": "review",
-          "lead": "Zed Rengel",
-          "funders": [
-            "National Natural Science Foundation of China",
-            "Chinese Academy of Sciences",
-            "Natural Science Foundation of Yunnan Province"
-          ]
-        },
-        {
-          "title": "A hypothalamic circuit that modulates feeding and parenting behaviours",
-          "year": 2025,
-          "cites": 46,
-          "venue": "Nature",
-          "org": "National Institutes of Health",
-          "id": "https://doi.org/10.1038/s41586-025-09268-5",
-          "type": "article",
-          "lead": "Michael J. Krashes",
-          "funders": [
-            "National Institutes of Health",
-            "National Institute of Diabetes and Digestive and Kidney Diseases",
-            "National Institute of Environmental Health Sciences"
-          ]
-        }
-      ]
-    },
     "Agronomy and Crop Science": {
       "br_total": 2,
       "share_pct": 0.0,
-      "rank": 79,
+      "rank": 81,
       "n_fields": 93,
       "n_orgs": 2,
       "logos": [
@@ -13318,7 +13492,7 @@
     "Oceanography": {
       "br_total": 2,
       "share_pct": 0.0,
-      "rank": 80,
+      "rank": 82,
       "n_fields": 93,
       "n_orgs": 2,
       "logos": [
@@ -13392,87 +13566,10 @@
         }
       ]
     },
-    "Pharmacology": {
-      "br_total": 2,
-      "share_pct": 0.0,
-      "rank": 81,
-      "n_fields": 93,
-      "n_orgs": 2,
-      "logos": [
-        {
-          "org": "China Pharmaceutical University",
-          "br": 1
-        },
-        {
-          "org": "State Key Laboratory of Natural Medicine",
-          "br": 1
-        }
-      ],
-      "wins": [
-        {
-          "title": "Mechanisms of drug induced liver injury",
-          "year": 2025,
-          "cites": 79,
-          "venue": "Cellular and Molecular Life Sciences",
-          "org": "University of Copenhagen",
-          "id": "https://doi.org/10.1007/s00018-025-05744-3",
-          "type": "review",
-          "lead": "Pernille Tveden‐Nyborg",
-          "funders": [
-            "Copenhagen Graduate School for Nanoscience and Nanotechnology",
-            "Novo Nordisk Fonden",
-            "Det Sundhedsvidenskabelige Fakultet, Københavns Universitet"
-          ]
-        },
-        {
-          "title": "Transforming Pharmacogenomics and CRISPR Gene Editing with the Power of Artificial Intelligence for Precision Medicine",
-          "year": 2025,
-          "cites": 72,
-          "venue": "Pharmaceutics",
-          "org": "Morehouse School of Medicine",
-          "id": "https://doi.org/10.3390/pharmaceutics17050555",
-          "type": "review",
-          "lead": "Rajesh Singh",
-          "funders": [
-            "U.S. Department of Defense",
-            "American Cancer Society",
-            "National Institutes of Health"
-          ]
-        },
-        {
-          "title": "Gallic and glycyrrhetinic acids prevent azithromycin-induced liver damage in rats by mitigating oxidative stress and inflammation",
-          "year": 2025,
-          "cites": 64,
-          "venue": "Scientific Reports",
-          "org": "Ministry of Health and Population",
-          "id": "https://doi.org/10.1038/s41598-025-93120-3",
-          "type": "article",
-          "lead": "Amr Amin",
-          "funders": [
-            "University of Sharjah"
-          ]
-        },
-        {
-          "title": "α‐Lipoic Acid Ameliorates Arsenic‐Induced Lipid Disorders by Promoting Peroxisomal β‐Oxidation and Reducing Lipophagy in Chicken Hepatocyte",
-          "year": 2025,
-          "cites": 38,
-          "venue": "Advanced Science",
-          "org": "Shanxi Agricultural University",
-          "id": "https://doi.org/10.1002/advs.202413255",
-          "type": "article",
-          "lead": "Jianhai Zhang",
-          "funders": [
-            "National Natural Science Foundation of China",
-            "Shanxi Scholarship Council of China",
-            "Earmarked Fund for Modern Agro-industry Technology Research System"
-          ]
-        }
-      ]
-    },
     "Environmental Chemistry": {
       "br_total": 2,
       "share_pct": 0.0,
-      "rank": 82,
+      "rank": 83,
       "n_fields": 93,
       "n_orgs": 2,
       "logos": [
@@ -13541,83 +13638,6 @@
             "European Commission",
             "Tsinghua University",
             "China Scholarship Council"
-          ]
-        }
-      ]
-    },
-    "Spectroscopy": {
-      "br_total": 2,
-      "share_pct": 0.0,
-      "rank": 83,
-      "n_fields": 93,
-      "n_orgs": 2,
-      "logos": [
-        {
-          "org": "Westlake University",
-          "br": 1
-        },
-        {
-          "org": "Delft University of Technology",
-          "br": 1
-        }
-      ],
-      "wins": [
-        {
-          "title": "NIR-II-excited off-on-off fluorescent nanoprobes for sensitive molecular imaging in vivo",
-          "year": 2025,
-          "cites": 117,
-          "venue": "Nature Communications",
-          "org": "National University of Singapore",
-          "id": "https://doi.org/10.1038/s41467-024-55096-y",
-          "type": "article",
-          "lead": "Bin Liu",
-          "funders": [
-            "National Research Foundation",
-            "National University of Singapore",
-            "National Research Foundation Singapore"
-          ]
-        },
-        {
-          "title": "Machine learning-powered activatable NIR-II fluorescent nanosensor for in vivo monitoring of plant stress responses",
-          "year": 2025,
-          "cites": 69,
-          "venue": "Nature Communications",
-          "org": "Zhejiang University",
-          "id": "https://doi.org/10.1038/s41467-025-60182-w",
-          "type": "article",
-          "lead": "Yixian Wang",
-          "funders": [
-            "National Natural Science Foundation of China",
-            "Natural Science Foundation of Zhejiang Province"
-          ]
-        },
-        {
-          "title": "π-PrimeNovo: an accurate and efficient non-autoregressive deep learning model for de novo peptide sequencing",
-          "year": 2025,
-          "cites": 69,
-          "venue": "Nature Communications",
-          "org": "University of British Columbia",
-          "id": "https://doi.org/10.1038/s41467-024-55021-3",
-          "type": "article",
-          "lead": "Siqi Sun",
-          "funders": [
-            "Canada Research Chairs",
-            "National Natural Science Foundation of China",
-            "Fudan University"
-          ]
-        },
-        {
-          "title": "Spatial biology using single-cell mass spectrometry imaging and integrated microscopy",
-          "year": 2025,
-          "cites": 64,
-          "venue": "Nature Communications",
-          "org": "University of Münster",
-          "id": "https://doi.org/10.1038/s41467-025-64603-8",
-          "type": "article",
-          "lead": "Jens Soltwisch",
-          "funders": [
-            "Deutsche Forschungsgemeinschaft",
-            "Westfälische Wilhelms-Universität Münster"
           ]
         }
       ]
@@ -14396,86 +14416,86 @@
     }
   },
   "supply_demand": {
-    "demand_figures_per_year": 9902784,
+    "demand_figures_per_year": 10027728,
     "supply_figures_per_year": 240000,
     "illustrator_capacity_per_year": 240000,
-    "delta_figures_per_year": 9662784,
-    "demand_supply_ratio": 41.3,
-    "illustrator_years_of_work_on_map": 82523,
+    "delta_figures_per_year": 9787728,
+    "demand_supply_ratio": 41.8,
+    "illustrator_years_of_work_on_map": 83564,
     "active_illustrators": 2000,
     "graduates_per_year": 75,
-    "accelerating_orgs": 811,
-    "accelerating_share": 0.699,
+    "accelerating_orgs": 810,
+    "accelerating_share": 0.68,
     "by_modality": [
       {
         "field": "Cell therapies (CAR-T / TCR-T / in-vivo CAR)",
-        "orgs": 110,
-        "triggers": 285,
-        "trials": 556,
+        "orgs": 113,
+        "triggers": 298,
+        "trials": 576,
         "figure_corrections": 1,
         "corrections": 16,
         "retractions": 0,
         "patents": 0,
         "preprints": 64,
         "orgs_with_error": 16,
-        "orgs_investing": 174,
-        "demand_figures_per_year": 1710
+        "orgs_investing": 179,
+        "demand_figures_per_year": 1788
       },
       {
         "field": "Antibody-drug conjugates (ADCs)",
-        "orgs": 52,
-        "triggers": 170,
-        "trials": 326,
+        "orgs": 62,
+        "triggers": 207,
+        "trials": 382,
         "figure_corrections": 0,
         "corrections": 1,
         "retractions": 0,
         "patents": 0,
         "preprints": 4,
         "orgs_with_error": 1,
-        "orgs_investing": 117,
-        "demand_figures_per_year": 1020
-      },
-      {
-        "field": "In-vivo gene editing / CRISPR / base editors",
-        "orgs": 100,
-        "triggers": 148,
-        "trials": 97,
-        "figure_corrections": 0,
-        "corrections": 19,
-        "retractions": 0,
-        "patents": 0,
-        "preprints": 103,
-        "orgs_with_error": 17,
-        "orgs_investing": 58,
-        "demand_figures_per_year": 888
+        "orgs_investing": 127,
+        "demand_figures_per_year": 1242
       },
       {
         "field": "Multispecific antibodies",
-        "orgs": 65,
-        "triggers": 146,
-        "trials": 369,
+        "orgs": 76,
+        "triggers": 203,
+        "trials": 417,
         "figure_corrections": 0,
         "corrections": 4,
         "retractions": 0,
         "patents": 0,
         "preprints": 10,
         "orgs_with_error": 4,
-        "orgs_investing": 139,
-        "demand_figures_per_year": 876
+        "orgs_investing": 151,
+        "demand_figures_per_year": 1218
+      },
+      {
+        "field": "In-vivo gene editing / CRISPR / base editors",
+        "orgs": 102,
+        "triggers": 150,
+        "trials": 98,
+        "figure_corrections": 0,
+        "corrections": 19,
+        "retractions": 0,
+        "patents": 0,
+        "preprints": 103,
+        "orgs_with_error": 17,
+        "orgs_investing": 59,
+        "demand_figures_per_year": 900
       },
       {
         "field": "Radiopharmaceuticals & protein degraders (PROTACs)",
-        "orgs": 52,
-        "triggers": 79,
-        "trials": 116,
+        "orgs": 53,
+        "triggers": 87,
+        "trials": 125,
         "figure_corrections": 0,
         "corrections": 7,
         "retractions": 0,
         "patents": 0,
         "preprints": 33,
         "orgs_with_error": 7,
-        "orgs_investing": 76,
-        "demand_figures_per_year": 474
+        "orgs_investing": 78,
+        "demand_figures_per_year": 522
       }
     ],
     "note": "Demand is the annual figure load of the orgs on THIS map only (a subset — orgs with a visible trigger); the true national gap is larger. Supply assumes every active illustrator works full-time on figures, which overstates real capacity. Both numbers are editable in config.SUPPLY / config.ECONOMICS."

@@ -22,6 +22,7 @@ the per-dept PAGE_CAP below, and where it does the headcount is a floor, which w
 mark. Resumable: every finished org is written to cache/dept_seats.json keyed by
 ror_id; a re-run skips orgs already done. Safe to kill and restart.
 """
+import rollup
 import os
 import sys
 import json
@@ -116,7 +117,8 @@ def _unique_authors(ror, sid, extra=None):
     subfield `sid` (optionally + `extra` filter). Returns ({author: n_papers},
     n_works, capped)."""
     filt = ("authorships.institutions.ror:%s,primary_topic.subfield.id:%s,"
-            "from_publication_date:%s,concepts.id:%s" % (ror, sid, WIN12, BIOMED))
+            "from_publication_date:%s,concepts.id:%s" % (rollup.q(ror), sid, WIN12, BIOMED))
+    mem = rollup.members(ror)
     if extra:
         filt += "," + extra
     keys, works, pg, capped = {}, 0, 1, False
@@ -129,7 +131,7 @@ def _unique_authors(ror, sid, extra=None):
         for w in res:
             works += 1
             for a in (w.get("authorships") or []):
-                if any((inst.get("ror") == ror) for inst in (a.get("institutions") or [])):
+                if any((inst.get("ror") in mem) for inst in (a.get("institutions") or [])):
                     aid = (a.get("author") or {}).get("id")
                     if aid:
                         keys[aid] = keys.get(aid, 0) + 1
@@ -145,7 +147,7 @@ def _unique_authors(ror, sid, extra=None):
 def _count(ror, sid, extra):
     """meta.count of the org's last-12mo works in subfield `sid` + `extra`."""
     filt = ("institutions.ror:%s,primary_topic.subfield.id:%s,from_publication_date:%s,%s"
-            % (_ror_bare(ror), sid, WIN12, extra))
+            % (rollup.q(ror, bare=True), sid, WIN12, extra))
     r = _get({"filter": filt, "per-page": 1, "select": "id"})
     return int((r.get("meta") or {}).get("count") or 0)
 

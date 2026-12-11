@@ -11,6 +11,7 @@ group actually researches.
 One cheap single-page call per (org, subfield) — sorted by citations, no cursor
 paging, so no 401 proxy trouble. Resumable: cache/dept_papers.json keyed by ROR.
 """
+import rollup
 import os
 import sys
 import json
@@ -80,7 +81,7 @@ def _ror_bare(ror):
 
 def _dept_papers(ror, sid):
     base = ("institutions.ror:%s,primary_topic.subfield.id:%s,from_publication_date:%s"
-            % (_ror_bare(ror), sid, _window_start()))
+            % (rollup.q(ror, bare=True), sid, _window_start()))
     r = _get("/works", {"filter": base, "sort": "cited_by_count:desc",
                         "per-page": PAPERS_PER, "select": "title,cited_by_count"})
     out = []

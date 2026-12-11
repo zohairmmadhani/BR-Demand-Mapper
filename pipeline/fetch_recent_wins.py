@@ -7,6 +7,7 @@ This pull sorts by publication_date DESC instead, to find the freshest win. One
 cheap single-page call per org (no cursor paging). Resumable:
 cache/recent_wins.json keyed by ror_id.
 """
+import rollup
 import os
 import sys
 import json
@@ -55,7 +56,7 @@ def _get(params, tries=6):
 
 def recent_win(ror):
     base = ("authorships.institutions.ror:%s,from_publication_date:%s,concepts.id:%s,"
-            "fulltext.search:biorender" % (ror, _window_start(), BIOMED))
+            "fulltext.search:biorender" % (rollup.q(ror), _window_start(), BIOMED))
     r = _get({"filter": base, "sort": "publication_date:desc", "per-page": 3,
               "select": "id,title,publication_date,cited_by_count,primary_location"})
     out = []

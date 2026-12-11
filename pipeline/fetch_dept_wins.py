@@ -8,6 +8,7 @@ stand in for the customer case studies BioRender does not publish.
 One small OpenAlex call per org x department (sorted by citations, no paging).
 Resumable: cache/dept_wins.json keyed by ror_id.
 """
+import rollup
 import os
 import sys
 import json
@@ -25,7 +26,7 @@ PER_DEPT = 2
 
 def dept_wins(ror, sid):
     filt = ("authorships.institutions.ror:%s,primary_topic.subfield.id:%s,"
-            "from_publication_date:%s,fulltext.search:biorender" % (ror, sid, F._window_start()))
+            "from_publication_date:%s,fulltext.search:biorender" % (rollup.q(ror), sid, F._window_start()))
     r = F._get("/works", {"filter": filt, "sort": "cited_by_count:desc",
                           "per-page": PER_DEPT, "select": F.WIN_SELECT})
     out = []

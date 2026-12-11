@@ -19,6 +19,7 @@ output that would never be a BioRender seat.
 Resumable: every finished org is written to cache/author_seats.json keyed by
 ror_id; a re-run skips orgs already done. Safe to kill and restart.
 """
+import rollup
 import os
 import sys
 import json
@@ -79,7 +80,8 @@ def _unique_authors(ror, extra=None):
     """Distinct OpenAlex author ids affiliated with `ror` on the org's last-12mo
     biomedical works (optionally + `extra` filter). Returns (key_set, n_works)."""
     filt = "authorships.institutions.ror:%s,from_publication_date:%s,concepts.id:%s" % (
-        ror, _window_start(), BIOMED)
+        rollup.q(ror), _window_start(), BIOMED)
+    mem = rollup.members(ror)
     if extra:
         filt += "," + extra
     keys, works, pg = set(), 0, 1
@@ -91,7 +93,7 @@ def _unique_authors(ror, extra=None):
         for w in res:
             works += 1
             for a in (w.get("authorships") or []):
-                if any((inst.get("ror") == ror) for inst in (a.get("institutions") or [])):
+                if any((inst.get("ror") in mem) for inst in (a.get("institutions") or [])):
                     aid = (a.get("author") or {}).get("id")
                     if aid:
                         keys.add(aid)
@@ -131,7 +133,7 @@ def _save_cache(obj):
 def main(inst_path, only=None, limit=None):
     with open(inst_path, encoding="utf-8") as f:
         insts = json.load(f)
-    pub = [i for i in insts if (i.get("pub_volume") or 0) > 0 and i.get("ror_id")]
+    pub = [i for i in insts if i.get("ror_id") and ((i.get("pub_volume") or 0) > 0 or i["ror_id"] in rollup._BY)]
     pub.sort(key=lambda i: -(i.get("pub_volume") or 0))        # biggest first
     if only:
         pub = [i for i in pub if any(o.lower() in i["name"].lower() for o in only)]

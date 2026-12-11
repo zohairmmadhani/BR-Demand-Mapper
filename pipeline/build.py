@@ -1036,6 +1036,23 @@ def row_doi_orig(doi_lower, err_meta):
 
 def main():
     geo = load("geocode.json")
+    # Curated big-pharma parents: corporate sponsor names defeat the affiliation
+    # matcher, so pin them to the right HQ record and roll country offices up.
+    _parents = (load("pharma_parents.json", required=False) or {}).get("parents") or []
+    _par_rx, _par_by_ror, _par_rors = [], {}, set()
+    for p in _parents:
+        if p.get("lat") is None:
+            continue
+        pinst = {"ror_id": p["ror_id"], "name": p["name"], "types": ["company"], "lat": p["lat"],
+                 "lng": p["lng"], "country": p.get("country"), "country_code": p.get("country_code"),
+                 "city": p.get("city"), "score": 1.0}
+        _par_rx.append((re.compile(p["match"], re.I), pinst))
+        _par_rors.add(p["ror_id"])
+        for r in p["rors"]:
+            _par_by_ror[r] = pinst
+    for k, v in list(geo.items()):
+        if v and v.get("ror_id") in _par_by_ror:
+            geo[k] = _par_by_ror[v["ror_id"]]
     enrich = load("enrich.json", required=False) or {}
     contacts_by_doi = load("contacts_by_doi.json", required=False) or {}
     if contacts_by_doi:
@@ -1075,12 +1092,16 @@ def main():
     ct_meta = {}
     ct_unattributed = 0
     for r in ct_trials:
-        inst = geo.get(r.get("org_key")) if r.get("org_key") else None
+        key = r.get("org_key")
+        inst = (next((pi for rx, pi in _par_rx if rx.search(key)), None) or geo.get(key)) if key else None
         if not (inst and inst.get("ror_id") and inst.get("lat") is not None):
             ct_unattributed += 1
             continue
         ct_by_ror[inst["ror_id"]].append(r)
         ct_meta[inst["ror_id"]] = inst
+    for _rx, pinst in _par_rx:                      # every curated parent is on the map, trials or not
+        ct_by_ror.setdefault(pinst["ror_id"], [])
+        ct_meta[pinst["ror_id"]] = pinst
     print(f"  clinical pipeline: {len(ct_trials)} trials -> {len(ct_by_ror)} orgs "
           f"({ct_unattributed} sponsors unmatched)")
 
@@ -1285,13 +1306,13 @@ def main():
         if ror_id in existing_rors:
             continue
         ctm = ct_metrics(ct_list)
-        if ctm["recent"] < C.CT_MIN_RECENT_TRIALS_TO_ADD:
+        if ctm["recent"] < C.CT_MIN_RECENT_TRIALS_TO_ADD and ror_id not in _par_rors:
             continue
         meta = ct_meta[ror_id]
         enr = enrich.get(ror_id, {}) or {}
         pub, br = int(enr.get("pub_volume") or 0), int(enr.get("biorender_mentions") or 0)
         nih = int(enr.get("nih_funding_usd") or 0)
-        recency = max(0, min(days_since(r.get("date")) for r in ct_list))
+        recency = max(0, min((days_since(r.get("date")) for r in ct_list), default=9999))
         momentum = {k: _accel(0, 0) for k in
                     ("figure_corrections", "retractions", "in_press", "patent_drawings", "_all")}
         momentum["clinical_pipeline"] = ctm["momentum"]
@@ -1463,6 +1484,12 @@ def main():
         _nt = sum(1 for v in ORG_TEXTURE.values() if v.get("done"))
         print(f"  org texture: {_nt} orgs with department + schematic-penetration + peer-proof data")
     for i in institutions:
+        # Pinned pharma parents have no Europe PMC enrichment row; take their paper
+        # counts from the OpenAlex texture scrape (12-month counts) instead.
+        _tx = ORG_TEXTURE.get(i.get("ror_id")) or {}
+        if i.get("ror_id") in _par_rors and not (i.get("pub_volume") or 0) and _tx.get("all_works"):
+            i["pub_volume"] = int(round(_tx["all_works"] * C.WINDOW_MONTHS / 12.0))
+            i["biorender_mentions"] = int(_tx.get("br_works") or 0)
         i["roi"] = roi_sample(i)
         i["opportunity_size_usd"] = i["roi"]["deal_value_usd"]
         i["texture"] = texture_fields(i)

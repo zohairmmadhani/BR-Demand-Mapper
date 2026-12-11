@@ -1745,7 +1745,7 @@ let selBands = new Set();          // populated on load (see restore block); emp
 const BANDS=[
   {key:"ENT", label:"Enterprise", hint:"1,000+ addressable seats — large universities, top-tier pharma, big health systems."},
   {key:"MM",  label:"Mid-market", hint:"100–999 seats — sizeable departments, scaling biotechs, regional hospitals."},
-  {key:"SMB", label:"SMB",        hint:"Under 100 seats — small biotechs, single labs, early-stage trial sponsors. Includes net-new Form D raisers (hollow diamonds): just-funded private biotechs with no papers yet."},
+  {key:"SMB", label:"SMB",        hint:"Under 100 seats — small biotechs, single labs, early-stage trial sponsors. Includes net-new Form D raisers (hollow squares): just-funded private biotechs with no papers yet."},
 ];
 function seatBand(i){ const s=((i.roi||{}).addressable_seats)||0; return s>=1000?"ENT":s>=100?"MM":"SMB"; }
 function bandMeta(k){ return BANDS.find(b=>b.key===k)||BANDS[2]; }
@@ -1791,7 +1791,7 @@ function railRow(i, n){
   el.className="lead"+(selected===i.ror_id?" active":"");
   const sub=(i.city||i.country||"")+" · "+shortSeg(i.segment);
   const band=bandMeta(seatBand(i));
-  const onBR=(i.biorender_mentions||0)>0;
+  const onBR=((i.roi&&i.roi.current_seats)||i.biorender_mentions||0)>0;
   const brTag=onBR
     ? `<span class="ftag onbr" title="Their papers already credit BioRender &mdash; existing customer, so this is expansion.">&#10003; On BioRender</span>`
     : `<span class="ftag offbr" title="No BioRender credit found in their public papers &mdash; net-new.">Net-new</span>`;
@@ -1899,7 +1899,7 @@ function renderMarkers(){
 
 /* ---------- NET-NEW layer: Form D biotechs with fresh money but no papers ----------
    These aren't scored orgs (no author-seat count), so they get their own hollow
-   diamond markers — sized by raise, coloured by how recent it is. A click opens a
+   hollow square markers — sized by raise, coloured by how recent it is. A click opens a
    lightweight drawer: the raise, the SEC filing, and an honest "seats TBD" note. */
 function netNewColor(days){
   if(days==null) return "#8b5cf6";          // unknown date → violet
@@ -1924,10 +1924,11 @@ function renderNetNew(){
   NETNEW.forEach((n,idx)=>{
     if(n.lat==null) return;
     const d=netNewSize(n.amount_usd), col=netNewColor(n.days_ago), sel=(selectedNetNew===idx);
-    const m=d/2, pts=`${m},${d*0.1} ${d*0.9},${m} ${m},${d*0.9} ${d*0.1},${m}`;
-    // hollow diamond (fill none) so it reads as a different class of thing from scored orgs
+    if(shapeOff.has(shapeFor("Company (biotech / pharma)"))) return;   // follows the Company legend toggle
+    const q=d*0.14, w=d-2*q;
+    // hollow company square: same shape as other companies, pale fill marks "no papers yet"
     const svg=`<svg width="${d}" height="${d}" viewBox="0 0 ${d} ${d}" xmlns="http://www.w3.org/2000/svg">`+
-      `<polygon points="${pts}" fill="${sel?col:"rgba(255,255,255,.55)"}" stroke="${sel?"#0f172a":col}" stroke-width="${sel?3:2.2}" stroke-linejoin="round"/></svg>`;
+      `<rect x="${q}" y="${q}" width="${w}" height="${w}" rx="${Math.max(1.5,d*0.1)}" fill="${sel?col:"rgba(255,255,255,.55)"}" stroke="${sel?"#0f172a":col}" stroke-width="${sel?3:2.2}"/></svg>`;
     const mk=L.marker([n.lat,n.lng],{icon:L.divIcon({html:`<div class="mk nndot">${svg}</div>`,className:"mkwrap",iconSize:[d,d],iconAnchor:[d/2,d/2]}),keyboard:false});
     const usd=n.amount_usd?("$"+(n.amount_usd>=1e9?(n.amount_usd/1e9).toFixed(1)+"B":Math.round(n.amount_usd/1e6)+"M")):"undisclosed";
     const ago=n.days_ago==null?"":(n.days_ago===0?"today":n.days_ago+"d ago");
@@ -2076,7 +2077,7 @@ function drawDrawer(i){
         <div class="eqnote">The big multiplied number is the <b>percentile rank</b>; the small number under each is the <b>real count</b> here. Weighted sum of the ranks = <b>${raw.toFixed(1)}</b>, then ranked against ${scope} &rarr; <b>${i._fit}/100</b>. Weights shift live when you toggle a signal.</div>
       </div></details>`;
   })();
-  const onBR=(i.biorender_mentions||0)>0;
+  const onBR=((i.roi&&i.roi.current_seats)||i.biorender_mentions||0)>0;
   // explicit BioRender status for EVERY account — ✓ customer or ✗ net-new.
   const brBadge=onBR
     ? `<span class="brbadge on" title="Their papers credit BioRender in the acknowledgements — existing customer; this is expansion.">✓ On BioRender</span>`

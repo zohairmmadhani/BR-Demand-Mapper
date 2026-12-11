@@ -1409,10 +1409,12 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .sb-legend .dot.ex{background:rgba(8,145,178,.55)}
 .sb-legend b{color:var(--ink)}
 .sb-tot{margin-left:auto;color:var(--ink-faint);font-size:11.5px}
-.seatbar{display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--chip);margin:2px 0 9px;font-size:11.5px;font-weight:800}
-.seatbar>div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
-.seatbar .sb-have{background:rgba(34,197,94,.88);color:#06230f;min-width:4px}
-.seatbar .sb-exp{flex:1;background:rgba(8,145,178,.30);color:var(--ink);min-width:4px}
+.seatbar{display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--chip);margin:2px 0 4px;font-size:10.5px;font-weight:800}
+.seatbar .sb-seg{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;min-width:3px}
+.seatbar .sb-seg.hv{color:#06230f}
+.seatbar .sb-seg.ex{color:#eaf6fb}
+.seatbar .sb-seg + .sb-seg{box-shadow:inset 1px 0 0 rgba(2,10,14,.5)}
+.sbdept-note{font-size:11px;color:var(--ink-faint);margin:0 0 8px}
 .txlab{font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-faint);margin:12px 0 5px}
 .txbar{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border);font-size:13px}
 .txbar .txn{flex:1;color:var(--ink);font-weight:500}
@@ -15788,6 +15790,21 @@ function drawDrawer(i){
   const addrSeats=roi.addressable_seats||0;
   const curSeats=roi.current_seats||0;
   const headSeats=roi.headroom_seats||0;
+  const tx=i.texture||{};
+  const pen=tx.penetration, dtx=tx.dept_texture, ih=tx.in_house;
+  // real org headcount apportioned to a dept by its share of the org's papers
+  const deptSeats=(dt)=>{
+    if(dt&&dt.seats&&(dt.seats.reach||0)>0){
+      const s=dt.seats, have=Math.min(s.have||0,s.reach);
+      return {reach:s.reach,have,flip:Math.max(s.reach-have,0),real:true,
+              preprints:s.preprints||0,reviews:s.reviews||0,capped:!!s.capped};
+    }
+    if(!pen||!pen.all_works||!(roi.addressable_seats>0)) return null;
+    const reach=Math.round(roi.addressable_seats*dt.all/pen.all_works);
+    let have=Math.round((roi.current_seats||0)*dt.br/Math.max(pen.br_works,1));
+    have=Math.min(have,reach);
+    return {reach,have,flip:Math.max(reach-have,0),real:false,preprints:0,reviews:0};
+  };
   const seatMo=Math.round(roi.seat_price_mo_usd||0);
   const seatYr=Math.round(roi.seat_price_yr_usd||(seatMo*12));
   const src=roi.seats_source||"estimate";
@@ -15799,16 +15816,31 @@ function drawDrawer(i){
   let oppMini;
   if(src==="authors"){
     const pctHave=addrSeats>0?Math.round(100*curSeats/addrSeats):0;
-    const haveW=addrSeats>0?(100*curSeats/addrSeats):0;
+    // Fold the department breakdown into the bar: the "have" side is split into the
+    // beachhead departments that already credit BioRender; the "to expand" side into
+    // the top untapped departments. Blocks are scaled to the real org have/headroom
+    // totals (so the overall split stays exact) and the tail is grouped as "other".
+    const shortDept=(s)=>{s=s||"";return s.length>15?s.slice(0,14)+"…":s;};
+    const beachSegs=((dtx&&dtx.beachhead)||[]).map(s=>({name:s.name,w:(deptSeats(s)||{}).have||0})).filter(x=>x.w>0);
+    const expSegs=((dtx&&dtx.expansion)||[]).map(s=>({name:s.name,w:(deptSeats(s)||{}).flip||0})).filter(x=>x.w>0);
+    const fit=(arr,cap)=>{const s=arr.reduce((a,x)=>a+x.w,0); if(s<=0)return{blocks:[],rem:cap}; if(s>cap){const k=cap/s;return{blocks:arr.map(x=>({name:x.name,w:x.w*k})),rem:0};} return{blocks:arr.slice(),rem:cap-s};};
+    const G=fit(beachSegs,curSeats), E=fit(expSegs,headSeats);
+    const pcw=w=>addrSeats>0?(100*w/addrSeats):0;
+    const seg=(name,w,kind,shade,label)=>{const wp=pcw(w); if(wp<=0)return""; const lab=wp>=15?`${esc(shortDept(name))} ~${nf(Math.round(w))}`:""; return `<div class="sb-seg ${kind}" style="width:${wp.toFixed(2)}%;background:${shade}" title="${esc(name)}: ~${nf(Math.round(w))} ${label}">${lab}</div>`;};
+    const gShade=ix=>`hsl(145,58%,${36+(ix%3)*8}%)`, eShade=ix=>`hsl(190,48%,${30+(ix%3)*9}%)`;
+    let bar="";
+    G.blocks.forEach((b,ix)=>bar+=seg(b.name,b.w,"hv",gShade(ix),"on BioRender"));
+    if(G.rem>0.5)bar+=seg("Other departments",G.rem,"hv","rgba(34,197,94,.45)","on BioRender");
+    E.blocks.forEach((b,ix)=>bar+=seg(b.name,b.w,"ex",eShade(ix),"to win"));
+    if(E.rem>0.5)bar+=seg("Other departments",E.rem,"ex","rgba(8,145,178,.24)","to win");
+    if(!bar){const hw=pcw(curSeats);bar=`<div class="sb-seg hv" style="width:${hw.toFixed(1)}%;background:rgba(34,197,94,.85)"></div><div class="sb-seg ex" style="width:${(100-hw).toFixed(1)}%;background:rgba(8,145,178,.3)"></div>`;}
     oppMini=`<div class="sb-legend">
         <span><i class="dot hv"></i><b>~${nf(curSeats)}</b> on BioRender</span>
         <span><i class="dot ex"></i><b>~${nf(headSeats)}</b> to expand</span>
         <span class="sb-tot">~${nf(addrSeats)} reachable</span>
       </div>
-      <div class="seatbar" title="${pctHave}% of ~${nf(addrSeats)} reachable researchers here already credit BioRender">
-        <div class="sb-have" style="width:${haveW.toFixed(1)}%">${haveW>=14?'~'+nf(curSeats):''}</div>
-        <div class="sb-exp">${(100-haveW)>=18?'~'+nf(headSeats)+' to win':''}</div>
-      </div>
+      <div class="seatbar" title="${pctHave}% of ~${nf(addrSeats)} reachable researchers here already credit BioRender &mdash; blocks = departments">${bar}</div>
+      <div class="sbdept-note">Blocks = departments. Hover for each. Green = seats on BioRender today; teal = headroom to win.</div>
       <div class="seatctx">Real researcher headcounts (last yr): ${pctHave}% already credit BioRender. ${priceWhy}</div>`;
   } else if(src==="trials"){
     oppMini = addrSeats>0
@@ -15829,8 +15861,6 @@ function drawDrawer(i){
     <div class="oppmini">${oppMini}</div></div>`;
 
   /* ---------- true penetration + department texture (where to expand) ---------- */
-  const tx=i.texture||{};
-  const pen=tx.penetration, dtx=tx.dept_texture, ih=tx.in_house;
   // incoming figure demand mapped to departments (modality → field crosswalk)
   const incoming=incomingDemandByField(i);
   /* ---------- ROI of time saved (BioRender's own published numbers) ----------
@@ -15862,19 +15892,6 @@ function drawDrawer(i){
     ? {mode:"graphing",tag:"Graphing fit",pitch:`Data-heavy field &mdash; lead with <b>BioRender Graphing</b> ($15/seat, undercuts GraphPad Prism), not figures.`}
     : {mode:"figures",tag:"Figures fit",pitch:`Mechanism-heavy field &mdash; <b>Full-Serve figures</b>: pathways &amp; schematics stock art can&rsquo;t do.`};
   const yrsW=((SUM.window&&SUM.window.months)||36)/12;
-  // real org headcount apportioned to a dept by its share of the org's papers
-  const deptSeats=(dt)=>{
-    if(dt&&dt.seats&&(dt.seats.reach||0)>0){
-      const s=dt.seats, have=Math.min(s.have||0,s.reach);
-      return {reach:s.reach,have,flip:Math.max(s.reach-have,0),real:true,
-              preprints:s.preprints||0,reviews:s.reviews||0,capped:!!s.capped};
-    }
-    if(!pen||!pen.all_works||!(roi.addressable_seats>0)) return null;
-    const reach=Math.round(roi.addressable_seats*dt.all/pen.all_works);
-    let have=Math.round((roi.current_seats||0)*dt.br/Math.max(pen.br_works,1));
-    have=Math.min(have,reach);
-    return {reach,have,flip:Math.max(reach-have,0),real:false,preprints:0,reviews:0};
-  };
   // per-dept ROI from BioRender's own 10h / 6x claims, scaled by est. complex figures here
   const deptRoi=(dt)=>{
     if(!pen||!pen.all_works||!pen.schematic_works) return null;

@@ -35,6 +35,9 @@ html[data-theme="dark"]{
   --grid:rgba(148,197,255,.05);
 }
 *{box-sizing:border-box}
+/* keep highlighted text readable — white on the accent, everywhere */
+::selection{background:var(--accent);color:#fff}
+::-moz-selection{background:var(--accent);color:#fff}
 html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
 .num{font-family:"Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
 #map{position:fixed;inset:0;z-index:0;background:var(--bg)}

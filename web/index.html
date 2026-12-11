@@ -743,6 +743,16 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .penhero b{color:var(--accent-2);font-weight:700}
 .pensub{font-size:12px;line-height:1.5;color:var(--ink-faint);margin:7px 0 2px}
 .pensub b{color:var(--ink-soft)}
+.sb-legend{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--ink-soft);margin:2px 0 5px}
+.sb-legend .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.sb-legend .dot.hv{background:#22c55e}
+.sb-legend .dot.ex{background:rgba(8,145,178,.55)}
+.sb-legend b{color:var(--ink)}
+.sb-tot{margin-left:auto;color:var(--ink-faint);font-size:11.5px}
+.seatbar{display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--chip);margin:2px 0 9px;font-size:11.5px;font-weight:800}
+.seatbar>div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.seatbar .sb-have{background:rgba(34,197,94,.88);color:#06230f;min-width:4px}
+.seatbar .sb-exp{flex:1;background:rgba(8,145,178,.30);color:var(--ink);min-width:4px}
 .txlab{font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-faint);margin:12px 0 5px}
 .txbar{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border);font-size:13px}
 .txbar .txn{flex:1;color:var(--ink);font-weight:500}
@@ -2191,10 +2201,15 @@ function drawDrawer(i){
   let oppMini;
   if(src==="authors"){
     const pctHave=addrSeats>0?Math.round(100*curSeats/addrSeats):0;
-    oppMini=`<div class="seatstat">
-        <div class="ss"><div class="ssn">~${nf(curSeats)}</div><div class="ssl">have today</div></div>
-        <div class="ss"><div class="ssn">~${nf(addrSeats)}</div><div class="ssl">reachable</div></div>
-        <div class="ss big"><div class="ssn">~${nf(headSeats)}</div><div class="ssl">to expand</div></div>
+    const haveW=addrSeats>0?(100*curSeats/addrSeats):0;
+    oppMini=`<div class="sb-legend">
+        <span><i class="dot hv"></i><b>~${nf(curSeats)}</b> on BioRender</span>
+        <span><i class="dot ex"></i><b>~${nf(headSeats)}</b> to expand</span>
+        <span class="sb-tot">~${nf(addrSeats)} reachable</span>
+      </div>
+      <div class="seatbar" title="${pctHave}% of ~${nf(addrSeats)} reachable researchers here already credit BioRender">
+        <div class="sb-have" style="width:${haveW.toFixed(1)}%">${haveW>=14?'~'+nf(curSeats):''}</div>
+        <div class="sb-exp">${(100-haveW)>=18?'~'+nf(headSeats)+' to win':''}</div>
       </div>
       <div class="seatctx">Real researcher headcounts (last yr): ${pctHave}% already credit BioRender. ${priceWhy}</div>`;
   } else if(src==="trials"){

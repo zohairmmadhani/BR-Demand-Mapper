@@ -1625,7 +1625,7 @@ function updateBandHint(){
   h.textContent = selBands.size ? [...selBands].map(k=>bandMeta(k).hint).join("  ")
     : "BioRender sells per seat; size ≈ how many researchers here could use one.";
 }
-function refreshRail(){ topShown=5; updateBandHint(); renderMarkers(); renderNetNew(); renderList(); }
+function refreshRail(){ recompute(); topShown=10; updateBandHint(); renderMarkers(); renderNetNew(); renderList(); }
 function afterFilter(){ refreshRail(); }
 function railRow(i, n){
   const el=document.createElement("div");
@@ -1652,7 +1652,7 @@ function railRow(i, n){
 function renderTop(){
   const box=document.getElementById("topList"); if(!box) return;
   const list=railRanked();
-  const n=Math.min(5,list.length);
+  const n=Math.min(10,list.length);
   box.innerHTML="";
   list.slice(0,n).forEach((i,ix)=>box.appendChild(railRow(i,ix+1)));
   if(!list.length) box.innerHTML='<div class="hint">No targets match these filters.</div>';

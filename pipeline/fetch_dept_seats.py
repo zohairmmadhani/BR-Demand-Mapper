@@ -113,12 +113,13 @@ def _ror_bare(ror):
 
 def _unique_authors(ror, sid, extra=None):
     """Distinct author ids affiliated with `ror` on its last-12mo works in
-    subfield `sid` (optionally + `extra` filter). Returns (set, n_works, capped)."""
+    subfield `sid` (optionally + `extra` filter). Returns ({author: n_papers},
+    n_works, capped)."""
     filt = ("authorships.institutions.ror:%s,primary_topic.subfield.id:%s,"
             "from_publication_date:%s,concepts.id:%s" % (ror, sid, WIN12, BIOMED))
     if extra:
         filt += "," + extra
-    keys, works, pg, capped = set(), 0, 1, False
+    keys, works, pg, capped = {}, 0, 1, False
     while pg <= PAGE_CAP:
         page = _get({"filter": filt, "per-page": PER, "page": pg,
                      "select": "id,authorships"})
@@ -131,7 +132,7 @@ def _unique_authors(ror, sid, extra=None):
                 if any((inst.get("ror") == ror) for inst in (a.get("institutions") or [])):
                     aid = (a.get("author") or {}).get("id")
                     if aid:
-                        keys.add(aid)
+                        keys[aid] = keys.get(aid, 0) + 1
         if len(res) < PER:
             break
         pg += 1
@@ -160,22 +161,38 @@ def _review_count(ror, sid):
 
 
 def scrape_org(ror, subnames, idmap):
-    depts = {}
+    """Raw per-department headcounts PLUS exclusive ones (reach_x / have_x): each
+    researcher is assigned to the ONE department they published most papers in
+    (ties -> the department listed first, i.e. the larger one), so the exclusive
+    counts never count a person twice. "On BioRender" is a property of the person:
+    anyone with a BioRender-crediting paper in any of these departments."""
+    depts, per, br_people = {}, {}, set()
     for nm in subnames:
         sid = idmap.get(nm)
         if not sid:
             continue
-        reach_keys, works, capped = _unique_authors(ror, sid)
-        have_keys, br_works, _ = _unique_authors(ror, sid, extra="fulltext.search:BioRender")
-        have_keys &= reach_keys if reach_keys else have_keys          # have ⊆ reach
-        reach = len(reach_keys)
+        reach_cnt, works, capped = _unique_authors(ror, sid)
+        have_cnt, br_works, _ = _unique_authors(ror, sid, extra="fulltext.search:BioRender")
+        have_keys = set(have_cnt) & set(reach_cnt) if reach_cnt else set(have_cnt)
+        br_people |= have_keys
+        per[nm] = reach_cnt
+        reach = len(reach_cnt)
         have = min(len(have_keys), reach) if reach else len(have_keys)
-        pre = _preprint_count(ror, sid)
-        rev = _review_count(ror, sid)
         depts[nm] = {"reach": reach, "have": have, "flip": max(reach - have, 0),
-                     "works": works, "br_works": br_works, "preprints": pre,
-                     "reviews": rev, "capped": capped}
-    return {"ror": ror, "depts": depts, "done": True}
+                     "works": works, "br_works": br_works,
+                     "preprints": _preprint_count(ror, sid),
+                     "reviews": _review_count(ror, sid), "capped": capped}
+    order = [nm for nm in subnames if nm in per]
+    home = {}                                           # author -> (papers, dept)
+    for nm in order:                                    # first listed wins ties
+        for aid, k in per[nm].items():
+            if aid not in home or k > home[aid][0]:
+                home[aid] = (k, nm)
+    for nm in order:
+        mine = [aid for aid, (_k, d) in home.items() if d == nm]
+        depts[nm]["reach_x"] = len(mine)
+        depts[nm]["have_x"] = sum(1 for aid in mine if aid in br_people)
+    return {"ror": ror, "depts": depts, "done": True, "x": True}
 
 
 def _load():
@@ -225,27 +242,32 @@ def main():
 
     cache = _load()
     total = len(orgs)
-    done_already = sum(1 for o in orgs if cache.get(o[0], {}).get("done"))
+    done_already = sum(1 for o in orgs if cache.get(o[0], {}).get("x"))
     print("orgs to scrape: %d (already done: %d)" % (total, done_already), flush=True)
-    n = 0
-    t0 = time.time()
-    for ror, name, subnames, _vol in orgs:
-        n += 1
-        if cache.get(ror, {}).get("done"):
-            continue
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    lock, t0, state = threading.Lock(), time.time(), {"n": done_already}
+    todo = [o for o in orgs if not cache.get(o[0], {}).get("x")]
+
+    def work(o):
+        ror, name, subnames, _vol = o
         try:
             rec = scrape_org(ror, subnames, idmap)
             rec["name"] = name
-            cache[ror] = rec
-            _save(cache)
-            nd = sum(d["reach"] for d in rec["depts"].values())
-            el = time.time() - t0
-            print("[%d/%d] %s — %d depts, ~%d reach seats (%.0fs elapsed)"
-                  % (n, total, name[:40], len(rec["depts"]), nd, el), flush=True)
+            with lock:
+                cache[ror] = rec
+                _save(cache)
+                state["n"] += 1
+                print("[%d/%d] %s - %d depts, %d exclusive seats (%.0fs)"
+                      % (state["n"], total, name[:40], len(rec["depts"]),
+                         sum(d.get("reach_x", 0) for d in rec["depts"].values()),
+                         time.time() - t0), flush=True)
         except Exception as e:                          # noqa: BLE001
-            print("[%d/%d] %s — ERROR %s" % (n, total, name[:40], e), flush=True)
-            time.sleep(3)
-    print("DONE — %d orgs in cache" % sum(1 for v in cache.values() if v.get("done")), flush=True)
+            print("%s - ERROR %s" % (name[:40], e), flush=True)
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        list(ex.map(work, todo))
+    print("DONE - %d orgs exclusive" % sum(1 for v in cache.values() if v.get("x")), flush=True)
 
 
 if __name__ == "__main__":

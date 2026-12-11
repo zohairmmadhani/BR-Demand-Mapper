@@ -566,9 +566,18 @@ def texture_fields(i):
         def keep(s):
             d = {"name": s["name"], "all": s["all"], "br": s["br"], "pct": s["pct"]}
             sd = _ds.get(s["name"])
-            if sd and (sd.get("reach") or 0) > 0:
-                # REAL distinct-author headcounts + department-specific preprint/review
-                # counts (fetch_dept_seats.py) — replaces the apportionment in the UI.
+            if sd and "reach_x" in sd:
+                # EXACT, non-overlapping headcount: each researcher is assigned to the one
+                # department they published most in (fetch_dept_seats.py), so departments
+                # never share a person.
+                rx = sd.get("reach_x", 0)
+                d["seats"] = {"reach": rx, "have": min(sd.get("have_x", 0), rx),
+                              "flip": max(rx - sd.get("have_x", 0), 0), "exact": True,
+                              "preprints": sd.get("preprints", 0),
+                              "reviews": sd.get("reviews", 0), "capped": bool(sd.get("capped"))}
+            elif sd and (sd.get("reach") or 0) > 0:
+                # older raw headcount (a person can sit in several departments; the UI
+                # scales these to the department's paper share)
                 d["seats"] = {"reach": sd.get("reach", 0), "have": min(sd.get("have", 0), sd.get("reach", 0)),
                               "flip": sd.get("flip", 0), "preprints": sd.get("preprints", 0),
                               "reviews": sd.get("reviews", 0), "capped": bool(sd.get("capped"))}

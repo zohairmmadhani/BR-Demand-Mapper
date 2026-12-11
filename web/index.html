@@ -2181,9 +2181,9 @@ function drawDrawer(i){
   const pctOf=(a,b)=>b>0?Math.round(100*a/b):0;
   // raw per-department seats: scraped distinct-author headcount, else paper-share apportionment
   const rawDept=(dt)=>{
-    if(dt&&dt.seats&&(dt.seats.reach||0)>0){
+    if(dt&&dt.seats&&(dt.seats.exact||(dt.seats.reach||0)>0)){
       const q=dt.seats;
-      return {reach:q.reach,have:Math.min(q.have||0,q.reach),preprints:q.preprints||0,reviews:q.reviews||0,scraped:true};
+      return {reach:q.reach||0,have:Math.min(q.have||0,q.reach||0),preprints:q.preprints||0,reviews:q.reviews||0,scraped:true,exact:!!q.exact};
     }
     if(!pen||!pen.all_works||!(addrSeats>0)) return null;
     const reach=Math.round(addrSeats*(dt.all||0)/pen.all_works);
@@ -2196,19 +2196,24 @@ function drawDrawer(i){
     if(seenD.has(d0.name)) return; seenD.add(d0.name);
     depts.push({s:d0,grp,seats:rawDept(d0)});
   }));
-  // NO OVERLAP: a researcher who publishes in two fields is in both raw counts. Papers
-  // belong to exactly one field, so the listed departments may hold at most their paper
-  // share of the org's researchers; counts above that are scaled down proportionally.
+  // NO OVERLAP. Exact counts assign each researcher to the one department they publish
+  // in most, and apportioned counts are a paper share, so neither double-counts. Only
+  // older raw headcounts (a person in several fields) are scaled to their paper share.
   if(pen&&pen.all_works&&addrSeats>0){
-    const ws=depts.filter(d=>d.seats);
+    const ws=depts.filter(d=>d.seats&&d.seats.scraped&&!d.seats.exact);
     const capR=addrSeats*Math.min(1,ws.reduce((a,d)=>a+(d.s.all||0),0)/pen.all_works);
     const sumR=ws.reduce((a,d)=>a+d.seats.reach,0);
-    // scale reach AND have together so each department keeps its own penetration rate
     if(sumR>capR&&sumR>0){ const k=capR/sumR; ws.forEach(d=>{d.seats.reach=Math.round(d.seats.reach*k); d.seats.have=Math.round(d.seats.have*k);}); }
-    const capH=curSeats*Math.min(1,ws.reduce((a,d)=>a+(d.s.br||0),0)/Math.max(pen.br_works||0,1));
-    const sumH=ws.reduce((a,d)=>a+d.seats.have,0);
-    if(sumH>capH&&sumH>0){ const k=capH/sumH; ws.forEach(d=>{d.seats.have=Math.round(d.seats.have*k);}); }
   }
+  {
+    // safety: listed departments can never exceed the organisation's own totals
+    const ws=depts.filter(d=>d.seats);
+    const sumR=ws.reduce((a,d)=>a+d.seats.reach,0);
+    if(addrSeats>0&&sumR>addrSeats){ const k=addrSeats/sumR; ws.forEach(d=>{d.seats.reach=Math.round(d.seats.reach*k); d.seats.have=Math.round(d.seats.have*k);}); }
+    const sumH=ws.reduce((a,d)=>a+d.seats.have,0);
+    if(sumH>curSeats&&sumH>0){ const k=curSeats/sumH; ws.forEach(d=>{d.seats.have=Math.round(d.seats.have*k);}); }
+  }
+  const allExact=depts.some(d=>d.seats)&&depts.filter(d=>d.seats&&d.seats.scraped).every(d=>d.seats.exact);
   depts.forEach(d=>{ if(d.seats){ d.seats.have=Math.min(d.seats.have,d.seats.reach); d.seats.open=Math.max(d.seats.reach-d.seats.have,0); } });
   const onDepts=depts.filter(d=>d.grp==="on"), openDepts=depts.filter(d=>d.grp==="open");
 
@@ -2321,7 +2326,7 @@ function drawDrawer(i){
       ${ihBanner}
       ${onTile}
       ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Open departments &middot; largest first</div>${openCards}`:""}
-      <div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: where people publish in several fields, counts are scaled to the department&rsquo;s share of papers. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.</div>
+      <div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: ${allExact?`assigned to the one department they publish in most`:`where people publish in several fields, counts are scaled to the department&rsquo;s share of papers`}. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.</div>
     </div>`;
   }
 

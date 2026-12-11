@@ -71,9 +71,10 @@ def _hitcount(query, tries=3):
     return 0
 
 
-def _wait_for_recovery(max_wait=5400):
+def _wait_for_recovery(max_wait=21600):
     """EPMC is down. Probe a trivial query every 60s until it answers or we give
-    up after max_wait seconds. Returns True if EPMC came back."""
+    up after max_wait seconds (6h, so a long outage is still caught while the
+    user is away). Returns True if EPMC came back."""
     waited = 0
     while waited < max_wait:
         time.sleep(60)

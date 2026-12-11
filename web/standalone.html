@@ -926,6 +926,7 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .msopt:hover{background:var(--chip)}
 .msopt input{accent-color:var(--accent)}
 .msopt .mc{margin-left:auto;font-size:11.5px;color:var(--ink-faint);font-family:"Space Grotesk"}
+.msright .mspanel{left:auto;right:0}   /* right-hand filter opens leftward, never clips the rail */
 
 /* queue header */
 .listhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
@@ -1533,13 +1534,17 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="rule"></div>
 
     <span class="railanchor" id="sec-filters"></span>
-    <!-- REGION -->
-    <div class="q">Region</div>
-    <div class="chips" id="geoChips"></div>
-
-    <!-- ACCOUNT SIZE BAND (SMB / mid-market / enterprise) -->
-    <div class="q" title="BioRender's go-to-market segments, approximated by how many researchers here could use a seat (addressable seats). Thresholds are editable.">Account size</div>
-    <div class="chips" id="bandChips"></div>
+    <!-- REGION + ACCOUNT SIZE — one compact dropdown row (multi-select preserved) -->
+    <div class="filters">
+      <div class="filt">
+        <label>Region</label>
+        <div class="ms" id="geoMS"></div>
+      </div>
+      <div class="filt" title="BioRender's go-to-market segments, approximated by how many researchers here could use a seat (addressable seats). Thresholds are editable.">
+        <label>Account size</label>
+        <div class="ms msright" id="bandMS"></div>
+      </div>
+    </div>
     <div class="hint" id="bandHint"></div>
 
     <div class="rule"></div>
@@ -10056,9 +10061,10 @@ function buildMultiSelect(elId, options, selSet, allLabel, onChange){
   const host=document.getElementById(elId);
   host.innerHTML=`<button class="msbtn" type="button"></button><div class="mspanel"></div>`;
   const btn=host.querySelector(".msbtn"), panel=host.querySelector(".mspanel");
+  function labelOf(v){ const o=options.find(x=>x.value===v); return o?o.label:v; }
   function summary(){
     if(!selSet.size) return allLabel;
-    if(selSet.size===1) return [...selSet][0];
+    if(selSet.size===1) return labelOf([...selSet][0]);
     return `${selSet.size} selected`;
   }
   function paint(){ btn.textContent=summary(); }
@@ -10245,36 +10251,29 @@ function railRanked(){
     : ((b._fit||0)-(a._fit||0)) || ((b.opportunity_size_usd||0)-(a.opportunity_size_usd||0)));
   return list;
 }
-function chipEl(label,on,fn){ const c=document.createElement("div"); c.className="chip"+(on?" on":""); c.textContent=label; c.onclick=fn; return c; }
-function renderGeoChips(){
-  const box=document.getElementById("geoChips"); if(!box) return;
-  const present=REGION_ORDER.filter(r=>INST.some(i=>regionOf(i)===r));
-  box.innerHTML="";
-  box.appendChild(chipEl("All", selRegions.size===0, ()=>{selRegions.clear();LS.set("regions",[]);afterFilter();}));
-  present.forEach(r=>{
-    const n=INST.filter(i=>regionOf(i)===r).length;
-    box.appendChild(chipEl(r+" ("+n+")", selRegions.has(r), ()=>{
-      selRegions.has(r)?selRegions.delete(r):selRegions.add(r);
-      LS.set("regions",[...selRegions]); afterFilter();
-    }));
-  });
+// Region + Account-size are compact multi-select dropdowns (built once), not
+// multi-bubble chip blocks — a big vertical saving while keeping multi-select.
+function buildGeoFilter(){
+  if(!document.getElementById("geoMS")) return;
+  const opts=REGION_ORDER.filter(r=>INST.some(i=>regionOf(i)===r))
+    .map(r=>({value:r,label:r,count:INST.filter(i=>regionOf(i)===r).length}));
+  buildMultiSelect("geoMS", opts, selRegions, "All regions",
+    ()=>{ LS.set("regions",[...selRegions]); refreshRail(); });
 }
-function renderBandChips(){
-  const box=document.getElementById("bandChips"); if(!box) return;
-  box.innerHTML="";
-  box.appendChild(chipEl("All", selBands.size===0, ()=>{selBands.clear();LS.set("bands",[]);afterFilter();}));
-  BANDS.forEach(b=>{
-    const n=INST.filter(i=>seatBand(i)===b.key).length;
-    box.appendChild(chipEl(b.label+" ("+n+")", selBands.has(b.key), ()=>{
-      selBands.has(b.key)?selBands.delete(b.key):selBands.add(b.key);
-      LS.set("bands",[...selBands]); afterFilter();
-    }));
-  });
-  const h=document.getElementById("bandHint");
-  if(h) h.textContent = selBands.size ? [...selBands].map(k=>bandMeta(k).hint).join("  ")
+function buildBandFilter(){
+  if(!document.getElementById("bandMS")) return;
+  const opts=BANDS.map(b=>({value:b.key,label:b.label,count:INST.filter(i=>seatBand(i)===b.key).length}));
+  buildMultiSelect("bandMS", opts, selBands, "All sizes",
+    ()=>{ LS.set("bands",[...selBands]); refreshRail(); });
+  updateBandHint();
+}
+function updateBandHint(){
+  const h=document.getElementById("bandHint"); if(!h) return;
+  h.textContent = selBands.size ? [...selBands].map(k=>bandMeta(k).hint).join("  ")
     : "BioRender sells per seat; size ≈ how many researchers here could use one.";
 }
-function afterFilter(){ renderGeoChips(); renderBandChips(); renderMarkers(); renderList(); }
+function refreshRail(){ updateBandHint(); renderMarkers(); renderList(); }
+function afterFilter(){ refreshRail(); }
 function railRow(i, n){
   const el=document.createElement("div");
   el.className="lead"+(selected===i.ror_id?" active":"");
@@ -11386,7 +11385,7 @@ function initResizer(id,panel,side){
   renderSignals();   // left-rail grouped bracket-pill signal rows
   initFilters();     // region / entity multi-select dropdowns, built once
   refresh();
-  renderGeoChips(); renderBandChips();   // rail filters (region + account size)
+  buildGeoFilter(); buildBandFilter();   // rail filters (region + account size) — compact dropdowns
 
   // auto-open the top lead on every load so visitors land on real detail
   // (no map pan, so the full map stays in view behind the panel). On phones

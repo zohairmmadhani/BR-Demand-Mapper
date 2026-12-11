@@ -308,6 +308,8 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .lead .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
 .ftag{font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--chip);color:var(--ink-soft);white-space:nowrap}
 .ftag.ent{background:rgba(8,145,178,.12);color:var(--accent-2)}
+.ftag.onbr{background:rgba(34,197,94,.14);color:#4ade80}
+.ftag.offbr{background:rgba(148,163,184,.12);color:var(--ink-faint)}
 .ftag.net{background:rgba(13,148,136,.14);color:#0f766e}
 .ftag.up{background:rgba(29,78,216,.13);color:#1d4ed8}
 html[data-theme="dark"] .ftag.up{color:#93b4ff}
@@ -1618,11 +1620,15 @@ function railRow(i, n){
   el.className="lead"+(selected===i.ror_id?" active":"");
   const sub=(i.city||i.country||"")+" · "+shortSeg(i.segment);
   const band=bandMeta(seatBand(i));
+  const onBR=(i.biorender_mentions||0)>0;
+  const brTag=onBR
+    ? `<span class="ftag onbr" title="Their papers already credit BioRender &mdash; existing customer, so this is expansion.">&#10003; On BioRender</span>`
+    : `<span class="ftag offbr" title="No BioRender credit found in their public papers &mdash; net-new.">Net-new</span>`;
   el.innerHTML=`<div class="topn">${n}</div>
     <div class="meta">
       <div class="nm" title="${esc(i.name)}">${esc(i.name)}</div>
       <div class="sm">${esc(sub)}</div>
-      <div class="tags"><span class="ftag ent">${esc(band.label)}</span><span class="ftag" title="Seats we can expand to (headroom)">${(((i.roi||{}).headroom_seats)||0).toLocaleString()} seats</span></div>
+      <div class="tags"><span class="ftag ent">${esc(band.label)}</span>${brTag}<span class="ftag" title="Seats we can expand to (headroom)">${(((i.roi||{}).headroom_seats)||0).toLocaleString()} seats</span></div>
     </div>
     <div class="right">
       <div class="pc" style="font-size:14px;color:var(--ink)">$${shortUSD(i.opportunity_size_usd)}</div>

@@ -450,6 +450,52 @@ RAISE_RECENT_DAYS = 200  # a private raise / IPO / M&A this fresh = actionable b
 # epmc_schematic}. Folded into texture penetration by taking the best recall.
 EPMC_PEN = {}
 
+# Per-org x department representative paper titles (fetch_dept_papers.py) and the
+# per-field pool of top-cited BioRender "banger" papers (field_wins). Used to pick,
+# for a given org's department, the peer win closest to what that group researches.
+DEPT_PAPERS = {}
+FIELD_WINS = {}
+
+_WIN_STOP = set((
+    "the a an of and or to in for with on by from into within via using use study "
+    "studies analysis role effect effects based novel new approach toward towards "
+    "during between over under human cells cell disease diseases patients clinical "
+    "research review its their our are is be as at it that this these those can may "
+    "high low via del los una las por con para").split())
+
+
+def _title_tokens(t):
+    return [w for w in re.sub(r"[^a-z0-9 ]", " ", (t or "").lower()).split()
+            if len(w) >= 4 and w not in _WIN_STOP]
+
+
+def match_field_win(ror, field):
+    """Pick the banger BioRender paper in `field` whose title best overlaps what
+    THIS org's department actually publishes (its recent paper titles). Falls back
+    to the field's most-cited banger when we have no dept papers for the org.
+    Returns (win_dict_or_None, shared_terms, matched_bool)."""
+    pool = (FIELD_WINS.get(field) or [])[:6]
+    if not pool:
+        return None, [], False
+    dp = ((DEPT_PAPERS.get(ror) or {}).get("depts") or {}).get(field) or []
+    if not dp:
+        return dict(pool[0]), [], False                 # top-cited fallback
+    from collections import Counter
+    org_tok = Counter()
+    for p in dp:
+        for w in _title_tokens(p.get("t")):
+            org_tok[w] += 1
+    best, best_key, best_terms = pool[0], (-1.0, -1), []
+    for w in pool:
+        bt = set(_title_tokens(w.get("title")))
+        shared = [t for t in bt if t in org_tok]
+        overlap = sum(org_tok[t] for t in shared) / (len(bt) or 1)
+        key = (overlap, w.get("cites", 0))              # overlap first, citations as tiebreak
+        if key > best_key:
+            best, best_key, best_terms = w, key, shared
+    matched = best_key[0] > 0                            # real title overlap, not just the tiebreak
+    return dict(best), best_terms[:4], matched
+
 
 def is_for_profit_health(i):
     """True only for a Hospital/medical org whose name clearly names a for-profit
@@ -514,7 +560,15 @@ def texture_fields(i):
         beach = sorted([s for s in subs if s.get("br", 0) >= 1], key=lambda s: -s["pct"])[:3]
         bn = {s["name"] for s in beach}
         expand = sorted([s for s in subs if s["name"] not in bn], key=lambda s: -s["all"])[:3]
-        keep = lambda s: {"name": s["name"], "all": s["all"], "br": s["br"], "pct": s["pct"]}
+        def keep(s):
+            d = {"name": s["name"], "all": s["all"], "br": s["br"], "pct": s["pct"]}
+            win, terms, matched = match_field_win(i.get("ror_id"), s["name"])
+            if win:
+                d["win"] = {k: win.get(k) for k in ("title", "venue", "org", "cites", "year")}
+                d["win"]["matched"] = matched
+                if terms:
+                    d["win"]["terms"] = terms
+            return d
         out["dept_texture"] = {"beachhead": [keep(s) for s in beach],
                                "expansion": [keep(s) for s in expand]}
     papers = [p for p in (tx.get("top_br_papers") or []) if p.get("venue")]
@@ -1353,7 +1407,12 @@ def main():
     # popup as a "not scored" line) but is NOT a demand factor — the score ranks DEMAND
     # only. Compute the ROI here for display; it is intentionally never added to `raw`,
     # so it cannot enter the percentile blend, the score, or its breakdown.
-    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS
+    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS
+    FIELD_WINS = load("field_wins.json", required=False) or {}
+    DEPT_PAPERS = load("dept_papers.json", required=False) or {}
+    if FIELD_WINS and DEPT_PAPERS:
+        _ndp = sum(1 for v in DEPT_PAPERS.values() if (v.get("depts")))
+        print(f"  field wins: {len(FIELD_WINS)} fields; dept papers: {_ndp} orgs for semantic case-study matching")
     AUTHOR_SEATS = load("author_seats.json", required=False) or {}
     if AUTHOR_SEATS:
         _ns = sum(1 for v in AUTHOR_SEATS.values() if v.get("done"))

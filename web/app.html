@@ -773,6 +773,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .pfwin a:hover{text-decoration:underline}
 .pfwin b{color:var(--ink)}
 .pfwin .pft{display:block;color:var(--ink-faint);font-size:11.5px;margin-top:1px}
+.pfwin .pfmatch{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;color:var(--accent);background:var(--chip2,rgba(0,0,0,.04));border:1px solid var(--border);border-radius:6px;padding:0 5px;vertical-align:middle;cursor:help}
 /* recent-win "reach out now" badge + callout */
 .rwbadge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ea580c,#f59e0b);
   border-radius:999px;padding:3px 9px;margin-right:6px;white-space:nowrap}
@@ -887,7 +888,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <nav class="railnav" id="railNav">
       <a data-go="sec-filters">Filters</a>
       <a data-go="sec-top">Top targets</a>
-      <a data-go="sec-byfield">BioRender by field</a>
       <a data-go="sec-raises">Fresh raises</a>
     </nav>
 
@@ -925,19 +925,6 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="railfoot">
       <button id="moreBtn" class="primary">See more</button>
       <button id="railExport">↓ Export</button>
-    </div>
-
-    <div class="rule"></div>
-
-    <span class="railanchor" id="sec-byfield"></span>
-    <!-- GENERAL: BioRender usage by field/industry (global, not org-specific) -->
-    <div class="byfield">
-      <div class="listhead">
-        <h2>BioRender by field</h2>
-        <span class="sub">share of all usage · top win</span>
-      </div>
-      <div class="bfnote">Across every mapped org: how big a slice of all BioRender usage each research field is, how many orgs use it there, and the field's most-cited BioRender paper. General reference &mdash; pick any org on the map for its own numbers.</div>
-      <div class="bflist" id="byFieldList"></div>
     </div>
 
     <div class="rule"></div>
@@ -1597,39 +1584,6 @@ function peerProofFor(i){
   const win=w?`${w.venue||""}${w.cites?" · "+w.cites+" cites":""}${w.org?" · "+w.org:""} — ${w.title||""}`:"";
   return {field:pick.name, share:(e.share_pct!=null?e.share_pct+"%":""), peers, win};
 }
-// GENERAL left-panel reference: BioRender usage by research field, globally.
-// Reads SUM.subfield_index (share of all usage, org count, top win per field).
-function renderByField(){
-  const host=document.getElementById("byFieldList");
-  if(!host) return;
-  const nf=v=>Math.round(v||0).toLocaleString();
-  const idx=(SUM&&SUM.subfield_index)||{};
-  const rows=Object.entries(idx).map(([name,e])=>({name,...e}))
-    .filter(e=>e.br_total>0).sort((a,b)=>(a.rank||99)-(b.rank||99));
-  if(!rows.length){ host.innerHTML=`<div class="bfempty">No field data available.</div>`; return; }
-  const TOP=10;
-  const rowHtml=e=>{
-    const w=(e.wins||[])[0];
-    const win=w?`<div class="bfwin">${w.id?`<a href="${esc(w.id)}" target="_blank" rel="noopener">`:``}<b>${esc(w.venue||"")}</b>${w.cites?` &middot; ${nf(w.cites)} cites`:``}${w.org?` &middot; ${esc(w.org)}`:``}${w.id?`</a>`:``}</div>`:"";
-    return `<div class="bfrow">
-      <div class="bftop"><span class="bfname">${esc(e.name)}</span><span class="bfpct">${e.share_pct}%</span></div>
-      <div class="bfmeta">#${e.rank} field &middot; ${nf(e.n_orgs)} orgs use it &middot; ${nf(e.br_total)} papers</div>
-      ${win}</div>`;
-  };
-  const top=rows.slice(0,TOP).map(rowHtml).join("");
-  const rest=rows.slice(TOP).map(rowHtml).join("");
-  const more=rows.length>TOP
-    ? `<div class="bfrest" id="bfRest" hidden>${rest}</div>
-       <button class="bfmore" id="bfMore">Show all ${rows.length} fields</button>`
-    : "";
-  host.innerHTML=top+more;
-  const btn=document.getElementById("bfMore"), box=document.getElementById("bfRest");
-  if(btn&&box) btn.onclick=()=>{
-    const open=!box.hasAttribute("hidden");
-    if(open){ box.setAttribute("hidden",""); btn.textContent=`Show all ${rows.length} fields`; }
-    else { box.removeAttribute("hidden"); btn.textContent="Show top 10 only"; }
-  };
-}
 // Reads SUM.private_radar: biotech/pharma Form D filers NOT already on the map
 // (net-new discovery), ranked by amount raised. Top 10 + expand-in-place.
 function renderRaises(){
@@ -2135,19 +2089,24 @@ function drawDrawer(i){
   let peerFieldHtml="";
   const sfIdx=(SUM && SUM.subfield_index) || {};
   if(dtx && Object.keys(sfIdx).length){
-    // the org's own departments, expansion first (the "go here next" story), then beachhead
-    const seen=new Set(), fields=[];
+    // the org's own departments, expansion first (the "go here next" story), then beachhead.
+    // Keep the dept objects (not just names) so we can surface each one's semantically
+    // matched win — the field "banger" closest to what THIS department actually publishes.
+    const seen=new Set(), depts=[];
     (dtx.expansion||[]).concat(dtx.beachhead||[]).forEach(s=>{
-      if(s && s.name && !seen.has(s.name)){ seen.add(s.name); fields.push(s.name); }
+      if(s && s.name && !seen.has(s.name)){ seen.add(s.name); depts.push(s); }
     });
     const selfName=(i.name||"").toLowerCase();
-    const cards=fields.slice(0,4).map(f=>{
-      const e=sfIdx[f]; if(!e) return "";
+    const cards=depts.slice(0,4).map(s=>{
+      const f=s.name, e=sfIdx[f]; if(!e) return "";
       const logos=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==selfName).slice(0,4);
       const logoHtml=logos.length
         ? `<div class="pfrow"><span class="pflab">Peers leading here</span><span class="pfvals">${logos.map(l=>`<span class="pflogo">${esc(l.org)} <i>${nf(l.br)}</i></span>`).join("")}</span></div>` : "";
-      const w=(e.wins||[])[0];
-      const winHtml=w?`<div class="pfwin">${w.id?`<a href="${esc(w.id)}" target="_blank" rel="noopener">`:``}<b>${esc(w.venue||"")}</b>${w.cites?` &middot; ${nf(w.cites)} cites`:``}${w.org?` &middot; ${esc(w.org)}`:``}${w.id?`</a>`:``}<span class="pft">${esc((w.title||"").slice(0,80))}</span></div>`:"";
+      // prefer the per-department matched win; fall back to the field's global most-cited
+      const mw=s.win, w=mw||((e.wins||[])[0]);
+      const tag=(mw&&mw.matched)
+        ? `<span class="pfmatch" title="Chosen because its topic overlaps this department&rsquo;s own recent papers${mw.terms&&mw.terms.length?' ('+mw.terms.map(esc).join(', ')+')':''}">&#9733; matches their work</span>` : "";
+      const winHtml=w?`<div class="pfwin">${w.id?`<a href="${esc(w.id)}" target="_blank" rel="noopener">`:``}<b>${esc(w.venue||"")}</b>${w.cites?` &middot; ${nf(w.cites)} cites`:``}${w.org?` &middot; ${esc(w.org)}`:``}${w.id?`</a>`:``}${tag}<span class="pft">${esc((w.title||"").slice(0,80))}</span></div>`:"";
       return `<div class="pfcard">
         <div class="pfhead"><span class="pffield">${esc(f)}</span>
           <span class="pfstat">${e.share_pct}% of all BioRender use &middot; #${e.rank} field &middot; ${nf(e.n_orgs)} orgs</span></div>
@@ -2155,9 +2114,9 @@ function drawDrawer(i){
     }).join("");
     if(cards.trim())
       peerFieldHtml=`<div class="sec" id="sec-peerfield"><h4>How peers in these fields use BioRender</h4>
-        <div class="pfnote">Category-level proof: for each of this org&rsquo;s departments, how big a slice of <b>all</b> BioRender usage that field is, the organisations that lead in it (your head-to-head), and a real, most-cited BioRender paper from the field. Use it to tell one department that its counterparts elsewhere already rely on BioRender.</div>
+        <div class="pfnote">Category-level proof: for each of this org&rsquo;s departments, how big a slice of <b>all</b> BioRender usage that field is, the organisations that lead in it (your head-to-head), and a real BioRender paper from the field &mdash; picked, where possible, to match what this department itself publishes (&#9733;). Use it to tell one department that its counterparts elsewhere already rely on BioRender.</div>
         ${cards}
-        <div class="srcnote">Shares and logos aggregated across all mapped orgs (OpenAlex field tags + BioRender full-text credit); wins are the field&rsquo;s most-cited BioRender papers, last ~2 years.</div></div>`;
+        <div class="srcnote">Shares and logos aggregated across all mapped orgs (OpenAlex field tags + BioRender full-text credit); wins are real BioRender papers in the field, matched to the department&rsquo;s own recent topics where there is overlap, else the field&rsquo;s most-cited.</div></div>`;
   }
 
   /* ---------- wins / peer proof (association, not proven causation) ---------- */
@@ -2708,7 +2667,6 @@ function initResizer(id,panel,side){
       const t=document.getElementById(a.getAttribute("data-go"));
       if(t) t.scrollIntoView({behavior:"smooth",block:"start"});
     });
-    renderByField();   // populate the general "BioRender by field" reference
   renderRaises();    // populate the net-new "Fresh capital raises" (Form D) list
     // close the search dropdown on an outside click
     document.addEventListener("click",e=>{ const w=document.getElementById("railSearchWrap");

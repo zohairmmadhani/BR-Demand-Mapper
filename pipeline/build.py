@@ -459,6 +459,7 @@ EPMC_PEN = {}
 DEPT_PAPERS = {}
 FIELD_WINS = {}
 DEPT_WINS = {}
+PHARMA_HEADCOUNT = {}
 
 _WIN_STOP = set((
     "the a an of and or to in for with on by from into within via using use study "
@@ -791,6 +792,14 @@ def roi_sample(i):
                                   + i.get("n_ct_trials", 0) * e["seats_per_trial"])
         current_seats = min(round((i["biorender_mentions"] or 0) * spp), addressable_seats)
         seats_source = "estimate"
+    # ---- PHARMA: published authors are only the research tip of the workforce.
+    # Where the company's SEC annual report gives total employees, size on
+    # employees x an editable figure-maker share; published researchers = floor.
+    published_seats, hc = addressable_seats, PHARMA_HEADCOUNT.get(i.get("ror_id"))
+    if hc and i["segment"].startswith("Company"):
+        est = int(round(hc["employees"] * e["pharma_figure_maker_share"]))
+        if est > addressable_seats and e["pharma_headcount_sizing_on"]:
+            addressable_seats, seats_source = est, "headcount"
     headroom_seats = max(addressable_seats - current_seats, 0)
 
     # ---- SEAT PRICE = BioRender's published list price (no premium, no discount)
@@ -798,7 +807,9 @@ def roi_sample(i):
     # health system (not academic medical centres). Everyone else = academic rate.
     industry_priced = i["segment"].startswith("Company") or is_for_profit_health(i)
     seat_mo = e["industry_seat_usd_mo"] if industry_priced else e["academic_seat_usd_mo"]
-    seat_yr = seat_mo * 12
+    # China: list price scaled by an editable realisation factor (seat counts unchanged)
+    price_factor = e["china_price_factor"] if (i.get("country") == "China") else 1.0
+    seat_yr = seat_mo * 12 * price_factor
     seat_tam_usd = round(addressable_seats * seat_yr)
     current_arr_usd = round(current_seats * seat_yr)
     expansion_arr_usd = round(headroom_seats * seat_yr)   # headline: seats we can win x list price
@@ -814,6 +825,13 @@ def roi_sample(i):
             # seat model
             "addressable_seats": addressable_seats, "current_seats": current_seats,
             "headroom_seats": headroom_seats, "seats_source": seats_source,
+            "published_seats": published_seats,
+            "headcount": ({"employees": hc["employees"], "share": e["pharma_figure_maker_share"],
+                           "form": hc.get("form"), "filed": hc.get("filed"), "url": hc.get("url"),
+                           "quote": hc.get("quote"), "applied": seats_source == "headcount",
+                           "est_seats": int(round(hc["employees"] * e["pharma_figure_maker_share"]))}
+                          if hc and i["segment"].startswith("Company") else None),
+            "price_factor": price_factor,
             "seat_price_mo_usd": seat_mo, "seat_price_yr_usd": round(seat_yr),
             "seat_tam_usd": seat_tam_usd, "current_arr_usd": current_arr_usd,
             "expansion_arr_usd": expansion_arr_usd,
@@ -1461,7 +1479,7 @@ def main():
     # popup as a "not scored" line) but is NOT a demand factor — the score ranks DEMAND
     # only. Compute the ROI here for display; it is intentionally never added to `raw`,
     # so it cannot enter the percentile blend, the score, or its breakdown.
-    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS, DEPT_SEATS, DEPT_WINS
+    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS, DEPT_SEATS, DEPT_WINS, PHARMA_HEADCOUNT
     DEPT_SEATS = load("dept_seats.json", required=False) or {}
     if DEPT_SEATS:
         _nds = sum(1 for v in DEPT_SEATS.values() if v.get("done"))
@@ -1469,6 +1487,7 @@ def main():
     FIELD_WINS = load("field_wins.json", required=False) or {}
     DEPT_PAPERS = load("dept_papers.json", required=False) or {}
     DEPT_WINS = load("dept_wins.json", required=False) or {}
+    PHARMA_HEADCOUNT = load("pharma_headcount.json", required=False) or {}
     if FIELD_WINS and DEPT_PAPERS:
         _ndp = sum(1 for v in DEPT_PAPERS.values() if (v.get("depts")))
         print(f"  field wins: {len(FIELD_WINS)} fields; dept papers: {_ndp} orgs for semantic case-study matching")

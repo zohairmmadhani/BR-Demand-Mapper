@@ -467,6 +467,24 @@ ECONOMICS = {
                  "capital raised: ~$600K of raised capital per BioRender-relevant scientific seat (funds a "
                  "few years of runway; only a fraction of staff make figures). Editable. Kept in a SEPARATE "
                  "net-new estimate — never folded into the author-headcount seat-expansion total."},
+    "china_price_factor": {"value": 0.5,
+        "basis": "CHINA ONLY. Share of BioRender's list seat price assumed realisable in mainland China. No "
+                 "public source for BioRender's China pricing, discounting or free-tier use was found, so this "
+                 "is a placeholder: 0.5 = half of list. It reflects lower regional software pricing plus "
+                 "procurement and payment friction for a foreign vendor. Seat counts are unchanged; only the "
+                 "dollars are scaled. Set to 1.0 to price China at full list. Editable."},
+    "pharma_headcount_sizing_on": {"value": 0,
+        "basis": "PHARMA ONLY. 0 = off (default): pharma seats are published researchers, the same rule as "
+                 "every other org, and the employee-based estimate is shown as context only. 1 = size pharma "
+                 "on total employees x pharma_figure_maker_share. Editable."},
+    "pharma_figure_maker_share": {"value": 0.10,
+        "basis": "PHARMA ONLY. Share of a pharma company's total employees who make scientific figures. Paper "
+                 "authors capture only discovery scientists; medical affairs, regulatory, clinical and investor "
+                 "teams make figures that never reach a journal. Total employees come from the company's own SEC "
+                 "annual report (quoted sentence + link kept). Reference points from those filings: Novo Nordisk's "
+                 "R&D organisation is ~14% of staff (10,000 of 69,505); 17% of BioNTech staff hold a doctorate "
+                 "(1,310 of 7,807). 10% sits below both because not everyone in R&D draws figures. Applied only "
+                 "when it exceeds the published-researcher count, which stays as the floor. Editable."},
     "seats_per_trial": {"value": 4,
         "basis": "Figure-making team seats implied per active complex-modality trial program — the only size "
                  "signal for pipeline-only pharma subs with no papers of their own (regulatory / medical-affairs "

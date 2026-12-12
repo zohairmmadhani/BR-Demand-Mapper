@@ -117,7 +117,7 @@ def _unique_authors(ror, sid, extra=None):
     subfield `sid` (optionally + `extra` filter). Returns ({author: n_papers},
     n_works, capped)."""
     filt = ("authorships.institutions.ror:%s,primary_topic.subfield.id:%s,"
-            "from_publication_date:%s,concepts.id:%s" % (rollup.q(ror), sid, WIN12, BIOMED))
+            "from_publication_date:%s,%s" % (rollup.q(ror), sid, WIN12, rollup.field(ror, "concepts.id:" + BIOMED)))
     mem = rollup.members(ror)
     if extra:
         filt += "," + extra

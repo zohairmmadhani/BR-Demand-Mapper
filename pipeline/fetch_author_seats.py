@@ -79,8 +79,8 @@ def _get(filt, page, tries=6):
 def _unique_authors(ror, extra=None):
     """Distinct OpenAlex author ids affiliated with `ror` on the org's last-12mo
     biomedical works (optionally + `extra` filter). Returns (key_set, n_works)."""
-    filt = "authorships.institutions.ror:%s,from_publication_date:%s,concepts.id:%s" % (
-        rollup.q(ror), _window_start(), BIOMED)
+    filt = "authorships.institutions.ror:%s,from_publication_date:%s,%s" % (
+        rollup.q(ror), _window_start(), rollup.field(ror, "concepts.id:" + BIOMED))
     mem = rollup.members(ror)
     if extra:
         filt += "," + extra

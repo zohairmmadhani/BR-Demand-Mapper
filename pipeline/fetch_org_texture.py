@@ -65,8 +65,8 @@ def _get(params, tries=6):
 
 
 def _base(ror):
-    return "authorships.institutions.ror:%s,from_publication_date:%s,concepts.id:%s" % (
-        rollup.q(ror), _window_start(), BIOMED)
+    return "authorships.institutions.ror:%s,from_publication_date:%s,%s" % (
+        rollup.q(ror), _window_start(), rollup.field(ror, "concepts.id:" + BIOMED))
 
 
 def _count(filt):

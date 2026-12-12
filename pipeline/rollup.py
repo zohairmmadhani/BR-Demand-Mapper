@@ -22,3 +22,12 @@ def q(ror, bare=False):
     if bare:
         ids = [(x or "").rstrip("/").split("/")[-1] for x in ids]
     return "|".join(ids)
+
+
+def field(ror, default):
+    """Field clause for an OpenAlex works filter. Everyone else is limited to
+    biology + medicine papers (`default`, a `concepts.id:` clause) because a
+    university also has physicists and historians. A pinned pharma company IS the
+    filter — its statisticians, chemists and health economists all work on drugs —
+    so it gets a clause that matches every field."""
+    return "is_paratext:false" if ror in _BY else default

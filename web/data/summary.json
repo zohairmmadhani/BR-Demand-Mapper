@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T00:12:47",
+  "generated_at": "2026-12-12T00:54:39",
   "window": {
     "start": "2023-12-14",
     "end": "2026-12-12",
@@ -18,7 +18,7 @@
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 857627010
+    "opportunity_size_usd": 868147500
   },
   "tiers": [
     {
@@ -26,28 +26,28 @@
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
       "count": 296,
-      "opportunity_size_usd": 374839830
+      "opportunity_size_usd": 383268420
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
       "count": 125,
-      "opportunity_size_usd": 72366930
+      "opportunity_size_usd": 73416870
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
       "count": 768,
-      "opportunity_size_usd": 410420250
+      "opportunity_size_usd": 411462210
     }
   ],
   "segment_stats": {
     "_all": {
       "n": 1189,
       "hot_rate": 24.9,
-      "median_deal_usd": 204120,
+      "median_deal_usd": 209160,
       "mean_nih_usd": 14528194,
       "pct_funded": 9.9,
       "pct_accelerating": 68.0,
@@ -5998,11 +5998,11 @@
   "private_radar_ma_net_new": 82,
   "subfield_index": {
     "Molecular Biology": {
-      "br_total": 7316,
-      "share_pct": 28.6,
+      "br_total": 7337,
+      "share_pct": 28.7,
       "rank": 1,
-      "n_fields": 93,
-      "n_orgs": 632,
+      "n_fields": 94,
+      "n_orgs": 634,
       "logos": [
         {
           "org": "Harvard University",
@@ -6096,11 +6096,11 @@
       ]
     },
     "Oncology": {
-      "br_total": 3582,
+      "br_total": 3579,
       "share_pct": 14.0,
       "rank": 2,
-      "n_fields": 93,
-      "n_orgs": 477,
+      "n_fields": 94,
+      "n_orgs": 475,
       "logos": [
         {
           "org": "Harvard University",
@@ -6194,11 +6194,11 @@
       ]
     },
     "Immunology": {
-      "br_total": 1720,
+      "br_total": 1725,
       "share_pct": 6.7,
       "rank": 3,
-      "n_fields": 93,
-      "n_orgs": 312,
+      "n_fields": 94,
+      "n_orgs": 313,
       "logos": [
         {
           "org": "Harvard University",
@@ -6297,7 +6297,7 @@
       "br_total": 1629,
       "share_pct": 6.4,
       "rank": 4,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 394,
       "logos": [
         {
@@ -6392,11 +6392,11 @@
       ]
     },
     "Genetics": {
-      "br_total": 1274,
+      "br_total": 1271,
       "share_pct": 5.0,
       "rank": 5,
-      "n_fields": 93,
-      "n_orgs": 337,
+      "n_fields": 94,
+      "n_orgs": 335,
       "logos": [
         {
           "org": "Harvard University",
@@ -6498,7 +6498,7 @@
       "br_total": 1100,
       "share_pct": 4.3,
       "rank": 6,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 280,
       "logos": [
         {
@@ -6595,7 +6595,7 @@
       "br_total": 1051,
       "share_pct": 4.1,
       "rank": 7,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 311,
       "logos": [
         {
@@ -6687,11 +6687,11 @@
       ]
     },
     "Surgery": {
-      "br_total": 876,
+      "br_total": 874,
       "share_pct": 3.4,
       "rank": 8,
-      "n_fields": 93,
-      "n_orgs": 308,
+      "n_fields": 94,
+      "n_orgs": 306,
       "logos": [
         {
           "org": "Shanghai Jiao Tong University",
@@ -6787,11 +6787,11 @@
       ]
     },
     "Cancer Research": {
-      "br_total": 751,
+      "br_total": 750,
       "share_pct": 2.9,
       "rank": 9,
-      "n_fields": 93,
-      "n_orgs": 187,
+      "n_fields": 94,
+      "n_orgs": 186,
       "logos": [
         {
           "org": "Dana-Farber Cancer Institute",
@@ -6889,7 +6889,7 @@
       "br_total": 721,
       "share_pct": 2.8,
       "rank": 10,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 240,
       "logos": [
         {
@@ -6988,7 +6988,7 @@
       "br_total": 595,
       "share_pct": 2.3,
       "rank": 11,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 235,
       "logos": [
         {
@@ -7082,7 +7082,7 @@
       "br_total": 539,
       "share_pct": 2.1,
       "rank": 12,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 134,
       "logos": [
         {
@@ -7177,7 +7177,7 @@
       "br_total": 530,
       "share_pct": 2.1,
       "rank": 13,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 176,
       "logos": [
         {
@@ -7278,7 +7278,7 @@
       "br_total": 356,
       "share_pct": 1.4,
       "rank": 14,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 136,
       "logos": [
         {
@@ -7379,7 +7379,7 @@
       "br_total": 327,
       "share_pct": 1.3,
       "rank": 15,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 96,
       "logos": [
         {
@@ -7480,7 +7480,7 @@
       "br_total": 320,
       "share_pct": 1.3,
       "rank": 16,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 125,
       "logos": [
         {
@@ -7579,7 +7579,7 @@
       "br_total": 262,
       "share_pct": 1.0,
       "rank": 17,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 105,
       "logos": [
         {
@@ -7674,7 +7674,7 @@
       "br_total": 262,
       "share_pct": 1.0,
       "rank": 18,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 105,
       "logos": [
         {
@@ -7772,7 +7772,7 @@
       "br_total": 245,
       "share_pct": 1.0,
       "rank": 19,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 114,
       "logos": [
         {
@@ -7871,7 +7871,7 @@
       "br_total": 204,
       "share_pct": 0.8,
       "rank": 20,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 79,
       "logos": [
         {
@@ -7974,7 +7974,7 @@
       "br_total": 186,
       "share_pct": 0.7,
       "rank": 21,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 74,
       "logos": [
         {
@@ -8067,11 +8067,11 @@
       ]
     },
     "Rheumatology": {
-      "br_total": 162,
+      "br_total": 164,
       "share_pct": 0.6,
       "rank": 22,
-      "n_fields": 93,
-      "n_orgs": 72,
+      "n_fields": 94,
+      "n_orgs": 74,
       "logos": [
         {
           "org": "Karolinska Institutet",
@@ -8166,11 +8166,11 @@
       ]
     },
     "Cell Biology": {
-      "br_total": 162,
+      "br_total": 161,
       "share_pct": 0.6,
       "rank": 23,
-      "n_fields": 93,
-      "n_orgs": 78,
+      "n_fields": 94,
+      "n_orgs": 77,
       "logos": [
         {
           "org": "Centre National de la Recherche Scientifique",
@@ -8269,7 +8269,7 @@
       "br_total": 147,
       "share_pct": 0.6,
       "rank": 24,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 59,
       "logos": [
         {
@@ -8365,7 +8365,7 @@
       "br_total": 97,
       "share_pct": 0.4,
       "rank": 25,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 51,
       "logos": [
         {
@@ -8465,7 +8465,7 @@
       "br_total": 86,
       "share_pct": 0.3,
       "rank": 26,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 29,
       "logos": [
         {
@@ -8563,7 +8563,7 @@
       "br_total": 85,
       "share_pct": 0.3,
       "rank": 27,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 43,
       "logos": [
         {
@@ -8661,7 +8661,7 @@
       "br_total": 81,
       "share_pct": 0.3,
       "rank": 28,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 40,
       "logos": [
         {
@@ -8752,7 +8752,7 @@
       "br_total": 80,
       "share_pct": 0.3,
       "rank": 29,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 53,
       "logos": [
         {
@@ -8847,7 +8847,7 @@
       "br_total": 77,
       "share_pct": 0.3,
       "rank": 30,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 28,
       "logos": [
         {
@@ -8948,7 +8948,7 @@
       "br_total": 54,
       "share_pct": 0.2,
       "rank": 31,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 36,
       "logos": [
         {
@@ -9049,7 +9049,7 @@
       "br_total": 54,
       "share_pct": 0.2,
       "rank": 32,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 31,
       "logos": [
         {
@@ -9148,7 +9148,7 @@
       "br_total": 49,
       "share_pct": 0.2,
       "rank": 33,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 34,
       "logos": [
         {
@@ -9243,7 +9243,7 @@
       "br_total": 45,
       "share_pct": 0.2,
       "rank": 34,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 19,
       "logos": [
         {
@@ -9344,7 +9344,7 @@
       "br_total": 36,
       "share_pct": 0.1,
       "rank": 35,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 24,
       "logos": [
         {
@@ -9441,7 +9441,7 @@
       "br_total": 36,
       "share_pct": 0.1,
       "rank": 36,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 19,
       "logos": [
         {
@@ -9544,7 +9544,7 @@
       "br_total": 34,
       "share_pct": 0.1,
       "rank": 37,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 27,
       "logos": [
         {
@@ -9637,7 +9637,7 @@
       "br_total": 27,
       "share_pct": 0.1,
       "rank": 38,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 19,
       "logos": [
         {
@@ -9730,7 +9730,7 @@
       "br_total": 24,
       "share_pct": 0.1,
       "rank": 39,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 13,
       "logos": [
         {
@@ -9824,7 +9824,7 @@
       "br_total": 22,
       "share_pct": 0.1,
       "rank": 40,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 14,
       "logos": [
         {
@@ -9919,7 +9919,7 @@
       "br_total": 20,
       "share_pct": 0.1,
       "rank": 41,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 14,
       "logos": [
         {
@@ -10022,7 +10022,7 @@
       "br_total": 19,
       "share_pct": 0.1,
       "rank": 42,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 11,
       "logos": [
         {
@@ -10113,7 +10113,7 @@
       "br_total": 18,
       "share_pct": 0.1,
       "rank": 43,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 11,
       "logos": [
         {
@@ -10208,7 +10208,7 @@
       "br_total": 17,
       "share_pct": 0.1,
       "rank": 44,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 11,
       "logos": [
         {
@@ -10306,7 +10306,7 @@
       "br_total": 16,
       "share_pct": 0.1,
       "rank": 45,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 15,
       "logos": [
         {
@@ -10403,7 +10403,7 @@
       "br_total": 16,
       "share_pct": 0.1,
       "rank": 46,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 9,
       "logos": [
         {
@@ -10498,7 +10498,7 @@
       "br_total": 16,
       "share_pct": 0.1,
       "rank": 47,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 12,
       "logos": [
         {
@@ -10601,7 +10601,7 @@
       "br_total": 14,
       "share_pct": 0.1,
       "rank": 48,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 10,
       "logos": [
         {
@@ -10702,7 +10702,7 @@
       "br_total": 14,
       "share_pct": 0.1,
       "rank": 49,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 11,
       "logos": [
         {
@@ -10799,7 +10799,7 @@
       "br_total": 14,
       "share_pct": 0.1,
       "rank": 50,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 7,
       "logos": [
         {
@@ -10891,7 +10891,7 @@
       "br_total": 13,
       "share_pct": 0.1,
       "rank": 51,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 10,
       "logos": [
         {
@@ -10994,7 +10994,7 @@
       "br_total": 13,
       "share_pct": 0.1,
       "rank": 52,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 9,
       "logos": [
         {
@@ -11087,7 +11087,7 @@
       "br_total": 11,
       "share_pct": 0.0,
       "rank": 53,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 10,
       "logos": [
         {
@@ -11186,7 +11186,7 @@
       "br_total": 11,
       "share_pct": 0.0,
       "rank": 54,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 8,
       "logos": [
         {
@@ -11289,7 +11289,7 @@
       "br_total": 10,
       "share_pct": 0.0,
       "rank": 55,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 10,
       "logos": [
         {
@@ -11392,7 +11392,7 @@
       "br_total": 9,
       "share_pct": 0.0,
       "rank": 56,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 5,
       "logos": [
         {
@@ -11473,7 +11473,7 @@
       "br_total": 9,
       "share_pct": 0.0,
       "rank": 57,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 5,
       "logos": [
         {
@@ -11556,7 +11556,7 @@
       "br_total": 8,
       "share_pct": 0.0,
       "rank": 58,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 7,
       "logos": [
         {
@@ -11654,7 +11654,7 @@
       "br_total": 8,
       "share_pct": 0.0,
       "rank": 59,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 3,
       "logos": [
         {
@@ -11730,7 +11730,7 @@
       "br_total": 7,
       "share_pct": 0.0,
       "rank": 60,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 5,
       "logos": [
         {
@@ -11814,7 +11814,7 @@
       "br_total": 7,
       "share_pct": 0.0,
       "rank": 61,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 6,
       "logos": [
         {
@@ -11905,7 +11905,7 @@
       "br_total": 7,
       "share_pct": 0.0,
       "rank": 62,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 6,
       "logos": [
         {
@@ -11986,7 +11986,7 @@
       "br_total": 6,
       "share_pct": 0.0,
       "rank": 63,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 5,
       "logos": [
         {
@@ -12065,7 +12065,7 @@
       "br_total": 6,
       "share_pct": 0.0,
       "rank": 64,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 6,
       "logos": [
         {
@@ -12159,7 +12159,7 @@
       "br_total": 6,
       "share_pct": 0.0,
       "rank": 65,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 3,
       "logos": [
         {
@@ -12238,7 +12238,7 @@
       "br_total": 5,
       "share_pct": 0.0,
       "rank": 66,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 4,
       "logos": [
         {
@@ -12317,7 +12317,7 @@
       "br_total": 5,
       "share_pct": 0.0,
       "rank": 67,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 5,
       "logos": [
         {
@@ -12404,7 +12404,7 @@
       "br_total": 5,
       "share_pct": 0.0,
       "rank": 68,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 4,
       "logos": [
         {
@@ -12490,7 +12490,7 @@
       "br_total": 5,
       "share_pct": 0.0,
       "rank": 69,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 4,
       "logos": [
         {
@@ -12575,7 +12575,7 @@
       "br_total": 4,
       "share_pct": 0.0,
       "rank": 70,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 4,
       "logos": [
         {
@@ -12654,7 +12654,7 @@
       "br_total": 4,
       "share_pct": 0.0,
       "rank": 71,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 3,
       "logos": [
         {
@@ -12729,7 +12729,7 @@
       "br_total": 4,
       "share_pct": 0.0,
       "rank": 72,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 4,
       "logos": [
         {
@@ -12809,7 +12809,7 @@
       "br_total": 4,
       "share_pct": 0.0,
       "rank": 73,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 4,
       "logos": [
         {
@@ -12893,7 +12893,7 @@
       "br_total": 4,
       "share_pct": 0.0,
       "rank": 74,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 1,
       "logos": [
         {
@@ -12959,7 +12959,7 @@
       "br_total": 4,
       "share_pct": 0.0,
       "rank": 75,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 1,
       "logos": [
         {
@@ -13029,7 +13029,7 @@
       "br_total": 3,
       "share_pct": 0.0,
       "rank": 76,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 3,
       "logos": [
         {
@@ -13103,7 +13103,7 @@
       "br_total": 3,
       "share_pct": 0.0,
       "rank": 77,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 3,
       "logos": [
         {
@@ -13184,7 +13184,7 @@
       "br_total": 3,
       "share_pct": 0.0,
       "rank": 78,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 3,
       "logos": [
         {
@@ -13264,7 +13264,7 @@
       "br_total": 3,
       "share_pct": 0.0,
       "rank": 79,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 3,
       "logos": [
         {
@@ -13341,11 +13341,83 @@
         }
       ]
     },
-    "Biochemistry": {
+    "Drug Discovery": {
       "br_total": 3,
       "share_pct": 0.0,
       "rank": 80,
-      "n_fields": 93,
+      "n_fields": 94,
+      "n_orgs": 3,
+      "logos": [
+        {
+          "org": "Amity University",
+          "br": 1
+        },
+        {
+          "org": "Nitte University",
+          "br": 1
+        },
+        {
+          "org": "AstraZeneca",
+          "br": 1
+        }
+      ],
+      "wins": [
+        {
+          "title": "Leveraging network pharmacology for drug discovery: Integrative approaches and emerging insights",
+          "year": 2025,
+          "cites": 98,
+          "venue": "Medicine in Drug Discovery",
+          "org": "Kean University",
+          "id": "https://doi.org/10.1016/j.medidd.2025.100220",
+          "type": "review",
+          "lead": "Supratik Kar",
+          "funders": []
+        },
+        {
+          "title": "Cancer chemoprevention: signaling pathways and strategic approaches",
+          "year": 2025,
+          "cites": 89,
+          "venue": "Signal Transduction and Targeted Therapy",
+          "org": "Heilongjiang University of Chinese Medicine",
+          "id": "https://doi.org/10.1038/s41392-025-02167-1",
+          "type": "review",
+          "lead": "Xijun Wang",
+          "funders": [
+            "Key Research and Development Program of Heilongjiang",
+            "National Natural Science Foundation of China"
+          ]
+        },
+        {
+          "title": "Network Pharmacology as a Tool to Investigate the Antioxidant and Anti-Inflammatory Potential of Plant Secondary Metabolites—A Review and Perspectives",
+          "year": 2025,
+          "cites": 87,
+          "venue": "International Journal of Molecular Sciences",
+          "org": "University of Łódź",
+          "id": "https://doi.org/10.3390/ijms26146678",
+          "type": "review",
+          "lead": "Radosław Zajdel",
+          "funders": []
+        },
+        {
+          "title": "From Serendipity to Precision: Integrating AI, Multi-Omics, and Human-Specific Models for Personalized Neuropsychiatric Care",
+          "year": 2025,
+          "cites": 65,
+          "venue": "Biomedicines",
+          "org": "University of Szeged",
+          "id": "https://doi.org/10.3390/biomedicines13010167",
+          "type": "review",
+          "lead": "Masaru Tanaka",
+          "funders": [
+            "Hungarian Research Network"
+          ]
+        }
+      ]
+    },
+    "Biochemistry": {
+      "br_total": 3,
+      "share_pct": 0.0,
+      "rank": 81,
+      "n_fields": 94,
       "n_orgs": 3,
       "logos": [
         {
@@ -13421,8 +13493,8 @@
     "Agronomy and Crop Science": {
       "br_total": 2,
       "share_pct": 0.0,
-      "rank": 81,
-      "n_fields": 93,
+      "rank": 82,
+      "n_fields": 94,
       "n_orgs": 2,
       "logos": [
         {
@@ -13492,8 +13564,8 @@
     "Oceanography": {
       "br_total": 2,
       "share_pct": 0.0,
-      "rank": 82,
-      "n_fields": 93,
+      "rank": 83,
+      "n_fields": 94,
       "n_orgs": 2,
       "logos": [
         {
@@ -13569,8 +13641,8 @@
     "Environmental Chemistry": {
       "br_total": 2,
       "share_pct": 0.0,
-      "rank": 83,
-      "n_fields": 93,
+      "rank": 84,
+      "n_fields": 94,
       "n_orgs": 2,
       "logos": [
         {
@@ -13642,79 +13714,11 @@
         }
       ]
     },
-    "Drug Discovery": {
-      "br_total": 2,
-      "share_pct": 0.0,
-      "rank": 84,
-      "n_fields": 93,
-      "n_orgs": 2,
-      "logos": [
-        {
-          "org": "Amity University",
-          "br": 1
-        },
-        {
-          "org": "Nitte University",
-          "br": 1
-        }
-      ],
-      "wins": [
-        {
-          "title": "Leveraging network pharmacology for drug discovery: Integrative approaches and emerging insights",
-          "year": 2025,
-          "cites": 98,
-          "venue": "Medicine in Drug Discovery",
-          "org": "Kean University",
-          "id": "https://doi.org/10.1016/j.medidd.2025.100220",
-          "type": "review",
-          "lead": "Supratik Kar",
-          "funders": []
-        },
-        {
-          "title": "Cancer chemoprevention: signaling pathways and strategic approaches",
-          "year": 2025,
-          "cites": 89,
-          "venue": "Signal Transduction and Targeted Therapy",
-          "org": "Heilongjiang University of Chinese Medicine",
-          "id": "https://doi.org/10.1038/s41392-025-02167-1",
-          "type": "review",
-          "lead": "Xijun Wang",
-          "funders": [
-            "Key Research and Development Program of Heilongjiang",
-            "National Natural Science Foundation of China"
-          ]
-        },
-        {
-          "title": "Network Pharmacology as a Tool to Investigate the Antioxidant and Anti-Inflammatory Potential of Plant Secondary Metabolites—A Review and Perspectives",
-          "year": 2025,
-          "cites": 87,
-          "venue": "International Journal of Molecular Sciences",
-          "org": "University of Łódź",
-          "id": "https://doi.org/10.3390/ijms26146678",
-          "type": "review",
-          "lead": "Radosław Zajdel",
-          "funders": []
-        },
-        {
-          "title": "From Serendipity to Precision: Integrating AI, Multi-Omics, and Human-Specific Models for Personalized Neuropsychiatric Care",
-          "year": 2025,
-          "cites": 65,
-          "venue": "Biomedicines",
-          "org": "University of Szeged",
-          "id": "https://doi.org/10.3390/biomedicines13010167",
-          "type": "review",
-          "lead": "Masaru Tanaka",
-          "funders": [
-            "Hungarian Research Network"
-          ]
-        }
-      ]
-    },
     "Physiology": {
       "br_total": 2,
       "share_pct": 0.0,
       "rank": 85,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 2,
       "logos": [
         {
@@ -13791,7 +13795,7 @@
       "br_total": 2,
       "share_pct": 0.0,
       "rank": 86,
-      "n_fields": 93,
+      "n_fields": 94,
       "n_orgs": 2,
       "logos": [
         {
@@ -13866,11 +13870,25 @@
         }
       ]
     },
+    "Organic Chemistry": {
+      "br_total": 2,
+      "share_pct": 0.0,
+      "rank": 87,
+      "n_fields": 94,
+      "n_orgs": 1,
+      "logos": [
+        {
+          "org": "AstraZeneca",
+          "br": 2
+        }
+      ],
+      "wins": []
+    },
     "Sociology and Political Science": {
       "br_total": 1,
       "share_pct": 0.0,
-      "rank": 87,
-      "n_fields": 93,
+      "rank": 88,
+      "n_fields": 94,
       "n_orgs": 1,
       "logos": [
         {
@@ -13934,8 +13952,8 @@
     "Anesthesiology and Pain Medicine": {
       "br_total": 1,
       "share_pct": 0.0,
-      "rank": 88,
-      "n_fields": 93,
+      "rank": 89,
+      "n_fields": 94,
       "n_orgs": 1,
       "logos": [
         {
@@ -14005,8 +14023,8 @@
     "Atomic and Molecular Physics, and Optics": {
       "br_total": 1,
       "share_pct": 0.0,
-      "rank": 89,
-      "n_fields": 93,
+      "rank": 90,
+      "n_fields": 94,
       "n_orgs": 1,
       "logos": [
         {
@@ -14076,8 +14094,8 @@
     "Orthodontics": {
       "br_total": 1,
       "share_pct": 0.0,
-      "rank": 90,
-      "n_fields": 93,
+      "rank": 91,
+      "n_fields": 94,
       "n_orgs": 1,
       "logos": [
         {
@@ -14139,8 +14157,8 @@
     "Experimental and Cognitive Psychology": {
       "br_total": 1,
       "share_pct": 0.0,
-      "rank": 91,
-      "n_fields": 93,
+      "rank": 92,
+      "n_fields": 94,
       "n_orgs": 1,
       "logos": [
         {
@@ -14204,8 +14222,8 @@
     "Computer Vision and Pattern Recognition": {
       "br_total": 1,
       "share_pct": 0.0,
-      "rank": 92,
-      "n_fields": 93,
+      "rank": 93,
+      "n_fields": 94,
       "n_orgs": 1,
       "logos": [
         {
@@ -14270,8 +14288,8 @@
     "Condensed Matter Physics": {
       "br_total": 1,
       "share_pct": 0.0,
-      "rank": 93,
-      "n_fields": 93,
+      "rank": 94,
+      "n_fields": 94,
       "n_orgs": 1,
       "logos": [
         {
@@ -14428,12 +14446,12 @@
     }
   },
   "supply_demand": {
-    "demand_figures_per_year": 10027728,
+    "demand_figures_per_year": 10056216,
     "supply_figures_per_year": 240000,
     "illustrator_capacity_per_year": 240000,
-    "delta_figures_per_year": 9787728,
-    "demand_supply_ratio": 41.8,
-    "illustrator_years_of_work_on_map": 83564,
+    "delta_figures_per_year": 9816216,
+    "demand_supply_ratio": 41.9,
+    "illustrator_years_of_work_on_map": 83802,
     "active_illustrators": 2000,
     "graduates_per_year": 75,
     "accelerating_orgs": 809,

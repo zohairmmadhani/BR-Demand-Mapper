@@ -1506,6 +1506,8 @@ def main():
         # Pinned pharma parents have no Europe PMC enrichment row; take their paper
         # counts from the OpenAlex texture scrape (12-month counts) instead.
         _tx = ORG_TEXTURE.get(i.get("ror_id")) or {}
+        if i.get("ror_id") in _par_rors:
+            i["all_fields"] = True          # pinned pharma: authors counted across every field
         if i.get("ror_id") in _par_rors and not (i.get("pub_volume") or 0) and _tx.get("all_works"):
             i["pub_volume"] = int(round(_tx["all_works"] * C.WINDOW_MONTHS / 12.0))
             i["biorender_mentions"] = int(_tx.get("br_works") or 0)

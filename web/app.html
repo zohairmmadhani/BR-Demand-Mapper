@@ -2364,10 +2364,14 @@ function drawDrawer(i){
   const oppSub = headSeats>0
     ? `~${nf(headSeats)} open seat${headSeats!==1?'s':''} &times; $${nf(seatYr)} / seat / yr <span class="v2-dim">(${(roi.price_factor!=null&&roi.price_factor<1)?`${Math.round(roi.price_factor*100)}% of BioRender&rsquo;s $${nf(seatMo)}/mo list &mdash; China price assumption, editable`:`BioRender&rsquo;s $${nf(seatMo)}/mo list`})</span>`
     : `no named seats to size yet`;
+  const oppHow = (headSeats>0 && src==="authors")
+    ? `<div class="v2-wm" style="margin-top:6px">${nf(addrSeats)} researchers who published in the last 12 months${i.all_fields?" (all fields, all offices)":" (biology &amp; medicine)"} &minus; ${nf(curSeats)} who already credited BioRender in a paper = ${nf(headSeats)} open seats. A count of named people, not a share of total employees.</div>`
+    : "";
   const oppHtml=`<div class="sec v2" id="sec-opp"><h4>Seat opportunity</h4>
     <div class="opphero">
       <div class="oppnum">$${nf(i.opportunity_size_usd)}<span>/yr</span></div>
       <div class="oppsub">${oppSub}</div>
+      ${oppHow}
     </div>
     ${oppBody}
     ${moneyChips?`<div class="v2-chips">${moneyChips}</div>`:""}

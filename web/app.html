@@ -938,6 +938,11 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 /* ---------- right panel v2: tiles ---------- */
 .sec.v2 h4{letter-spacing:.06em}
 .v2-dim{color:var(--ink-faint);font-weight:500}
+.v2-hi{color:var(--ink);font-weight:800}
+.v2-hi.g{color:#4ade80}.v2-hi.a{color:#fbbf24}.v2-hi.r{color:#f87171}
+.v2-wm b{color:var(--ink-soft)}
+.v2-mod{display:inline-block;padding:0 6px;border-radius:5px;background:rgba(251,191,36,.14);color:#fbbf24;font-weight:700;font-size:.92em}
+.oppsub b{color:var(--ink)}
 .v2-note{font-size:11.5px;line-height:1.5;color:var(--ink-faint);margin:7px 0 0}
 .v2-legend{display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;font-size:12.5px;color:var(--ink-soft);margin:10px 0 6px}
 .v2-legend span{white-space:nowrap}
@@ -965,7 +970,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .v2-fit.graphing{background:rgba(245,158,11,.15);color:#f59e0b}
 .v2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0 4px}
 .v2-stat{border-radius:8px;background:var(--chip);padding:7px 9px;min-width:0}
-.v2-stat b{display:block;font-size:17px;line-height:1.15;color:var(--ink)}
+.v2-stat span b.v2-in{display:inline;font-size:inherit;color:var(--ink-soft)}
+.v2-stat>b{display:block;font-size:17px;line-height:1.15;color:var(--ink)}
 .v2-stat span{display:block;font-size:11px;line-height:1.3;color:var(--ink-faint);margin-top:2px}
 .v2-line{font-size:12.5px;line-height:1.45;color:var(--ink-soft);margin-top:6px;overflow-wrap:anywhere}
 .v2-line b{color:var(--ink)}
@@ -1277,7 +1283,7 @@ function deptDeadlines(i, names){
     const what={"Publication":"results paper and figures","Investor":"data readout for investors","Regulatory / commercial":"regulatory and launch material"}[t.moment]||"results figures";
     const label=m<0?"Trial read out":(/completed/i.test(t.status||"")?"Trial completes":"Trial readout");
     push(n,{sort:m<0?(-m)*0.5:m, cls:(m<=12?"near":"far"), when:`${my(rd)}<small>${inMo(m)}</small>`,
-      html:`<b>${label}</b> &middot; ${esc(t.phase&&t.phase!=="Na"?t.phase:"trial")}${mods?` &middot; ${esc(mods)}`:""} &mdash; ${esc(cut(cond,60))} <span class="v2-dim">&rarr; ${what}${basis==="modality"?"; placed by modality":""}</span>${a(t.link)}`});
+      html:`<b>${label}</b> &middot; ${esc(t.phase&&t.phase!=="Na"?t.phase:"trial")}${mods?` <span class="v2-mod">${esc(mods)}</span>`:""} &mdash; ${esc(cut(cond,60))} <span class="v2-dim">&rarr; ${what}${basis==="modality"?"; placed by modality":""}</span>${a(t.link)}`});
   });
   (i.triggers||[]).forEach(t=>{
     if(t.type!=="preprint") return;
@@ -1292,7 +1298,7 @@ function deptDeadlines(i, names){
     const dueD=new Date(v1.getFullYear(), v1.getMonth()+6, 1), m=mo(dueD), nv=+e.n_versions||1, ld=pd(e.latest_date);
     const mods=t.modalities.map(shortModality).join(", ");
     push(n,{sort:Math.abs(m)+0.25, cls:(m<=6?"near":"far"), when:`~${my(dueD)}<small>${m<0?"journal version due":inMo(m)}</small>`,
-      html:`<b>Preprint${nv>1?` in revision (v${nv}${ld?`, ${my(ld)}`:""})`:""}</b> &middot; ${esc(mods)} &mdash; ${esc(cut(t.title,85))} <span class="v2-dim">&rarr; journal figures; posted ${my(v1)}${basis==="modality"?"; placed by modality":""}</span>${a(e.link||t.ref)}`});
+      html:`<b>Preprint${nv>1?` in revision (v${nv}${ld?`, ${my(ld)}`:""})`:""}</b> <span class="v2-mod">${esc(mods)}</span> &mdash; ${esc(cut(t.title,85))} <span class="v2-dim">&rarr; journal figures; posted ${my(v1)}${basis==="modality"?"; placed by modality":""}</span>${a(e.link||t.ref)}`});
   });
   return {byDept, more};
 }
@@ -2362,10 +2368,10 @@ function drawDrawer(i){
     oppBody=`<div class="v2-note"><b>~${nf(addrSeats)} seats</b> &mdash; estimated from ${nf(i.pub_volume||0)} papers; no author headcount available.</div>`;
   }
   const oppSub = headSeats>0
-    ? `~${nf(headSeats)} open seat${headSeats!==1?'s':''} &times; $${nf(seatYr)} / seat / yr <span class="v2-dim">(${(roi.price_factor!=null&&roi.price_factor<1)?`${Math.round(roi.price_factor*100)}% of BioRender&rsquo;s $${nf(seatMo)}/mo list &mdash; China price assumption, editable`:`BioRender&rsquo;s $${nf(seatMo)}/mo list`})</span>`
+    ? `<b>~${nf(headSeats)} open seat${headSeats!==1?'s':''}</b> &times; <b>$${nf(seatYr)}</b> / seat / yr <span class="v2-dim">(${(roi.price_factor!=null&&roi.price_factor<1)?`${Math.round(roi.price_factor*100)}% of BioRender&rsquo;s $${nf(seatMo)}/mo list &mdash; China price assumption, editable`:`BioRender&rsquo;s $${nf(seatMo)}/mo list`})</span>`
     : `no named seats to size yet`;
   const oppHow = (headSeats>0 && src==="authors")
-    ? `<div class="v2-wm" style="margin-top:6px">${nf(addrSeats)} researchers who published in the last 12 months${i.all_fields?" (all fields, all offices)":" (biology &amp; medicine)"} &minus; ${nf(curSeats)} who already credited BioRender in a paper = ${nf(headSeats)} open seats. A count of named people, not a share of total employees.</div>`
+    ? `<div class="v2-wm" style="margin-top:6px"><span class="v2-hi">${nf(addrSeats)}</span> researchers who published in the last 12 months${i.all_fields?" (all fields, all offices)":" (biology &amp; medicine)"} &minus; <span class="v2-hi g">${nf(curSeats)}</span> who already credited BioRender in a paper = <span class="v2-hi">${nf(headSeats)}</span> open seats. A count of named people, not a share of total employees.</div>`
     : "";
   const oppHtml=`<div class="sec v2" id="sec-opp"><h4>Seat opportunity</h4>
     <div class="opphero">
@@ -2408,14 +2414,14 @@ function drawDrawer(i){
   };
   const winLine=w=>{
     const role=w.led===true?`<b style="color:#4ade80">Led here</b>${w.org_author?` (${esc(w.org_author)})`:""}`:(w.led===false?`<b style="color:#fbbf24">Co-author only</b>${w.org_authors&&w.n_authors?` &mdash; ${nf(w.org_authors)} of ${nf(w.n_authors)} authors are from here${w.org_author?` (${esc(w.org_author)})`:""}`:""}`:"");
-    const meta=[role, w.cites?`${nf(w.cites)} citations`:"", (w.led!==true&&w.lead)?`paper lead: ${esc(w.lead)}`:"", (w.funders&&w.funders.length)?`funded by ${w.funders.slice(0,2).map(esc).join(", ")}`:""].filter(Boolean).join(" &middot; ");
+    const meta=[role, w.cites?`<span class="v2-hi g">${nf(w.cites)}</span> citations`:"", (w.led!==true&&w.lead)?`paper lead: ${esc(w.lead)}`:"", (w.funders&&w.funders.length)?`funded by ${w.funders.slice(0,2).map(esc).join(", ")}`:""].filter(Boolean).join(" &middot; ");
     return `<div class="v2-win"><b>${esc(w.venue||"Paper")}</b>${w.year?` ${w.year}`:""}${w.type==="review"?` <span class="v2-dim">review</span>`:""}${lnk(w.id)}<div class="v2-wt" title="${esc(w.title||"")}">${esc(cut(w.title,110))}</div>${meta?`<div class="v2-wm">${meta}</div>`:""}</div>`;
   };
   let deptHtml="";
   if(pen&&dtx&&depts.length){
     const onRows=onDepts.map(d=>{
       const q=d.seats, ow=(d.s.own_wins||[]).slice(0,1);
-      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<b>${nf(q.have)}</b> of ${nf(q.reach)} researchers`:`<b>${nf(d.s.br)}</b> papers credit BioRender`}</span></div>${q?meter(q.have,q.reach):""}${ow.map(winLine).join("")}`;
+      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<span class="v2-hi g">${nf(q.have)}</span> of ${nf(q.reach)} researchers`:`<span class="v2-hi g">${nf(d.s.br)}</span> papers credit BioRender`}</span></div>${q?meter(q.have,q.reach):""}${ow.map(winLine).join("")}`;
     }).join("");
     const anyOwn=onDepts.some(d=>(d.s.own_wins||[]).length);
     const onTile=onRows?`<div class="v2-tile on">
@@ -2427,7 +2433,7 @@ function drawDrawer(i){
     const openCards=openDepts.map(d=>{
       const q=d.seats, n=d.s.name, e=sfIdx[n]||{}, g=isGraphing(n), lines=[];
       const stats=[];
-      if(q){ stats.push([nf(q.open),"researchers not yet on BioRender (open seats)"]); stats.push([`${pctOf(q.have,q.reach)}%`,`on BioRender: ${nf(q.have)} of ${nf(q.reach)} researchers`]); }
+      if(q){ stats.push([nf(q.open),"researchers not yet on BioRender (open seats)"]); stats.push([`${pctOf(q.have,q.reach)}%`,`on BioRender: <b class="v2-in">${nf(q.have)} of ${nf(q.reach)}</b> researchers`]); }
       else { stats.push([nf(d.s.all),"papers, last 12 mo"]); stats.push([nf(d.s.br),"papers crediting BioRender"]); }
       if(q&&q.preprints>0) stats.push([nf(q.preprints),"preprints posted, last 12 mo"]);
       if(q&&q.reviews>0)   stats.push([nf(q.reviews),"review papers, last 12 mo"]);
@@ -2435,16 +2441,16 @@ function drawDrawer(i){
         lines.push(`Data-heavy field &mdash; charts and statistics plots dominate. BioRender Graphing covers these.`);
       } else {
         const figs=Math.round((d.s.all||0)*schemRate);
-        if(figs>=5) lines.push(`~<b>${nf(figs)}</b> schematic figures / yr &asymp; <b>${nf(figs*HAND_HOURS)} h</b> by hand<sup>*</sup>`);
+        if(figs>=5) lines.push(`~<b>${nf(figs)}</b> schematic figures / yr &asymp; <span class="v2-hi a">${nf(figs*HAND_HOURS)} h</span> by hand<sup>*</sup>`);
       }
       const logos=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==selfName).slice(0,3);
-      const peers=logos.length?`<div class="v2-sub">Same department elsewhere, on BioRender</div><div class="v2-line">${logos.map(l=>`<b>${esc(l.org)}</b> <span class="v2-dim">${nf(l.br)}</span>`).join(" &middot; ")}${e.n_orgs?` <span class="v2-dim">+${nf(Math.max(e.n_orgs-logos.length,0))} more orgs</span>`:""}<div class="v2-wm">Number = ${esc(n)} papers from that institution crediting BioRender, last 12 mo.</div></div>`:"";
+      const peers=logos.length?`<div class="v2-sub">Same department elsewhere, on BioRender</div><div class="v2-line">${logos.map(l=>`<b>${esc(l.org)}</b> <span class="v2-hi g">${nf(l.br)}</span>`).join(" &middot; ")}${e.n_orgs?` <span class="v2-dim">+${nf(Math.max(e.n_orgs-logos.length,0))} more orgs</span>`:""}<div class="v2-wm">Number = ${esc(n)} papers from that institution crediting BioRender, last 12 mo.</div></div>`:"";
       const mw=d.s.win, w=mw||((e.wins||[])[0]);
       let cs="";
       if(w){
         const why=(mw&&mw.matched)?`Closest in topic to this department&rsquo;s own recent papers${mw.terms&&mw.terms.length?` (${mw.terms.slice(0,4).map(esc).join(", ")})`:""}.`:`Most-cited ${esc(n)} paper crediting BioRender, last 2 years.`;
         const who=[w.org?esc(w.org):"", w.lead?`lead: ${esc(w.lead)}`:""].filter(Boolean).join(" &middot; ");
-        const out=[w.cites?`<b>${nf(w.cites)}</b> citations`:"", (w.funders&&w.funders.length)?`funded by ${w.funders.slice(0,2).map(esc).join(", ")}`:""].filter(Boolean).join(" &middot; ");
+        const out=[w.cites?`<span class="v2-hi g">${nf(w.cites)}</span> citations`:"", (w.funders&&w.funders.length)?`funded by ${w.funders.slice(0,2).map(esc).join(", ")}`:""].filter(Boolean).join(" &middot; ");
         cs=`<div class="v2-sub">Case study</div><div class="v2-case">
           <div class="v2-ct"><b>${esc(w.venue||"Paper")}</b>${w.year?` ${w.year}`:""}${w.type==="review"?` <span class="v2-dim">review</span>`:""}${lnk(w.id)}</div>
           <div class="v2-wt" title="${esc(w.title||"")}">${esc(cut(w.title,130))}</div>
@@ -2468,9 +2474,10 @@ function drawDrawer(i){
         <span class="ihtxt">${esc(ih.team)}. Faculty here can draw on in-house art.
         <a href="${esc(ih.source)}" target="_blank" rel="noopener">source</a></span></div>` : "";
     const nErrD=(i.n_biorender_corrections||0)+(i.n_figure_retractions||0), nCoD=i.n_coauthored_errors||0;
-    const errTile=(nErrD+nCoD)>0?`<div class="v2-tile er"><div class="v2-tl">Figure errors on record &middot; 36 mo</div><div class="v2-line">${[i.n_biorender_corrections?`<b>${nf(i.n_biorender_corrections)}</b> schematic correction${i.n_biorender_corrections!==1?'s':''}`:"", i.n_figure_retractions?`<b>${nf(i.n_figure_retractions)}</b> image-duplication retraction${i.n_figure_retractions!==1?'s':''}`:"", nCoD?`<b>${nf(nCoD)}</b> corrected paper${nCoD!==1?'s':''} co-authored`:""].filter(Boolean).join(" &middot; ")} <span class="v2-dim">&mdash; institution-wide; records below.</span></div></div>`:"";
+    const errTile=(nErrD+nCoD)>0?`<div class="v2-tile er"><div class="v2-tl">Figure errors on record &middot; 36 mo</div><div class="v2-line">${[i.n_biorender_corrections?`<span class="v2-hi r">${nf(i.n_biorender_corrections)}</span> schematic correction${i.n_biorender_corrections!==1?'s':''}`:"", i.n_figure_retractions?`<span class="v2-hi r">${nf(i.n_figure_retractions)}</span> image-duplication retraction${i.n_figure_retractions!==1?'s':''}`:"", nCoD?`<b>${nf(nCoD)}</b> corrected paper${nCoD!==1?'s':''} co-authored`:""].filter(Boolean).join(" &middot; ")} <span class="v2-dim">&mdash; institution-wide; records below.</span></div></div>`:"";
     const anyDue=openDepts.some(d=>(due.byDept[d.s.name]||[]).length||due.more[d.s.name]);
     deptHtml=`<div class="sec v2" id="sec-depts"><h4>Departments</h4>
+      <div class="v2-wm" style="margin:-2px 0 8px"><span class="v2-hi a">Amber</span> = a pain signal (hard-to-draw science, a deadline, hours by hand). <span class="v2-hi r">Red</span> = a published figure error. <span class="v2-hi g">Green</span> = BioRender already delivering (users, peers, cited papers).</div>
       ${ihBanner}
       ${onTile}
       ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Open departments &middot; largest first</div>

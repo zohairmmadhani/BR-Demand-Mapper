@@ -22,19 +22,34 @@ import fetch_field_wins as F                           # noqa: E402
 CACHE = os.path.join(C.CACHE_DIR, "dept_wins.json")
 INST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web", "data", "institutions.json")
 PER_DEPT = 2
+POOL = 10          # look at the 10 most-cited, then prefer the ones the org led
 
 
 def dept_wins(ror, sid):
+    """The org's most-cited BioRender-crediting papers in this subfield, papers
+    the org LED first. "Led" = one of its own authors is first, last or
+    corresponding; otherwise the org is a co-author on someone else's paper,
+    which is weaker proof. Each record says which, and how many of the authors
+    are the org's own."""
     filt = ("authorships.institutions.ror:%s,primary_topic.subfield.id:%s,"
             "from_publication_date:%s,fulltext.search:biorender" % (rollup.q(ror), sid, F._window_start()))
     r = F._get("/works", {"filter": filt, "sort": "cited_by_count:desc",
-                          "per-page": PER_DEPT, "select": F.WIN_SELECT})
-    out = []
+                          "per-page": POOL, "select": F.WIN_SELECT})
+    mem, out = rollup.members(ror), []
     for w in (r.get("results") or []):
+        auths = w.get("authorships") or []
+        mine = [a for a in auths if any(x.get("ror") in mem for x in (a.get("institutions") or []))]
+        led = any(a.get("author_position") in ("first", "last") or a.get("is_corresponding") for a in mine)
         p = F._paper(w)
         p.pop("org", None)
+        p.update({"led": bool(led), "org_authors": len(mine), "n_authors": len(auths)})
+        if mine:
+            lead_own = next((a for a in mine if a.get("is_corresponding")), None) or \
+                next((a for a in mine if a.get("author_position") in ("last", "first")), mine[0])
+            p["org_author"] = (lead_own.get("author") or {}).get("display_name")
         out.append(p)
-    return out
+    out.sort(key=lambda p: (not p["led"], -(p.get("cites") or 0)))
+    return out[:PER_DEPT]
 
 
 def main():

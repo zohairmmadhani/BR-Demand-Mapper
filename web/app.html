@@ -966,7 +966,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .v2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0 4px}
 .v2-stat{border-radius:8px;background:var(--chip);padding:7px 9px;min-width:0}
 .v2-stat b{display:block;font-size:17px;line-height:1.15;color:var(--ink)}
-.v2-stat span{display:block;font-size:11px;color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v2-stat span{display:block;font-size:11px;line-height:1.3;color:var(--ink-faint);margin-top:2px}
 .v2-line{font-size:12.5px;line-height:1.45;color:var(--ink-soft);margin-top:6px;overflow-wrap:anywhere}
 .v2-line b{color:var(--ink)}
 .v2-hot{color:#c4b5fd}
@@ -2342,9 +2342,9 @@ function drawDrawer(i){
     E.blocks.forEach((b,ix)=>bar+=seg(b.name,b.w,"ex",eShade(ix),"open"));
     if(E.rem>0.5) bar+=seg((HC&&HC.applied)?"Staff who don\u2019t publish (est.)":"Other departments",E.rem,"ex","rgba(8,145,178,.24)","open");
     oppBody=`<div class="v2-legend">
-        <span><i class="dot hv"></i><b>~${nf(curSeats)}</b>&nbsp;on BioRender</span>
-        <span><i class="dot ex"></i><b>~${nf(headSeats)}</b>&nbsp;open</span>
-        <span class="v2-tot">${pctOf(curSeats,addrSeats)}% of ~${nf(addrSeats)}</span>
+        <span><i class="dot hv"></i><b>${nf(curSeats)}</b>&nbsp;researchers on BioRender</span>
+        <span><i class="dot ex"></i><b>${nf(headSeats)}</b>&nbsp;not yet</span>
+        <span class="v2-tot">${pctOf(curSeats,addrSeats)}% of ${nf(addrSeats)} researchers</span>
       </div>
       <div class="seatbar">${bar}</div>
       ${HC?(HC.applied?`<div class="v2-tile"><div class="v2-tl">Pharma sizing &middot; estimate</div>
@@ -2403,28 +2403,30 @@ function drawDrawer(i){
     return `<div class="v2-sub hot">Coming due</div>${head}${moreRows}${exLine}`;
   };
   const winLine=w=>{
-    const meta=[w.cites?`${nf(w.cites)} citations`:"", w.lead?`lead: ${esc(w.lead)}`:"", (w.funders&&w.funders.length)?`funded by ${w.funders.slice(0,2).map(esc).join(", ")}`:""].filter(Boolean).join(" &middot; ");
+    const role=w.led===true?`<b style="color:#4ade80">Led here</b>${w.org_author?` (${esc(w.org_author)})`:""}`:(w.led===false?`<b style="color:#fbbf24">Co-author only</b>${w.org_authors&&w.n_authors?` &mdash; ${nf(w.org_authors)} of ${nf(w.n_authors)} authors are from here${w.org_author?` (${esc(w.org_author)})`:""}`:""}`:"");
+    const meta=[role, w.cites?`${nf(w.cites)} citations`:"", (w.led!==true&&w.lead)?`paper lead: ${esc(w.lead)}`:"", (w.funders&&w.funders.length)?`funded by ${w.funders.slice(0,2).map(esc).join(", ")}`:""].filter(Boolean).join(" &middot; ");
     return `<div class="v2-win"><b>${esc(w.venue||"Paper")}</b>${w.year?` ${w.year}`:""}${w.type==="review"?` <span class="v2-dim">review</span>`:""}${lnk(w.id)}<div class="v2-wt" title="${esc(w.title||"")}">${esc(cut(w.title,110))}</div>${meta?`<div class="v2-wm">${meta}</div>`:""}</div>`;
   };
   let deptHtml="";
   if(pen&&dtx&&depts.length){
     const onRows=onDepts.map(d=>{
       const q=d.seats, ow=(d.s.own_wins||[]).slice(0,1);
-      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<b>~${nf(q.have)}</b> of ~${nf(q.reach)}`:`<b>${nf(d.s.br)}</b> papers`}</span></div>${q?meter(q.have,q.reach):""}${ow.map(winLine).join("")}`;
+      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<b>${nf(q.have)}</b> of ${nf(q.reach)} researchers`:`<b>${nf(d.s.br)}</b> papers credit BioRender`}</span></div>${q?meter(q.have,q.reach):""}${ow.map(winLine).join("")}`;
     }).join("");
     const anyOwn=onDepts.some(d=>(d.s.own_wins||[]).length);
     const onTile=onRows?`<div class="v2-tile on">
-        <div class="v2-tl"><i class="dot hv"></i>On BioRender today${anyOwn?` <span class="v2-dim">&middot; with each department&rsquo;s most-cited BioRender paper</span>`:""}</div>
+        <div class="v2-tl"><i class="dot hv"></i>On BioRender today</div>
+        <div class="v2-wm" style="margin:-4px 0 4px">Researchers in each department who credited BioRender in a paper, out of all who published &middot; last 12 months.${anyOwn?` Below each: that department&rsquo;s most-cited BioRender paper (last 2 years).`:""}</div>
         ${onRows}
         <div class="v2-line v2-dim">Same institution and licence as every open department below.</div>
       </div>`:"";
     const openCards=openDepts.map(d=>{
       const q=d.seats, n=d.s.name, e=sfIdx[n]||{}, g=isGraphing(n), lines=[];
       const stats=[];
-      if(q){ stats.push([`~${nf(q.open)}`,"open seats"]); stats.push([`${pctOf(q.have,q.reach)}%`,"of people on BioRender"]); }
-      else { stats.push([nf(d.s.all),"papers / yr"]); stats.push([nf(d.s.br),"credit BioRender"]); }
-      if(q&&q.preprints>0) stats.push([nf(q.preprints),"preprints / yr"]);
-      if(q&&q.reviews>0)   stats.push([nf(q.reviews),"reviews / yr"]);
+      if(q){ stats.push([nf(q.open),"researchers not yet on BioRender (open seats)"]); stats.push([`${pctOf(q.have,q.reach)}%`,`on BioRender: ${nf(q.have)} of ${nf(q.reach)} researchers`]); }
+      else { stats.push([nf(d.s.all),"papers, last 12 mo"]); stats.push([nf(d.s.br),"papers crediting BioRender"]); }
+      if(q&&q.preprints>0) stats.push([nf(q.preprints),"preprints posted, last 12 mo"]);
+      if(q&&q.reviews>0)   stats.push([nf(q.reviews),"review papers, last 12 mo"]);
       if(g){
         lines.push(`Data-heavy field &mdash; charts and statistics plots dominate. BioRender Graphing covers these.`);
       } else {
@@ -2467,7 +2469,8 @@ function drawDrawer(i){
     deptHtml=`<div class="sec v2" id="sec-depts"><h4>Departments</h4>
       ${ihBanner}
       ${onTile}
-      ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Open departments &middot; largest first</div>${openCards}`:""}
+      ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Open departments &middot; largest first</div>
+      <div class="v2-wm" style="margin:4px 0 2px">All counts are for the last 12 months. <b>Researchers</b> = distinct people who published in that department. <b>Preprints</b> = drafts posted before journal review, so final figures are still to be made. <b>Review papers</b> = summaries of a field, the most diagram-heavy kind of paper.</div>${openCards}`:""}
       ${errTile}
       <div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: ${allExact?`assigned to the one department they publish in most`:`where people publish in several fields, counts are scaled to the department&rsquo;s share of papers`}. &ldquo;On BioRender&rdquo; = authored a paper crediting BioRender in that window, so it undercounts quiet users. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.${anyDue?` <sup>&dagger;</sup>Trial dates are the primary-completion dates registered on ClinicalTrials.gov. Preprints that reach a journal do so a median of ~6 months after posting (Abdill &amp; Blekhman, eLife 2019); records are placed in a department by the preprint&rsquo;s own bioRxiv category or the trial&rsquo;s condition, else by modality.`:""} Case studies are association, not proof BioRender caused the outcome.</div>
     </div>`;

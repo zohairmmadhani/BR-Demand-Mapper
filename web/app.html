@@ -2391,7 +2391,10 @@ function drawDrawer(i){
   const GRAPHING_FIELDS=new Set(["Public Health, Environmental and Occupational Health","Epidemiology","Health Policy","Biostatistics","Health Informatics","Pharmacology","Pharmacology (medical)","Pharmacology, Toxicology and Pharmaceutics (miscellaneous)","Statistics and Probability","Nutrition and Dietetics"]);
   const isGraphing=n=>GRAPHING_FIELDS.has(n);
   const HAND_HOURS=10;                              // BioRender's published low-end claim per complex figure
-  const schemRate=(pen&&pen.all_works)?(pen.schematic_works||0)/pen.all_works:0;   // share of papers with a schematic (12-mo window)
+  // Share of papers that mention a schematic (12-mo window). Counted over papers whose full
+  // text is searchable, because that is the only place the word can be found.
+  const schemDen=(pen&&pen.fulltext_works>0)?Math.max(pen.fulltext_works,pen.schematic_works||0):((pen&&pen.all_works)||0);
+  const schemRate=schemDen?Math.min(1,(pen.schematic_works||0)/schemDen):0;
   const meter=(have,reach)=>`<div class="v2-meter" title="${pctOf(have,reach)}% on BioRender"><i style="width:${Math.max(reach>0?100*have/reach:0,have>0?2:0).toFixed(1)}%"></i></div>`;
   const cut=(t,n)=>{ t=(t||"").trim(); return t.length>n?t.slice(0,n-1).trimEnd()+"…":t; };
   const lnk=u=>{ if(!u) return ""; const h=/^https?:/.test(u)?u:("https://doi.org/"+u); return ` <a href="${esc(h)}" target="_blank" rel="noopener">open &#8599;</a>`; };

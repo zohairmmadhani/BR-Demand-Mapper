@@ -553,6 +553,9 @@ def texture_fields(i):
     if allw:
         out["penetration"] = {
             "all_works": allw, "br_works": brw_c, "schematic_works": schw_c,
+            # papers whose full text OpenAlex can search: the honest denominator for
+            # "mentions a schematic" / "credits BioRender" (both found by text search)
+            "fulltext_works": tx.get("fulltext_works") or 0,
             "true_pct": min(100.0, round(100.0 * brw_c / schw_c, 1)) if schw_c else None,
             "crude_pct": min(100.0, round(100.0 * brw_c / allw, 1)),
             "epmc_boost": bool(epbr > brw or epsch > schw),   # EPMC found more than OpenAlex

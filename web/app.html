@@ -1002,6 +1002,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .v2-wt{font-size:12px;line-height:1.4;color:var(--ink-soft);margin-top:2px;overflow-wrap:anywhere}
 .v2-wm{font-size:11.5px;line-height:1.45;color:var(--ink-faint);margin-top:3px;overflow-wrap:anywhere}
 .v2-case{padding:8px 10px;border-radius:8px;background:var(--chip);font-size:12.5px;color:var(--ink-soft)}
+.v2-lab .v2-k{min-width:44px}
 .v2-k{display:inline-block;min-width:78px;font-weight:700;color:var(--ink-soft)}
 .v2-det{border:1px solid var(--border);border-radius:10px;margin:7px 0;background:rgba(148,163,184,.045)}
 .v2-det summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:13px;color:var(--ink);display:flex;align-items:baseline;gap:6px}
@@ -2417,16 +2418,30 @@ function drawDrawer(i){
     const meta=[role, w.cites?`<span class="v2-hi g">${nf(w.cites)}</span> citations`:"", (w.led!==true&&w.lead)?`paper lead: ${esc(w.lead)}`:"", (w.funders&&w.funders.length)?`funded by ${w.funders.slice(0,2).map(esc).join(", ")}`:""].filter(Boolean).join(" &middot; ");
     return `<div class="v2-win"><b>${esc(w.venue||"Paper")}</b>${w.year?` ${w.year}`:""}${w.type==="review"?` <span class="v2-dim">review</span>`:""}${lnk(w.id)}<div class="v2-wt" title="${esc(w.title||"")}">${esc(cut(w.title,110))}</div>${meta?`<div class="v2-wm">${meta}</div>`:""}</div>`;
   };
+  // Lab concentration: how many labs (senior authors here) led this department's BioRender papers.
+  const labLine=L=>{
+    if(!L||!(L.papers>0)) return "";
+    const pl=(n,w)=>`${nf(n)} ${w}${n!==1?'s':''}`;
+    if(!(L.led>0)) return `<div class="v2-wm v2-lab"><span class="v2-k">Labs</span>${pl(L.papers,"BioRender paper")}, none led from here <span class="v2-dim">(co-author only)</span></div>`;
+    const head=L.labs_all>0?`<span class="v2-hi">${nf(L.labs)} of ${nf(L.labs_all)} labs</span> (${pctOf(L.labs,L.labs_all)}%)`:`<span class="v2-hi">${pl(L.labs,"lab")}</span>`;
+    const share=Math.round(100*(L.top3_papers||0)/L.led);
+    let read="";
+    if(L.led>=6&&L.labs>3){
+      read = share>=50 ? ` &middot; <span class="v2-hi a">concentrated</span> &mdash; top 3 labs led ${share}% of them`
+                       : ` &middot; <span class="v2-hi g">spread out</span> &mdash; top 3 labs led ${share}% of them`;
+    }
+    return `<div class="v2-wm v2-lab"><span class="v2-k">Labs</span>${head} led ${pl(L.led,"BioRender paper")}${read}${L.co_only>0?` <span class="v2-dim">&middot; +${nf(L.co_only)} as co-author only</span>`:""}${L.capped?` <span class="v2-dim">(first 10,000 papers)</span>`:""}</div>`;
+  };
   let deptHtml="";
   if(pen&&dtx&&depts.length){
     const onRows=onDepts.map(d=>{
       const q=d.seats, ow=(d.s.own_wins||[]).slice(0,1);
-      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<span class="v2-hi g">${nf(q.have)}</span> of ${nf(q.reach)} researchers`:`<span class="v2-hi g">${nf(d.s.br)}</span> papers credit BioRender`}</span></div>${q?meter(q.have,q.reach):""}${ow.map(winLine).join("")}`;
+      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<span class="v2-hi g">${nf(q.have)}</span> of ${nf(q.reach)} researchers`:`<span class="v2-hi g">${nf(d.s.br)}</span> papers credit BioRender`}</span></div>${q?meter(q.have,q.reach):""}${labLine(d.s.labs)}${ow.map(winLine).join("")}`;
     }).join("");
     const anyOwn=onDepts.some(d=>(d.s.own_wins||[]).length);
     const onTile=onRows?`<div class="v2-tile on">
         <div class="v2-tl"><i class="dot hv"></i>On BioRender today</div>
-        <div class="v2-wm" style="margin:-4px 0 4px">Researchers in each department who credited BioRender in a paper, out of all who published &middot; last 12 months.${anyOwn?` Below each: that department&rsquo;s most-cited BioRender paper (last 2 years).`:""}</div>
+        <div class="v2-wm" style="margin:-4px 0 4px">Researchers in each department who credited BioRender in a paper, out of all who published &middot; last 12 months.${anyOwn?` Below each: that department&rsquo;s most-cited BioRender paper (last 2 years).`:""} <b>Labs</b> = senior authors here, a stand-in for lab heads; shows whether BioRender use sits in a few labs or many.</div>
         ${onRows}
         <div class="v2-line v2-dim">Same institution and licence as every open department below.</div>
       </div>`:"";
@@ -2483,7 +2498,7 @@ function drawDrawer(i){
       ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Open departments &middot; largest first</div>
       <div class="v2-wm" style="margin:4px 0 2px">All counts are for the last 12 months. <b>Researchers</b> = distinct people who published in that department. <b>Preprints</b> = drafts posted before journal review, so final figures are still to be made. <b>Review papers</b> = summaries of a field, the most diagram-heavy kind of paper.</div>${openCards}`:""}
       ${errTile}
-      <div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: ${allExact?`assigned to the one department they publish in most`:`where people publish in several fields, counts are scaled to the department&rsquo;s share of papers`}. &ldquo;On BioRender&rdquo; = authored a paper crediting BioRender in that window, so it undercounts quiet users. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.${anyDue?` <sup>&dagger;</sup>Trial dates are the primary-completion dates registered on ClinicalTrials.gov. Preprints that reach a journal do so a median of ~6 months after posting (Abdill &amp; Blekhman, eLife 2019); records are placed in a department by the preprint&rsquo;s own bioRxiv category or the trial&rsquo;s condition, else by modality.`:""} Case studies are association, not proof BioRender caused the outcome.</div>
+      <div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: ${allExact?`assigned to the one department they publish in most`:`where people publish in several fields, counts are scaled to the department&rsquo;s share of papers`}. &ldquo;On BioRender&rdquo; = authored a paper crediting BioRender in that window, so it undercounts quiet users. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.${anyDue?` <sup>&dagger;</sup>Trial dates are the primary-completion dates registered on ClinicalTrials.gov. Preprints that reach a journal do so a median of ~6 months after posting (Abdill &amp; Blekhman, eLife 2019); records are placed in a department by the preprint&rsquo;s own bioRxiv category or the trial&rsquo;s condition, else by modality.`:""} A &ldquo;lab&rdquo; is the institution&rsquo;s senior author on a paper (last author, else corresponding, else first), last 12 mo; a one-off senior author counts as a lab, so lab totals run high. Case studies are association, not proof BioRender caused the outcome.</div>
     </div>`;
   }
   const md=(i.modality_demand||[]).filter(m=>m.signals>0||m.trials>0).slice(0,5);

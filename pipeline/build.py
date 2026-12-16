@@ -459,6 +459,7 @@ EPMC_PEN = {}
 DEPT_PAPERS = {}
 FIELD_WINS = {}
 DEPT_WINS = {}
+DEPT_LABS = {}
 PHARMA_HEADCOUNT = {}
 
 _WIN_STOP = set((
@@ -594,11 +595,15 @@ def texture_fields(i):
                     d["win"]["terms"] = terms
             return d
         own = DEPT_WINS.get(i.get("ror_id")) or {}
+        labs = DEPT_LABS.get(i.get("ror_id")) or {}
         def keep_on(s):
             d = keep(s)
             ow = [w for w in (own.get(s["name"]) or []) if w.get("venue")][:2]
             if ow:
                 d["own_wins"] = ow
+            lb = labs.get(s["name"])
+            if lb and (lb.get("papers") or 0) > 0:
+                d["labs"] = lb
             return d
         out["dept_texture"] = {"beachhead": [keep_on(s) for s in beach],
                                "expansion": [keep(s) for s in expand]}
@@ -1479,7 +1484,7 @@ def main():
     # popup as a "not scored" line) but is NOT a demand factor — the score ranks DEMAND
     # only. Compute the ROI here for display; it is intentionally never added to `raw`,
     # so it cannot enter the percentile blend, the score, or its breakdown.
-    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS, DEPT_SEATS, DEPT_WINS, PHARMA_HEADCOUNT
+    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS, DEPT_SEATS, DEPT_WINS, DEPT_LABS, PHARMA_HEADCOUNT
     DEPT_SEATS = load("dept_seats.json", required=False) or {}
     if DEPT_SEATS:
         _nds = sum(1 for v in DEPT_SEATS.values() if v.get("done"))
@@ -1487,6 +1492,7 @@ def main():
     FIELD_WINS = load("field_wins.json", required=False) or {}
     DEPT_PAPERS = load("dept_papers.json", required=False) or {}
     DEPT_WINS = load("dept_wins.json", required=False) or {}
+    DEPT_LABS = load("dept_labs.json", required=False) or {}
     PHARMA_HEADCOUNT = load("pharma_headcount.json", required=False) or {}
     if FIELD_WINS and DEPT_PAPERS:
         _ndp = sum(1 for v in DEPT_PAPERS.values() if (v.get("depts")))

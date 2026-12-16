@@ -456,6 +456,21 @@ ECONOMICS = {
         "basis": "BioRender Academic Individual list price ($35/mo). Public tier — used as-is for academic orgs."},
     "industry_seat_usd_mo": {"value": 95,
         "basis": "BioRender Industry Individual list price ($95/mo). Public tier — used as-is for company orgs."},
+    # What academic buyers actually pay, from public purchase records: about 45 US
+    # federal awards on USAspending.gov and about 17 university pages.
+    "academic_lab_seat_usd_yr": {"value": 240,
+        "basis": "ACADEMIC, 5-19 open seats. BioRender's published Lab plan: $99/mo for 5 seats, extra seats "
+                 "+$20/mo = $240/seat/yr (pricing page). Used when an academic org has 5-19 open seats."},
+    "academic_institution_seat_usd_yr": {"value": 215,
+        "basis": "ACADEMIC, 20+ open seats. BioRender's Institution tier is 'Custom', so there is no list price. "
+                 "Observed paid price: $195-217/seat/yr at Minnesota ($216.67), Bergen and Mainz ($215.40), "
+                 "NC State ($205.40), UAB, Ohio State, Imperial (~$195) and several NIH institutes ($215.40 x "
+                 "50/75 seats). About half of the $420 Individual list. Three NIH orders of 200-250 seats paid "
+                 "~$100, but one 300-seat order paid $176, so no further volume step is applied. Editable."},
+    "academic_institution_min_seats": {"value": 20,
+        "basis": "BioRender: 'Institutional licenses are designed for groups of 20 or more users.'"},
+    "academic_lab_min_seats": {"value": 5,
+        "basis": "BioRender's Lab plan starts at 5 seats."},
     "seats_per_paper": {"value": 0.3,
         "basis": "Figure-making scientists implied per paper in the 36-mo window. Papers scale with research "
                  "headcount but authors overlap across an org's output, so this is well below authors/paper. "

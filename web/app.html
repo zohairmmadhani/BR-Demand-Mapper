@@ -2354,6 +2354,14 @@ function drawDrawer(i){
         <span class="v2-tot">${pctOf(curSeats,addrSeats)}% of ${nf(addrSeats)} researchers</span>
       </div>
       <div class="seatbar">${bar}</div>
+      ${(()=>{ const B=roi.br_stated, R=roi.rd_headcount; if(!B&&!R) return "";
+        const rows=[], both=B&&(B.covers||[]).length>1;
+        if(B){
+          rows.push(`<div class="v2-line"><span class="v2-hi g">${nf(B.users)} users</span> ${both?`at ${esc((B.covers||[]).join(" and "))} combined`:"here"}, by BioRender&rsquo;s own count &mdash; against <b>${nf(curSeats)}</b> we can see crediting it in a paper${(!both&&curSeats>0)?` (${(B.users/curSeats).toFixed(0)}&times; more)`:""}.${B.illustrations?` <span class="v2-dim">${nf(B.illustrations)} illustrations${B.posters?`, ${nf(B.posters)} posters`:""}${B.presentations?`, ${nf(B.presentations)} presentations`:""}.</span>`:""}</div>`);
+          rows.push(`<div class="v2-wm">From BioRender&rsquo;s public page, read ${esc(B.fetched||"")} <a href="${esc(B.url)}" target="_blank" rel="noopener" style="color:var(--accent-2)">open &#8599;</a>. &ldquo;Users&rdquo; is not defined there and probably includes free accounts, so it is not a count of paid seats. Open seats above still use the paper-based count.</div>`);
+        }
+        if(R){ rows.push(`<div class="v2-line"><b>${nf(R.rd)}</b> R&amp;D staff per the ${esc(R.form)} (${R.year})${(B&&!both)?` &mdash; BioRender&rsquo;s users are <b>${(100*B.users/R.rd).toFixed(0)}%</b> of them`:""}; the ${nf(addrSeats)} published researchers are <b>${(100*addrSeats/R.rd).toFixed(0)}%</b>. <a href="${esc(R.url)}" target="_blank" rel="noopener" style="color:var(--accent-2)">open &#8599;</a></div>`); }
+        return `<div class="v2-tile"><div class="v2-tl">First-party numbers</div>${rows.join("")}</div>`; })()}
       ${HC?(HC.applied?`<div class="v2-tile"><div class="v2-tl">Pharma sizing &middot; estimate</div>
         <div class="v2-line"><b>${nf(HC.employees)}</b> employees &times; <b>${Math.round(HC.share*100)}%</b> who make scientific figures = <b>~${nf(addrSeats)}</b> seats. <span class="v2-dim">Floor: ${nf(roi.published_seats||0)} researchers who published in the last 12 months.</span></div>
         <div class="v2-wm">Employees from the company&rsquo;s ${esc(HC.form||"annual report")}${HC.filed?`, filed ${esc(HC.filed)}`:""}${HC.url?` <a href="${esc(HC.url)}" target="_blank" rel="noopener" style="color:var(--accent-2)">open &#8599;</a>`:""}. The ${Math.round(HC.share*100)}% is an editable assumption.</div></div>`
@@ -2368,8 +2376,12 @@ function drawDrawer(i){
   } else {
     oppBody=`<div class="v2-note"><b>~${nf(addrSeats)} seats</b> &mdash; estimated from ${nf(i.pub_volume||0)} papers; no author headcount available.</div>`;
   }
+  const pb=roi.price_basis||"list", cn=(roi.price_factor!=null&&roi.price_factor<1);
+  const priceWhy = pb==="institution" ? `what academic institutions pay &mdash; public purchase records, about half of the $${nf(seatMo*12)} list`
+                 : pb==="lab" ? `BioRender&rsquo;s Lab plan price per extra seat`
+                 : `BioRender&rsquo;s $${nf(seatMo)}/mo list${(i.segment||"").indexOf("Company")===0?`; no public record of what companies pay`:""}`;
   const oppSub = headSeats>0
-    ? `<b>~${nf(headSeats)} open seat${headSeats!==1?'s':''}</b> &times; <b>$${nf(seatYr)}</b> / seat / yr <span class="v2-dim">(${(roi.price_factor!=null&&roi.price_factor<1)?`${Math.round(roi.price_factor*100)}% of BioRender&rsquo;s $${nf(seatMo)}/mo list &mdash; China price assumption, editable`:`BioRender&rsquo;s $${nf(seatMo)}/mo list`})</span>`
+    ? `<b>~${nf(headSeats)} open seat${headSeats!==1?'s':''}</b> &times; <b>$${nf(seatYr)}</b> / seat / yr <span class="v2-dim">(${priceWhy}${cn?`; &times;${Math.round(roi.price_factor*100)}% China assumption`:""})</span>${(pb!=="list"&&roi.list_arr_usd)?`<div class="v2-wm">At Individual list price this would be $${nf(roi.list_arr_usd)}/yr.</div>`:""}`
     : `no named seats to size yet`;
   const oppHow = (headSeats>0 && src==="authors")
     ? `<div class="v2-wm" style="margin-top:6px"><span class="v2-hi">${nf(addrSeats)}</span> researchers who published in the last 12 months${i.all_fields?" (all fields, all offices)":" (biology &amp; medicine)"} &minus; <span class="v2-hi g">${nf(curSeats)}</span> who already credited BioRender in a paper = <span class="v2-hi">${nf(headSeats)}</span> open seats. A count of named people, not a share of total employees.</div>`

@@ -461,6 +461,8 @@ FIELD_WINS = {}
 DEPT_WINS = {}
 DEPT_LABS = {}
 PHARMA_HEADCOUNT = {}
+BR_PAGES = {}
+PHARMA_RD = {}
 
 _WIN_STOP = set((
     "the a an of and or to in for with on by from into within via using use study "
@@ -817,7 +819,18 @@ def roi_sample(i):
     seat_mo = e["industry_seat_usd_mo"] if industry_priced else e["academic_seat_usd_mo"]
     # China: list price scaled by an editable realisation factor (seat counts unchanged)
     price_factor = e["china_price_factor"] if (i.get("country") == "China") else 1.0
-    seat_yr = seat_mo * 12 * price_factor
+    list_yr = seat_mo * 12
+    # ACADEMIC orgs do not pay Individual list once they buy as a group. Use the
+    # published Lab price for 5-19 open seats and the OBSERVED institutional price
+    # for 20+ (public purchase records). Industry stays at list: no commercial
+    # contract price is public, so no discount is assumed there.
+    price_basis = "list"
+    if not industry_priced:
+        if headroom_seats >= e["academic_institution_min_seats"]:
+            list_yr, price_basis = e["academic_institution_seat_usd_yr"], "institution"
+        elif headroom_seats >= e["academic_lab_min_seats"]:
+            list_yr, price_basis = e["academic_lab_seat_usd_yr"], "lab"
+    seat_yr = list_yr * price_factor
     seat_tam_usd = round(addressable_seats * seat_yr)
     current_arr_usd = round(current_seats * seat_yr)
     expansion_arr_usd = round(headroom_seats * seat_yr)   # headline: seats we can win x list price
@@ -839,7 +852,10 @@ def roi_sample(i):
                            "quote": hc.get("quote"), "applied": seats_source == "headcount",
                            "est_seats": int(round(hc["employees"] * e["pharma_figure_maker_share"]))}
                           if hc and i["segment"].startswith("Company") else None),
-            "price_factor": price_factor,
+            "price_factor": price_factor, "price_basis": price_basis,
+            "list_arr_usd": round(headroom_seats * seat_mo * 12 * price_factor),
+            "br_stated": BR_PAGES.get(i.get("ror_id")),
+            "rd_headcount": PHARMA_RD.get(i.get("ror_id")),
             "seat_price_mo_usd": seat_mo, "seat_price_yr_usd": round(seat_yr),
             "seat_tam_usd": seat_tam_usd, "current_arr_usd": current_arr_usd,
             "expansion_arr_usd": expansion_arr_usd,
@@ -1487,7 +1503,7 @@ def main():
     # popup as a "not scored" line) but is NOT a demand factor — the score ranks DEMAND
     # only. Compute the ROI here for display; it is intentionally never added to `raw`,
     # so it cannot enter the percentile blend, the score, or its breakdown.
-    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS, DEPT_SEATS, DEPT_WINS, DEPT_LABS, PHARMA_HEADCOUNT
+    global AUTHOR_SEATS, ORG_TEXTURE, RECENT_WINS, FIELD_WINS, DEPT_PAPERS, DEPT_SEATS, DEPT_WINS, DEPT_LABS, PHARMA_HEADCOUNT, BR_PAGES, PHARMA_RD
     DEPT_SEATS = load("dept_seats.json", required=False) or {}
     if DEPT_SEATS:
         _nds = sum(1 for v in DEPT_SEATS.values() if v.get("done"))
@@ -1497,6 +1513,13 @@ def main():
     DEPT_WINS = load("dept_wins.json", required=False) or {}
     DEPT_LABS = load("dept_labs.json", required=False) or {}
     PHARMA_HEADCOUNT = load("pharma_headcount.json", required=False) or {}
+    BR_PAGES = load("br_company_pages.json", required=False) or {}
+    try:
+        import pharma_rd as _prd
+        _pp = (load("pharma_parents.json", required=False) or {}).get("parents") or []
+        PHARMA_RD = {q["ror_id"]: _prd.RD[q["name"]] for q in _pp if q["name"] in _prd.RD}
+    except Exception:                                   # noqa: BLE001
+        PHARMA_RD = {}
     if FIELD_WINS and DEPT_PAPERS:
         _ndp = sum(1 for v in DEPT_PAPERS.values() if (v.get("depts")))
         print(f"  field wins: {len(FIELD_WINS)} fields; dept papers: {_ndp} orgs for semantic case-study matching")

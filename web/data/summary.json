@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T23:07:07",
+  "generated_at": "2026-12-16T23:14:26",
   "window": {
     "start": "2023-12-18",
     "end": "2026-12-16",
@@ -18,7 +18,7 @@
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 868145820
+    "opportunity_size_usd": 472741874
   },
   "tiers": [
     {
@@ -26,28 +26,28 @@
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
       "count": 296,
-      "opportunity_size_usd": 383268420
+      "opportunity_size_usd": 218359525
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
       "count": 124,
-      "opportunity_size_usd": 73415190
+      "opportunity_size_usd": 40187764
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
       "count": 768,
-      "opportunity_size_usd": 411462210
+      "opportunity_size_usd": 214194585
     }
   ],
   "segment_stats": {
     "_all": {
       "n": 1188,
       "hot_rate": 24.9,
-      "median_deal_usd": 210000,
+      "median_deal_usd": 112015,
       "mean_nih_usd": 14540423,
       "pct_funded": 9.9,
       "pct_accelerating": 68.0,
@@ -57,7 +57,7 @@
     "University": {
       "n": 570,
       "hot_rate": 22.1,
-      "median_deal_usd": 716520,
+      "median_deal_usd": 366790,
       "mean_nih_usd": 19086271,
       "pct_funded": 15.6,
       "pct_accelerating": 81.8,
@@ -67,7 +67,7 @@
     "Hospital / medical": {
       "n": 218,
       "hot_rate": 30.7,
-      "median_deal_usd": 129780,
+      "median_deal_usd": 66435,
       "mean_nih_usd": 10796048,
       "pct_funded": 5.0,
       "pct_accelerating": 57.8,
@@ -77,7 +77,7 @@
     "Research institute": {
       "n": 236,
       "hot_rate": 14.4,
-      "median_deal_usd": 37380,
+      "median_deal_usd": 19135,
       "mean_nih_usd": 16297649,
       "pct_funded": 6.8,
       "pct_accelerating": 58.9,
@@ -87,7 +87,7 @@
     "Government lab": {
       "n": 44,
       "hot_rate": 9.1,
-      "median_deal_usd": 11340,
+      "median_deal_usd": 5805,
       "mean_nih_usd": 4433274,
       "pct_funded": 4.5,
       "pct_accelerating": 52.3,
@@ -107,7 +107,7 @@
     "Other": {
       "n": 9,
       "hot_rate": 11.1,
-      "median_deal_usd": 19740,
+      "median_deal_usd": 10105,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
       "pct_accelerating": 44.4,
@@ -14405,6 +14405,22 @@
     "industry_seat_usd_mo": {
       "value": 95,
       "basis": "BioRender Industry Individual list price ($95/mo). Public tier — used as-is for company orgs."
+    },
+    "academic_lab_seat_usd_yr": {
+      "value": 240,
+      "basis": "ACADEMIC, 5-19 open seats. BioRender's published Lab plan: $99/mo for 5 seats, extra seats +$20/mo = $240/seat/yr (pricing page). Used when an academic org has 5-19 open seats."
+    },
+    "academic_institution_seat_usd_yr": {
+      "value": 215,
+      "basis": "ACADEMIC, 20+ open seats. BioRender's Institution tier is 'Custom', so there is no list price. Observed paid price: $195-217/seat/yr at Minnesota ($216.67), Bergen and Mainz ($215.40), NC State ($205.40), UAB, Ohio State, Imperial (~$195) and several NIH institutes ($215.40 x 50/75 seats). About half of the $420 Individual list. Three NIH orders of 200-250 seats paid ~$100, but one 300-seat order paid $176, so no further volume step is applied. Editable."
+    },
+    "academic_institution_min_seats": {
+      "value": 20,
+      "basis": "BioRender: 'Institutional licenses are designed for groups of 20 or more users.'"
+    },
+    "academic_lab_min_seats": {
+      "value": 5,
+      "basis": "BioRender's Lab plan starts at 5 seats."
     },
     "seats_per_paper": {
       "value": 0.3,

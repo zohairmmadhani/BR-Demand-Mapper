@@ -252,21 +252,31 @@ Run: `fetch_pharma_growth.py`, then `build.py`, `build_web.py`.
 
 ## Ask the data — chat window (added)
 
-The **✦ Ask the data** button in the header opens a chat window that answers
-plain-English questions about the accounts ("top 10 companies not using
-BioRender yet", "which countries have the most Hot accounts?").
+The **✦ Ask the data** button in the header opens a chat window for talking to
+the dataset in plain English ("who should I call this week?", "build a call
+plan for Pfizer", "make me a spreadsheet of lab heads with emails").
 
-- **Bring your own key.** Each person pastes their own Anthropic API key into
-  the chat's settings (the gear icon). The key is stored in that browser's
-  local storage only and is sent to Anthropic with each question. It is never
-  part of the site's files. Create one at console.anthropic.com; API usage is
-  billed separately from a Claude.ai subscription.
-- **The model never receives the whole dataset.** It gets four lookups that run
-  in the page over the data already loaded (`search_accounts`,
-  `count_accounts`, `get_account`, `get_dataset_overview` in `web/app.html`)
-  and only the rows it asks for are sent. Answers must come from those rows.
-- **Model.** Claude Haiku 5.5 by default (cheapest); Claude Opus 5.5 can be
-  picked in settings.
+- **No setup for visitors.** Questions go through the shared relay (see
+  below), so nobody enters a key and there is no settings button. If
+  `CHAT_RELAY_URL` in `web/app.html` is emptied, the chat falls back to asking
+  each person for their own Anthropic API key.
+- **The model never receives the whole dataset.** It gets a menu of lookups
+  that run in the page over the data already loaded (`CHAT_TOOLS` in
+  `web/app.html`: `search_accounts`, `count_accounts`, `get_account`,
+  `get_people`, `list_just_funded`, `get_dataset_overview`) and only the rows
+  it asks for are sent. Answers must come from those rows, and use the site's
+  own terms (reasons to call now, lab heads never credited, easy first calls,
+  dollars a year).
+- **Files.** `make_accounts_file` and `make_people_file` build a CSV in the
+  page and show it as a download button under the answer. Every table in an
+  answer also has a "Download table" button, and every answer a "Copy" button
+  (tables paste into a spreadsheet or an email as tables).
+- **Saved chats.** Conversations are kept in the browser's local storage (the
+  last 40) under the "Chats" button and the most recent one reopens on the
+  next visit. They are not synced between devices.
+- **Size.** Drag the top edge, left edge or top-left corner to resize; the
+  arrow button switches to a large view. The size is remembered.
+- **Model.** Claude Haiku 5.5 (the only one the relay allows).
 - **`web/vendor/anthropic-sdk.js`** is the official `@anthropic-ai/sdk`
   (v1.22.0) bundled into one file with esbuild, loaded the first time a
   question is sent. To rebuild it: `npm i @anthropic-ai/sdk esbuild`, write
@@ -282,8 +292,7 @@ BioRender yet", "which countries have the most Hot accounts?").
   5.5 by default), and never sends the key to the browser. It does not count
   spending: cap that with a monthly spend limit on the key's workspace in the
   Claude Console. Setting an `ACCESS_CODE` secret on the Worker makes the chat
-  ask each visitor for that code. A visitor can still paste their own key in
-  the chat settings, which bypasses the relay.
+  ask each visitor for that code.
 - **Logging.** The chat labels each question with `CHAT_TOOL_NAME` and a
   per-conversation id. The relay writes one usage line per request to the
   Worker's logs (tool, tokens, estimated cost) and, when a D1 database is

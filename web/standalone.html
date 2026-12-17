@@ -19835,6 +19835,11 @@ const CHAT_RELAY_URL="https://br-demand-mapper-chat.zohairmmadhani.workers.dev";
 const CHAT_MAX_STEPS=8;          // lookups-then-answer rounds per question
 const CHAT_RESULT_CAP=24000;     // characters of data sent back per lookup
 let chatMessages=[], chatBusy=false, chatStream=null, chatSdk=null, chatOrgIds=new Map();
+// Sent to the relay with each question so its logs can tell this tool, and each
+// conversation, apart. The relay is shared with other tools.
+const CHAT_TOOL_NAME="br-demand-mapper";
+const chatNewConvId=()=>Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
+let chatConvId=chatNewConvId();
 
 const CHAT_FILTER_PROPS={
   name_contains:{type:"string",description:"Part of the organisation's name, any letter case."},
@@ -20146,7 +20151,8 @@ function chatAdd(cls, html){
 }
 function chatWelcome(){
   chatLogEl().innerHTML="";
-  const d=chatAdd("chat-msg bot","<p>Ask a question about the accounts on this map. I look the answer up in the data behind it.</p>");
+  const d=chatAdd("chat-msg bot","<p>Ask a question about the accounts on this map. I look the answer up in the data behind it.</p>"+
+    (chatViaRelay()?'<p class="chat-small" style="margin-top:0">Questions and answers in this chat are recorded to help improve the tool.</p>':""));
   const chips=document.createElement("div"); chips.className="chat-chips";
   ["Top 10 companies not using BioRender yet","Which countries have the most Hot accounts?","Who is running cell therapy trials in Europe?","How is the fit score worked out?"].forEach(q=>{
     const b=document.createElement("button"); b.type="button"; b.textContent=q;
@@ -20168,7 +20174,7 @@ function chatSetupPaint(){
   document.getElementById("chatKeyLabel").textContent=relay?"Access code or your own API key (optional)":"Your API key";
   document.getElementById("chatKey").placeholder=relay?"Leave empty":"sk-ant-…";
   document.getElementById("chatModelRow").style.display=(relay&&!own)?"none":"";
-  if(relay) document.getElementById("chatSetupFoot").textContent="What you enter is kept only in this browser on this device. Anyone who uses this browser profile can use it, so remove it on a shared computer.";
+  if(relay) document.getElementById("chatSetupFoot").textContent="What you enter is kept only in this browser on this device. Anyone who uses this browser profile can use it, so remove it on a shared computer. Questions and answers are recorded to help improve the tool, unless you use your own API key.";
 }
 function chatModel(){ const m=LS.get("chatModel",CHAT_MODELS[0]); return CHAT_MODELS.includes(m)?m:CHAT_MODELS[0]; }
 function chatShowSetup(msg){
@@ -20197,7 +20203,7 @@ function chatDock(){
 function chatClose(){ document.getElementById("chatPanel").classList.remove("open"); }
 function chatReset(){
   if(chatStream){ try{ chatStream.abort(); }catch(e){} }
-  chatMessages=[]; chatOrgIds=new Map(); chatWelcome();
+  chatMessages=[]; chatOrgIds=new Map(); chatConvId=chatNewConvId(); chatWelcome();
 }
 // The Anthropic SDK is a separate file, fetched the first time a question is sent.
 function chatLoadSdk(){
@@ -20241,7 +20247,8 @@ async function chatAsk(text){
   // Through the relay, the access code travels where the key normally would and the
   // relay swaps in the real key. The relay only runs the cheapest model.
   const relay=chatViaRelay();
-  const client=new Anthropic(relay?{apiKey:chatKey()||"none", baseURL:CHAT_RELAY_URL, dangerouslyAllowBrowser:true}
+  const client=new Anthropic(relay?{apiKey:chatKey()||"none", baseURL:CHAT_RELAY_URL, dangerouslyAllowBrowser:true,
+                                    defaultHeaders:{"x-chat-tool":CHAT_TOOL_NAME, "x-chat-conversation":chatConvId}}
                                   :{apiKey:chatKey(), dangerouslyAllowBrowser:true});
   const model=relay?CHAT_MODELS[0]:chatModel();
   const params={model, max_tokens:16000, system:chatSystemPrompt(), tools:CHAT_TOOLS,

@@ -284,3 +284,11 @@ BioRender yet", "which countries have the most Hot accounts?").
   Claude Console. Setting an `ACCESS_CODE` secret on the Worker makes the chat
   ask each visitor for that code. A visitor can still paste their own key in
   the chat settings, which bypasses the relay.
+- **Logging.** The chat labels each question with `CHAT_TOOL_NAME` and a
+  per-conversation id. The relay writes one usage line per request to the
+  Worker's logs (tool, tokens, estimated cost) and, when a D1 database is
+  bound to it as `CHAT_DB`, saves each question, the lookups asked for, and
+  the answer to a `chat_log` table. The chat window tells visitors that
+  questions are recorded. `relay/COWORK-HANDOFF.md` has the Cloudflare setup
+  steps and the queries for reading the logs. `<worker address>/health` shows
+  how the relay is set up without revealing any secret.

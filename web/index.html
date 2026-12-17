@@ -2826,7 +2826,7 @@ function drawDrawer(i){
         <span class="v2-tot">${pctOf(curSeats,addrSeats)}% of ${nf(addrSeats)} people</span>
       </div>
       <div class="seatbar">${bar}</div>
-      <div class="v2-wm">Each block is a department. Green = people who did. Blue = people who did not. Hover a block for its name.</div>`;
+      <div class="v2-wm">One block per department. Green did, blue did not. Hover for the name.</div>`;
     oppBody=`${(()=>{ const B=roi.br_stated, R=roi.rd_headcount; if(!B&&!R) return "";
         const rows=[], both=B&&(B.covers||[]).length>1;
         if(B){
@@ -2930,9 +2930,7 @@ function drawDrawer(i){
     const onTile=onRows?`<details class="v2-tile on dfold" data-dept="__on">
         <summary><div class="v2-chead"><span class="v2-cname" style="font-size:13.5px"><i class="dot hv"></i> Departments that already use it &middot; ${onDepts.length}</span></div>
         <div class="dfold-sum">${onDepts.map(d=>esc(d.s.name)).join(" &middot; ")}</div></summary>
-        <div class="v2-wm" style="margin:-4px 0 4px">How many people in each department put &ldquo;made with BioRender&rdquo; in a paper last year, out of everyone who published. These are your references inside the account.</div>
         ${onRows}
-        <div class="v2-line v2-dim">Same place, same contract. The departments above just have not picked it up.</div>
       </details>`:"";
     const openCards=openDepts.map(d=>{
       const q=d.seats, n=d.s.name, e=sfIdx[n]||{}, g=isGraphing(n), lines=[];
@@ -2948,7 +2946,7 @@ function drawDrawer(i){
         if(figs>=5) lines.push(`About <b>${nf(figs)}</b> diagrams a year here. Drawn by hand that is roughly <span class="v2-hi a">${nf(figs*HAND_HOURS)} hours</span><sup>*</sup>.`);
       }
       const logos=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==selfName).slice(0,3);
-      const peers=logos.length?`<div class="v2-sub">Same department at other places that use it</div><div class="v2-line">${logos.map(l=>`<b>${esc(l.org)}</b> <span class="v2-hi g">${nf(l.br)}</span>`).join(" &middot; ")}${e.n_orgs?` <span class="v2-dim">+${nf(Math.max(e.n_orgs-logos.length,0))} more orgs</span>`:""}<div class="v2-wm">Number = ${esc(n)} papers from that institution crediting BioRender, last 12 mo.</div></div>`:"";
+      const peers=logos.length?`<div class="v2-sub">Same department at other places that use it</div><div class="v2-line">${logos.map(l=>`<b>${esc(l.org)}</b> <span class="v2-hi g">${nf(l.br)}</span>`).join(" &middot; ")}${e.n_orgs?` <span class="v2-dim">+${nf(Math.max(e.n_orgs-logos.length,0))} more orgs</span>`:""}<div class="v2-wm" style="display:none">Number = ${esc(n)} papers from that institution crediting BioRender, last 12 mo.</div></div>`:"";
       const mw=d.s.win, w=mw||((e.wins||[])[0]);
       let cs="";
       if(w){
@@ -2966,7 +2964,7 @@ function drawDrawer(i){
       const PS=((i.people||{}).depts||{})[n];
       DCTX[n]={due:dueBlock(n),peers,cs};
       const ppl=PS?`<div class="pp-box">
-          <div class="pp-sum"><b>${nf(PS.never)}</b> people here published last year and never credited BioRender. <b>${nf(PS.heads)}</b> of them run a lab.${PS.warm?` <span class="v2-hi a">${nf(PS.warm)}</span> more already have a BioRender figure that someone else made.`:""}</div>
+          ${(PS.units||[]).length?`<div class="pp-sum">Teams named on these papers: <b>${PS.units.slice(0,3).map(esc).join("</b> &middot; <b>")}</b></div>`:""}
           ${(PS.top||[]).map(p=>`<div class="pp-p"><b>${esc(p.n)}</b>${p.u?` <small>&middot; ${esc(p.u)}</small>`:""} <small>&middot; ${p.k||0} paper${p.k!==1?"s":""}${p.e?" &middot; email found":""}</small></div>`).join("")}
           <button class="pp-btn" data-ppl="${esc(n)}">See names, emails and what to say &rarr;</button>
         </div>`:"";
@@ -2990,13 +2988,11 @@ function drawDrawer(i){
     const errTile=(nErrD+nCoD)>0?`<div class="v2-tile er"><div class="v2-tl">Figure mistakes that got published &middot; last 3 years</div><div class="v2-line">${[i.n_biorender_corrections?`<span class="v2-hi r">${nf(i.n_biorender_corrections)}</span> schematic correction${i.n_biorender_corrections!==1?'s':''}`:"", i.n_figure_retractions?`<span class="v2-hi r">${nf(i.n_figure_retractions)}</span> image-duplication retraction${i.n_figure_retractions!==1?'s':''}`:"", nCoD?`<b>${nf(nCoD)}</b> corrected paper${nCoD!==1?'s':''} co-authored`:""].filter(Boolean).join(" &middot; ")} <span class="v2-dim">&mdash; institution-wide; records below.</span></div></div>`:"";
     const anyDue=openDepts.some(d=>(due.byDept[d.s.name]||[]).length||due.more[d.s.name]);
     deptHtml=`<div class="sec v2" id="sec-depts"><h4>Department by department</h4>
-      <div class="v2-wm" style="margin:-2px 0 8px"><span class="v2-hi a">Yellow</span> = a reason to call (a deadline, slow hand-drawn figures, an easy first call). <span class="v2-hi r">Red</span> = a figure mistake that got published. <span class="v2-hi g">Green</span> = BioRender already working (users, cited papers).</div>
       ${ihBanner}
-      ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Departments that barely use it &middot; biggest first</div>
-      <div class="v2-wm" style="margin:4px 0 2px">Everything is for the last 12 months. A <b>preprint</b> is a draft paper posted before a journal accepts it, so its figures can still change. A <b>review</b> is a paper that sums up a field. Reviews have the most diagrams.</div>${openCards}`:""}
+      ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Departments that barely use it &middot; biggest first</div>${openCards}`:""}
       ${onTile}
       ${errTile}
-      <div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: ${allExact?`assigned to the one department they publish in most`:`where people publish in several fields, counts are scaled to the department&rsquo;s share of papers`}. &ldquo;On BioRender&rdquo; = authored a paper crediting BioRender in that window, so it undercounts quiet users. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.${anyDue?` <sup>&dagger;</sup>Trial dates are the primary-completion dates registered on ClinicalTrials.gov. Preprints that reach a journal do so a median of ~6 months after posting (Abdill &amp; Blekhman, eLife 2019); records are placed in a department by the preprint&rsquo;s own bioRxiv category or the trial&rsquo;s condition, else by modality.`:""} A &ldquo;lab&rdquo; is the institution&rsquo;s senior author on a paper (last author, else corresponding, else first), last 12 mo; a one-off senior author counts as a lab, so lab totals run high. Case studies are association, not proof BioRender caused the outcome.</div>
+      <details class="v2-det"><summary><b>How we count</b><span>definitions and sources</span></summary><div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: ${allExact?`assigned to the one department they publish in most`:`where people publish in several fields, counts are scaled to the department&rsquo;s share of papers`}. &ldquo;On BioRender&rdquo; = authored a paper crediting BioRender in that window, so it undercounts quiet users. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.${anyDue?` <sup>&dagger;</sup>Trial dates are the primary-completion dates registered on ClinicalTrials.gov. Preprints that reach a journal do so a median of ~6 months after posting (Abdill &amp; Blekhman, eLife 2019); records are placed in a department by the preprint&rsquo;s own bioRxiv category or the trial&rsquo;s condition, else by modality.`:""} A &ldquo;lab&rdquo; is the institution&rsquo;s senior author on a paper (last author, else corresponding, else first), last 12 mo; a one-off senior author counts as a lab, so lab totals run high. Case studies are association, not proof BioRender caused the outcome.</div></details>
     </div>`;
   }
   const md=(i.modality_demand||[]).filter(m=>m.signals>0||m.trials>0).slice(0,5);
@@ -3010,7 +3006,6 @@ function drawDrawer(i){
   }).join("");
   const det=(n,label,hint,body)=>`<details class="v2-det"><summary><b>${nf(n)}</b> ${label}<span>${hint}</span></summary><div class="v2-detb">${body}</div></details>`;
   const evid=[
-    trigCards.length?det(trigCards.length,`flagged record${trigCards.length!==1?'s':''}`,"titles, dates, DOIs, authors",`${rxCost}<div class="trigwrap">${trigCards.join("")}</div>`):"",
     trials.length?det(i.n_ct_trials||trials.length,`complex-modality trial${(i.n_ct_trials||trials.length)!==1?'s':''}`,"phase, est. readout, contacts",`<div class="ttable">${trialRows}</div><div class="srcnote" style="margin-top:6px">Readout = primary-completion date registered on ClinicalTrials.gov. Contacts are those printed on each ClinicalTrials.gov record.</div>`):"",
     md.length?det(md.length,`complex modalit${md.length!==1?'ies':'y'}`,"activity and figure errors",modRows):"",
     coErrs.length?det(coErrs.length,`corrected paper${coErrs.length!==1?'s':''} co-authored`,"filed under another org&rsquo;s lab",provRows):"",
@@ -3029,7 +3024,7 @@ function drawDrawer(i){
     else if(c.type==="preprint"&&!e.published_doi){
       const v1=pd(e.v1_date||c.date), dueD=v1?new Date(v1.getFullYear(),v1.getMonth()+6,1):null, hard=(c.modalities||[]).length>0;
       evs.push({pri:hard?1:3,k:v1?-v1.getTime():0,cls:"a",tag:hard?"Draft paper &middot; hard-to-draw science":"Draft paper out",when:`posted ${my(v1)}`,title:c.title,
-        why:`Not in a journal yet, so the figures can still change${dueD?`. Journal version usually lands around <b>${my(dueD)}</b>`:""}.${hard?` Topic: <span class="v2-mod">${esc(shortModality(c.modalities[0]))}</span>`:""}`,c,link});
+        why:`Figures can still change${dueD?`. Journal version likely <b>${my(dueD)}</b>`:""}.${hard?` Topic: <span class="v2-mod">${esc(shortModality(c.modalities[0]))}</span>`:""}`,c,link});
     }
   });
   (i.ct_trials_list||[]).forEach(t=>{
@@ -3037,7 +3032,7 @@ function drawDrawer(i){
     const rd=pd(t.readout); if(!rd) return; const m=moTo(rd); if(m<-6||m>18) return;
     evs.push({pri:2,k:Math.abs(m),cls:"a",tag:m<0?"Trial just finished":"Trial results due",when:`${my(rd)} &middot; ${m===0?"this month":(m>0?`in ${m} month${m!==1?"s":""}`:`${-m} month${m!==-1?"s":""} ago`)}`,
       title:`${t.phase&&t.phase!=="Na"?t.phase:"Trial"}${t.condition?": "+cut(t.condition,70):""}`,
-      why:`Results mean new figures: for the paper, for the regulator and for investors.${(t.modalities||[]).length?` Topic: <span class="v2-mod">${esc(shortModality(t.modalities[0]))}</span>`:""}`,trial:t,link:t.link});
+      why:`New figures needed for the results.${(t.modalities||[]).length?` Topic: <span class="v2-mod">${esc(shortModality(t.modalities[0]))}</span>`:""}`,trial:t,link:t.link});
   });
   evs.sort((a,b)=>(a.pri-b.pri)||(a.k-b.k));
   const evWho=x=>{
@@ -3051,7 +3046,6 @@ function drawDrawer(i){
   const totPre=(i.layers&&i.layers.preprints)||0;
   const evHtml=evs.length?`<div class="sec v2" id="sec-now"><h4>Reasons to call now</h4>
     <div class="ev-chips">${nEvErr?`<span class="ev-chip r">${nEvErr} figure mistake${nEvErr!==1?"s":""} published</span>`:""}${nEvTr?`<span class="ev-chip">${nEvTr} trial result${nEvTr!==1?"s":""} due</span>`:""}${nEvPre?`<span class="ev-chip">${nEvPre} draft paper${nEvPre!==1?"s":""} out</span>`:""}</div>
-    <div class="v2-wm" style="margin:0 0 4px">Each one is a dated, public event where someone here needs a figure made or fixed. The person named is on the record itself.</div>
     ${evs.slice(0,4).map(evRow).join("")}
     ${evs.length>4?`<details class="v2-more"><summary>+${evs.length-4} more</summary>${evs.slice(4).map(evRow).join("")}</details>`:""}
     ${totPre>nEvPre?`<div class="v2-wm">Showing the newest ${nEvPre} of ${nf(totPre)} draft papers from here in the last 6 months.</div>`:""}
@@ -3063,35 +3057,38 @@ function drawDrawer(i){
   { const e0=evs.find(x=>x.pri===0); if(e0) tl.push({go:"sec-now",h:`<span class="v2-hi r">${nEvErr} figure mistake${nEvErr!==1?"s":""}</span> got published from here in the last 3 years. Newest: ${esc(cut(e0.title||"",70))} (${e0.when}). <span class="go">See them &darr;</span>`});
     const e1=evs.find(x=>x.pri===2); if(e1) tl.push({go:"sec-now",h:`<span class="v2-hi a">${e1.tag}</span>: ${esc(e1.title)} &mdash; <b>${e1.when}</b>. New figures needed around then. <span class="go">See &darr;</span>`});
     if(nEvPre) tl.push({go:"sec-now",h:`<span class="v2-hi a">${nf(Math.max(totPre,nEvPre))} draft paper${Math.max(totPre,nEvPre)!==1?"s":""}</span> from here ${Math.max(totPre,nEvPre)!==1?"are":"is"} not in a journal yet. Their figures can still change. <span class="go">See the newest &darr;</span>`}); }
-  if(addrSeats>0&&src==="authors") tlLast.push({h:`<b>${nf(curSeats)} of ${nf(addrSeats)}</b> people who published here last year credited BioRender in a paper (${pctOf(curSeats,addrSeats)}%).${roi.br_stated?` BioRender&rsquo;s own page says <b>${nf(roi.br_stated.users)} users</b>, so papers only show a slice.`:""}`});
-  if(FL.br) tlLast.push({h:`Of <b>${nf(FL.br)}</b> papers here with a BioRender figure, <b>${nf(FL.led||0)}</b> were led here. The other <b>${nf(FL.co||0)}</b> were led somewhere else &mdash; the people here got the figure from a co-author${(FL.sources||[]).length?` (most often at ${esc(FL.sources[0][0])})`:""}.`});
+  const isCoAcct=/^Company/.test(i.segment||"");
+  if(roi.br_stated) tlLast.push({h:`BioRender says <b>${nf(roi.br_stated.users)} users</b> here. Papers show <b>${nf(curSeats)}</b>, so papers are only a slice.`});
+  if(FL.br&&FL.co) tl.push({go:"sec-flow",h:`Borrowed figures: <b>${nf(FL.co)} of ${nf(FL.br)}</b> BioRender papers here were made by a co-author elsewhere${(FL.sources||[]).length?` (most often ${esc(FL.sources[0][0])})`:""}. The people here may have no seat. <span class="go">See &darr;</span>`});
   if(PP&&PP.depts){
     const ds=Object.keys(PP.depts).map(k=>({k,d:PP.depts[k]})).sort((a,b)=>(b.d.heads||0)-(a.d.heads||0));
     const top=ds[0];
+    { const seen={}, us=[]; ds.forEach(x=>(x.d.units||[]).forEach(u=>{ const k=u.toLowerCase().replace(/\b(department|dept\.?|division|of|the|pfizer|us)\b/g,"").replace(/[^a-z]+/g," ").trim(); if(k&&!seen[k]){ seen[k]=1; us.push({u,k:x.k}); } }));
+      if(isCoAcct&&us.length) tl.unshift({ppl:us[0].k,h:`Teams to reach: <b>${us.slice(0,3).map(x=>esc(x.u)).join("</b>, <b>")}</b>. They publish in the areas that barely credit BioRender. <span class="go">See names &rarr;</span>`}); }
     if(top&&top.d.heads) tl.push({ppl:top.k,h:`Biggest gap: <b>${esc(top.k)}</b>. <b>${nf(top.d.heads)} lab heads</b> there have never credited it${(top.d.top||[]).length?`, starting with <b>${esc(top.d.top[0].n)}</b>`:""}. <span class="go">See names &rarr;</span>`});
     const w=ds.slice().sort((a,b)=>(b.d.warm||0)-(a.d.warm||0))[0];
-    if(w&&w.d.warm) tl.push({ppl:w.k,h:`Easiest first calls: <b>${nf(PP.warm||w.d.warm)}</b> people in these departments already have a BioRender figure in their own paper, but someone else made it. <span class="go">See who &rarr;</span>`});
+    if(w&&w.d.warm&&!(FL.br&&FL.co)) tl.push({ppl:w.k,h:`Easiest first calls: <b>${nf(PP.warm||w.d.warm)}</b> people have a BioRender figure in their paper that someone else made. <span class="go">See who &rarr;</span>`});
   }
   { let bw=null; onDepts.forEach(d=>(d.s.own_wins||[]).forEach(w=>{ if(w.led&&(!bw||(w.cites||0)>(bw.w.cites||0))) bw={n:d.s.name,w}; }));
     if(bw) tl.push({champ:bw.n,h:`Name to mention: <b>${esc(bw.w.org_author||bw.w.lead||"a lab here")}</b> led a BioRender paper in <b>${esc(bw.w.venue||"a journal")}</b>${bw.w.cites?`, cited ${nf(bw.w.cites)} times`:""}. <span class="go">See users here &rarr;</span>`}); }
   if((FL.exports_co||[]).length&&!/^Company/.test(i.segment||"")) tlLast.push({h:`Labs here that use BioRender publish with <b>${FL.exports_co.slice(0,3).map(x=>esc(x[0])).join(", ")}</b>. That is a way into those companies.`});
-  tlLast.forEach(t=>tl.push(t));
-  const tldrHtml=tl.length?`<div class="sec v2" id="sec-tldr"><h4>The short version</h4><ul class="tl">${tl.map((t,ix)=>`<li data-n="${ix+1}"${t.go?` data-go="${t.go}" style="cursor:pointer"`:""}${t.ppl?` data-ppl="${esc(t.ppl)}"`:""}${t.champ?` data-champ="${esc(t.champ)}"`:""}>${t.h}</li>`).join("")}</ul></div>`:"";
+  tl.splice(5); tlLast.forEach(t=>tl.push(t)); tl.splice(6);
+  const tldrHtml=tl.length?`<div class="sec v2" id="sec-tldr"><h4>${isCoAcct?"Ways to grow here":"The short version"}</h4><ul class="tl">${tl.map((t,ix)=>`<li data-n="${ix+1}"${t.go?` data-go="${t.go}" style="cursor:pointer"`:""}${t.ppl?` data-ppl="${esc(t.ppl)}"`:""}${t.champ?` data-champ="${esc(t.champ)}"`:""}>${t.h}</li>`).join("")}</ul></div>`:"";
   const flowHtml=(FL.br>=3)?`<div class="sec v2" id="sec-flow"><h4>Who really made the figures</h4>
     <div class="v2-tile">
       <div class="fl-bar" title="${nf(FL.led||0)} led here, ${nf(FL.co||0)} led elsewhere"><i class="l" style="width:${(100*(FL.led||0)/FL.br).toFixed(1)}%"></i><i class="c" style="width:${(100*(FL.co||0)/FL.br).toFixed(1)}%"></i></div>
       <div class="v2-line"><span class="v2-hi g">${nf(FL.led||0)}</span> papers led here &middot; <span class="v2-hi a">${nf(FL.co||0)}</span> led somewhere else (${pctOf(FL.co||0,FL.br)}%)</div>
-      <div class="v2-wm">&ldquo;Led&rdquo; means the last or main-contact author works here, so the figure was very likely made here. On the other papers a co-author at another place made it.</div>
+      <div class="v2-wm">&ldquo;Led here&rdquo; = the last or main-contact author works here, so the figure was likely made here.</div>
       ${(FL.sources||[]).length?`<div class="v2-sub">Where the borrowed figures came from</div><div class="pm-chips">${FL.sources.map(x=>`<span class="pm-chip">${esc(x[0])} <b>${x[1]}</b></span>`).join("")}</div>`:""}
       ${(FL.exports_co||[]).length?`<div class="v2-sub">Companies that publish with BioRender labs here</div><div class="pm-chips">${FL.exports_co.map(x=>`<span class="pm-chip">${esc(x[0])} <b>${x[1]}</b></span>`).join("")}</div><div class="v2-wm">Number = papers. A warm path into each company.</div>`:""}
       <div class="v2-line"><b>${nf(FL.makers||0)}</b> people here are on a paper led here. <b>${nf(FL.borrowers||0)}</b> are only on papers led elsewhere &mdash; they have the figure but probably not the tool.</div>
     </div></div>`:"";
   const headStats=PP?`<div class="hs-row">
-      <div class="hs a"><b>${nf(Math.max(evs.length,evOf(i).n))}</b><span>reasons to call now (dates, figure mistakes)</span></div>
-      <div class="hs"><b>${nf(PP.heads||0)}</b><span>lab heads who never credited BioRender</span></div>
-      <div class="hs a"><b>${nf(PP.warm||0)}</b><span>easy first calls (have a figure, did not make it)</span></div>
-    </div><div class="hs-dim">People are counted in the ${Object.keys(PP.depts||{}).length} biggest departments here that barely use it &middot; last 12 months &middot; ${nf(PP.emails||0)} listed with a public email</div>`
-    :(evs.length?`<div class="hs-row" style="grid-template-columns:1fr"><div class="hs a"><b>${nf(Math.max(evs.length,evOf(i).n))}</b><span>reasons to call now (dates, figure mistakes)</span></div></div>`:`<div class="hs-dim">Nothing dated on record and no named list for this account yet.</div>`);
+      <div class="hs a"><b>${nf(Math.max(evs.length,evOf(i).n))}</b><span>reasons to call now</span></div>
+      <div class="hs"><b>${nf(PP.heads||0)}</b><span>lab heads who never credited it</span></div>
+      <div class="hs a"><b>${nf(PP.warm||0)}</b><span>easy first calls</span></div>
+    </div><div class="hs-dim">Counted in the ${Object.keys(PP.depts||{}).length} biggest low-use departments &middot; last 12 months &middot; ${nf(PP.emails||0)} public emails</div>`
+    :(evs.length?`<div class="hs-row" style="grid-template-columns:1fr"><div class="hs a"><b>${nf(Math.max(evs.length,evOf(i).n))}</b><span>reasons to call now</span></div></div>`:`<div class="hs-dim">Nothing dated on record and no named list for this account yet.</div>`);
   const sizeHtml=`<details class="v2-det" style="margin-top:14px"><summary><b>Size and price</b><span>$${shortUSD(i.opportunity_size_usd)} a year at public prices &middot; BioRender knows this part better than we do</span></summary><div class="v2-detb">${oppHtml}</div></details>`;
 
   /* ---------- 0b. THE PICTURE: every department, how much BioRender is in it ---------- */
@@ -3111,9 +3108,9 @@ function drawDrawer(i){
     chartHtml=`<div class="sec v2" id="sec-chart"><h4>The picture</h4>
       ${seatViz}
       ${DA.length?`<div class="dc-sub">Departments &middot; papers, last 12 months</div>
-      <div class="dc-key"><span><i style="background:rgba(148,163,184,.45)"></i>bar length = how many papers</span><span><i style="background:#22c55e"></i>green = papers with a BioRender figure</span><span><i style="background:rgba(251,191,36,.5)"></i>yellow bar = where to go next</span></div>
+      <div class="dc-key"><span><i style="background:rgba(148,163,184,.45)"></i>bar = papers</span><span><i style="background:#22c55e"></i>green = with a BioRender figure</span><span><i style="background:rgba(251,191,36,.5)"></i>yellow = go here next</span></div>
       ${rowsC}
-      <div class="v2-wm" style="margin-top:6px">The number on the right is the share of that department&rsquo;s papers with a BioRender figure${orgPct!=null?`. Whole account: <b>${orgPct.toFixed(1)}%</b>`:""}. Click a yellow or green row to open it below.</div>`:""}
+      <div class="v2-wm" style="margin-top:6px">% = share of papers with a BioRender figure${orgPct!=null?` (whole account <b>${orgPct.toFixed(1)}%</b>)`:""}. Click a row to open it.</div>`:""}
     </div>`;
   }
   // fold a finished section into a click-to-open block
@@ -3570,10 +3567,10 @@ function initResizer(id,panel,side){
   // Applied once per browser via a version sentinel so existing users (who may
   // have "all" saved from the old chip UI) are migrated to it too; after that
   // their own filter/sort choices persist normally.
-  if(LS.get("filtDefaults")!=="v2"){
-    selRegions.add("United States"); selBands.add("ENT");
-    LS.set("regions",[...selRegions]); LS.set("bands",[...selBands]);
-    LS.set("railSort",railSort); LS.set("filtDefaults","v2");
+  if(LS.get("filtDefaults")!=="v3"){
+    pharmaOnly=true; LS.set("pharmaOnly",true);
+    railSort="heads"; LS.set("rankBy2","heads");
+    LS.set("regions",[]); LS.set("bands",[]); LS.set("filtDefaults","v3");
   } else {
     (LS.get("regions",[])||[]).forEach(r=>selRegions.add(r));
     (LS.get("bands",[])||[]).forEach(b=>selBands.add(b));

@@ -1196,7 +1196,8 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="toplist" id="topList"></div>
 
     <div class="railfoot">
-      <button id="moreBtn" class="primary">See more</button>
+      <button id="callBtn" class="primary" style="margin-bottom:7px" title="Every dated reason to call, across the accounts in your filters, with the person named on the record">Open the call list</button>
+      <button id="moreBtn" class="primary" style="background:transparent;color:var(--accent-2);border:1px solid var(--border)">See more</button>
     </div>
 
   </div>
@@ -2372,6 +2373,55 @@ function openFindings(){
   document.getElementById("findModal").classList.add("open");
 }
 
+/* ---------- one call list across every account in the filters ---------- */
+function buildCallList(){
+  const now=new Date(), MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const pd=x=>{ const m=/^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(x||""); return m?new Date(+m[1],+m[2]-1,+(m[3]||1)):null; };
+  const my=d=>d?`${MON[d.getMonth()]} ${d.getFullYear()}`:"";
+  const who=c=>{ const rc=c.record_contacts||[]; const p=rc.find(x=>x.email)||rc[0]; if(p) return {n:p.name,e:p.email};
+    const e=c.extra||{}; if(e.corr_author) return {n:e.corr_author,e:e.corr_email}; if(c.contact_name) return {n:c.contact_name,e:c.contact_email}; return {}; };
+  const rows=[];
+  ranked.filter(railFilter).forEach(i=>{
+    (i.triggers||[]).forEach(c=>{
+      const e=c.extra||{}, dt=pd(c.date), link=e.link||((c.ref&&c.ref_kind==="doi")?("https://doi.org/"+c.ref):"");
+      if(c.type==="correction"&&c.biorender_helpable) rows.push({pri:0,k:dt?-dt.getTime():0,cls:"r",what:"Figure had to be fixed",when:my(dt),i,title:c.title,link,w:who(c)});
+      else if(c.type==="retraction"&&c.figure_caused) rows.push({pri:0,k:dt?-dt.getTime():0,cls:"r",what:"Paper pulled over an image",when:"paper dated "+my(dt),i,title:c.title,link,w:who(c)});
+      else if(c.type==="preprint"&&!e.published_doi){ const hard=(c.modalities||[]).length>0, w=who(c); if(!hard&&!w.e) return;
+        const v1=pd(e.v1_date||c.date); rows.push({pri:hard?2:3,k:v1?-v1.getTime():0,cls:"a",what:hard?"Draft paper, hard-to-draw science":"Draft paper out",when:"posted "+my(v1),i,title:c.title,link,w}); }
+    });
+    (i.ct_trials_list||[]).forEach(t=>{ if(/withdrawn|terminated|suspended/i.test(t.status||"")) return;
+      const rd=pd(t.readout); if(!rd) return; const m=Math.round((rd-now)/2629800000); if(m<-6||m>18) return;
+      const c=(t.contacts||[]).find(x=>x.email)||(t.contacts||[])[0]||{};
+      rows.push({pri:1,k:Math.abs(m),cls:"a",what:m<0?"Trial just finished":"Trial results due",when:`${my(rd)}`,i,title:`${t.phase&&t.phase!=="Na"?t.phase:"Trial"}${t.condition?": "+t.condition:""}`,link:t.link,w:{n:c.name,e:c.email}}); });
+  });
+  rows.sort((a,b)=>(a.pri-b.pri)||(a.k-b.k));
+  return rows;
+}
+function openCallList(){
+  const rows=buildCallList(), box=document.getElementById("pplBody"), SHOW=250;
+  const nE=rows.filter(r=>r.pri===0).length, nT=rows.filter(r=>r.pri===1).length, nP=rows.length-nE-nT, nM=rows.filter(r=>r.w&&r.w.e).length;
+  const cutT=(t,n)=>{ t=(t||"").trim(); return t.length>n?t.slice(0,n-1)+"…":t; };
+  box.innerHTML=`<h2>Call list</h2><div class="pm-org">The accounts in your filters &middot; most urgent first</div>
+    <div class="pm-lede">Every dated, public reason to call: <span class="v2-hi r">${nE.toLocaleString()}</span> published figure mistakes, <span class="v2-hi a">${nT.toLocaleString()}</span> trial results due, <span class="v2-hi a">${nP.toLocaleString()}</span> draft papers. The person shown is named on the record itself. <b>${nM.toLocaleString()}</b> rows have an email.</div>
+    <div class="pm-why">Draft papers are listed when the science is hard to draw, or when the record prints a contact email. Change the region and size filters on the left to change this list.</div>
+    <div class="pm-actions"><button class="pm-btn" id="clCSV">Download all ${rows.length.toLocaleString()} rows</button><button class="pm-btn" id="clMail"${nM?"":" disabled"}>Copy ${nM.toLocaleString()} emails</button></div>
+    <table class="pm-t"><thead><tr><th>What happened</th><th>Account</th><th>Paper or trial</th><th>Who</th></tr></thead><tbody>${
+      rows.slice(0,SHOW).map((r,ix)=>`<tr><td><b style="color:${r.cls==="r"?"#f87171":"#fbbf24"}">${r.what}</b><div class="pm-unit">${esc(r.when||"")}</div></td>
+        <td><a href="#" data-cl="${ix}">${esc(r.i.name)}</a></td>
+        <td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(cutT(r.title,110))}</a>`:esc(cutT(r.title,110))}</td>
+        <td>${r.w&&r.w.n?`<b>${esc(r.w.n)}</b>`:"&mdash;"}${r.w&&r.w.e?`<div><a class="pm-mail" href="mailto:${esc(r.w.e)}">${esc(r.w.e)}</a></div>`:""}</td></tr>`).join("")
+    }</tbody></table>
+    ${rows.length>SHOW?`<div class="pm-note">Showing the first ${SHOW} of ${rows.length.toLocaleString()}. The download has all of them.</div>`:""}
+    <div class="pm-note">Figure mistakes: Europe PMC corrections and Retraction Watch, last 3 years. Trial dates: what the sponsor filed on ClinicalTrials.gov. Draft papers: bioRxiv and medRxiv, last 6 months, not yet in a journal.</div>`;
+  box.querySelectorAll("[data-cl]").forEach(a=>a.onclick=e=>{ e.preventDefault(); const r=rows[+a.getAttribute("data-cl")]; document.getElementById("pplModal").classList.remove("open"); select(r.i.ror_id,true); });
+  document.getElementById("clCSV").onclick=()=>{
+    const out=[["what","when","account","city","country","paper_or_trial","link","person","email"].join(",")];
+    rows.forEach(r=>out.push([q(r.what),q(r.when),q(r.i.name),q(r.i.city),q(r.i.country),q(r.title),q(r.link),q(r.w&&r.w.n),q(r.w&&r.w.e)].join(",")));
+    const blob=new Blob([out.join("\n")],{type:"text/csv"}), u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download="call_list.csv"; a.click(); URL.revokeObjectURL(u); };
+  document.getElementById("clMail").onclick=()=>pplCopy([...new Set(rows.filter(r=>r.w&&r.w.e).map(r=>r.w.e))].join("; "),"Emails copied");
+  document.getElementById("pplModal").classList.add("open");
+}
+
 function drawDrawer(i){
   DORG=i; DCTX={};
   const nf=n=>Math.round(n||0).toLocaleString();
@@ -2889,7 +2939,7 @@ function drawDrawer(i){
     if(c.type==="correction"&&c.biorender_helpable)
       evs.push({pri:0,k:dt?-dt.getTime():0,cls:"r",tag:"Figure had to be fixed",when:my(dt),title:c.title,why:"A diagram in this paper was corrected after it was printed. That is the kind of figure BioRender makes.",c,link});
     else if(c.type==="retraction"&&c.figure_caused)
-      evs.push({pri:0,k:dt?-dt.getTime():0,cls:"r",tag:"Paper pulled over an image",when:my(dt),title:c.title,why:`The journal withdrew this paper${(c.reasons||[]).length?` (${esc(c.reasons[0].replace("/in",""))})`:""}. Painful and public.`,c,link});
+      evs.push({pri:0,k:dt?-dt.getTime():0,cls:"r",tag:"Paper pulled over an image",when:"paper dated "+my(dt),title:c.title,why:`The journal withdrew this paper${(c.reasons||[]).length?` (${esc(c.reasons[0].replace("/in",""))})`:""}. Painful and public.`,c,link});
     else if(c.type==="preprint"&&!e.published_doi){
       const v1=pd(e.v1_date||c.date), dueD=v1?new Date(v1.getFullYear(),v1.getMonth()+6,1):null, hard=(c.modalities||[]).length>0;
       evs.push({pri:hard?1:3,k:v1?-v1.getTime():0,cls:"a",tag:hard?"Draft paper &middot; hard-to-draw science":"Draft paper out",when:`posted ${my(v1)}`,title:c.title,
@@ -3464,6 +3514,7 @@ function initResizer(id,panel,side){
     const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=openAllModal;
     const rs=document.getElementById("rankSel"); if(rs){ rs.value=railSort; rs.onchange=()=>{ railSort=rs.value; LS.set("rankBy2",railSort); renderTop(); }; }
     const fb=document.getElementById("findBtn"); if(fb) fb.onclick=openFindings;
+    const cb=document.getElementById("callBtn"); if(cb) cb.onclick=openCallList;
     ["pplModal","findModal"].forEach(id=>{ const m=document.getElementById(id); if(m) m.onclick=e=>{ if(e.target.id===id) m.classList.remove("open"); }; });
     const pc=document.getElementById("pplClose"); if(pc) pc.onclick=()=>document.getElementById("pplModal").classList.remove("open");
     const fc=document.getElementById("findClose"); if(fc) fc.onclick=()=>document.getElementById("findModal").classList.remove("open");

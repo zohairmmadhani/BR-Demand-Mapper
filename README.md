@@ -274,11 +274,13 @@ BioRender yet", "which countries have the most Hot accounts?").
   `e.js`, then `npx esbuild e.js --bundle --minify --format=iife
   --global-name=__AnthropicSDK --platform=browser --outfile=web/vendor/anthropic-sdk.js`.
 - **Sharing with people who have no key.** `relay/worker.js` is a Cloudflare
-  Worker that holds one Anthropic key and forwards chat questions to
-  Anthropic. Deploy it, give it two secrets (`ANTHROPIC_API_KEY` and
-  `ACCESS_CODE`), then put its address in `CHAT_RELAY_URL` in `web/app.html`
-  and run `python pipeline/build_web.py`. Visitors then type the team access
-  code instead of a key. The relay only accepts requests from the site's
-  origin (`ALLOWED_ORIGINS`), only runs the models in `ALLOWED_MODELS`
-  (Claude Haiku 5.5 by default), and never sends the key to the browser.
-  While `CHAT_RELAY_URL` is empty the chat stays bring-your-own-key.
+  Worker that holds one Anthropic key (the `ANTHROPIC_API_KEY` secret) and
+  forwards chat questions to Anthropic. Its address is set in
+  `CHAT_RELAY_URL` in `web/app.html`, so anyone who opens the site can use the
+  chat with no setup. The relay only accepts requests from the site's origin
+  (`ALLOWED_ORIGINS`), only runs the models in `ALLOWED_MODELS` (Claude Haiku
+  5.5 by default), and never sends the key to the browser. It does not count
+  spending: cap that with a monthly spend limit on the key's workspace in the
+  Claude Console. Setting an `ACCESS_CODE` secret on the Worker makes the chat
+  ask each visitor for that code. A visitor can still paste their own key in
+  the chat settings, which bypasses the relay.

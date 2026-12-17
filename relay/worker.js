@@ -5,16 +5,19 @@
  * questions from the site to Anthropic, so visitors do not need a key of
  * their own. The key never reaches the browser.
  *
+ * Anyone who can open the site can use the chat, so cap what the key can
+ * spend in the Claude Console. The relay itself does not count spending.
+ *
  * Settings (Cloudflare dashboard > your Worker > Settings > Variables and Secrets):
  *   ANTHROPIC_API_KEY  (Secret, required)  the Anthropic key that pays for the chat
- *   ACCESS_CODE        (Secret, required)  the code your team types into the chat
+ *   ACCESS_CODE        (Secret, optional)  if set, visitors must type this code into the chat
  *   ALLOWED_ORIGINS    (Text, optional)    comma-separated sites allowed to use the relay
  *   ALLOWED_MODELS     (Text, optional)    comma-separated model ids the relay will run
  */
 
 const DEFAULT_ORIGINS = "https://zohairmmadhani.github.io";
 const DEFAULT_MODELS = "claude-haiku-5-5";
-const MAX_BODY_CHARS = 2000000;   // about 2 MB per question, far above normal use
+const MAX_BODY_CHARS = 400000;    // per question, including the conversation so far
 const MAX_OUTPUT_TOKENS = 16000;
 
 const list = (value, fallback) =>
@@ -52,19 +55,21 @@ export default {
     if (!originOk) {
       return fail(403, "permission_error", "This site is not allowed to use the relay.", cors);
     }
-    if (!env.ANTHROPIC_API_KEY || !env.ACCESS_CODE) {
-      return fail(500, "api_error", "The relay is missing its ANTHROPIC_API_KEY or ACCESS_CODE setting.", cors);
+    if (!env.ANTHROPIC_API_KEY) {
+      return fail(500, "api_error", "The relay is missing its ANTHROPIC_API_KEY setting.", cors);
     }
 
-    // The chat sends the team's access code where an API key would normally go.
-    const sent = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-    if (sent !== env.ACCESS_CODE) {
-      return fail(401, "authentication_error", "That access code was not accepted.", cors);
+    // Only when an ACCESS_CODE is set: the chat sends the code where an API key would normally go.
+    if (env.ACCESS_CODE) {
+      const sent = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+      if (sent !== env.ACCESS_CODE) {
+        return fail(401, "authentication_error", "This chat needs an access code.", cors);
+      }
     }
 
     const text = await request.text();
     if (text.length > MAX_BODY_CHARS) {
-      return fail(413, "request_too_large", "That question is too large for the relay.", cors);
+      return fail(413, "request_too_large", "This conversation has grown too long for the relay. Start a new chat.", cors);
     }
     let body;
     try {

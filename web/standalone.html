@@ -2087,9 +2087,9 @@ details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,
     </ol>
     </div>
     <div id="chatSetupTeam" style="display:none">
-    <h3>Enter your access code</h3>
-    <div>Type the access code your team was given. You only need to do this once on this device.</div>
-    <div class="chat-small">If you have your own Anthropic API key (it starts with <code>sk-ant-</code>), you can paste that here instead and questions will be billed to your own account.</div>
+    <h3>Chat settings</h3>
+    <div>The chat works without any setup. Leave this box empty unless you were given an access code.</div>
+    <div class="chat-small">If you have your own Anthropic API key (it starts with <code>sk-ant-</code>), you can paste it here instead. Questions are then billed to your own account and you can pick the model.</div>
     </div>
     <label for="chatKey" id="chatKeyLabel">Your API key</label>
     <input id="chatKey" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
@@ -19829,8 +19829,9 @@ function initHoverTips(){
 =================================================================== */
 const CHAT_MODELS=["claude-haiku-5-5","claude-opus-5-5"];
 // Address of the shared relay (relay/worker.js on Cloudflare). While this is empty,
-// each person needs their own API key. Once it is set, a team access code is enough.
-const CHAT_RELAY_URL="";
+// each person needs their own API key. Once it is set, anyone can use the chat and the
+// relay's key pays (the relay can also be set to ask for an access code).
+const CHAT_RELAY_URL="https://br-demand-mapper-chat.zohairmmadhani.workers.dev";
 const CHAT_MAX_STEPS=8;          // lookups-then-answer rounds per question
 const CHAT_RESULT_CAP=24000;     // characters of data sent back per lookup
 let chatMessages=[], chatBusy=false, chatStream=null, chatSdk=null, chatOrgIds=new Map();
@@ -20164,8 +20165,8 @@ function chatSetupPaint(){
   const relay=!!CHAT_RELAY_URL, own=chatIsOwnKey(document.getElementById("chatKey").value.trim());
   document.getElementById("chatSetupOwn").style.display=relay?"none":"";
   document.getElementById("chatSetupTeam").style.display=relay?"":"none";
-  document.getElementById("chatKeyLabel").textContent=relay?"Access code":"Your API key";
-  document.getElementById("chatKey").placeholder=relay?"Access code":"sk-ant-…";
+  document.getElementById("chatKeyLabel").textContent=relay?"Access code or your own API key (optional)":"Your API key";
+  document.getElementById("chatKey").placeholder=relay?"Leave empty":"sk-ant-…";
   document.getElementById("chatModelRow").style.display=(relay&&!own)?"none":"";
   if(relay) document.getElementById("chatSetupFoot").textContent="What you enter is kept only in this browser on this device. Anyone who uses this browser profile can use it, so remove it on a shared computer.";
 }
@@ -20176,14 +20177,14 @@ function chatShowSetup(msg){
   document.getElementById("chatModel").value=chatModel();
   document.getElementById("chatSetupMsg").textContent=msg||"";
   document.getElementById("chatKeyForget").style.display=chatKey()?"":"none";
-  document.getElementById("chatKeyCancel").style.display=chatKey()?"":"none";
+  document.getElementById("chatKeyCancel").style.display=(chatKey()||CHAT_RELAY_URL)?"":"none";
   chatSetupPaint();
 }
 function chatHideSetup(){ document.getElementById("chatPanel").classList.remove("setup"); }
 function chatOpen(){
   const p=document.getElementById("chatPanel"); p.classList.add("open"); chatDock();
   if(!chatLogEl().children.length) chatWelcome();
-  if(!chatKey()) chatShowSetup(); else { chatHideSetup(); document.getElementById("chatInput").focus(); }
+  if(!chatKey() && !CHAT_RELAY_URL) chatShowSetup(); else { chatHideSetup(); document.getElementById("chatInput").focus(); }
 }
 // Sit beside the account panel when it is open and the screen is wide enough, so
 // an account opened from the chat is not hidden behind it.
@@ -20220,7 +20221,7 @@ function chatSetBusy(b){
 async function chatAsk(text){
   text=(text||"").trim();
   if(!text||chatBusy) return;
-  if(!chatKey()){ chatShowSetup(CHAT_RELAY_URL?"Enter your access code first.":"Add your API key first."); return; }
+  if(!chatKey() && !CHAT_RELAY_URL){ chatShowSetup("Add your API key first."); return; }
   chatHideSetup();
   chatAdd("chat-msg user").textContent=text;
   const turnStart=chatMessages.length;
@@ -20240,7 +20241,7 @@ async function chatAsk(text){
   // Through the relay, the access code travels where the key normally would and the
   // relay swaps in the real key. The relay only runs the cheapest model.
   const relay=chatViaRelay();
-  const client=new Anthropic(relay?{apiKey:chatKey(), baseURL:CHAT_RELAY_URL, dangerouslyAllowBrowser:true}
+  const client=new Anthropic(relay?{apiKey:chatKey()||"none", baseURL:CHAT_RELAY_URL, dangerouslyAllowBrowser:true}
                                   :{apiKey:chatKey(), dangerouslyAllowBrowser:true});
   const model=relay?CHAT_MODELS[0]:chatModel();
   const params={model, max_tokens:16000, system:chatSystemPrompt(), tools:CHAT_TOOLS,
@@ -20299,10 +20300,11 @@ async function chatAsk(text){
     chatMessages.length=turnStart;   // drop the half-finished exchange so the next question starts clean
     const note=m=>{ chatAdd("chat-note err").textContent=m; };
     if(err instanceof Anthropic.APIUserAbortError){ chatAdd("chat-note").textContent="Stopped."; }
-    else if(err instanceof Anthropic.AuthenticationError){ chatShowSetup(relay?"That access code was not accepted. Check it with whoever gave it to you.":"Anthropic did not accept that key. Check that you copied all of it, or create a new one."); }
+    else if(err instanceof Anthropic.AuthenticationError){ chatShowSetup(relay?"This chat needs an access code, and the one entered was not accepted. Check it with whoever shared the site.":"Anthropic did not accept that key. Check that you copied all of it, or create a new one."); }
     else if(err instanceof Anthropic.PermissionDeniedError){ note("This key is not allowed to use the selected model. Pick the other model in settings, or check the key's permissions in the Anthropic Console."); }
-    else if(err instanceof Anthropic.RateLimitError){ note("Anthropic is limiting how fast this key can be used. Wait a minute and ask again."); }
+    else if(err instanceof Anthropic.RateLimitError){ note(relay?"The chat is busy right now. Wait a minute and ask again.":"Anthropic is limiting how fast this key can be used. Wait a minute and ask again."); }
     else if(err instanceof Anthropic.APIConnectionError){ note(relay?"Could not reach the chat relay. Check your internet connection and try again.":"Could not reach Anthropic. Check your internet connection and try again."); }
+    else if(relay && err instanceof Anthropic.APIError){ note("The chat is not available right now. It may have reached its monthly spending limit. ("+((err.error&&err.error.error&&err.error.error.message)||err.message)+")"); }
     else if(err instanceof Anthropic.APIError){ note("Anthropic returned an error: "+((err.error&&err.error.error&&err.error.error.message)||err.message)+" If it mentions credit or billing, add credit in the Anthropic Console."); }
     else { note("Something went wrong in the chat: "+(err&&err.message||err)); }
   }finally{
@@ -20318,12 +20320,12 @@ function initChat(){
   new MutationObserver(chatDock).observe($("drawer"),{attributes:true,attributeFilter:["class","style"]});
   window.addEventListener("resize",chatDock);
   $("chatNew").onclick=chatReset;
-  $("chatGear").onclick=()=>$("chatPanel").classList.contains("setup")&&chatKey()?chatHideSetup():chatShowSetup();
+  $("chatGear").onclick=()=>$("chatPanel").classList.contains("setup")&&(chatKey()||CHAT_RELAY_URL)?chatHideSetup():chatShowSetup();
   $("chatKeyCancel").onclick=chatHideSetup;
   $("chatKey").addEventListener("input",chatSetupPaint);
   $("chatKeySave").onclick=()=>{
     const k=$("chatKey").value.trim();
-    if(!k){ $("chatSetupMsg").textContent=CHAT_RELAY_URL?"Type your access code first.":"Paste your API key first."; return; }
+    if(!k && !CHAT_RELAY_URL){ $("chatSetupMsg").textContent="Paste your API key first."; return; }
     if(!CHAT_RELAY_URL && !chatIsOwnKey(k)){ $("chatSetupMsg").textContent="That does not look like an Anthropic API key. It should start with sk-ant-."; return; }
     LS.set("chatKey",k); LS.set("chatModel",$("chatModel").value);
     chatHideSetup(); $("chatInput").focus();

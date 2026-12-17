@@ -273,5 +273,12 @@ BioRender yet", "which countries have the most Hot accounts?").
   `import Anthropic from "@anthropic-ai/sdk"; export default Anthropic;` to
   `e.js`, then `npx esbuild e.js --bundle --minify --format=iife
   --global-name=__AnthropicSDK --platform=browser --outfile=web/vendor/anthropic-sdk.js`.
-- **Sharing with people who have no key** needs a small relay service that
-  holds one key server-side. That is not built.
+- **Sharing with people who have no key.** `relay/worker.js` is a Cloudflare
+  Worker that holds one Anthropic key and forwards chat questions to
+  Anthropic. Deploy it, give it two secrets (`ANTHROPIC_API_KEY` and
+  `ACCESS_CODE`), then put its address in `CHAT_RELAY_URL` in `web/app.html`
+  and run `python pipeline/build_web.py`. Visitors then type the team access
+  code instead of a key. The relay only accepts requests from the site's
+  origin (`ALLOWED_ORIGINS`), only runs the models in `ALLOWED_MODELS`
+  (Claude Haiku 5.5 by default), and never sends the key to the browser.
+  While `CHAT_RELAY_URL` is empty the chat stays bring-your-own-key.

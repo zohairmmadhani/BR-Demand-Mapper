@@ -866,6 +866,9 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .segtoggle button.on{background:var(--accent);color:#fff}
 .seghint{font-size:12px;color:var(--ink-faint);line-height:1.5;margin-top:6px}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.segsw{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:8px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.segsw button{font:inherit;font-size:12.5px;font-weight:600;padding:7px 6px;border:0;background:transparent;color:var(--ink-faint);cursor:pointer}
+.segsw button.on{background:var(--accent);color:#fff}
 .filt label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-faint);font-weight:700;margin-bottom:4px}
 .sel{width:100%;appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--panel-solid);
   color:var(--ink);border-radius:9px;padding:8px 26px 8px 10px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;
@@ -1889,6 +1892,10 @@ details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,
         <label>Account size</label>
         <div class="ms msright" id="bandMS"></div>
       </div>
+    </div>
+    <div class="segsw" id="phSw" title="Show only drug and biotech companies. Turning this on also shows companies of every size, because most companies publish too few papers to count as Enterprise.">
+      <button type="button" data-ph="0">All accounts</button>
+      <button type="button" data-ph="1">Pharma &amp; biotech only <span id="phN"></span></button>
     </div>
     <div class="hint" id="bandHint"></div>
 
@@ -17903,8 +17910,25 @@ const BANDS=[
 function seatBand(i){ const s=((i.roi||{}).addressable_seats)||0; return s>=1000?"ENT":s>=100?"MM":"SMB"; }
 function bandMeta(k){ return BANDS.find(b=>b.key===k)||BANDS[2]; }
 function regionOf(i){ return i.region||"Other"; }
+let pharmaOnly = !!LS.get("pharmaOnly",false);
+function isCo(i){ return /^Company/.test(i.segment||""); }
+function paintPh(){
+  const sw=document.getElementById("phSw"); if(!sw) return;
+  sw.querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.ph==="1")===pharmaOnly));
+  const n=document.getElementById("phN"); if(n) n.textContent="("+regionBase().filter(isCo).length+")";
+}
+function initPh(){
+  const sw=document.getElementById("phSw"); if(!sw) return;
+  sw.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+    pharmaOnly = b.dataset.ph==="1"; LS.set("pharmaOnly",pharmaOnly);
+    if(pharmaOnly && selBands.size){ LS.set("bandsBeforePh",[...selBands]); selBands.clear(); LS.set("bands",[]); buildBandFilter(); }
+    else if(!pharmaOnly && !selBands.size){ (LS.get("bandsBeforePh",[])||[]).forEach(k=>selBands.add(k)); LS.set("bands",[...selBands]); LS.set("bandsBeforePh",[]); buildBandFilter(); }
+    refreshRail(); });
+  paintPh();
+}
 function railFilter(i){
   if(!(tierOn(i._tier) && shapeOn(i.segment))) return false;
+  if(pharmaOnly && !isCo(i)) return false;
   if(selRegions.size && !selRegions.has(regionOf(i))) return false;
   if(selBands.size && !selBands.has(seatBand(i))) return false;
   return true;
@@ -17933,10 +17957,11 @@ function buildBandFilter(){
 }
 function updateBandHint(){
   const h=document.getElementById("bandHint"); if(!h) return;
+  if(pharmaOnly && !selBands.size){ h.textContent="Showing drug and biotech companies of every size. Hollow squares are just-funded private biotechs."; return; }
   h.textContent = selBands.size ? [...selBands].map(k=>bandMeta(k).hint).join("  ")
     : "BioRender sells per seat; size ≈ how many researchers here could use one.";
 }
-function refreshRail(){ recompute(); topShown=10; updateBandHint(); renderMarkers(); renderNetNew(); renderList(); }
+function refreshRail(){ recompute(); topShown=10; updateBandHint(); paintPh(); renderMarkers(); renderNetNew(); renderList(); }
 function afterFilter(){ refreshRail(); }
 function railRow(i, n){
   const el=document.createElement("div");
@@ -18046,7 +18071,7 @@ function renderMarkers(){
   markerLayer.clearLayers();
   markers.clear();
   // SHAPE = entity type · COLOUR = demand score (blue→red) · SIZE = deal size.
-  ranked.filter(i=>tierOn(i._tier) && shapeOn(i.segment)).forEach(i=>{
+  ranked.filter(i=>tierOn(i._tier) && shapeOn(i.segment) && (!pharmaOnly || isCo(i))).forEach(i=>{
     const d=markerSize(i), shape=shapeFor(i.segment), sel=(selected===i.ror_id);
     const strokeCol=sel?"#2dd4bf":"rgba(255,255,255,.95)";   // selected = teal ring, never dark
     const html=`<div class="mk${sel?' mksel':''}">${shapeSVG(shape,d,rampColor(i._fit),strokeCol,sel?2.6:1.3)}</div>`;
@@ -19506,7 +19531,7 @@ function initResizer(id,panel,side){
   renderSignals();   // left-rail grouped bracket-pill signal rows
   initFilters();     // region / entity multi-select dropdowns, built once
   refresh();
-  buildGeoFilter(); buildBandFilter();   // rail filters (region + account size) — compact dropdowns
+  buildGeoFilter(); buildBandFilter(); initPh();   // rail filters (region + account size) — compact dropdowns
 
   // auto-open the top lead on every load so visitors land on real detail
   // (no map pan, so the full map stays in view behind the panel). On phones

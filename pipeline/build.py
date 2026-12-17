@@ -1566,6 +1566,23 @@ def main():
     for rank, i in enumerate(institutions, 1):
         i["rank"] = rank
 
+    # ---- pharma growth layers: sites, full trial pipeline, patent inventors ---
+    try:
+        _growth = json.load(open(os.path.join(C.CACHE_DIR, "pharma_growth.json")))
+    except Exception:  # noqa: BLE001
+        _growth = {}
+    _ng = 0
+    for i in institutions:
+        g = _growth.get(i["ror_id"])
+        if not g:
+            continue
+        keep = {k: g[k] for k in ("sites", "pipeline", "inventors")
+                if isinstance(g.get(k), dict) and not g[k].get("error")}
+        if keep:
+            i["growth"] = keep
+            _ng += 1
+    print(f"  pharma growth layers attached to {_ng} companies")
+
     # ---- named people per department (full lists go to web/data/people/) ---
     import people as _people
     PEOPLE_FINDINGS = _people.attach(institutions)

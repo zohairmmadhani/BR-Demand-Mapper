@@ -236,3 +236,16 @@ What BioRender cannot see in its own data: who is next door and has never used i
   (loaded when the account is opened) and the site-wide findings shown under "What's new here".
 
 Run order: `fetch_dept_people.py`, `fetch_people_emails.py`, `build.py`, `build_web.py`.
+
+## Pharma growth layers (added)
+
+Three ways to grow inside a pharma account that do not depend on its staff publishing papers.
+
+- `pipeline/fetch_pharma_growth.py` writes `cache/pharma_growth.json` for the 45 rolled-up pharma parents:
+  papers and BioRender credits per site (OpenAlex), every active trial by disease area with result dates
+  (ClinicalTrials.gov), and named inventors on US patent filings from the last 3 years (USPTO), with a
+  30-person random sample checked for papers.
+- `build.py` attaches it as `growth` on each company. The panel shows it under "Site by site",
+  "Trial pipeline" and "Patent inventors".
+
+Run: `fetch_pharma_growth.py`, then `build.py`, `build_web.py`.

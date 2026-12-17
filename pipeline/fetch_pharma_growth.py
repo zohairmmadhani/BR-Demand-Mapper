@@ -1,0 +1,281 @@
+"""Three "ways to grow inside a pharma account" layers, one record per rolled-up
+pharma parent (cache/pharma_parents.json):
+
+  sites      each office / subsidiary of the company: papers in the last 12 months
+             and how many of those credit BioRender            (OpenAlex)
+  pipeline   every active interventional trial the company leads, grouped by
+             disease area and phase, with result dates          (ClinicalTrials.gov)
+  inventors  named people on the company's US patent applications filed in the
+             last 3 years, and where they are based            (USPTO Open Data Portal)
+
+Cache: cache/pharma_growth.json  {ror_id: {"sites":…, "pipeline":…, "inventors":…}}
+Run:   python3 fetch_pharma_growth.py [name …]     (names limit the run)
+"""
+import os
+import re
+import sys
+import json
+import datetime
+import urllib.error
+from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config as C                 # noqa: E402
+import fetch_sources as F          # noqa: E402
+import rollup                      # noqa: E402
+
+OA = "https://api.openalex.org"
+CACHE = "pharma_growth.json"
+TODAY = datetime.date.today()
+Y1 = (TODAY - datetime.timedelta(days=365)).isoformat()
+Y3 = (TODAY - datetime.timedelta(days=3 * 365)).isoformat()
+ACTIVE = "RECRUITING|ACTIVE_NOT_RECRUITING|NOT_YET_RECRUITING|ENROLLING_BY_INVITATION"
+
+# Disease area from the trial's listed conditions. First match wins; order matters.
+AREAS = [
+    ("Oncology", r"cancer|carcinoma|tumou?r|lymphoma|leuk|myeloma|neoplas|melanoma|sarcoma|glioma|glioblastoma|malignan|metasta|myelodysplas|myelofibrosis"),
+    ("Vaccines & infectious disease", r"vaccin|respiratory tract|infect|influenza|covid|sars|hiv|hepatitis|rsv|respiratory syncytial|pneumococc|mening|malaria|tubercul|lyme|virus|bacter|fung|sepsis|clostrid|zoster|dengue|mpox"),
+    ("Immunology & inflammation", r"arthritis|lupus|psoria|crohn|colitis|dermatitis|inflammat|autoimmun|spondyl|alopecia|vitiligo|hidradenitis|sjogren|sjögren|scleroderma|sclerosis, systemic|eczema|urticaria|myasthenia|transplant|graft"),
+    ("Metabolic & obesity", r"diabet|obes|overweight|weight|metabolic|nash|mash|steatohepatitis|lipid|cholesterol|dyslipid|fatty liver"),
+    ("Cardiovascular & kidney", r"heart|cardi|hypertens|atrial|coronary|thrombo|stroke|vascular|kidney|renal|nephro|amyloid cardiomyopathy"),
+    ("Neuroscience", r"alzheimer|parkinson|multiple sclerosis|epilep|seizure|migraine|depress|schizophren|bipolar|anxiety|neuro|dementia|huntington|\bals\b|amyotrophic|spinal muscular|pain|sleep|narcolep|autism|adhd"),
+    ("Blood disorders", r"hemophilia|haemophilia|sickle|thalass|anemia|anaemia|bleeding|von willebrand|thrombocytopenia|neutropenia|hemoglobinuria"),
+    ("Respiratory", r"asthma|copd|pulmonary|lung disease|cystic fibrosis|bronch|cough|fibrosis, pulmonary"),
+    ("Rare & genetic disease", r"dystroph|rare|genetic|inherited|lysosomal|fabry|gaucher|pompe|achondroplasia|duchenne|syndrome"),
+    ("Eye", r"macular|retin|ocular|ophthalm|glaucoma|dry eye|uveitis"),
+    ("Healthy volunteers", r"healthy"),
+]
+AREAS = [(n, re.compile(p, re.I)) for n, p in AREAS]
+
+
+def area_of(conds, title=""):
+    txt = " ; ".join(conds or []) or title or ""
+    for n, rx in AREAS:
+        if rx.search(txt):
+            return n
+    return "Other"
+
+
+def _short(r):
+    return (r or "").rstrip("/").split("/")[-1]
+
+
+# ------------------------------------------------------------------ 1. sites
+def sites(p):
+    ror = p["ror_id"]
+    mem = [m for m in p["rors"]]
+    base = f"authorships.institutions.ror:{rollup.q(ror)},from_publication_date:{Y1},type:article|review|preprint"
+    def grp(extra=""):
+        r = F._get(f"{OA}/works", {"filter": base + extra, "group_by": "authorships.institutions.ror",
+                                   "per-page": 200}, "openalex")
+        return {g["key"]: g["count"] for g in (r.get("group_by") or [])}
+    allc = grp()
+    brc = grp(",fulltext.search:biorender")
+    meta = {}
+    for k in range(0, len(mem), 40):
+        chunk = mem[k:k + 40]
+        r = F._get(f"{OA}/institutions", {"filter": "ror:" + "|".join(chunk), "per-page": 50,
+                                          "select": "ror,display_name,geo"}, "openalex")
+        for x in r.get("results") or []:
+            g = x.get("geo") or {}
+            meta[x.get("ror")] = (x.get("display_name"), g.get("city"), g.get("country"))
+    out = []
+    for m in mem:
+        n = allc.get(m, 0)
+        if not n:
+            continue
+        nm, city, country = meta.get(m, (None, None, None))
+        out.append({"ror": _short(m), "name": nm or _short(m), "city": city, "country": country,
+                    "works": n, "br": brc.get(m, 0)})
+    out.sort(key=lambda s: -s["works"])
+    return {"n": len(out), "with_br": sum(1 for s in out if s["br"]), "list": out[:25]}
+
+
+# --------------------------------------------------------------- 2. pipeline
+def _lead_terms(p):
+    """Search words for ClinicalTrials.gov, taken from the parent's own match rule."""
+    out = []
+    for alt in p["match"].split("|"):
+        t = re.sub(r"\\b|\^|\$", "", alt).replace("[- ]", " ").replace("\\", "").strip(" ,")
+        if t and len(t) > 2:
+            out.append(t)
+    return out or [p["name"]]
+
+
+# ClinicalTrials.gov matches whole words, so partial names need spelling out.
+CT_NAMES = {
+    "Moderna": ["ModernaTX"],
+    "Vertex Pharmaceuticals": ["Vertex Pharmaceuticals"],
+    "Jazz Pharmaceuticals": ["Jazz Pharmaceuticals"],
+    "Bluebird Bio": ["bluebird bio"],
+}
+
+
+def pipeline(p):
+    rx = re.compile(p["match"], re.I)
+    seen = {}
+    for term in CT_NAMES.get(p["name"]) or _lead_terms(p):
+        token = None
+        for _ in range(12):
+            params = {"query.lead": term, "filter.overallStatus": ACTIVE,
+                      "fields": "NCTId|BriefTitle|LeadSponsorName|Phase|OverallStatus|Condition|PrimaryCompletionDate|StudyType",
+                      "pageSize": 100}
+            if token:
+                params["pageToken"] = token
+            page = F._get(F.CTGOV, params, "clinicaltrials", tries=3, hard=40, sock=25)
+            for s in page.get("studies") or []:
+                ps = s.get("protocolSection") or {}
+                sp = ((ps.get("sponsorCollaboratorsModule") or {}).get("leadSponsor") or {}).get("name") or ""
+                if not rx.search(sp):
+                    continue
+                dm = ps.get("designModule") or {}
+                if (dm.get("studyType") or "INTERVENTIONAL") != "INTERVENTIONAL":
+                    continue
+                idm = ps.get("identificationModule") or {}
+                sm = ps.get("statusModule") or {}
+                conds = (ps.get("conditionsModule") or {}).get("conditions") or []
+                ph = dm.get("phases") or []
+                d = (sm.get("primaryCompletionDateStruct") or {}).get("date") or ""
+                if len(d) == 7:
+                    d += "-01"
+                seen[idm.get("nctId")] = {
+                    "nct": idm.get("nctId"), "title": idm.get("briefTitle"),
+                    "phase": "/".join(x.replace("PHASE", "").replace("EARLY_", "Early ").strip("_") for x in ph if x != "NA") or None,
+                    "cond": conds[0] if conds else None, "area": area_of(conds, idm.get("briefTitle") or ""),
+                    "due": d or None}
+            token = page.get("nextPageToken")
+            if not token:
+                break
+    trials = list(seen.values())
+    soon_hi = (TODAY + datetime.timedelta(days=365)).isoformat()
+    today = TODAY.isoformat()
+    by = defaultdict(lambda: {"n": 0, "late": 0, "due": 0})
+    for t in trials:
+        a = by[t["area"]]
+        a["n"] += 1
+        if t["phase"] and re.search(r"[23]", t["phase"]):
+            a["late"] += 1
+        if t["due"] and today <= t["due"] <= soon_hi:
+            a["due"] += 1
+    areas = sorted(([k, v["n"], v["late"], v["due"]] for k, v in by.items()), key=lambda x: -x[1])
+    due = sorted((t for t in trials if t["due"] and today <= t["due"] <= soon_hi),
+                 key=lambda t: (t["due"], t["phase"] or ""))
+    late_first = sorted(due, key=lambda t: (0 if (t["phase"] and "3" in t["phase"]) else 1, t["due"]))
+    return {"n": len(trials), "due12": len(due), "areas": areas, "next": late_first[:10]}
+
+
+# -------------------------------------------------------------- 3. inventors
+# USPTO matches the applicant name as a whole phrase, so a few need their legal name.
+PATENT_NAMES = {
+    "Vertex Pharmaceuticals": ["Vertex Pharmaceuticals Incorporated"],
+    "Jazz Pharmaceuticals": ["Jazz Pharmaceuticals Ireland Limited", "Jazz Pharmaceuticals, Inc."],
+    "Bluebird Bio": ["bluebird bio, Inc."],
+    "Moderna": ["ModernaTX, Inc."],
+}
+
+
+def inventors(p):
+    rx = re.compile(p["match"], re.I)
+    people = {}
+    apps = 0
+    cities = Counter()
+    for term in PATENT_NAMES.get(p["name"]) or _lead_terms(p):
+        for pg in range(6):
+            body = {"q": f'applicationMetaData.firstApplicantName:"{term}"',
+                    "rangeFilters": [{"field": "applicationMetaData.filingDate",
+                                      "valueFrom": Y3, "valueTo": TODAY.isoformat()}],
+                    "sort": [{"field": "applicationMetaData.filingDate", "order": "desc"}],
+                    "fields": ["applicationNumberText", "applicationMetaData.firstApplicantName",
+                               "applicationMetaData.inventorBag", "applicationMetaData.inventionTitle",
+                               "applicationMetaData.filingDate"],
+                    "pagination": {"offset": pg * 100, "limit": 100}}
+            try:
+                resp = F._post(F.USPTO, body, "uspto")
+            except urllib.error.HTTPError as e:
+                if e.code in (401, 403):
+                    return {"error": "no_key"}
+                if e.code == 404:
+                    break
+                raise
+            except RuntimeError as e:          # ODP answers 404 when a search has no hits
+                if "404" in str(e):
+                    break
+                raise
+            recs = resp.get("patentFileWrapperDataBag") or []
+            for w in recs:
+                md = w.get("applicationMetaData") or {}
+                if not rx.search(md.get("firstApplicantName") or ""):
+                    continue
+                apps += 1
+                for inv in md.get("inventorBag") or []:
+                    nm = (inv.get("inventorNameText") or "").strip()
+                    if not nm:
+                        continue
+                    res = next((a for a in (inv.get("correspondenceAddressBag") or [])
+                                if a.get("postalAddressCategory") == "residence"),
+                               (inv.get("correspondenceAddressBag") or [{}])[0])
+                    loc = ", ".join(x for x in ((res.get("cityName") or "").title(),
+                                                res.get("geographicRegionCode") or res.get("countryCode")) if x)
+                    r = people.setdefault(nm.lower(), {"n": nm.title() if nm.isupper() else nm, "k": 0,
+                                                       "loc": loc, "t": md.get("inventionTitle"),
+                                                       "d": md.get("filingDate"),
+                                                       "q": " ".join(x for x in (((inv.get("firstName") or "").split() or [""])[0], inv.get("lastName") or "") if x)})
+                    r["k"] += 1
+                    if (md.get("filingDate") or "") > (r["d"] or ""):
+                        r["d"], r["t"] = md.get("filingDate"), md.get("inventionTitle")
+            if len(recs) < 100:
+                break
+    for r in people.values():
+        if r["loc"]:
+            cities[r["loc"]] += 1
+    top = sorted(people.values(), key=lambda r: (-r["k"], r["n"]))[:8]
+    # A fixed random sample of everyone else: do they also publish papers at this
+    # company? (OpenAlex author search on first + last name — rough.)
+    import random
+    rest = sorted((r for r in people.values() if r not in top), key=lambda r: r["n"])
+    random.Random(7).shuffle(rest)
+    sample = rest[:30]
+    for r in top + sample:
+        try:
+            a = F._get(f"{OA}/authors", {"filter": f"display_name.search:{(r.get('q') or r['n']).replace(',', ' ')},"
+                                                   f"last_known_institutions.ror:{rollup.q(p['ror_id'])}",
+                                         "per-page": 1, "select": "id,works_count"}, "openalex")
+            res = a.get("results") or []
+            r["pub"] = (res[0].get("works_count") or 0) if res else 0
+        except Exception:  # noqa: BLE001
+            r["pub"] = None
+    for r in people.values():
+        r.pop("q", None)
+    checked = [r for r in sample if r.get("pub") is not None]
+    quiet = [r for r in checked if r["pub"] == 0]
+    return {"apps": apps, "n": len(people), "cities": cities.most_common(6), "top": top,
+            "samp_n": len(checked), "samp_quiet": len(quiet), "quiet": quiet[:8]}
+
+
+def main():
+    parents = json.load(open(os.path.join(C.CACHE_DIR, "pharma_parents.json")))["parents"]
+    want = [a.lower() for a in sys.argv[1:]]
+    if want:
+        parents = [p for p in parents if any(w in p["name"].lower() for w in want)]
+    cache = F._load(CACHE) or {}
+    for k, p in enumerate(parents, 1):
+        rec = cache.get(p["ror_id"]) or {}
+        for key, fn in (("sites", sites), ("pipeline", pipeline), ("inventors", inventors)):
+            if key in rec and not rec[key].get("error") and not want:
+                continue
+            try:
+                rec[key] = fn(p)
+            except Exception as e:  # noqa: BLE001
+                rec[key] = {"error": str(e)[:160]}
+        rec["name"] = p["name"]
+        cache[p["ror_id"]] = rec
+        F._save(CACHE, cache)
+        s, pl, iv = rec["sites"], rec["pipeline"], rec["inventors"]
+        print(f"[{k}/{len(parents)}] {p['name']}: sites {s.get('n', s.get('error'))} "
+              f"({s.get('with_br', '-')} with BR) · trials {pl.get('n', pl.get('error'))} "
+              f"({pl.get('due12', '-')} due) · patents {iv.get('apps', iv.get('error'))} "
+              f"/ {iv.get('n', '-')} inventors", flush=True)
+
+
+if __name__ == "__main__":
+    main()

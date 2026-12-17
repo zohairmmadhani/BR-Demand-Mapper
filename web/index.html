@@ -960,6 +960,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .v2-tile.on{border-color:rgba(34,197,94,.28);background:rgba(34,197,94,.05)}
 .v2-tl{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
 .v2-tl.solo{margin:14px 0 0}
+.st-row{display:grid;grid-template-columns:minmax(0,38%) 1fr auto;gap:8px;align-items:center;margin-top:6px;font-size:12.5px}
+.st-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink)}
+.st-bar{position:relative;height:9px;border-radius:5px;background:rgba(148,163,184,.12);overflow:hidden}
+.st-bar i{position:absolute;left:0;top:0;bottom:0;background:rgba(148,163,184,.45);border-radius:5px}
+.st-bar i.g{background:#22c55e}
+.st-row.dark .st-bar i{background:rgba(251,191,36,.5)}
+.st-v{font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.pl-t{margin-top:8px;font-size:12.5px;color:var(--ink-soft)} .pl-t b{color:var(--ink)} .pl-t a{color:var(--accent-2);text-decoration:none;margin-left:4px}
 .v2-row{display:flex;align-items:baseline;gap:10px;margin-top:7px;font-size:13px}
 .v2-rname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:600}
 .v2-rval{flex:0 0 auto;color:var(--ink-soft);font-size:12px;white-space:nowrap}
@@ -1290,6 +1298,12 @@ details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,
       <div class="how-mod"><b>Emails.</b> Shown only when the paper itself prints one (OpenAlex or PubMed) and the address matches the person&rsquo;s name. Nothing is guessed. Everyone else gets a &ldquo;look up&rdquo; link.</div>
       <div class="how-mod"><b>Real department names.</b> Copied from the address line each author printed on the paper. Our own department labels are research topics.</div>
       <div class="how-mod"><b>Reasons to call now.</b> Draft papers (bioRxiv / medRxiv, last 6 months, not yet in a journal), trial result dates filed on ClinicalTrials.gov (6 months back to 18 ahead), and figure corrections or image-related retractions (Europe PMC, Retraction Watch, last 3 years).</div>
+    </div>
+    <div class="how-h" style="margin-top:18px">Pharma: sites, trial pipeline, patent inventors</div>
+    <div class="how-body">
+      <div class="how-mod"><b>Site by site.</b> Each office or subsidiary of the 45 big pharma companies (ROR registry). Papers in the last 12 months per site, and how many mention BioRender in the full text (OpenAlex). A paper with authors at two sites counts at both.</div>
+      <div class="how-mod"><b>Trial pipeline.</b> Every active drug trial the company leads on ClinicalTrials.gov. We sort each into a disease area from its listed conditions (keyword match, so a few land in &ldquo;Other&rdquo;). &ldquo;Due&rdquo; = main results date in the next 12 months.</div>
+      <div class="how-mod"><b>Patent inventors.</b> People named on the company&rsquo;s US patent applications filed in the last 3 years (USPTO Open Data Portal, up to 600 filings per name). We check a fixed random sample of 30 against OpenAlex to see who also publishes papers. The match is by first and last name, so it is a guide, not a count.</div>
     </div>
     <div class="how-h" style="margin-top:18px">How the dollars are sized</div>
     <div class="how-body">
@@ -3055,7 +3069,7 @@ function drawDrawer(i){
   const PP=i.people||null, FL=(PP&&PP.flow)||{};
   const tl=[], tlLast=[];
   { const e0=evs.find(x=>x.pri===0); if(e0) tl.push({go:"sec-now",h:`<span class="v2-hi r">${nEvErr} figure mistake${nEvErr!==1?"s":""}</span> got published from here in the last 3 years. Newest: ${esc(cut(e0.title||"",70))} (${e0.when}). <span class="go">See them &darr;</span>`});
-    const e1=evs.find(x=>x.pri===2); if(e1) tl.push({go:"sec-now",h:`<span class="v2-hi a">${e1.tag}</span>: ${esc(e1.title)} &mdash; <b>${e1.when}</b>. New figures needed around then. <span class="go">See &darr;</span>`});
+    const e1=evs.find(x=>x.pri===2); if(e1) tl.push({tr:1,go:"sec-now",h:`<span class="v2-hi a">${e1.tag}</span>: ${esc(e1.title)} &mdash; <b>${e1.when}</b>. New figures needed around then. <span class="go">See &darr;</span>`});
     if(nEvPre) tl.push({go:"sec-now",h:`<span class="v2-hi a">${nf(Math.max(totPre,nEvPre))} draft paper${Math.max(totPre,nEvPre)!==1?"s":""}</span> from here ${Math.max(totPre,nEvPre)!==1?"are":"is"} not in a journal yet. Their figures can still change. <span class="go">See the newest &darr;</span>`}); }
   const isCoAcct=/^Company/.test(i.segment||"");
   if(roi.br_stated) tlLast.push({h:`BioRender says <b>${nf(roi.br_stated.users)} users</b> here. Papers show <b>${nf(curSeats)}</b>, so papers are only a slice.`});
@@ -3072,7 +3086,49 @@ function drawDrawer(i){
   { let bw=null; onDepts.forEach(d=>(d.s.own_wins||[]).forEach(w=>{ if(w.led&&(!bw||(w.cites||0)>(bw.w.cites||0))) bw={n:d.s.name,w}; }));
     if(bw) tl.push({champ:bw.n,h:`Name to mention: <b>${esc(bw.w.org_author||bw.w.lead||"a lab here")}</b> led a BioRender paper in <b>${esc(bw.w.venue||"a journal")}</b>${bw.w.cites?`, cited ${nf(bw.w.cites)} times`:""}. <span class="go">See users here &rarr;</span>`}); }
   if((FL.exports_co||[]).length&&!/^Company/.test(i.segment||"")) tlLast.push({h:`Labs here that use BioRender publish with <b>${FL.exports_co.slice(0,3).map(x=>esc(x[0])).join(", ")}</b>. That is a way into those companies.`});
-  tl.splice(5); tlLast.forEach(t=>tl.push(t)); tl.splice(6);
+  /* ---- pharma growth layers: sites, full trial pipeline, patent inventors ---- */
+  const G=i.growth||null;
+  const siteNm=x=>{ const m=/\(([^)]+)\)\s*$/.exec(x.name||""); return [x.city, m?m[1]:x.country].filter(Boolean).join(", ")||x.name; };
+  let sitesHtml="", pipeHtml="", invHtml="", sitesHint="", pipeHint="", invHint="";
+  if(G){
+    const gb=[];
+    const S=G.sites, PL=G.pipeline, IV=G.inventors;
+    if(S&&S.n>1){
+      const dark=S.list.filter(x=>x.works>=20&&!x.br);
+      const mx=Math.max.apply(null,S.list.map(x=>x.works));
+      sitesHint=`${nf(S.n)} sites · ${nf(S.n-S.with_br)} with no BioRender paper`;
+      sitesHtml=`<div class="sec v2" id="sec-sites"><h4>Site by site</h4>
+        ${S.list.map(x=>`<div class="st-row${x.works>=20&&!x.br?" dark":""}"><span class="st-n" title="${esc(x.name)}">${esc(siteNm(x))}</span><span class="st-bar"><i style="width:${Math.max(3,Math.round(100*x.works/mx))}%"></i>${x.br?`<i class="g" style="width:${Math.max(2,Math.round(100*x.br/mx))}%"></i>`:""}</span><span class="st-v">${x.br?`<b class="v2-hi g">${nf(x.br)}</b>`:`<b class="v2-hi a">0</b>`} of ${nf(x.works)}</span></div>`).join("")}
+        <div class="v2-wm" style="margin-top:6px">Papers in the last 12 months, and how many credit BioRender. Yellow = 20+ papers and none with BioRender. A paper with authors at two sites counts at both.</div></div>`;
+      if(dark.length) gb.push({go:"sec-sites",h:`Sites with no sign of use: <b>${dark.slice(0,3).map(x=>`${esc(siteNm(x))}</b> (${nf(x.works)} papers)`).join(", <b>")}${dark.length>3?` and ${dark.length-3} more`:""}. <span class="go">See &darr;</span>`});
+    }
+    if(PL&&PL.n){
+      const topA=PL.areas.filter(a=>a[0]!=="Healthy volunteers").slice(0,7);
+      pipeHint=`${nf(PL.n)} active trials · ${nf(PL.due12)} results due in 12 months`;
+      pipeHtml=`<div class="sec v2" id="sec-pipe"><h4>Trial pipeline</h4>
+        ${topA.map(a=>`<div class="v2-row"><span class="v2-rname">${esc(a[0])}</span><span class="v2-rval"><b>${nf(a[1])}</b> trials &middot; ${nf(a[2])} phase 2&ndash;3${a[3]?` &middot; <span class="v2-hi a">${nf(a[3])} due</span>`:""}</span></div>`).join("")}
+        ${(PL.next||[]).length?`<div class="v2-sub">Next results &middot; phase 3 first</div>${PL.next.slice(0,6).map(t=>`<div class="pl-t"><b>${esc((t.due||"").slice(0,7))}</b>${t.phase?` &middot; Phase ${esc(t.phase)}`:""} &middot; ${esc(t.area)} <a href="https://clinicaltrials.gov/study/${esc(t.nct)}" target="_blank" rel="noopener">open &nearr;</a><div class="v2-wm">${esc(cut(t.title||"",110))}</div></div>`).join("")}`:""}
+        <div class="v2-wm" style="margin-top:6px">Every active drug trial this company leads (ClinicalTrials.gov). &ldquo;Due&rdquo; = main results date within 12 months. Each result needs figures for the paper, the regulator and investors.</div></div>`;
+      const a0=topA.slice().sort((x,y)=>y[3]-x[3])[0];
+      if(PL.due12) gb.push({go:"sec-pipe",h:`<span class="v2-hi a">${nf(PL.due12)} trial results</span> due in the next 12 months${a0&&a0[3]?`, most in <b>${esc(a0[0])}</b> (${nf(a0[3])})`:""}. <span class="go">See &darr;</span>`});
+    }
+    if(IV&&IV.n){
+      const sn=IV.samp_n||0, sq=IV.samp_quiet||0, share=sn?Math.round(100*sq/sn):null;
+      const tc=t=>(t||"").replace(/\b([A-Z])([A-Z]+)\b/g,(m,a,b)=>a+b.toLowerCase());
+      const prow=x=>`<div class="pl-t"><b>${esc(tc(x.n))}</b>${x.loc?` &middot; ${esc(x.loc)}`:""} &middot; ${nf(x.k)} filing${x.k!==1?"s":""}${x.pub?` &middot; ${nf(x.pub)} papers`:""}<div class="v2-wm">${esc(cut(tc(x.t),90))}</div></div>`;
+      invHint=`${nf(IV.n)} people on ${nf(IV.apps)} US patent filings`;
+      invHtml=`<div class="sec v2" id="sec-inv"><h4>Patent inventors</h4>
+        <div class="v2-line"><b>${nf(IV.n)}</b> named people on <b>${nf(IV.apps)}</b> US patent filings in the last 3 years.${sn?` We checked a random ${sn}: <span class="v2-hi a">${sq} had no papers</span> under their name here (${share}%). Our paper-based lists miss those people.`:""}</div>
+        ${(IV.cities||[]).length?`<div class="v2-sub">Where they live</div><div class="pm-chips">${IV.cities.map(c=>`<span class="pm-chip">${esc(c[0])} <b>${nf(c[1])}</b></span>`).join("")}</div>`:""}
+        ${(IV.quiet||[]).length?`<div class="v2-sub">Inventors with no papers found &middot; from the sample</div>${IV.quiet.slice(0,6).map(prow).join("")}`:""}
+        <div class="v2-sub">Most filings</div>
+        ${(IV.top||[]).slice(0,5).map(prow).join("")}
+        <div class="v2-wm" style="margin-top:6px">Source: USPTO. Patents carry drawings. Matching a name to papers is rough (first + last name at this company), so treat the share as a guide.</div></div>`;
+      gb.push({go:"sec-inv",h:`<b>${nf(IV.n)} patent inventors</b> here in 3 years${(IV.cities||[]).length?`, most near <b>${esc(IV.cities[0][0])}</b>`:""}${share!=null?`. About <span class="v2-hi a">${share}%</span> of a sample have no papers, so our other lists miss them`:""}. <span class="go">See &darr;</span>`});
+    }
+    if(gb.length){ const rest=tl.filter(x=>!(x.tr&&PL&&PL.due12)); tl.splice(0,tl.length,...gb.concat(rest)); }
+  }
+  tl.splice(G?6:5); tlLast.forEach(t=>tl.push(t)); tl.splice(G?7:6);
   const tldrHtml=tl.length?`<div class="sec v2" id="sec-tldr"><h4>${isCoAcct?"Ways to grow here":"The short version"}</h4><ul class="tl">${tl.map((t,ix)=>`<li data-n="${ix+1}"${t.go?` data-go="${t.go}" style="cursor:pointer"`:""}${t.ppl?` data-ppl="${esc(t.ppl)}"`:""}${t.champ?` data-champ="${esc(t.champ)}"`:""}>${t.h}</li>`).join("")}</ul></div>`:"";
   const flowHtml=(FL.br>=3)?`<div class="sec v2" id="sec-flow"><h4>Who really made the figures</h4>
     <div class="v2-tile">
@@ -3134,6 +3190,9 @@ function drawDrawer(i){
     ${foldSec(chartHtml,"which departments have it, which do not",true)}
     ${foldSec(evHtml,evHint,false)}
     ${foldSec(deptHtml,deptHint,true)}
+    ${foldSec(sitesHtml,sitesHint,false)}
+    ${foldSec(pipeHtml,pipeHint,false)}
+    ${foldSec(invHtml,invHint,false)}
     ${foldSec(flowHtml,flowHint,false)}
     ${needsHtml}
     ${foldSec(evidHtml,"the raw list",false)}

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-16T23:14:26",
+  "generated_at": "2026-12-16T23:59:53",
   "window": {
     "start": "2023-12-18",
     "end": "2026-12-16",
     "months": 36
   },
   "totals": {
-    "institutions": 1188,
+    "institutions": 1189,
     "trigger_events": 19267,
     "attributed": 18329,
     "unattributed": 938,
@@ -18,7 +18,7 @@
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 472741874
+    "opportunity_size_usd": 471548294
   },
   "tiers": [
     {
@@ -39,20 +39,20 @@
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 768,
-      "opportunity_size_usd": 214194585
+      "count": 769,
+      "opportunity_size_usd": 213001005
     }
   ],
   "segment_stats": {
     "_all": {
-      "n": 1188,
+      "n": 1189,
       "hot_rate": 24.9,
-      "median_deal_usd": 112015,
-      "mean_nih_usd": 14540423,
+      "median_deal_usd": 111370,
+      "mean_nih_usd": 14528194,
       "pct_funded": 9.9,
       "pct_accelerating": 68.0,
       "pct_modality": 21.8,
-      "mean_preprints": 14.03
+      "mean_preprints": 14.02
     },
     "University": {
       "n": 570,
@@ -95,13 +95,13 @@
       "mean_preprints": 8.61
     },
     "Company (biotech / pharma)": {
-      "n": 111,
-      "hot_rate": 57.7,
+      "n": 112,
+      "hot_rate": 57.1,
       "median_deal_usd": 5700,
       "mean_nih_usd": 0,
       "pct_funded": 0.0,
-      "pct_accelerating": 45.0,
-      "pct_modality": 60.4,
+      "pct_accelerating": 44.6,
+      "pct_modality": 59.8,
       "mean_preprints": 0.19
     },
     "Other": {
@@ -5998,11 +5998,11 @@
   "private_radar_ma_net_new": 82,
   "subfield_index": {
     "Molecular Biology": {
-      "br_total": 7337,
+      "br_total": 7338,
       "share_pct": 28.7,
       "rank": 1,
       "n_fields": 94,
-      "n_orgs": 634,
+      "n_orgs": 635,
       "logos": [
         {
           "org": "Harvard University",
@@ -14462,12 +14462,12 @@
     }
   },
   "supply_demand": {
-    "demand_figures_per_year": 10056216,
+    "demand_figures_per_year": 10051920,
     "supply_figures_per_year": 240000,
     "illustrator_capacity_per_year": 240000,
-    "delta_figures_per_year": 9816216,
+    "delta_figures_per_year": 9811920,
     "demand_supply_ratio": 41.9,
-    "illustrator_years_of_work_on_map": 83802,
+    "illustrator_years_of_work_on_map": 83766,
     "active_illustrators": 2000,
     "graduates_per_year": 75,
     "accelerating_orgs": 808,

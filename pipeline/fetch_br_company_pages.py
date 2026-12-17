@@ -36,6 +36,7 @@ SLUGS = {
     "bristol-myers-squibb": ["Bristol-Myers Squibb"],
     "vertex": ["Vertex Pharmaceuticals"],
     "gilead-sciences": ["Gilead Sciences (Kite)"],
+    "zoetis": ["Zoetis"],
 }
 FIELDS = [("users", "Number of Users"), ("illustrations", "Number of Illustrations"),
           ("posters", "Number of Posters"), ("presentations", "Number of Presentations"),

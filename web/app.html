@@ -1037,7 +1037,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="logo">◆</div>
     <h1>Demand Signal Mapper</h1>
     <div class="spacer"></div>
-    <div class="count" id="countBtn" title="Flagged = ≥1 live public demand signal. $ = seat-expansion ARR (seats we can expand to × BioRender list seat price). Updates live with the filters. Full method in Sources & methodology."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> seat-expansion ARR</div>
+    <div class="count" id="countBtn" title="Flagged = ≥1 live public demand signal. $ = seat-expansion ARR (open seats × seat price: about $215/yr for academic institutions, from public purchase records; BioRender&rsquo;s $1,140/yr list for companies). Updates live with the filters. Full method in Sources & methodology."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> seat-expansion ARR</div>
     <button class="iconbtn" id="exportBtn" title="Full ranked dataset as CSV">↓ Download CSV</button>
     <button class="iconbtn" id="srcBtn" title="Dated sources & how we score demand">ⓘ <span class="btn-txt">Sources &amp; methodology</span></button>
   </div>
@@ -1116,6 +1116,17 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <h2>Sources &amp; methodology</h2>
     <div class="how-h" style="padding-top:2px">How we read demand signals <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint)">— context for the pitch, not a ranking score</span></div>
     <div class="how-body" id="howBody"></div>
+    <div class="how-h" style="margin-top:18px">How the dollars are sized</div>
+    <div class="how-body">
+      <div class="how-mod"><b>Dollars = open seats &times; seat price.</b> Open seats = researchers who published in the last 12 months, minus those who credited BioRender in a paper. It is a ceiling, not a forecast.</div>
+      <div class="how-mod"><b>Seats are people we can name.</b> Distinct authors from OpenAlex. Universities: biology and medicine papers. Pinned pharma companies: all fields, with country offices rolled into the parent. Staff who never publish are not counted.</div>
+      <div class="how-mod"><b>Academic price.</b> 1&ndash;4 open seats: $420/yr (Individual, $35/mo). 5&ndash;19: $240/yr (Lab plan extra seat, $20/mo). 20 or more: $215/yr. BioRender lists that tier as &ldquo;Custom&rdquo;, so $215 is what institutions are seen paying in public purchase records: $195&ndash;217 across about 15 universities and NIH institutes. <a href="https://www.biorender.com/pricing" target="_blank" rel="noopener">pricing page &#8599;</a> <a href="https://www.usaspending.gov/search/?hash=&keyword=biorender" target="_blank" rel="noopener">US federal awards &#8599;</a></div>
+      <div class="how-mod"><b>Company price.</b> $1,140/yr (Industry Individual, $95/mo). Enterprise is &ldquo;Custom&rdquo; with volume discounts, but no company contract price is public, so no discount is applied. Company dollars are therefore at list while academic dollars are at paid prices.</div>
+      <div class="how-mod"><b>Add-ons are not in the dollars.</b> Graphing is $15 (academic) or $49 (industry) per seat a month; AI figure generation starts at $4 or $25 a month and is a shared credit pool, not per seat.</div>
+      <div class="how-mod"><b>China.</b> Priced at half of the above; an editable assumption with no public source.</div>
+      <div class="how-mod"><b>&ldquo;Credited BioRender in a paper&rdquo; undercounts users.</b> BioRender publishes its own user count for 13 pharma companies (biorender.com/companies/&hellip;); it is 5&ndash;45&times; our paper-based count there. Those pages do not define &ldquo;user&rdquo; and probably include free accounts.</div>
+      <div class="how-mod"><b>Papers that could use a schematic.</b> About 13% of papers with searchable text mention a schematic (the floor); about 25&ndash;30% on a broader definition. Bench biology in top journals is 60&ndash;80%; clinical and public-health papers are 1&ndash;5%.</div>
+    </div>
     <div class="how-h" style="margin-top:18px">Dated sources</div>
     <div class="msub">Every signal, its public source and the dated range we pulled.</div>
     <table><thead><tr><th>Signal</th><th>Source</th><th>Dated range</th></tr></thead><tbody id="srcRows"></tbody></table>
@@ -1663,7 +1674,7 @@ function leadRow(i, maxSig){
     <div class="right">
       <div class="pips" title="${cnt} ${signalNoun(rl)}">${pips}</div>
       <div class="pc">${cnt} ${shortNoun(rl)}</div>
-      <div class="sc" title="Seat-expansion ARR = seats to win × list seat price">$${shortUSD(i.opportunity_size_usd||0)}/yr</div>
+      <div class="sc" title="Seat-expansion ARR = open seats × seat price (academic: what institutions pay; companies: list)">$${shortUSD(i.opportunity_size_usd||0)}/yr</div>
     </div>`;
   el.onclick=()=>select(i.ror_id,true);
   return el;
@@ -2049,7 +2060,7 @@ function drawDrawer(i){
   const N=INST.length||1;
   const pctl=Math.max(1,Math.round((i.rank/N)*100));   // "top X%" (rank 1 = top 1%)
   const tierLabel={Hot:"High $",Warm:"Mid $",Cold:"Low $"}[i._tier]||i._tier;
-  const scoreBig=`<div class="scorebig" title="Seat-expansion opportunity = seats we can win × BioRender's list seat price. The map dot's colour and size follow this dollar figure. There is no demand score — the public signals below are context.">
+  const scoreBig=`<div class="scorebig" title="Seat-expansion opportunity = open seats × seat price (academic: what institutions pay, from public purchase records; companies: BioRender's list). The map dot's colour and size follow this dollar figure. There is no demand score — the public signals below are context.">
     <div class="sb-num" style="color:${tierColor(i._tier)};font-size:25px;line-height:1.04">$${shortUSD(i.opportunity_size_usd)}<span>/yr</span></div>
     <div class="sb-meta">
       <span class="sb-tier" style="background:${tierColor(i._tier)}">${tierLabel} opportunity</span>
@@ -2349,8 +2360,8 @@ function drawDrawer(i){
     E.blocks.forEach((b,ix)=>bar+=seg(b.name,b.w,"ex",eShade(ix),"open"));
     if(E.rem>0.5) bar+=seg((HC&&HC.applied)?"Staff who don\u2019t publish (est.)":"Other departments",E.rem,"ex","rgba(8,145,178,.24)","open");
     oppBody=`<div class="v2-legend">
-        <span><i class="dot hv"></i><b>${nf(curSeats)}</b>&nbsp;researchers on BioRender</span>
-        <span><i class="dot ex"></i><b>${nf(headSeats)}</b>&nbsp;not yet</span>
+        <span><i class="dot hv"></i><b>${nf(curSeats)}</b>&nbsp;credited BioRender in a paper</span>
+        <span><i class="dot ex"></i><b>${nf(headSeats)}</b>&nbsp;did not</span>
         <span class="v2-tot">${pctOf(curSeats,addrSeats)}% of ${nf(addrSeats)} researchers</span>
       </div>
       <div class="seatbar">${bar}</div>
@@ -2384,7 +2395,7 @@ function drawDrawer(i){
     ? `<b>~${nf(headSeats)} open seat${headSeats!==1?'s':''}</b> &times; <b>$${nf(seatYr)}</b> / seat / yr <span class="v2-dim">(${priceWhy}${cn?`; &times;${Math.round(roi.price_factor*100)}% China assumption`:""})</span>${(pb!=="list"&&roi.list_arr_usd)?`<div class="v2-wm">At Individual list price this would be $${nf(roi.list_arr_usd)}/yr.</div>`:""}`
     : `no named seats to size yet`;
   const oppHow = (headSeats>0 && src==="authors")
-    ? `<div class="v2-wm" style="margin-top:6px"><span class="v2-hi">${nf(addrSeats)}</span> researchers who published in the last 12 months${i.all_fields?" (all fields, all offices)":" (biology &amp; medicine)"} &minus; <span class="v2-hi g">${nf(curSeats)}</span> who already credited BioRender in a paper = <span class="v2-hi">${nf(headSeats)}</span> open seats. A count of named people, not a share of total employees.</div>`
+    ? `<div class="v2-wm" style="margin-top:6px"><span class="v2-hi">${nf(addrSeats)}</span> researchers who published in the last 12 months${i.all_fields?" (all fields, all offices)":" (biology &amp; medicine)"} &minus; <span class="v2-hi g">${nf(curSeats)}</span> who already credited BioRender in a paper = <span class="v2-hi">${nf(headSeats)}</span> open seats. A count of named people, not a share of total employees.${roi.br_stated?` <span class="v2-hi a">Overstated here:</span> BioRender itself reports ${nf(roi.br_stated.users)} users${(roi.br_stated.covers||[]).length>1?` across ${esc(roi.br_stated.covers.join(" and "))}`:""}, so many &ldquo;open&rdquo; researchers already use it (see First-party numbers).`:` Paper credits undercount users: at the 13 pharma companies where BioRender publishes its own user count, it is 5&ndash;45&times; our paper-based count.`}</div>`
     : "";
   const oppHtml=`<div class="sec v2" id="sec-opp"><h4>Seat opportunity</h4>
     <div class="opphero">

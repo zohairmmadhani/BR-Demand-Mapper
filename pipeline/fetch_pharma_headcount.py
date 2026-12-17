@@ -23,7 +23,7 @@ TICKERS = {
     "Pfizer": "PFE", "Johnson & Johnson (Janssen)": "JNJ", "Merck & Co. (MSD)": "MRK", "AbbVie": "ABBV",
     "Novartis": "NVS", "Bristol-Myers Squibb": "BMY", "Sanofi": "SNY", "AstraZeneca": "AZN", "GSK": "GSK",
     "Eli Lilly": "LLY", "Novo Nordisk": "NVO", "Amgen": "AMGN", "Gilead Sciences (Kite)": "GILD",
-    "Takeda": "TAK", "Moderna": "MRNA", "Regeneron": "REGN", "Vertex Pharmaceuticals": "VRTX",
+    "Takeda": "TAK", "Moderna": "MRNA", "Regeneron": "REGN", "Vertex Pharmaceuticals": "VRTX", "Zoetis": "ZTS",
     "BioNTech": "BNTX", "Biogen": "BIIB", "Teva": "TEVA", "Novavax": "NVAX", "Jazz Pharmaceuticals": "JAZZ",
     "BeiGene": "ONC", "Incyte": "INCY", "Alnylam": "ALNY", "Genmab": "GMAB", "Bluebird Bio": "BLUE",
     "CRISPR Therapeutics": "CRSP",

@@ -63,6 +63,7 @@ COMPANIES = [
     ("Bluebird Bio", "Bluebird Bio", r"\bbluebird bio", [], []),
     ("CRISPR Therapeutics", "CRISPR Therapeutics", r"\bcrispr therapeutics\b", [], []),
     ("Seagen", "Seagen", r"\bseagen\b|seattle genetics", [], []),
+    ("Zoetis", "Zoetis", r"\bzoetis\b", [], []),   # animal health; BioRender publishes a company page for it
 ]
 SEL = "id,ror,display_name,country_code,works_count,lineage,geo"
 

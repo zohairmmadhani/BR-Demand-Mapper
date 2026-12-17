@@ -1130,14 +1130,14 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 /* ===== phone fixes for the people-first layout ===== */
 #pplModal h2,#findModal h2{padding-right:50px}
 #findBtn{white-space:nowrap}
-#findBtn .m-txt{display:none}
+#findBtn .m-txt,#chatBtn .m-txt{display:none}
 .m-only{display:none}
 @media (max-width:640px){
   .ribbon .rb-grp,.ribbon .rb-sep,.ribbon .lg-size,.ribbon .lg-filters{display:none}
   .ribbon .rb-search{flex:1 1 100%}
   .ribbon .rb-search .railsearch{width:100%}
-  #findBtn .btn-txt{display:none}
-  #findBtn .m-txt{display:inline}
+  #findBtn .btn-txt,#chatBtn .btn-txt{display:none}
+  #findBtn .m-txt,#chatBtn .m-txt{display:inline}
   #findBtn,#exportBtn{padding:7px 9px;font-size:13px}
   .hs-row{grid-template-columns:1fr 1fr 1fr;gap:5px}
   .hs{padding:8px 7px}.hs b{font-size:19px}.hs span{font-size:10.5px}
@@ -1183,6 +1183,75 @@ details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,
 .dc-pct{font-family:"Space Grotesk";font-weight:700;font-size:12.5px;text-align:right;color:var(--ink-soft)}
 .dc-pct.hi{color:#4ade80}.dc-pct.zero{color:#f87171}
 .dc-sub{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint);margin:12px 0 5px}
+
+/* ===================================================================
+   Chat window ("Ask the data")
+=================================================================== */
+#chatPanel{position:fixed;right:14px;bottom:14px;width:410px;max-width:calc(100vw - 28px);
+  height:min(640px,calc(100vh - var(--hdrh,96px) - 28px));z-index:660;display:none;flex-direction:column;
+  background:var(--panel-solid);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+#chatPanel.open{display:flex}
+#chatBtn{white-space:nowrap}
+.chat-head{display:flex;align-items:center;gap:8px;padding:11px 12px 10px 14px;border-bottom:1px solid var(--border)}
+.chat-head b{font-size:14px;flex:1;letter-spacing:.01em}
+.chat-head button{background:none;border:1px solid var(--border);color:var(--ink-soft);border-radius:8px;
+  height:28px;min-width:28px;padding:0 8px;cursor:pointer;font-size:12.5px;font-weight:700}
+.chat-head button:hover{color:var(--ink);border-color:var(--accent)}
+#chatLog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.5}
+.chat-msg{max-width:100%;overflow-wrap:anywhere}
+.chat-msg.user{align-self:flex-end;max-width:88%;background:var(--accent);color:#04201d;padding:8px 12px;
+  border-radius:14px 14px 4px 14px;font-weight:600;white-space:pre-wrap}
+.chat-msg.bot{align-self:stretch;color:var(--ink)}
+.chat-msg.bot p{margin:0 0 8px}.chat-msg.bot p:last-child{margin-bottom:0}
+.chat-msg.bot ul,.chat-msg.bot ol{margin:0 0 8px;padding-left:20px}
+.chat-msg.bot h4{margin:10px 0 5px;font-size:13.5px}
+.chat-msg.bot code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12px}
+.chat-msg.bot a{color:var(--accent-2)}
+.chat-msg.bot .chat-org{color:var(--accent-2);font-weight:700;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.chat-tblwrap{overflow-x:auto;margin:0 0 8px;border:1px solid var(--border);border-radius:9px}
+.chat-msg.bot table{border-collapse:collapse;font-size:12px;width:100%}
+.chat-msg.bot th,.chat-msg.bot td{padding:5px 8px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.chat-msg.bot th{background:var(--chip);font-weight:800;white-space:nowrap}
+.chat-msg.bot tr:last-child td{border-bottom:none}
+.chat-step{font-size:12px;color:var(--ink-faint);display:flex;align-items:center;gap:6px}
+.chat-step::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.chat-step.live::before{animation:chatPulse 1s infinite}
+@keyframes chatPulse{50%{opacity:.25}}
+.chat-note{font-size:12.5px;color:var(--ink-soft);background:var(--chip);border-radius:10px;padding:8px 11px}
+.chat-note.err{color:var(--bad);border:1px solid var(--bad);background:none}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chat-chips button{background:var(--chip);border:1px solid var(--border);color:var(--ink-soft);border-radius:999px;
+  padding:5px 11px;font-size:12px;cursor:pointer;text-align:left}
+.chat-chips button:hover{color:var(--ink);border-color:var(--accent)}
+.chat-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--border);align-items:flex-end}
+.chat-form textarea{flex:1;resize:none;background:var(--chip);border:1px solid var(--border);color:var(--ink);
+  border-radius:11px;padding:9px 11px;font:inherit;font-size:13.5px;max-height:120px;min-height:38px;outline:none}
+.chat-form textarea:focus{border-color:var(--accent)}
+.chat-form button{background:var(--accent);color:#04201d;border:none;border-radius:11px;height:38px;padding:0 14px;
+  font-weight:800;cursor:pointer;font-size:13px}
+.chat-form button:disabled{opacity:.45;cursor:default}
+#chatSetup{display:none;flex:1;overflow-y:auto;padding:16px;font-size:13.5px;line-height:1.55}
+#chatPanel.setup #chatSetup{display:block}
+#chatPanel.setup #chatLog,#chatPanel.setup .chat-form{display:none}
+#chatSetup h3{margin:0 0 6px;font-size:15px}
+#chatSetup ol{margin:8px 0 12px;padding-left:20px}
+#chatSetup li{margin-bottom:5px}
+#chatSetup a{color:var(--accent-2)}
+#chatSetup label{display:block;font-size:12px;font-weight:800;color:var(--ink-soft);margin:12px 0 5px}
+#chatSetup input,#chatSetup select{width:100%;background:var(--chip);border:1px solid var(--border);color:var(--ink);
+  border-radius:10px;padding:9px 11px;font:inherit;font-size:13px;outline:none}
+#chatSetup input:focus,#chatSetup select:focus{border-color:var(--accent)}
+#chatSetup select option{background:var(--panel-solid);color:var(--ink)}
+.chat-setup-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chat-setup-row button{border-radius:10px;height:36px;padding:0 14px;font-weight:800;cursor:pointer;font-size:13px;
+  background:none;border:1px solid var(--border);color:var(--ink-soft)}
+.chat-setup-row button.primary{background:var(--accent);border-color:var(--accent);color:#04201d}
+.chat-setup-row button.danger{color:var(--bad);border-color:var(--bad)}
+.chat-small{font-size:12px;color:var(--ink-faint);margin-top:10px}
+#chatSetupMsg{font-size:12.5px;margin-top:8px;color:var(--bad);min-height:1em}
+@media (max-width:640px){
+  #chatPanel{inset:0;width:auto;max-width:none;height:auto;border-radius:0;border:none;z-index:950}
+}
 </style>
 </head>
 <body>
@@ -1196,6 +1265,7 @@ details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,
     <div class="spacer"></div>
     <div class="count" id="countBtn" title="Counts follow the filters on the left. Reasons to call now = published figure mistakes (last 3 years), trial results due within 18 months, and draft papers (preprints) not yet in a journal. Lab heads = people whose name is last on their papers, in departments here that barely use BioRender, with no paper of theirs crediting it (last 12 months). Warm = people who have a BioRender figure in their paper that a co-author elsewhere made."><b id="shownCount">0</b> accounts &middot; <b id="evTotal">&mdash;</b> reasons to call now &middot; <b id="headsTotal">&mdash;</b> lab heads who never credited BioRender &middot; <b id="warmTotal">&mdash;</b> easy first calls<span id="oppTotal" style="display:none"></span></div>
     <button class="iconbtn" id="findBtn" title="The things on this map that BioRender cannot see in its own data" style="border-color:var(--accent);color:var(--accent-2);font-weight:800">&#9733; <span class="btn-txt">What&rsquo;s new here</span><span class="m-txt">New</span></button>
+    <button class="iconbtn" id="chatBtn" title="Ask questions about the accounts in plain English" style="border-color:var(--accent);color:var(--accent-2);font-weight:800">&#10022; <span class="btn-txt">Ask the data</span><span class="m-txt">Ask</span></button>
     <button class="iconbtn" id="exportBtn" title="Every account as a spreadsheet">↓ CSV</button>
     <button class="iconbtn" id="srcBtn" title="Dated sources & how we score demand">ⓘ <span class="btn-txt">Where this comes from</span></button>
   </div>
@@ -1335,6 +1405,45 @@ details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,
     <div class="msub">Same order and filters as the list on the left. Click a row to open it.</div>
     <div id="allBody"></div>
   </div>
+</div>
+
+<!-- CHAT WINDOW: ask questions about the data in plain English -->
+<div id="chatPanel" role="dialog" aria-label="Ask the data">
+  <div class="chat-head">
+    <b>&#10022; Ask the data</b>
+    <button id="chatNew" title="Clear this conversation and start again">New chat</button>
+    <button id="chatGear" title="API key and model settings">&#9881;</button>
+    <button id="chatClose" title="Close the chat window">&times;</button>
+  </div>
+  <div id="chatSetup">
+    <h3>Connect your Claude API key</h3>
+    <div>The chat is answered by Claude, which is billed per question to your own Anthropic API account. You only need to do this once on this device.</div>
+    <ol>
+      <li>Open <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> and sign in or create an account. This is separate from a Claude.ai subscription.</li>
+      <li>Under <b>Billing</b>, add a small amount of credit.</li>
+      <li>Under <b>API keys</b>, choose <b>Create key</b> and copy it. It starts with <code>sk-ant-</code>.</li>
+      <li>Paste it below and press <b>Save</b>.</li>
+    </ol>
+    <label for="chatKey">Your API key</label>
+    <input id="chatKey" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+    <label for="chatModel">Model</label>
+    <select id="chatModel">
+      <option value="claude-haiku-5-5">Fastest and cheapest (Claude Haiku 5.5)</option>
+      <option value="claude-opus-5-5">Smartest, costs about 40x more (Claude Opus 5.5)</option>
+    </select>
+    <div id="chatSetupMsg"></div>
+    <div class="chat-setup-row">
+      <button class="primary" id="chatKeySave">Save</button>
+      <button id="chatKeyCancel">Cancel</button>
+      <button class="danger" id="chatKeyForget">Remove key from this device</button>
+    </div>
+    <div class="chat-small">The key is kept only in this browser on this device. It is sent to Anthropic with each question and nowhere else. It is never added to the site or shared with other visitors. Anyone who uses this browser profile can use the key, so remove it on a shared computer.</div>
+  </div>
+  <div id="chatLog"></div>
+  <form class="chat-form" id="chatForm">
+    <textarea id="chatInput" rows="1" placeholder="Ask about the accounts on this map…"></textarea>
+    <button type="submit" id="chatSend">Send</button>
+  </form>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -3714,6 +3823,7 @@ function initResizer(id,panel,side){
   initResizer("drawerResizer","drawer","right");
   initResizer("railResizer","rail","left");
   initHoverTips();
+  initChat();
 })();
 
 /* ===================================================================
@@ -3756,6 +3866,509 @@ function initHoverTips(){
   document.addEventListener("mousemove",e=>{ x=e.clientX; y=e.clientY; if(cur) place(); },{passive:true});
   window.addEventListener("scroll",hide,true);
   window.addEventListener("blur",hide);
+}
+
+/* ===================================================================
+   Chat window ("Ask the data")
+   The visitor pastes their own Claude API key (kept in this browser only).
+   Claude never receives the whole dataset: it is given a short menu of
+   lookups (CHAT_TOOLS) that run here in the page over INST / SUM and send
+   back only the few rows it asked for.
+=================================================================== */
+const CHAT_MODELS=["claude-haiku-5-5","claude-opus-5-5"];
+const CHAT_MAX_STEPS=8;          // lookups-then-answer rounds per question
+const CHAT_RESULT_CAP=24000;     // characters of data sent back per lookup
+let chatMessages=[], chatBusy=false, chatStream=null, chatSdk=null, chatOrgIds=new Map();
+
+const CHAT_FILTER_PROPS={
+  name_contains:{type:"string",description:"Part of the organisation's name, any letter case."},
+  countries:{type:"array",items:{type:"string"},description:"Country names as written in the data (e.g. \"United States\", \"Germany\", \"China\") or two-letter codes (\"US\", \"DE\")."},
+  regions:{type:"array",items:{type:"string",enum:["United States","Canada","Europe","Asia-Pacific","Middle East & Africa","Latin America","Other"]}},
+  segments:{type:"array",items:{type:"string",enum:["University","Hospital / medical","Research institute","Government lab","Company (biotech / pharma)","Other"]}},
+  tiers:{type:"array",items:{type:"string",enum:["Hot","Warm","Cold"]},description:"Hot = fit score 75 or more, Warm = 45 to 74, Cold = below 45."},
+  br_usage:{type:"string",enum:["net-new","upsell","unknown"],description:"net-new = no BioRender acknowledgements found in their recent papers; upsell = already uses BioRender; unknown = not measured."},
+  modality:{type:"string",description:"Complex-modality keyword matched against the account's modality names: \"cell therap\" (CAR-T), \"multispecific\" (bispecifics), \"gene editing\" (CRISPR), \"ADC\", or \"radiopharm\" / \"PROTAC\"."},
+  research_field:{type:"string",description:"Research-field keyword, e.g. \"oncology\", \"neuroscience\", \"immunology\", \"genetics\"."},
+  flags:{type:"array",items:{type:"string",enum:["accelerating","rising_demand","recently_raised","has_contact_email","nih_funded","has_trials"]},description:"Every listed flag must be true for the account."},
+  min_fit:{type:"number",description:"Lowest fit score to include (0 to 100)."},
+  min_opportunity_usd:{type:"number",description:"Lowest estimated annual deal value in US dollars."},
+  max_recency_days:{type:"number",description:"Only accounts whose latest trigger is at most this many days old."}
+};
+const CHAT_TOOLS=[
+  {name:"search_accounts",
+   description:"Find organisations on the map that match the filters and return a ranked list with their headline numbers. Use it for any question that asks for a list, a top-N, or which accounts meet some condition. All filters are optional and combine with AND. The result states how many accounts matched in total and returns at most `limit` of them.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:Object.assign({},CHAT_FILTER_PROPS,{
+     sort_by:{type:"string",enum:["rank","fit","opportunity_size_usd","total_triggers","recency_days","pub_volume","biorender_mentions","headroom_seats","nih_funding_usd","sec_rd_usd","n_ct_trials","corrections","preprints","retractions"],description:"Default is rank (the dataset's own ordering, best first)."},
+     sort_dir:{type:"string",enum:["asc","desc"],description:"Default is desc, except rank and recency_days which default to asc."},
+     limit:{type:"integer",description:"How many rows to return, 1 to 50. Default 10."}
+   })}},
+  {name:"count_accounts",
+   description:"Count the organisations that match the filters, split into groups, with the total estimated deal value and the number of Hot accounts in each group. Use it for questions such as which country or segment has the most, or how many accounts there are of some kind.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:Object.assign({},CHAT_FILTER_PROPS,{
+     group_by:{type:"string",enum:["country","region","segment","tier","br_usage","play","modality","research_field"]}
+   }),required:["group_by"]}},
+  {name:"get_account",
+   description:"Get the full profile of one organisation: scores, the suggested sales play and pitch, BioRender usage, budget and funding figures, complex-modality activity, recent triggers (corrections, preprints, retractions), clinical trials, named contacts, and department headcounts. Give the name as closely as you can; if several organisations match, the result lists them so you can call again with the exact name.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:{name:{type:"string",description:"The organisation's name."}},required:["name"]}},
+  {name:"get_dataset_overview",
+   description:"Get facts about the dataset as a whole: totals, the date window, how the fit score is weighted, the scoring method, known limitations, the data sources, the supply and demand estimate, and averages for each segment. Use it for questions about how the map works or where the numbers come from.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:{}}}
+];
+
+function chatSystemPrompt(){
+  const w=(SUM&&SUM.window)||{}, t=(SUM&&SUM.totals)||{};
+  return `You are the assistant built into the Demand Signal Mapper, a map that BioRender's sales team uses to find organisations that need better scientific figures. The person you are talking to is a sales rep or their manager, looking at the map and asking about the accounts on it.
+
+The dataset behind the map covers ${t.institutions||INST.length} organisations in ${t.countries||"many"} countries, built from public research data for ${w.start||"?"} to ${w.end||"?"}. You cannot see it directly. You have lookup tools that run over it and return the rows you ask for, so use them for every factual question.
+
+Every number, name, date or contact you state about an organisation has to come from a tool result in this conversation. If a lookup returns nothing, or the dataset does not hold what was asked, say so plainly and suggest the nearest question the data can answer. When you show part of a longer list, say how many matched in total.
+
+What the main terms mean:
+- fit: a 0 to 100 score of how strong the visual-demand signals are. tier follows from it: Hot is 75 or more, Warm is 45 to 74, Cold is below 45.
+- opportunity_size_usd: the estimated annual deal value for the account. It is an estimate built from written-down assumptions, so present it as an estimate.
+- Triggers: figure corrections, retractions, and preprints. Clinical trials in complex modalities (cell therapy, multispecific antibodies, gene editing, ADCs, radiopharmaceuticals and PROTACs) count as rising demand.
+- br_usage: net-new means no BioRender acknowledgement was found in their recent papers, upsell means they already use it.
+- headroom_seats: people there who could use BioRender and do not appear to yet.
+
+A correction or a retraction is a public record, and it is no evidence of misconduct. Describe it neutrally, for example "recently corrected a figure", and never present one as an accusation or as an opening line for outreach. Contacts in the data come from public publication and trial records.
+
+The numbers you see come from the dataset file. The list on the left of the screen follows whatever filters the person has set, so its order can differ from yours.
+
+Write short, plain answers for a busy salesperson. Lead with the answer. Use a markdown table when listing several accounts, with only the columns the question needs, and write dollar amounts in short form such as $2.5M. Write each organisation's name exactly as the data gives it, because the page turns those names into links that open the account on the map.`;
+}
+
+/* ---------- lookups (run in the page) ---------- */
+function chatValidate(schema, v, path){
+  path=path||"input";
+  if(schema.type==="object"){
+    if(v===null||typeof v!=="object"||Array.isArray(v)) return path+" must be an object";
+    for(const k of (schema.required||[])) if(v[k]===undefined) return path+"."+k+" is required";
+    for(const k in v){
+      const s=(schema.properties||{})[k];
+      if(!s) return path+"."+k+" is not a known field";
+      const e=chatValidate(s, v[k], path+"."+k); if(e) return e;
+    }
+    return null;
+  }
+  if(schema.type==="array"){
+    if(!Array.isArray(v)) return path+" must be a list";
+    for(let n=0;n<v.length;n++){ const e=chatValidate(schema.items, v[n], path+"["+n+"]"); if(e) return e; }
+    return null;
+  }
+  if(schema.type==="string"){ if(typeof v!=="string") return path+" must be text"; }
+  else if(schema.type==="number"){ if(typeof v!=="number"||!isFinite(v)) return path+" must be a number"; }
+  else if(schema.type==="integer"){ if(typeof v!=="number"||!Number.isInteger(v)) return path+" must be a whole number"; }
+  if(schema.enum && !schema.enum.includes(v)) return path+" must be one of: "+schema.enum.join(", ");
+  return null;
+}
+function chatHasEmail(i){ return (i.contacts||[]).some(c=>c&&c.email) || !!(i.contact&&i.contact.email); }
+function chatModNames(i){
+  const s=new Set();
+  (i.modalities||[]).forEach(m=>s.add(m.field));
+  (i.ct_modalities||[]).forEach(m=>s.add(m.field));
+  (i.modality_demand||[]).forEach(m=>{ if((m.signals||0)+(m.trials||0)>0) s.add(m.field); });
+  return [...s];
+}
+function chatFilter(a){
+  const lc=s=>(s==null?"":""+s).toLowerCase();
+  const nm=lc(a.name_contains), mod=lc(a.modality), fld=lc(a.research_field);
+  const cs=(a.countries||[]).map(lc), flags=a.flags||[];
+  const FLAG={
+    accelerating:i=>!!i.accelerating, rising_demand:i=>!!i.rising_demand, recently_raised:i=>!!i.recently_raised,
+    has_contact_email:chatHasEmail, nih_funded:i=>(i.nih_funding_usd||0)>0, has_trials:i=>(i.n_ct_trials||0)>0
+  };
+  return INST.filter(i=>{
+    if(nm && !lc(i.name).includes(nm)) return false;
+    if(cs.length && !cs.includes(lc(i.country)) && !cs.includes(lc(i.country_code))) return false;
+    if(a.regions && a.regions.length && !a.regions.includes(i.region||"Other")) return false;
+    if(a.segments && a.segments.length && !a.segments.includes(i.segment)) return false;
+    if(a.tiers && a.tiers.length && !a.tiers.includes(i.tier)) return false;
+    if(a.br_usage && ((i.br_usage||{}).tag||"unknown")!==a.br_usage) return false;
+    if(mod && !chatModNames(i).some(m=>lc(m).includes(mod))) return false;
+    if(fld && !(i.fields||[]).some(f=>lc(f.field).includes(fld))) return false;
+    if(a.min_fit!=null && (i.fit||0)<a.min_fit) return false;
+    if(a.min_opportunity_usd!=null && (i.opportunity_size_usd||0)<a.min_opportunity_usd) return false;
+    if(a.max_recency_days!=null && (i.recency_days==null || i.recency_days>a.max_recency_days)) return false;
+    for(const f of flags) if(!FLAG[f](i)) return false;
+    return true;
+  });
+}
+function chatRow(i){
+  const L=i.layers||{};
+  return {rank:i.rank, name:i.name, city:i.city, country:i.country, region:i.region, segment:i.segment,
+    tier:i.tier, fit:i.fit, opportunity_size_usd:i.opportunity_size_usd,
+    total_triggers:i.total_triggers, corrections:L.corrections||0, figure_corrections:L.figure||0,
+    retractions:L.retractions||0, preprints:L.preprints||0, n_ct_trials:i.n_ct_trials||0,
+    latest_trigger_days_ago:i.recency_days, accelerating:!!i.accelerating,
+    br_usage:(i.br_usage||{}).tag||"unknown", biorender_mentions:i.biorender_mentions||0, pub_volume:i.pub_volume||0,
+    headroom_seats:(i.roi||{}).headroom_seats, modalities:chatModNames(i), play:i.play};
+}
+const CHAT_SORT={
+  rank:i=>i.rank, fit:i=>i.fit, opportunity_size_usd:i=>i.opportunity_size_usd, total_triggers:i=>i.total_triggers,
+  recency_days:i=>i.recency_days, pub_volume:i=>i.pub_volume, biorender_mentions:i=>i.biorender_mentions,
+  headroom_seats:i=>(i.roi||{}).headroom_seats, nih_funding_usd:i=>i.nih_funding_usd, sec_rd_usd:i=>i.sec_rd_usd,
+  n_ct_trials:i=>i.n_ct_trials, corrections:i=>(i.layers||{}).corrections, preprints:i=>(i.layers||{}).preprints,
+  retractions:i=>(i.layers||{}).retractions
+};
+function chatSearch(a){
+  const rows=chatFilter(a), key=a.sort_by||"rank";
+  const asc=(a.sort_dir||((key==="rank"||key==="recency_days")?"asc":"desc"))==="asc";
+  const get=CHAT_SORT[key];
+  // accounts with no value for the sort column always go last
+  rows.sort((x,y)=>{
+    const p=get(x), q=get(y);
+    if(p==null && q==null) return 0; if(p==null) return 1; if(q==null) return -1;
+    return asc ? p-q : q-p;
+  });
+  const limit=Math.max(1,Math.min(50,a.limit||10));
+  return {total_matching:rows.length, returned:Math.min(limit,rows.length), sorted_by:key+(asc?" ascending":" descending"),
+    accounts:rows.slice(0,limit).map(chatRow)};
+}
+function chatCount(a){
+  const rows=chatFilter(a), g=new Map();
+  const keysOf={
+    country:i=>[i.country||"Unknown"], region:i=>[i.region||"Other"], segment:i=>[i.segment||"Other"],
+    tier:i=>[i.tier||"Unknown"], br_usage:i=>[(i.br_usage||{}).tag||"unknown"], play:i=>[i.play||"None"],
+    modality:chatModNames, research_field:i=>(i.fields||[]).map(f=>f.field)
+  }[a.group_by];
+  rows.forEach(i=>keysOf(i).forEach(k=>{
+    const e=g.get(k)||{group:k, accounts:0, hot_accounts:0, total_opportunity_usd:0};
+    e.accounts++; if(i.tier==="Hot") e.hot_accounts++; e.total_opportunity_usd+=(i.opportunity_size_usd||0);
+    g.set(k,e);
+  }));
+  const groups=[...g.values()].sort((x,y)=>y.accounts-x.accounts);
+  const out={total_matching:rows.length, grouped_by:a.group_by, number_of_groups:groups.length, groups:groups.slice(0,40)};
+  if(a.group_by==="modality"||a.group_by==="research_field") out.note="An account can belong to several groups, so group counts add up to more than total_matching.";
+  if(groups.length>40) out.note=(out.note?out.note+" ":"")+"Only the 40 largest groups are shown.";
+  return out;
+}
+function chatFindOrg(name){
+  const lc=s=>(s||"").toLowerCase().trim(), n=lc(name);
+  if(!n) return [];
+  const exact=INST.filter(i=>lc(i.name)===n); if(exact.length) return exact;
+  const part=INST.filter(i=>lc(i.name).includes(n)); if(part.length) return part;
+  const words=n.split(/[^a-z0-9]+/).filter(w=>w.length>2);
+  if(!words.length) return [];
+  return INST.filter(i=>{ const s=lc(i.name); return words.every(w=>s.includes(w)); });
+}
+function chatAccount(a){
+  const hits=chatFindOrg(a.name);
+  if(!hits.length) return {found:false, message:"No organisation in the dataset matches that name. Try search_accounts with name_contains and a shorter keyword."};
+  if(hits.length>1){
+    hits.sort((x,y)=>x.rank-y.rank);
+    return {found:false, message:hits.length+" organisations match. Call get_account again with one exact name.",
+      candidates:hits.slice(0,15).map(i=>({name:i.name, city:i.city, country:i.country, rank:i.rank}))};
+  }
+  const i=hits[0], r=i.roi||{}, pen=((i.texture||{}).penetration)||{};
+  const depts=Object.entries(((i.people||{}).depts)||{})
+    .map(([d,v])=>({department:d, people:v.people, biorender_users:v.users, never_used:v.never, lab_heads:v.heads}))
+    .sort((x,y)=>(y.people||0)-(x.people||0)).slice(0,10);
+  const mom={}; Object.entries(i.momentum||{}).forEach(([k,v])=>{ if(v&&(v.recent||v.prior)) mom[k]={last_12_months:v.recent, before:v.prior, accelerating:!!v.accelerating}; });
+  return {found:true, account:Object.assign(chatRow(i),{
+    suggested_play:i.play, why_this_play:i.play_why, pitch:i.pitch,
+    biorender_usage:(i.br_usage||{}).label,
+    biorender_share_of_papers_pct:pen.true_pct,
+    research_fields:(i.fields||[]).slice(0,8),
+    funding:{nih_funding_usd:i.nih_funding_usd||0, eu_cordis_funding_usd:i.cordis_usd, eu_cordis_projects:i.cordis_projects||0,
+      sec_ticker:i.sec_ticker, sec_rd_spend_usd:i.sec_rd_usd, sec_capital_raised_usd:i.sec_raised_usd, recently_raised:!!i.recently_raised,
+      private_raise_usd:i.private_raise_usd, private_raise_date:i.private_raise_date, ipo_filing_date:i.ipo_filing_date, ma_event_date:i.ma_event_date},
+    deal_estimate:{annual_papers:r.annual_papers, figures_per_year:r.figures_per_year, addressable_seats:r.addressable_seats,
+      current_seats:r.current_seats, headroom_seats:r.headroom_seats, current_arr_usd:r.current_arr_usd,
+      expansion_arr_usd:r.expansion_arr_usd, deal_value_usd:r.deal_value_usd, deal_basis:r.deal_basis},
+    signal_percentiles:i.signals, momentum:mom,
+    modality_activity:(i.modality_demand||[]).filter(m=>(m.signals||0)+(m.trials||0)>0),
+    recent_triggers:(i.triggers||[]).slice(0,10).map(t=>({type:t.type, title:t.title, venue:t.venue, date:t.date,
+      reference:t.ref, about_a_figure:!!t.figure_measured, modalities:t.modalities||[]})),
+    clinical_trials:(i.ct_trials_list||[]).slice(0,8).map(t=>({nct:t.nct, phase:t.phase, status:t.status, condition:t.condition,
+      start_date:t.date, readout_date:t.readout, modalities:t.modalities||[], link:t.link})),
+    contacts:(i.contacts||[]).slice(0,8).map(c=>({name:c.name, email:c.email, role:c.role_label, latest_paper_date:c.last,
+      venue:c.venue, source:c.src_type, source_reference:c.src_ref})),
+    largest_departments:depts
+  })};
+}
+function chatOverview(){
+  const S=SUM||{}, val=o=>{ const out={}; Object.entries(o||{}).forEach(([k,v])=>{ out[k]=(v&&typeof v==="object"&&"value" in v)?v.value:v; }); return out; };
+  return {generated_at:S.generated_at, window:S.window, totals:S.totals, tiers:S.tiers, score_weights:S.weights,
+    signal_labels:S.signal_labels, methodology:S.methodology, known_limitations:S.honest_limits,
+    segment_stats:S.segment_stats, supply_and_demand:S.supply_demand, deal_assumptions:val(S.economics),
+    people_findings:S.people_findings,
+    sources:(S.sources||[]).map(s=>({label:s.label, organisation:s.org, period:s.vintage, url:s.url}))};
+}
+const CHAT_RUN={search_accounts:chatSearch, count_accounts:chatCount, get_account:chatAccount, get_dataset_overview:chatOverview};
+const CHAT_STEP_LABEL={search_accounts:"Searching the accounts", count_accounts:"Counting accounts", get_account:"Opening an account profile", get_dataset_overview:"Reading how the dataset works"};
+
+// Runs one lookup Claude asked for. Returns the tool_result block to send back.
+function chatRunTool(block){
+  const def=CHAT_TOOLS.find(t=>t.name===block.name);
+  if(!def) return {type:"tool_result", tool_use_id:block.id, is_error:true, content:"Unknown tool: "+block.name};
+  // Inputs arrive unvalidated (eager_input_streaming), so check them against the schema first.
+  const bad=chatValidate(def.input_schema, block.input||{});
+  if(bad) return {type:"tool_result", tool_use_id:block.id, is_error:true, content:JSON.stringify({INVALID_JSON:JSON.stringify(block.input), problem:bad})};
+  let result;
+  try{ result=CHAT_RUN[block.name](block.input||{}); }
+  catch(e){ return {type:"tool_result", tool_use_id:block.id, is_error:true, content:"The lookup failed: "+(e&&e.message||e)}; }
+  // remember which organisations were shown, so their names can become links
+  ((result.accounts)||(result.account?[result.account]:[])||[]).forEach(r=>{
+    const i=INST.find(x=>x.rank===r.rank&&x.name===r.name); if(i) chatOrgIds.set(i.name,i.ror_id);
+  });
+  (result.candidates||[]).forEach(c=>{ const i=INST.find(x=>x.name===c.name); if(i) chatOrgIds.set(i.name,i.ror_id); });
+  let text=JSON.stringify(result);
+  if(text.length>CHAT_RESULT_CAP){
+    return {type:"tool_result", tool_use_id:block.id, is_error:true,
+      content:"The result was too large to send ("+text.length+" characters). Ask for fewer rows with a smaller limit, or add filters."};
+  }
+  return {type:"tool_result", tool_use_id:block.id, content:text};
+}
+
+/* ---------- rendering ---------- */
+function chatInline(s){
+  return esc(s)
+    .replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+    .replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,;:!?]|$)/g,"$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function chatMarkdown(src){
+  const lines=(src||"").replace(/\r/g,"").split("\n"), out=[];
+  const cells=l=>l.trim().replace(/^\|/,"").replace(/\|$/,"").split("|").map(c=>c.trim());
+  let n=0;
+  while(n<lines.length){
+    const l=lines[n];
+    if(!l.trim()){ n++; continue; }
+    if(/^\s*\|/.test(l) && n+1<lines.length && /^\s*\|?[\s:|-]*-[\s:|-]*$/.test(lines[n+1])){
+      const head=cells(l); n+=2; const body=[];
+      while(n<lines.length && /^\s*\|/.test(lines[n])){ body.push(cells(lines[n])); n++; }
+      out.push('<div class="chat-tblwrap"><table><thead><tr>'+head.map(c=>"<th>"+chatInline(c)+"</th>").join("")+"</tr></thead><tbody>"+
+        body.map(r=>"<tr>"+r.map(c=>"<td>"+chatInline(c)+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>");
+      continue;
+    }
+    const h=l.match(/^\s*#{1,6}\s+(.*)$/);
+    if(h){ out.push("<h4>"+chatInline(h[1])+"</h4>"); n++; continue; }
+    const ul=/^\s*[-*•]\s+/, ol=/^\s*\d+[.)]\s+/;
+    if(ul.test(l)||ol.test(l)){
+      const re=ul.test(l)?ul:ol, tag=re===ul?"ul":"ol", items=[];
+      while(n<lines.length && re.test(lines[n])){ items.push("<li>"+chatInline(lines[n].replace(re,""))+"</li>"); n++; }
+      out.push("<"+tag+">"+items.join("")+"</"+tag+">"); continue;
+    }
+    const para=[];
+    while(n<lines.length && lines[n].trim() && !/^\s*(\||#{1,6}\s|[-*•]\s|\d+[.)]\s)/.test(lines[n])){ para.push(lines[n]); n++; }
+    if(!para.length){ para.push(lines[n]); n++; }   // a lone "|" line that is not a table
+    out.push("<p>"+para.map(chatInline).join("<br>")+"</p>");
+  }
+  return out.join("");
+}
+// Turn organisation names that came back from a lookup into links that open the account.
+function chatLinkOrgs(el){
+  if(!chatOrgIds.size) return;
+  const names=[...chatOrgIds.keys()].sort((a,b)=>b.length-a.length);
+  const walker=document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes=[];
+  while(walker.nextNode()){ const t=walker.currentNode; if(!t.parentElement.closest("a,code,.chat-org")) nodes.push(t); }
+  nodes.forEach(node=>{
+    let rest=node.nodeValue, frag=null;
+    for(;;){
+      let at=-1, hit=null;
+      for(const nm of names){ const p=rest.indexOf(nm); if(p>=0 && (at<0||p<at)){ at=p; hit=nm; } }
+      if(at<0) break;
+      frag=frag||document.createDocumentFragment();
+      if(at) frag.appendChild(document.createTextNode(rest.slice(0,at)));
+      const s=document.createElement("span"); s.className="chat-org"; s.dataset.ror=chatOrgIds.get(hit);
+      s.title="Open this account on the map"; s.textContent=hit; frag.appendChild(s);
+      rest=rest.slice(at+hit.length);
+    }
+    if(frag){ if(rest) frag.appendChild(document.createTextNode(rest)); node.parentNode.replaceChild(frag,node); }
+  });
+}
+function chatLogEl(){ return document.getElementById("chatLog"); }
+function chatScroll(){ const l=chatLogEl(); l.scrollTop=l.scrollHeight; }
+function chatAdd(cls, html){
+  const d=document.createElement("div"); d.className=cls; if(html!=null) d.innerHTML=html;
+  chatLogEl().appendChild(d); chatScroll(); return d;
+}
+function chatWelcome(){
+  chatLogEl().innerHTML="";
+  const d=chatAdd("chat-msg bot","<p>Ask a question about the accounts on this map. I look the answer up in the data behind it.</p>");
+  const chips=document.createElement("div"); chips.className="chat-chips";
+  ["Top 10 companies not using BioRender yet","Which countries have the most Hot accounts?","Who is running cell therapy trials in Europe?","How is the fit score worked out?"].forEach(q=>{
+    const b=document.createElement("button"); b.type="button"; b.textContent=q;
+    b.onclick=()=>chatAsk(q); chips.appendChild(b);
+  });
+  d.appendChild(chips);
+}
+
+/* ---------- key + settings ---------- */
+function chatKey(){ return LS.get("chatKey",""); }
+function chatModel(){ const m=LS.get("chatModel",CHAT_MODELS[0]); return CHAT_MODELS.includes(m)?m:CHAT_MODELS[0]; }
+function chatShowSetup(msg){
+  document.getElementById("chatPanel").classList.add("setup");
+  document.getElementById("chatKey").value=chatKey();
+  document.getElementById("chatModel").value=chatModel();
+  document.getElementById("chatSetupMsg").textContent=msg||"";
+  document.getElementById("chatKeyForget").style.display=chatKey()?"":"none";
+  document.getElementById("chatKeyCancel").style.display=chatKey()?"":"none";
+}
+function chatHideSetup(){ document.getElementById("chatPanel").classList.remove("setup"); }
+function chatOpen(){
+  const p=document.getElementById("chatPanel"); p.classList.add("open"); chatDock();
+  if(!chatLogEl().children.length) chatWelcome();
+  if(!chatKey()) chatShowSetup(); else { chatHideSetup(); document.getElementById("chatInput").focus(); }
+}
+// Sit beside the account panel when it is open and the screen is wide enough, so
+// an account opened from the chat is not hidden behind it.
+function chatDock(){
+  const p=document.getElementById("chatPanel"), d=document.getElementById("drawer");
+  const w=(d&&d.classList.contains("open"))?d.offsetWidth:0;
+  const beside=w && window.innerWidth>=w+p.offsetWidth+420;
+  p.style.right=(beside && !window.matchMedia("(max-width:640px)").matches)?(w+24)+"px":"";
+}
+function chatClose(){ document.getElementById("chatPanel").classList.remove("open"); }
+function chatReset(){
+  if(chatStream){ try{ chatStream.abort(); }catch(e){} }
+  chatMessages=[]; chatOrgIds=new Map(); chatWelcome();
+}
+// The Anthropic SDK is a separate file, fetched the first time a question is sent.
+function chatLoadSdk(){
+  if(chatSdk) return chatSdk;
+  chatSdk=new Promise((resolve,reject)=>{
+    if(window.__AnthropicSDK) return resolve(window.__AnthropicSDK.default);
+    const s=document.createElement("script"); s.src="vendor/anthropic-sdk.js";
+    s.onload=()=>window.__AnthropicSDK?resolve(window.__AnthropicSDK.default):reject(new Error("sdk"));
+    s.onerror=()=>reject(new Error("sdk"));
+    document.head.appendChild(s);
+  });
+  chatSdk.catch(()=>{ chatSdk=null; });
+  return chatSdk;
+}
+function chatSetBusy(b){
+  chatBusy=b;
+  const btn=document.getElementById("chatSend"); btn.textContent=b?"Stop":"Send";
+}
+
+/* ---------- one question: Claude asks for lookups until it can answer ---------- */
+async function chatAsk(text){
+  text=(text||"").trim();
+  if(!text||chatBusy) return;
+  if(!chatKey()){ chatShowSetup("Add your API key first."); return; }
+  chatHideSetup();
+  chatAdd("chat-msg user").textContent=text;
+  const turnStart=chatMessages.length;
+  chatMessages.push({role:"user", content:text});
+  chatSetBusy(true);
+  let step=chatAdd("chat-step live"); step.textContent="Thinking";
+  const settle=()=>{ if(step){ step.classList.remove("live"); if(step.textContent==="Thinking") step.remove(); step=null; } };
+  let Anthropic;
+  try{ Anthropic=await chatLoadSdk(); }
+  catch(e){
+    settle(); chatMessages.length=turnStart; chatSetBusy(false);
+    chatAdd("chat-note err").textContent="The chat could not load its helper file (vendor/anthropic-sdk.js). Check that the vendor folder sits beside this page, then try again.";
+    return;
+  }
+  // dangerouslyAllowBrowser: the key belongs to the person at this browser and is
+  // stored only here, so calling Anthropic straight from the page is the intended design.
+  const client=new Anthropic({apiKey:chatKey(), dangerouslyAllowBrowser:true});
+  const model=chatModel();
+  const params={model, max_tokens:16000, system:chatSystemPrompt(), tools:CHAT_TOOLS,
+    cache_control:{type:"ephemeral"}, messages:chatMessages};
+  // Claude Opus 5.5 can decline a request on safety grounds; "default" lets the
+  // service retry on another model instead of stopping. Claude Haiku 5.5 has no such option.
+  const withFallback=model==="claude-opus-5-5";
+  if(withFallback){ params.betas=["server-side-fallback-2026-07-01"]; params.fallbacks="default"; }
+  const api=withFallback?client.beta.messages:client.messages;
+  let bubble=null, shown="", retries=0, ok=false;
+  const paint=()=>{ if(bubble){ bubble.innerHTML=chatMarkdown(shown); chatScroll(); } };
+  try{
+    for(let round=0; round<CHAT_MAX_STEPS; round++){
+      bubble=null; shown="";
+      const stream=api.stream(params); chatStream=stream;
+      let raf=0;
+      stream.on("text",delta=>{
+        if(!bubble){ settle(); bubble=chatAdd("chat-msg bot"); }
+        shown+=delta;
+        if(!raf) raf=requestAnimationFrame(()=>{ raf=0; paint(); });
+      });
+      let message;
+      try{ message=await stream.finalMessage(); retries=0; }
+      catch(err){
+        // API errors and a pressed Stop button end the question; a dropped
+        // connection or an unreadable tool input is tried again.
+        if(err instanceof Anthropic.APIError || retries++>=2) throw err;
+        if(bubble){ bubble.remove(); }
+        round--; continue;
+      }
+      if(raf){ cancelAnimationFrame(raf); raf=0; }
+      paint(); if(bubble) chatLinkOrgs(bubble);
+      const uses=message.content.filter(b=>b.type==="tool_use");
+      if(message.stop_reason==="refusal"){
+        settle(); chatAdd("chat-note").textContent="Claude declined to answer that one. Try asking it a different way.";
+        chatMessages.length=turnStart; ok=true; break;
+      }
+      if(message.stop_reason==="max_tokens"){
+        settle(); chatAdd("chat-note").textContent="The answer was cut off because it got too long. Ask for a shorter list.";
+        chatMessages.length=turnStart; ok=true; break;
+      }
+      chatMessages.push({role:"assistant", content:message.content});
+      if(message.stop_reason==="pause_turn") continue;
+      if(!uses.length){ ok=true; break; }
+      settle();
+      step=chatAdd("chat-step live");
+      step.textContent=[...new Set(uses.map(u=>CHAT_STEP_LABEL[u.name]||"Looking something up"))].join(", ");
+      chatMessages.push({role:"user", content:uses.map(chatRunTool)});
+      if(round===CHAT_MAX_STEPS-1){
+        settle(); chatAdd("chat-note").textContent="That question needed more lookups than one answer allows. Try splitting it into smaller questions.";
+        chatMessages.length=turnStart; ok=true;
+      }
+    }
+  }catch(err){
+    settle();
+    chatMessages.length=turnStart;   // drop the half-finished exchange so the next question starts clean
+    const note=m=>{ chatAdd("chat-note err").textContent=m; };
+    if(err instanceof Anthropic.APIUserAbortError){ chatAdd("chat-note").textContent="Stopped."; }
+    else if(err instanceof Anthropic.AuthenticationError){ chatShowSetup("Anthropic did not accept that key. Check that you copied all of it, or create a new one."); }
+    else if(err instanceof Anthropic.PermissionDeniedError){ note("This key is not allowed to use the selected model. Pick the other model in settings, or check the key's permissions in the Anthropic Console."); }
+    else if(err instanceof Anthropic.RateLimitError){ note("Anthropic is limiting how fast this key can be used. Wait a minute and ask again."); }
+    else if(err instanceof Anthropic.APIConnectionError){ note("Could not reach Anthropic. Check your internet connection and try again."); }
+    else if(err instanceof Anthropic.APIError){ note("Anthropic returned an error: "+((err.error&&err.error.error&&err.error.error.message)||err.message)+" If it mentions credit or billing, add credit in the Anthropic Console."); }
+    else { note("Something went wrong in the chat: "+(err&&err.message||err)); }
+  }finally{
+    settle(); chatStream=null; chatSetBusy(false);
+    if(!ok && bubble && !shown) bubble.remove();
+  }
+}
+
+function initChat(){
+  const $=id=>document.getElementById(id);
+  $("chatBtn").onclick=()=>$("chatPanel").classList.contains("open")?chatClose():chatOpen();
+  $("chatClose").onclick=chatClose;
+  new MutationObserver(chatDock).observe($("drawer"),{attributes:true,attributeFilter:["class","style"]});
+  window.addEventListener("resize",chatDock);
+  $("chatNew").onclick=chatReset;
+  $("chatGear").onclick=()=>$("chatPanel").classList.contains("setup")&&chatKey()?chatHideSetup():chatShowSetup();
+  $("chatKeyCancel").onclick=chatHideSetup;
+  $("chatKeySave").onclick=()=>{
+    const k=$("chatKey").value.trim();
+    if(!k){ $("chatSetupMsg").textContent="Paste your API key first."; return; }
+    if(!/^sk-ant-/.test(k)){ $("chatSetupMsg").textContent="That does not look like an Anthropic API key. It should start with sk-ant-."; return; }
+    LS.set("chatKey",k); LS.set("chatModel",$("chatModel").value);
+    chatHideSetup(); $("chatInput").focus();
+  };
+  $("chatKeyForget").onclick=()=>{ try{ localStorage.removeItem("brdm:chatKey"); }catch(e){} chatShowSetup("The key was removed from this device."); };
+  $("chatForm").onsubmit=e=>{
+    e.preventDefault();
+    if(chatBusy){ if(chatStream){ try{ chatStream.abort(); }catch(x){} } return; }
+    const t=$("chatInput"), v=t.value; t.value=""; t.style.height=""; chatAsk(v);
+  };
+  $("chatInput").addEventListener("keydown",e=>{
+    if(e.key==="Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); $("chatForm").requestSubmit(); }
+  });
+  $("chatInput").addEventListener("input",e=>{ const t=e.target; t.style.height=""; t.style.height=Math.min(120,t.scrollHeight)+"px"; });
+  $("chatLog").addEventListener("click",e=>{
+    const o=e.target.closest(".chat-org"); if(!o) return;
+    if(window.matchMedia("(max-width:640px)").matches) chatClose();   // the chat covers the map on a phone
+    select(o.dataset.ror, true);
+  });
 }
 </script>
 </body>

@@ -249,3 +249,29 @@ Three ways to grow inside a pharma account that do not depend on its staff publi
   "Trial pipeline" and "Patent inventors".
 
 Run: `fetch_pharma_growth.py`, then `build.py`, `build_web.py`.
+
+## Ask the data — chat window (added)
+
+The **✦ Ask the data** button in the header opens a chat window that answers
+plain-English questions about the accounts ("top 10 companies not using
+BioRender yet", "which countries have the most Hot accounts?").
+
+- **Bring your own key.** Each person pastes their own Anthropic API key into
+  the chat's settings (the gear icon). The key is stored in that browser's
+  local storage only and is sent to Anthropic with each question. It is never
+  part of the site's files. Create one at console.anthropic.com; API usage is
+  billed separately from a Claude.ai subscription.
+- **The model never receives the whole dataset.** It gets four lookups that run
+  in the page over the data already loaded (`search_accounts`,
+  `count_accounts`, `get_account`, `get_dataset_overview` in `web/app.html`)
+  and only the rows it asks for are sent. Answers must come from those rows.
+- **Model.** Claude Haiku 5.5 by default (cheapest); Claude Opus 5.5 can be
+  picked in settings.
+- **`web/vendor/anthropic-sdk.js`** is the official `@anthropic-ai/sdk`
+  (v1.22.0) bundled into one file with esbuild, loaded the first time a
+  question is sent. To rebuild it: `npm i @anthropic-ai/sdk esbuild`, write
+  `import Anthropic from "@anthropic-ai/sdk"; export default Anthropic;` to
+  `e.js`, then `npx esbuild e.js --bundle --minify --format=iife
+  --global-name=__AnthropicSDK --platform=browser --outfile=web/vendor/anthropic-sdk.js`.
+- **Sharing with people who have no key** needs a small relay service that
+  holds one key server-side. That is not built.

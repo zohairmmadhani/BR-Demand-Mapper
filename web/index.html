@@ -1140,6 +1140,38 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   .fd-card{gap:4px;padding:12px 0}
   .pp-btn{padding:11px 10px}
 }
+
+/* ===== charts + fold-away sections ===== */
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;margin:0 0 9px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h4{margin:0;flex:none}
+details.fold>summary .fold-hint{font-size:12px;color:var(--ink-faint);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+details.fold>summary::after{content:"\25B8";color:var(--ink-faint);font-size:13px;flex:none}
+details.fold[open]>summary::after{content:"\25BE"}
+details.fold:not([open])>summary{margin-bottom:0}
+details.fold:not([open]){padding-bottom:12px}
+details.dfold>summary{list-style:none;cursor:pointer}
+details.dfold>summary::-webkit-details-marker{display:none}
+details.dfold>summary .v2-chead::after{content:"\25B8";color:var(--ink-faint);margin-left:8px}
+details.dfold[open]>summary .v2-chead::after{content:"\25BE"}
+.dfold-sum{font-size:12.5px;line-height:1.4;color:var(--ink-soft);margin-top:6px}
+.dfold-sum b{color:var(--ink)}
+details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,191,.25)}
+.dc-key{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-faint);margin:2px 0 8px}
+.dc-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dc-row{display:grid;grid-template-columns:minmax(0,38%) 1fr 46px;gap:8px;align-items:center;padding:4px 6px;margin:0 -6px;border-radius:7px}
+.dc-row.click{cursor:pointer}
+.dc-row.click:hover{background:var(--chip)}
+.dc-name{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-name small{display:block;font-size:10.5px;color:var(--ink-faint)}
+.dc-row.open .dc-name small{color:#fbbf24}.dc-row.on .dc-name small{color:#4ade80}
+.dc-track{height:14px;border-radius:4px;background:transparent;position:relative}
+.dc-bar{height:100%;border-radius:4px;background:rgba(148,163,184,.28);position:relative;overflow:hidden;min-width:3px}
+.dc-bar i{position:absolute;left:0;top:0;bottom:0;background:#22c55e;min-width:2px}
+.dc-row.open .dc-bar{background:rgba(251,191,36,.30)}
+.dc-pct{font-family:"Space Grotesk";font-weight:700;font-size:12.5px;text-align:right;color:var(--ink-soft)}
+.dc-pct.hi{color:#4ade80}.dc-pct.zero{color:#f87171}
+.dc-sub{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint);margin:12px 0 5px}
 </style>
 </head>
 <body>
@@ -2747,7 +2779,7 @@ function drawDrawer(i){
   /* ---------- 1. SEAT OPPORTUNITY ---------- */
   const wins=tx.wins||[];
   const moneyChips=wins.filter(w=>w.kind!=="paper").slice(0,3).map(w=>`<span class="v2-chip">${esc(w.label)}</span>`).join("");
-  let oppBody;
+  let oppBody, seatViz="";
   if(src==="authors"){
     const fit=(arr,cap)=>{const t=arr.reduce((a,x)=>a+x.w,0); if(t<=0)return{blocks:[],rem:cap}; if(t>cap){const k=cap/t;return{blocks:arr.map(x=>({name:x.name,w:x.w*k})),rem:0};} return{blocks:arr.slice(),rem:cap-t};};
     const G=fit(onDepts.filter(d=>d.seats&&d.seats.have>0).map(d=>({name:d.s.name,w:d.seats.have})),curSeats);
@@ -2762,13 +2794,15 @@ function drawDrawer(i){
     if(G.rem>0.5) bar+=seg("Other departments",G.rem,"hv","rgba(34,197,94,.45)","on BioRender");
     E.blocks.forEach((b,ix)=>bar+=seg(b.name,b.w,"ex",eShade(ix),"open"));
     if(E.rem>0.5) bar+=seg((HC&&HC.applied)?"Staff who don\u2019t publish (est.)":"Other departments",E.rem,"ex","rgba(8,145,178,.24)","open");
-    oppBody=`<div class="v2-legend">
-        <span><i class="dot hv"></i><b>${nf(curSeats)}</b>&nbsp;credited BioRender in a paper</span>
+    seatViz=`<div class="dc-sub">People &middot; who credited BioRender in a paper, last 12 months</div>
+      <div class="v2-legend">
+        <span><i class="dot hv"></i><b>${nf(curSeats)}</b>&nbsp;did</span>
         <span><i class="dot ex"></i><b>${nf(headSeats)}</b>&nbsp;did not</span>
-        <span class="v2-tot">${pctOf(curSeats,addrSeats)}% of ${nf(addrSeats)} researchers</span>
+        <span class="v2-tot">${pctOf(curSeats,addrSeats)}% of ${nf(addrSeats)} people</span>
       </div>
       <div class="seatbar">${bar}</div>
-      ${(()=>{ const B=roi.br_stated, R=roi.rd_headcount; if(!B&&!R) return "";
+      <div class="v2-wm">Each block is a department. Green = people who did. Blue = people who did not. Hover a block for its name.</div>`;
+    oppBody=`${(()=>{ const B=roi.br_stated, R=roi.rd_headcount; if(!B&&!R) return "";
         const rows=[], both=B&&(B.covers||[]).length>1;
         if(B){
           rows.push(`<div class="v2-line"><span class="v2-hi g">${nf(B.users)} users</span> ${both?`at ${esc((B.covers||[]).join(" and "))} combined`:"here"}, by BioRender&rsquo;s own count &mdash; against <b>${nf(curSeats)}</b> we can see crediting it in a paper${(!both&&curSeats>0)?` (${(B.users/curSeats).toFixed(0)}&times; more)`:""}.${B.illustrations?` <span class="v2-dim">${nf(B.illustrations)} illustrations${B.posters?`, ${nf(B.posters)} posters`:""}${B.presentations?`, ${nf(B.presentations)} presentations`:""}.</span>`:""}</div>`);
@@ -2868,12 +2902,13 @@ function drawDrawer(i){
       return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<span class="v2-hi g">${nf(q.have)}</span> of ${nf(q.reach)} researchers`:`<span class="v2-hi g">${nf(d.s.br)}</span> papers credit BioRender`}</span></div>${q?meter(q.have,q.reach):""}${labLine(d.s.labs)}${ow.map(winLine).join("")}${(()=>{ const ch=(((i.people||{}).champs||{})[d.s.name])||[]; return ch.length?`<div class="pp-p">Lab heads who used it: ${ch.map(p=>`<b>${esc(p.n)}</b>${p.v?` <small>(${esc(p.v)})</small>`:""}`).join(", ")}</div><button class="pp-btn ghost" data-champ="${esc(d.s.name)}">See who uses it here, with emails &rarr;</button>`:""; })()}`;
     }).join("");
     const anyOwn=onDepts.some(d=>(d.s.own_wins||[]).length);
-    const onTile=onRows?`<div class="v2-tile on">
-        <div class="v2-tl"><i class="dot hv"></i>Departments that already use it</div>
+    const onTile=onRows?`<details class="v2-tile on dfold" data-dept="__on">
+        <summary><div class="v2-chead"><span class="v2-cname" style="font-size:13.5px"><i class="dot hv"></i> Departments that already use it &middot; ${onDepts.length}</span></div>
+        <div class="dfold-sum">${onDepts.map(d=>esc(d.s.name)).join(" &middot; ")}</div></summary>
         <div class="v2-wm" style="margin:-4px 0 4px">How many people in each department put &ldquo;made with BioRender&rdquo; in a paper last year, out of everyone who published. These are your references inside the account.</div>
         ${onRows}
-        <div class="v2-line v2-dim">Same place, same contract. The departments below just have not picked it up.</div>
-      </div>`:"";
+        <div class="v2-line v2-dim">Same place, same contract. The departments above just have not picked it up.</div>
+      </details>`:"";
     const openCards=openDepts.map(d=>{
       const q=d.seats, n=d.s.name, e=sfIdx[n]||{}, g=isGraphing(n), lines=[];
       const stats=[];
@@ -2910,16 +2945,17 @@ function drawDrawer(i){
           ${(PS.top||[]).map(p=>`<div class="pp-p"><b>${esc(p.n)}</b>${p.u?` <small>&middot; ${esc(p.u)}</small>`:""} <small>&middot; ${p.k||0} paper${p.k!==1?"s":""}${p.e?" &middot; email found":""}</small></div>`).join("")}
           <button class="pp-btn" data-ppl="${esc(n)}">See names, emails and what to say &rarr;</button>
         </div>`:"";
-      return `<div class="v2-tile">
-        <div class="v2-chead"><span class="v2-cname">${esc(n)}</span><span class="v2-fit ${g?'graphing':'figures'}" title="${g?'Data-heavy field: charts and stats plots (BioRender Graphing)':'Mechanism-heavy field: pathways, schematics and diagrams (BioRender figures)'}">${g?'Graphing':'Figures'}</span></div>
+      return `<details class="v2-tile dfold" data-dept="${esc(n)}">
+        <summary><div class="v2-chead"><span class="v2-cname">${esc(n)}</span><span class="v2-fit ${g?'graphing':'figures'}" title="${g?'Data-heavy field: charts and stats plots (BioRender Graphing)':'Mechanism-heavy field: pathways, schematics and diagrams (BioRender figures)'}">${g?'Graphing':'Figures'}</span></div>
         ${q?meter(q.have,q.reach):""}
+        <div class="dfold-sum">${PS?`<b>${nf(PS.heads)}</b> lab heads never credited it${PS.warm?` &middot; <span class="v2-hi a">${nf(PS.warm)}</span> easy first calls`:""}`:(q?`<b>${nf(q.open)}</b> people have not credited it`:`${nf(d.s.all)} papers, ${nf(d.s.br)} with a BioRender figure`)}${(due.byDept[n]||[]).length?` &middot; <span class="v2-hi a">${(due.byDept[n]||[]).length}</span> date${(due.byDept[n]||[]).length!==1?"s":""} coming up`:""}</div></summary>
         ${ppl}
         <div class="v2-grid">${stats.map(t=>`<div class="v2-stat"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>
         ${lines.map(l=>`<div class="v2-line">${l}</div>`).join("")}
         ${dueBlock(n)}
         ${peers}
         ${cs}
-      </div>`;
+      </details>`;
     }).join("");
     const ihBanner = ih ? `<div class="ihflag ${ih.kind==='accredited_program'?'prog':'core'}">
         <span class="ihtag">${ih.kind==='accredited_program'?'Trains its own illustrators':'In-house illustration team'}</span>
@@ -3033,6 +3069,35 @@ function drawDrawer(i){
     :(evs.length?`<div class="hs-row" style="grid-template-columns:1fr"><div class="hs a"><b>${nf(Math.max(evs.length,evOf(i).n))}</b><span>reasons to call now (dates, figure mistakes)</span></div></div>`:`<div class="hs-dim">Nothing dated on record and no named list for this account yet.</div>`);
   const sizeHtml=`<details class="v2-det" style="margin-top:14px"><summary><b>Size and price</b><span>$${shortUSD(i.opportunity_size_usd)} a year at public prices &middot; BioRender knows this part better than we do</span></summary><div class="v2-detb">${oppHtml}</div></details>`;
 
+  /* ---------- 0b. THE PICTURE: every department, how much BioRender is in it ---------- */
+  const DA=(tx.dept_all||[]);
+  const onSet=new Set(onDepts.map(d=>d.s.name)), openSet=new Set(openDepts.map(d=>d.s.name));
+  let chartHtml="";
+  if(DA.length||seatViz){
+    const mx=Math.max(1,...DA.map(r=>r[1]));
+    const rowsC=DA.map(r=>{ const nm=r[0], all=r[1], br=r[2], pct=all?100*br/all:0;
+      const kind=openSet.has(nm)?"open":(onSet.has(nm)?"on":"");
+      const tag=kind==="open"?"big and barely using it &middot; names listed":(kind==="on"?"already using it":(br===0?"no BioRender papers":""));
+      return `<div class="dc-row ${kind}${kind?" click":""}"${kind?` data-jump="${esc(kind==="on"?"__on":nm)}"`:""} title="${esc(nm)}: ${nf(br)} of ${nf(all)} papers credit BioRender">
+        <div class="dc-name">${esc(nm)}${tag?`<small>${tag}</small>`:""}</div>
+        <div class="dc-track"><div class="dc-bar" style="width:${Math.max(2,100*all/mx).toFixed(1)}%"><i style="width:${pct.toFixed(1)}%"></i></div></div>
+        <div class="dc-pct ${pct>=5?"hi":(br===0?"zero":"")}">${pct>=10?pct.toFixed(0):pct.toFixed(1)}%</div></div>`; }).join("");
+    const orgPct=(pen&&pen.all_works)?(100*(pen.br_works||0)/pen.all_works):null;
+    chartHtml=`<div class="sec v2" id="sec-chart"><h4>The picture</h4>
+      ${seatViz}
+      ${DA.length?`<div class="dc-sub">Departments &middot; papers, last 12 months</div>
+      <div class="dc-key"><span><i style="background:rgba(148,163,184,.45)"></i>bar length = how many papers</span><span><i style="background:#22c55e"></i>green = papers with a BioRender figure</span><span><i style="background:rgba(251,191,36,.5)"></i>yellow bar = where to go next</span></div>
+      ${rowsC}
+      <div class="v2-wm" style="margin-top:6px">The number on the right is the share of that department&rsquo;s papers with a BioRender figure${orgPct!=null?`. Whole account: <b>${orgPct.toFixed(1)}%</b>`:""}. Click a yellow or green row to open it below.</div>`:""}
+    </div>`;
+  }
+  // fold a finished section into a click-to-open block
+  const foldSec=(html,hint,open)=>{ if(!html) return "";
+    return html.replace(/^\s*<div class="sec v2" id="([^"]+)"><h4>(.*?)<\/h4>/, (m,id,t)=>`<details class="sec v2 fold" id="${id}"${open?" open":""}><summary><h4>${t}</h4><span class="fold-hint">${hint||""}</span></summary>`).replace(/<\/div>\s*$/,"</details>"); };
+  const evHint=[nEvErr?`${nEvErr} figure mistake${nEvErr!==1?"s":""}`:"",nEvTr?`${nEvTr} trial result${nEvTr!==1?"s":""} due`:"",nEvPre?`${nEvPre} draft paper${nEvPre!==1?"s":""}`:""].filter(Boolean).join(" · ");
+  const deptHint=`${openDepts.length} barely use it · ${onDepts.length} already do`;
+  const flowHint=FL.br?`${nf(FL.led||0)} made here · ${nf(FL.co||0)} made elsewhere`:"";
+
   /* ---------- assemble ---------- */
   const d=document.getElementById("drawerInner");
   d.innerHTML=`
@@ -3043,15 +3108,20 @@ function drawDrawer(i){
       <div class="badges">${brBadge}${flagChips}</div>
       ${headStats}
     </div>
-    ${tldrHtml}
-    ${evHtml}
-    ${deptHtml}
-    ${flowHtml}
+    ${foldSec(tldrHtml,"the main points",true)}
+    ${foldSec(chartHtml,"which departments have it, which do not",true)}
+    ${foldSec(evHtml,evHint,false)}
+    ${foldSec(deptHtml,deptHint,true)}
+    ${foldSec(flowHtml,flowHint,false)}
     ${needsHtml}
-    ${evidHtml}
+    ${foldSec(evidHtml,"the raw list",false)}
     ${sizeHtml}
   `;
-  d.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ const t=document.getElementById(b.getAttribute("data-go")); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); });
+  d.querySelectorAll("[data-jump]").forEach(r=>r.onclick=()=>{ const k=r.getAttribute("data-jump");
+    const sec=document.getElementById("sec-depts"); if(sec) sec.open=true;
+    const t=[...d.querySelectorAll("details.dfold")].find(x=>x.getAttribute("data-dept")===k); if(!t) return;
+    t.open=true; t.scrollIntoView({behavior:"smooth",block:"start"}); t.classList.add("flash"); setTimeout(()=>t.classList.remove("flash"),1600); });
+  d.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ const t=document.getElementById(b.getAttribute("data-go")); if(t){ if(t.tagName==="DETAILS") t.open=true; t.scrollIntoView({behavior:"smooth",block:"start"}); } });
   d.querySelectorAll("[data-ppl]").forEach(b=>b.onclick=()=>openDeptPopup(b.getAttribute("data-ppl")));
   d.querySelectorAll("[data-champ]").forEach(b=>b.onclick=()=>openChampPopup(b.getAttribute("data-champ")));
 }

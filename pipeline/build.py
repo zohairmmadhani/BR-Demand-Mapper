@@ -612,6 +612,9 @@ def texture_fields(i):
             return d
         out["dept_texture"] = {"beachhead": [keep_on(s) for s in beach],
                                "expansion": [keep(s) for s in expand]}
+        # Every sizeable department, for the chart: [name, papers, papers crediting BioRender]
+        out["dept_all"] = [[s["name"], s.get("all", 0), s.get("br", 0)]
+                           for s in sorted(subs, key=lambda s: -s.get("all", 0))[:12]]
     papers = [p for p in (tx.get("top_br_papers") or []) if p.get("venue")]
     if papers:
         out["peer_papers"] = papers[:4]

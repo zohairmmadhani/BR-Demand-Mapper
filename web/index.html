@@ -1026,6 +1026,95 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 #drawerInner .seatstat .ssn{font-size:19px}
 #drawerInner .seatstat .ssl{font-size:11.5px}
 #drawerInner .nxlab{font-size:12px}
+
+/* ===== v3: people-first panel, popups, findings ===== */
+.hs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:11px 0 4px}
+.hs{border:1px solid var(--border);border-radius:11px;padding:9px 10px;background:rgba(148,163,184,.05)}
+.hs b{display:block;font-family:"Space Grotesk";font-size:22px;line-height:1.05;color:var(--ink)}
+.hs.a b{color:#fbbf24}.hs.g b{color:#4ade80}
+.hs span{display:block;font-size:11.5px;line-height:1.3;color:var(--ink-faint);margin-top:3px}
+.hs-dim{font-size:11.5px;color:var(--ink-faint);margin:6px 0 0}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:8px 10px 8px 30px;margin:6px 0;border:1px solid var(--border);border-radius:10px;
+  font-size:13.5px;line-height:1.45;color:var(--ink-soft);background:rgba(148,163,184,.045)}
+.tl li b{color:var(--ink)}
+.tl li::before{content:attr(data-n);position:absolute;left:9px;top:8px;font-family:"Space Grotesk";font-weight:700;font-size:12.5px;color:var(--accent-2)}
+.tl li[data-ppl],.tl li[data-champ]{cursor:pointer}
+.tl li[data-ppl]:hover,.tl li[data-champ]:hover{border-color:var(--accent)}
+.tl .go{color:var(--accent-2);font-weight:700;white-space:nowrap}
+.pp-box{margin:9px 0 2px;padding:9px 10px;border-radius:10px;background:rgba(13,148,136,.07);border:1px solid rgba(45,212,191,.22)}
+.pp-sum{font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.pp-sum b{color:var(--ink)}
+.pp-p{font-size:12.5px;line-height:1.4;color:var(--ink-soft);margin-top:5px;overflow-wrap:anywhere}
+.pp-p b{color:var(--ink)}
+.pp-p small{color:var(--ink-faint);font-size:11.5px}
+.pp-btn{display:block;width:100%;margin-top:9px;padding:8px 10px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);
+  color:#04201d;font-weight:800;font-size:13px;cursor:pointer;text-align:center;font-family:inherit}
+.pp-btn:hover{filter:brightness(1.08)}
+.pp-btn.ghost{background:transparent;color:var(--accent-2);font-weight:700;padding:6px 10px;margin-top:7px}
+.fl-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0 4px;background:var(--chip)}
+.fl-bar i{display:block;height:100%}
+.fl-bar .l{background:#22c55e}.fl-bar .c{background:#f59e0b}
+#pplModal,#findModal{position:fixed;inset:0;z-index:650;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center}
+#pplModal.open,#findModal.open{display:flex}
+#pplModal .box,#findModal .box{width:min(980px,96vw);max-height:90vh;overflow:auto;padding:20px 22px;position:relative}
+#findModal .box{width:min(820px,96vw)}
+#pplModal h2,#findModal h2{margin:0;font-size:21px;font-family:"Space Grotesk"}
+.pm-org{font-size:13px;color:var(--ink-faint);margin-top:2px}
+.pm-lede{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:12px 0 4px}
+.pm-lede b{color:var(--ink)}
+.pm-h{font-size:14px;font-weight:800;color:var(--ink);margin:20px 0 2px;padding-top:14px;border-top:1px solid var(--border)}
+.pm-why{font-size:12.5px;line-height:1.45;color:var(--ink-faint);margin:0 0 8px}
+.pm-note{font-size:12px;line-height:1.5;color:var(--ink-faint);margin:12px 0 0}
+.pm-none{font-size:13px;color:var(--ink-faint);padding:10px 0}
+.pm-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.pm-btn{padding:7px 12px;border-radius:9px;border:1px solid var(--border);background:var(--panel-solid);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.pm-btn:hover{border-color:var(--accent)}
+.pm-btn[disabled]{opacity:.4;cursor:default}
+.pm-t{width:100%;border-collapse:collapse;font-size:12.5px}
+.pm-t th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);padding:5px 8px;border-bottom:1px solid var(--border)}
+.pm-t td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.4;color:var(--ink-soft);overflow-wrap:anywhere}
+.pm-t td:first-child{width:24%}.pm-t td:nth-child(2){width:26%}.pm-t td:last-child{width:19%}
+.pm-t td b{color:var(--ink)}
+.pm-t a{color:var(--accent-2);text-decoration:none}
+.pm-t a:hover{text-decoration:underline}
+.pm-unit{font-size:11.5px;color:var(--ink-faint);margin-top:2px}
+.pm-orcid,.pm-find{font-size:11px;white-space:nowrap}
+.pm-mail{font-weight:700}
+.pm-tags{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+.pm-tag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--chip);color:var(--ink-soft);white-space:nowrap}
+.pm-tag.hd{background:rgba(45,212,191,.16);color:var(--accent-2)}
+.pm-tag.am{background:rgba(251,191,36,.16);color:#fbbf24}
+.pm-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.pm-chip{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--chip);color:var(--ink-soft)}
+.pm-chip b{color:var(--ink);margin-left:3px}
+.pm-more{margin-top:10px}
+.pm-more summary{cursor:pointer;font-size:13px;color:var(--accent-2);font-weight:700;padding:6px 0}
+.pm-embed .v2-sub{border-top:0;padding-top:0;margin-top:8px}
+#pplToast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:700;background:#0f172a;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+#pplToast.on{opacity:1}
+.fd-card{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--border)}
+.fd-big{font-family:"Space Grotesk";font-weight:700;font-size:26px;line-height:1.05;color:var(--accent-2);overflow-wrap:anywhere}
+.fd-head{font-size:15px;font-weight:800;color:var(--ink);line-height:1.3}
+.fd-body{font-size:13px;line-height:1.5;color:var(--ink-soft);margin-top:4px}
+.fd-why{font-size:13px;line-height:1.5;color:var(--ink);margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(251,191,36,.09)}
+.lead .pc small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-faint);text-align:right}
+@media (max-width:700px){.fd-card{grid-template-columns:1fr}.hs-row{grid-template-columns:1fr 1fr}.pm-t th:nth-child(3),.pm-t td:nth-child(3){display:none}}
+
+.ev{border:1px solid var(--border);border-left:4px solid #fbbf24;border-radius:10px;padding:9px 11px;margin:7px 0;background:rgba(148,163,184,.045)}
+.ev.r{border-left-color:#f87171}
+.ev-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ev-tag{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fbbf24}
+.ev.r .ev-tag{color:#f87171}
+.ev-when{font-size:11.5px;color:var(--ink-faint)}
+.ev-top a{margin-left:auto;font-size:11.5px;color:var(--accent-2);text-decoration:none;white-space:nowrap}
+.ev-t{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35;margin-top:4px;overflow-wrap:anywhere}
+.ev-why{font-size:12.5px;line-height:1.45;color:var(--ink-soft);margin-top:3px}
+.ev-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.ev-chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(251,191,36,.13);color:#fbbf24}
+.ev-chip.r{background:rgba(248,113,113,.14);color:#f87171}
+.ftag.rs{background:rgba(248,113,113,.14);color:#f87171}
+.ftag.am{background:rgba(251,191,36,.14);color:#fbbf24}
 </style>
 </head>
 <body>
@@ -1037,9 +1126,10 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="logo">◆</div>
     <h1>Demand Signal Mapper</h1>
     <div class="spacer"></div>
-    <div class="count" id="countBtn" title="Flagged = ≥1 live public demand signal. $ = seat-expansion ARR (open seats × seat price: about $215/yr for academic institutions, from public purchase records; BioRender&rsquo;s $1,140/yr list for companies). Updates live with the filters. Full method in Sources & methodology."><b id="shownCount">0</b> flagged accounts · <b id="oppTotal">—</b> seat-expansion ARR</div>
-    <button class="iconbtn" id="exportBtn" title="Full ranked dataset as CSV">↓ Download CSV</button>
-    <button class="iconbtn" id="srcBtn" title="Dated sources & how we score demand">ⓘ <span class="btn-txt">Sources &amp; methodology</span></button>
+    <div class="count" id="countBtn" title="Counts follow the filters on the left. Reasons to call now = published figure mistakes (last 3 years), trial results due within 18 months, and draft papers (preprints) not yet in a journal. Lab heads = people whose name is last on their papers, in departments here that barely use BioRender, with no paper of theirs crediting it (last 12 months). Warm = people who have a BioRender figure in their paper that a co-author elsewhere made."><b id="shownCount">0</b> accounts &middot; <b id="evTotal">&mdash;</b> reasons to call now &middot; <b id="headsTotal">&mdash;</b> lab heads who never credited BioRender &middot; <b id="warmTotal">&mdash;</b> easy first calls<span id="oppTotal" style="display:none"></span></div>
+    <button class="iconbtn" id="findBtn" title="The things on this map that BioRender cannot see in its own data" style="border-color:var(--accent);color:var(--accent-2);font-weight:800">&#9733; What&rsquo;s new here</button>
+    <button class="iconbtn" id="exportBtn" title="Every account as a spreadsheet">↓ CSV</button>
+    <button class="iconbtn" id="srcBtn" title="Dated sources & how we score demand">ⓘ <span class="btn-txt">Where this comes from</span></button>
   </div>
   <!-- TOP RIBBON: search · legend key · tier toggles (pulled out of the left rail) -->
   <div class="ribbon">
@@ -1048,7 +1138,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
       <div class="searchres" id="railSearchWrap"><div class="sres" id="railSearchRes"></div></div>
     </div>
     <div class="rb-grp" title="Dot colour &amp; size run low → high with the seat-expansion $ opportunity">
-      <span class="rb-lab">low&nbsp;$</span><div class="rb-ramp"></div><span class="rb-lab">high&nbsp;$</span>
+      <span class="rb-lab">fewer</span><div class="rb-ramp"></div><span class="rb-lab">more</span>
     </div>
     <div class="rb-sep"></div>
     <div class="lg-shapes" title="Click an entity type to hide or show it on the map">
@@ -1057,12 +1147,12 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
       <span data-shape="triangle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 11 L1 11 Z"/></svg>Hospital</span>
       <span data-shape="diamond"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 6.5 L6.5 12 L1 6.5 Z"/></svg>Gov / Inst</span>
     </div>
-    <div class="lg-size">shape = type · size &amp; colour = seat-expansion $/yr</div>
+    <div class="lg-size">bigger, redder dot = more people there not using BioRender yet</div>
     <div class="rb-sep"></div>
     <div class="lg-filters">
-      <label class="lg-toggle" title="Top third by expansion $ in view"><input type="checkbox" id="tgHot" checked> High&nbsp;$</label>
-      <label class="lg-toggle" title="Middle band by expansion $"><input type="checkbox" id="tgWarm" checked> Mid&nbsp;$</label>
-      <label class="lg-toggle" title="Lower band by expansion $"><input type="checkbox" id="tgCold" checked> Low&nbsp;$</label>
+      <label class="lg-toggle" title="Top third by expansion $ in view"><input type="checkbox" id="tgHot" checked> Big</label>
+      <label class="lg-toggle" title="Middle band by expansion $"><input type="checkbox" id="tgWarm" checked> Medium</label>
+      <label class="lg-toggle" title="Lower band by expansion $"><input type="checkbox" id="tgCold" checked> Small</label>
     </div>
   </div>
 </header>
@@ -1090,8 +1180,18 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <span class="railanchor" id="sec-top"></span>
     <!-- TOP TARGETS -->
     <div class="listhead">
-      <h2>Top targets</h2>
+      <h2>Who to talk to first</h2>
       <span class="sub" id="topSub"></span>
+    </div>
+    <div class="filt" style="margin:4px 0 8px" title="How the list is ordered">
+      <label>Put first the accounts with the most&hellip;</label>
+      <select id="rankSel" class="sel">
+        <option value="ev">Reasons to call now (dates and figure mistakes)</option>
+        <option value="heads">Lab heads who never credited BioRender</option>
+        <option value="warm">Easy first calls (already have a figure)</option>
+        <option value="emails">People with a public email</option>
+        <option value="opp">Dollars (seats &times; public price)</option>
+      </select>
     </div>
     <div class="toplist" id="topList"></div>
 
@@ -1116,6 +1216,16 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <h2>Sources &amp; methodology</h2>
     <div class="how-h" style="padding-top:2px">How we read demand signals <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint)">— context for the pitch, not a ranking score</span></div>
     <div class="how-body" id="howBody"></div>
+    <div class="how-h" style="margin-top:18px">Names, emails and &ldquo;who made the figure&rdquo;</div>
+    <div class="how-body">
+      <div class="how-mod"><b>Where names come from.</b> The author list of each public paper (OpenAlex), last 12 months, in the three biggest departments at each account that barely use BioRender. We read the newest 600 papers per department.</div>
+      <div class="how-mod"><b>&ldquo;Runs a lab&rdquo;.</b> The person is the last author or the main-contact author on at least one paper. In biology that is where the head of the lab goes. It is a good guess, not a job title.</div>
+      <div class="how-mod"><b>&ldquo;Never credited BioRender&rdquo;.</b> None of their papers in that window mention BioRender in the full text. They may still have an account. BioRender can check; we cannot.</div>
+      <div class="how-mod"><b>&ldquo;Easy first call&rdquo;.</b> The person is on a paper that credits BioRender, but the paper was led at another organisation (last and main-contact authors are elsewhere). So a co-author most likely made the figure.</div>
+      <div class="how-mod"><b>Emails.</b> Shown only when the paper itself prints one (OpenAlex or PubMed) and the address matches the person&rsquo;s name. Nothing is guessed. Everyone else gets a &ldquo;look up&rdquo; link.</div>
+      <div class="how-mod"><b>Real department names.</b> Copied from the address line each author printed on the paper. Our own department labels are research topics.</div>
+      <div class="how-mod"><b>Reasons to call now.</b> Draft papers (bioRxiv / medRxiv, last 6 months, not yet in a journal), trial result dates filed on ClinicalTrials.gov (6 months back to 18 ahead), and figure corrections or image-related retractions (Europe PMC, Retraction Watch, last 3 years).</div>
+    </div>
     <div class="how-h" style="margin-top:18px">How the dollars are sized</div>
     <div class="how-body">
       <div class="how-mod"><b>Dollars = open seats &times; seat price.</b> Open seats = researchers who published in the last 12 months, minus those who credited BioRender in a paper. It is a ceiling, not a forecast.</div>
@@ -1133,12 +1243,17 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
   </div>
 </div>
 
+<!-- PEOPLE POPUP (names per department) + FINDINGS POPUP -->
+<div id="pplModal"><div class="box card"><button class="dw-close" id="pplClose" style="position:sticky;float:right;top:0">✕</button><div id="pplBody"></div></div></div>
+<div id="findModal"><div class="box card"><button class="dw-close" id="findClose" style="position:sticky;float:right;top:0">✕</button><h2>What&rsquo;s new here</h2><div id="findBody"></div></div></div>
+<div id="pplToast"></div>
+
 <!-- ALL TARGETS POPUP (full ranked list, honours the rail's filters) -->
 <div id="allModal">
   <div class="box card">
     <button class="dw-close" id="allClose" style="position:absolute;top:12px;right:12px">✕</button>
-    <div class="ahead"><h2>All targets</h2><span class="acount" id="allCount"></span></div>
-    <div class="msub">Ranked by your current sort, honouring the region / size / tier filters. Click a row to open it.</div>
+    <div class="ahead"><h2>All accounts</h2><span class="acount" id="allCount"></span></div>
+    <div class="msub">Same order and filters as the list on the left. Click a row to open it.</div>
     <div id="allBody"></div>
   </div>
 </div>
@@ -1746,6 +1861,10 @@ function renderList(){
   document.getElementById("shownCount").textContent = vis.length.toLocaleString();
   const oppSum = vis.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
   document.getElementById("oppTotal").textContent = "$"+shortUSD(oppSum)+"/yr";
+  const hT=document.getElementById("headsTotal"), wT=document.getElementById("warmTotal");
+  if(hT) hT.textContent=vis.reduce((s,i)=>s+pplN(i,"heads"),0).toLocaleString();
+  const eT=document.getElementById("evTotal"); if(eT) eT.textContent=vis.reduce((s,i)=>s+evOf(i).n,0).toLocaleString();
+  if(wT) wT.textContent=vis.reduce((s,i)=>s+pplN(i,"warm"),0).toLocaleString();
   renderTop();
 }
 
@@ -1754,7 +1873,22 @@ function renderList(){
    entity search, and the full "see all" list. Everything a GTM leader
    reads first: a ranked list, filterable, one click to detail or export.
 =================================================================== */
-let railSort = LS.get("railSort","opp");          // "opp" (seat-expansion ARR) | "demand"
+let railSort = LS.get("rankBy2","ev");          // ev | heads | warm | emails | opp
+// Reasons to call now, per account: published figure mistakes, trial results due
+// (6 months back to 18 months ahead), draft papers not yet in a journal.
+function evOf(i){
+  if(i._ev) return i._ev;
+  const now=new Date();
+  const err=(i.n_biorender_corrections||0)+(i.n_figure_retractions||0);
+  let trial=0;
+  (i.ct_trials_list||[]).forEach(t=>{ if(/withdrawn|terminated|suspended/i.test(t.status||"")) return;
+    const m=/^(\d{4})-(\d{2})/.exec(t.readout||""); if(!m) return;
+    const mo=Math.round((new Date(+m[1],+m[2]-1,1)-now)/2629800000); if(mo>=-6&&mo<=18) trial++; });
+  const pre=Math.max((i.triggers||[]).filter(t=>t.type==="preprint"&&!((t.extra||{}).published_doi)).length,(i.layers&&i.layers.preprints)||0);
+  const hard=i.n_modality_preprints||0;
+  return (i._ev={err,trial,pre,hard,n:err+trial+pre,score:err*4+trial*3+hard*2+pre});
+}
+const pplN=(i,k)=> k==="ev" ? evOf(i).score : (((i.people||{})[k])||0);
 let topShown = 5;   // rows shown in the rail Top-targets list; "See more" adds 10
 let selBands = new Set();          // populated on load (see restore block); empty = all. values: SMB / MM / ENT
 
@@ -1776,9 +1910,8 @@ function railFilter(i){
 }
 function railRanked(){
   const list=ranked.filter(railFilter);
-  list.sort((a,b)=> railSort==="opp"
-    ? ((b.opportunity_size_usd||0)-(a.opportunity_size_usd||0)) || ((b._fit||0)-(a._fit||0))
-    : ((b._fit||0)-(a._fit||0)) || ((b.opportunity_size_usd||0)-(a.opportunity_size_usd||0)));
+  const opp=(a,b)=>((b.opportunity_size_usd||0)-(a.opportunity_size_usd||0));
+  list.sort((a,b)=> railSort==="opp" ? opp(a,b) : ((pplN(b,railSort)-pplN(a,railSort)) || opp(a,b)));
   return list;
 }
 // Region + Account-size are compact multi-select dropdowns (built once), not
@@ -1808,20 +1941,29 @@ function railRow(i, n){
   const el=document.createElement("div");
   el.className="lead"+(selected===i.ror_id?" active":"");
   const sub=(i.city||i.country||"")+" · "+shortSeg(i.segment);
-  const band=bandMeta(seatBand(i));
   const onBR=((i.roi&&i.roi.current_seats)||i.biorender_mentions||0)>0;
+  const P=i.people||{};
   const brTag=onBR
-    ? `<span class="ftag onbr" title="Their papers already credit BioRender &mdash; existing customer, so this is expansion.">&#10003; On BioRender</span>`
-    : `<span class="ftag offbr" title="No BioRender credit found in their public papers &mdash; net-new.">Net-new</span>`;
+    ? `<span class="ftag onbr" title="Some of their papers credit BioRender, so they already use it somewhere.">&#10003; Uses BioRender</span>`
+    : `<span class="ftag offbr" title="None of their public papers credit BioRender.">No sign of use</span>`;
+  const E=evOf(i);
+  const evTags=(E.err?`<span class="ftag rs" title="A diagram that had to be corrected after printing, or a paper pulled over an image. Last 3 years.">${E.err} figure mistake${E.err!==1?"s":""}</span>`:"")
+    +(E.trial?`<span class="ftag am" title="Trials with results due in the next 18 months, or finished in the last 6.">${E.trial} trial result${E.trial!==1?"s":""} due</span>`:"")
+    +(E.pre?`<span class="ftag am" title="Draft papers (preprints) not yet printed by a journal. Their figures can still change.">${E.pre} draft paper${E.pre!==1?"s":""} out</span>`:"");
+  const warmTag=P.warm?`<span class="ftag" style="background:rgba(251,191,36,.14);color:#fbbf24" title="People here who have a BioRender figure in their paper that a co-author elsewhere made.">${P.warm.toLocaleString()} easy calls</span>`:"";
+  const mailTag=P.emails?`<span class="ftag" title="People we list here with a public email printed on a paper.">${P.emails} emails</span>`:"";
+  const big = railSort==="ev" ? `${E.n.toLocaleString()}<small>reasons to call</small>` : railSort==="opp" ? `$${shortUSD(i.opportunity_size_usd)}<small>a year</small>`
+            : railSort==="warm" ? `${pplN(i,"warm").toLocaleString()}<small>easy calls</small>`
+            : railSort==="emails" ? `${pplN(i,"emails").toLocaleString()}<small>emails</small>`
+            : (P.heads!=null ? `${P.heads.toLocaleString()}<small>lab heads</small>` : `&mdash;<small>no names yet</small>`);
   el.innerHTML=`<div class="topn">${n}</div>
     <div class="meta">
       <div class="nm" title="${esc(i.name)}">${esc(i.name)}</div>
       <div class="sm">${esc(sub)}</div>
-      <div class="tags"><span class="ftag ent">${esc(band.label)}</span>${brTag}<span class="ftag" title="Seats we can expand to (headroom)">${(((i.roi||{}).headroom_seats)||0).toLocaleString()} seats</span></div>
+      <div class="tags">${brTag}${evTags}${warmTag}${mailTag}</div>
     </div>
     <div class="right">
-      <div class="pc" style="font-size:14px;color:var(--ink)">$${shortUSD(i.opportunity_size_usd)}</div>
-      <div class="sc">/yr ARR</div>
+      <div class="pc" style="font-size:15px;color:var(--ink)">${big}</div>
     </div>`;
   el.onclick=()=>select(i.ror_id,true);
   return el;
@@ -1834,9 +1976,9 @@ function renderTop(){
   list.slice(0,n).forEach((i,ix)=>box.appendChild(railRow(i,ix+1)));
   if(!list.length) box.innerHTML='<div class="hint">No targets match these filters.</div>';
   const sum=list.reduce((s,i)=>s+(i.opportunity_size_usd||0),0);
-  const sub=document.getElementById("topSub"); if(sub) sub.textContent=list.length.toLocaleString()+" match · $"+shortUSD(sum)+"/yr";
+  const sub=document.getElementById("topSub"); if(sub) sub.textContent=list.length.toLocaleString()+" accounts";
   const mb=document.getElementById("moreBtn");
-  if(mb){ if(list.length>n){ mb.style.display=""; mb.textContent="See all "+list.length.toLocaleString()+" targets"; } else mb.style.display="none"; }
+  if(mb){ if(list.length>n){ mb.style.display=""; mb.textContent="See all "+list.length.toLocaleString()+" accounts"; } else mb.style.display="none"; }
 }
 function renderSearch(q){
   const wrap=document.getElementById("railSearchWrap"), res=document.getElementById("railSearchRes");
@@ -1845,7 +1987,7 @@ function renderSearch(q){
   const hits=INST.filter(i=>i.name.toLowerCase().includes(q))
     .sort((a,b)=>(b.opportunity_size_usd||0)-(a.opportunity_size_usd||0)).slice(0,12);
   if(!hits.length){ res.innerHTML='<div class="snone">No match</div>'; wrap.classList.add("open"); return; }
-  res.innerHTML=hits.map(i=>`<div class="sopt" data-ror="${esc(i.ror_id)}"><span class="so-n">${esc(i.name)}</span><span class="so-m">$${shortUSD(i.opportunity_size_usd)}/yr</span></div>`).join("");
+  res.innerHTML=hits.map(i=>`<div class="sopt" data-ror="${esc(i.ror_id)}"><span class="so-n">${esc(i.name)}</span><span class="so-m">${(i.people&&i.people.heads!=null)?i.people.heads.toLocaleString()+" lab heads":""}</span></div>`).join("");
   wrap.classList.add("open");
   res.querySelectorAll(".sopt").forEach(o=>o.onclick=()=>{
     const i=INST.find(x=>x.ror_id===o.dataset.ror);
@@ -1857,7 +1999,7 @@ function openAllModal(){
   const list=railRanked();
   const body=document.getElementById("allBody"); body.innerHTML="";
   list.forEach((i,ix)=>body.appendChild(railRow(i,ix+1)));
-  document.getElementById("allCount").textContent=list.length.toLocaleString()+" targets · $"+shortUSD(list.reduce((s,i)=>s+(i.opportunity_size_usd||0),0))+"/yr";
+  document.getElementById("allCount").textContent=list.length.toLocaleString()+" accounts";
   document.getElementById("allModal").classList.add("open");
 }
 // Field-level peer proof for one org's top EXPANSION department (the "go here
@@ -1908,7 +2050,7 @@ function renderMarkers(){
     const strokeCol=sel?"#2dd4bf":"rgba(255,255,255,.95)";   // selected = teal ring, never dark
     const html=`<div class="mk${sel?' mksel':''}">${shapeSVG(shape,d,rampColor(i._fit),strokeCol,sel?2.6:1.3)}</div>`;
     const m=L.marker([i.lat,i.lng],{icon:L.divIcon({html,className:"mkwrap",iconSize:[d,d],iconAnchor:[d/2,d/2]}),keyboard:false});
-    m.bindTooltip(`<b>${esc(i.name)}</b><br>$${shortUSD(i.opportunity_size_usd)}/yr seat-expansion ARR<br>${(((i.roi||{}).headroom_seats)||0).toLocaleString()} seats to win`,{direction:"top"});
+    m.bindTooltip(`<b>${esc(i.name)}</b><br>${(i.people&&i.people.heads!=null)?`${i.people.heads.toLocaleString()} lab heads never credited BioRender<br>${(i.people.warm||0).toLocaleString()} easy first calls`:`${(((i.roi||{}).headroom_seats)||0).toLocaleString()} researchers with no BioRender credit`}`,{direction:"top"});
     m.on("click",()=>select(i.ror_id,false));
     m.addTo(markerLayer);
     markers.set(i.ror_id,m);
@@ -2045,7 +2187,193 @@ function cmpBadge(value, key, unit){
   const label = good ? `×${mult.toFixed(1)} vs median` : `${(mult*100).toFixed(0)}% of median`;
   return `<div class="cmp" style="color:${good?'var(--good)':'var(--ink-faint)'}">${label}${unit?' '+unit:''}</div>`;
 }
+/* ===================================================================
+   PEOPLE — the named researchers per department. This is the part
+   BioRender's own database cannot show: who is next door and has
+   never used it. Full lists load only when an account is opened.
+=================================================================== */
+const PPL_CACHE=new Map();
+let DCTX={}, DORG=null;
+const plw=(n,w,ws)=>`${(n||0).toLocaleString()} ${n===1?w:(ws||w+"s")}`;
+async function loadPeople(i){
+  const p=i&&i.people; if(!p||!p.file) return null;
+  if(PPL_CACHE.has(p.file)) return PPL_CACHE.get(p.file);
+  try{ const r=await fetch("data/people/"+p.file+".json"); if(!r.ok) throw 0;
+       const j=await r.json(); PPL_CACHE.set(p.file,j); return j; }
+  catch(e){ return null; }
+}
+function pplLink(u){ if(!u) return ""; const h=/^https?:/.test(u)?u:("https://doi.org/"+u); return esc(h); }
+function pplContact(p, org){
+  if(p.e) return `<a class="pm-mail" href="mailto:${esc(p.e)}">${esc(p.e)}</a>`;
+  const q=encodeURIComponent('"'+(p.n||"")+'" '+(org||"")+' email');
+  return `<a class="pm-find" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">look up &#8599;</a>`;
+}
+function pplName(p){
+  const nm=`<b>${esc(p.n||"")}</b>`;
+  const o=p.o?` <a class="pm-orcid" href="https://orcid.org/${esc(p.o)}" target="_blank" rel="noopener" title="Their ORCID page: a public profile the researcher keeps">profile &#8599;</a>`:"";
+  return `${nm}${o}${p.u?`<div class="pm-unit">${esc(p.u)}</div>`:""}`;
+}
+function pplTags(p){
+  const t=[];
+  if(p.s) t.push(`<span class="pm-tag hd" title="Last or corresponding author on ${p.s} of their papers. That is where the lab head's name goes.">runs a lab</span>`);
+  if(p.r) t.push(`<span class="pm-tag" title="Wrote ${p.r} review paper(s). Reviews are full of diagrams.">writes reviews</span>`);
+  if(p.p) t.push(`<span class="pm-tag am" title="Has ${p.p} preprint(s) out. A preprint is a draft. The final figures are not locked yet.">draft paper out now</span>`);
+  return t.join("");
+}
+function pplPaper(p){
+  if(!p.t) return "";
+  const a=p.doi?`<a href="${pplLink(p.doi)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t);
+  return `${a}<div class="pm-unit">${esc(p.v||"")}${p.d?` &middot; ${esc(p.d)}`:""}</div>`;
+}
+function pplTable(rows, org, warm){
+  if(!rows||!rows.length) return `<div class="pm-none">Nobody found in this group.</div>`;
+  return `<table class="pm-t"><thead><tr><th>Who</th><th>${warm?"The BioRender figure they already have":"Papers, last 12 months"}</th><th>${warm?"Who made it":"Newest paper"}</th><th>Contact</th></tr></thead><tbody>${
+    rows.map(p=> warm
+      ? `<tr><td>${pplName(p)}</td>
+           <td>${p.bdoi?`<a href="${pplLink(p.bdoi)}" target="_blank" rel="noopener">${esc(p.bt||"paper")}</a>`:esc(p.bt||"")}<div class="pm-unit">${esc(p.bv||"")}${p.bd?` &middot; ${esc(p.bd)}`:""}</div></td>
+           <td>${p.bf?`<b>${esc(p.bf)}</b>`:"another organisation"}${p.bb?`<div class="pm-unit">lab of ${esc(p.bb)}</div>`:""}</td>
+           <td>${pplContact(p,org)}</td></tr>`
+      : `<tr><td>${pplName(p)}</td>
+           <td><b>${p.k||0}</b>${p.s?` <span class="pm-unit" style="display:inline">(${p.s} as lab head)</span>`:""}<div class="pm-tags">${pplTags(p)}</div></td>
+           <td>${pplPaper(p)}</td>
+           <td>${pplContact(p,org)}</td></tr>`).join("")
+  }</tbody></table>`;
+}
+function champTable(rows, org){
+  if(!rows||!rows.length) return "";
+  return `<table class="pm-t"><thead><tr><th>Who</th><th>Their BioRender paper</th><th>Cited</th><th>Contact</th></tr></thead><tbody>${
+    rows.map(p=>`<tr><td>${pplName(p)}</td><td>${pplPaper(p)}</td><td>${(p.c||0).toLocaleString()}&times;</td><td>${pplContact(p,org)}</td></tr>`).join("")
+  }</tbody></table>`;
+}
+function pplToast(msg){ const t=document.getElementById("pplToast"); if(!t) return; t.textContent=msg; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),1800); }
+function pplCopy(text,msg){ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text):Promise.reject()).then(()=>pplToast(msg),()=>pplToast("Could not copy. Select the text by hand.")); }
+function pplCSV(name, groups){
+  const rows=[["group","name","department_as_printed","papers_12mo","as_lab_head","email","orcid","newest_paper","doi","biorender_figure_made_at"].join(",")];
+  groups.forEach(([g,arr])=>(arr||[]).forEach(p=>rows.push([q(g),q(p.n),q(p.u),p.k||"",p.s||"",q(p.e),q(p.o?("https://orcid.org/"+p.o):""),q(p.t||p.bt),q(p.doi||p.bdoi),q(p.bf)].join(","))));
+  const blob=new Blob([rows.join("\n")],{type:"text/csv"}), u=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=u; a.download=name.replace(/[^a-z0-9]+/gi,"_").toLowerCase()+".csv"; a.click(); URL.revokeObjectURL(u);
+}
+async function openDeptPopup(dept){
+  const i=DORG; if(!i) return;
+  const box=document.getElementById("pplBody"), modal=document.getElementById("pplModal");
+  const S=((i.people||{}).depts||{})[dept]||{}, C=DCTX[dept]||{};
+  const org=(i.name||"").split(" (")[0];
+  modal.classList.add("open");
+  box.innerHTML=`<h2>${esc(dept)}</h2><div class="pm-org">${esc(i.name)}</div><div class="pm-none">Loading names&hellip;</div>`;
+  const F=await loadPeople(i);
+  const D=F&&F.depts&&F.depts[dept];
+  const never=(D&&D.never)||[], warm=(D&&D.borrowed)||[];
+  const champs=[]; if(F&&F.champs) Object.keys(F.champs).forEach(k=>F.champs[k].forEach(p=>champs.push(Object.assign({dept:k},p))));
+  const heads=never.filter(p=>p.s), rest=never.filter(p=>!p.s);
+  const lede = S.people
+    ? `We found <b>${S.people.toLocaleString()}</b> people here who published in this area in the last 12 months.
+       <span class="v2-hi g">${(S.users||0).toLocaleString()}</span> are on a paper where a lab here used BioRender.
+       <span class="v2-hi a">${(S.warm||0).toLocaleString()}</span> have a BioRender figure in their paper that someone at another place made.
+       The other <span class="v2-hi">${(S.never||0).toLocaleString()}</span> have never credited it &mdash; and <span class="v2-hi">${(S.heads||0).toLocaleString()}</span> of those run a lab.`
+    : `No named list for this department yet.`;
+  const capped=(D&&D.capped)?`<div class="pm-note">We read the newest ${(D.works||600).toLocaleString()} of ${(D.total||0).toLocaleString()} papers, so the real numbers are higher.</div>`:"";
+  const units=(D&&D.units&&D.units.length)?`<div class="pm-h">What these people call their own department</div>
+     <div class="pm-why">Our department names are research topics. These are the real names printed on their papers, with how many of the people above use each one.</div>
+     <div class="pm-chips">${D.units.map(u=>`<span class="pm-chip">${esc(u[0])} <b>${u[1]}</b></span>`).join("")}</div>`:"";
+  const offline=!F?`<div class="pm-note">The list of names loads from the online version of this page. This copy only has the counts.</div>`:"";
+  const emails=[...never,...warm].filter(p=>p.e).map(p=>p.e);
+  const brief=[
+    `${dept} at ${org}`,
+    S.people?`- ${S.people} people published here in the last 12 months. ${S.never||0} have never credited BioRender in a paper. ${S.heads||0} of them run a lab.`:"",
+    (S.warm?`- ${S.warm} already have a BioRender figure in their own paper. A co-author at another place made it.`:""),
+    (champs[0]?`- Colleague to mention: ${champs[0].n} (${champs[0].dept}) made a BioRender figure for a paper in ${champs[0].v||"a journal"}.`:""),
+    (heads.length?`- First people to reach: ${heads.slice(0,5).map(p=>p.n+(p.u?" ("+p.u+")":"")+(p.e?" <"+p.e+">":"")).join("; ")}`:""),
+  ].filter(Boolean).join("\n");
+  box.innerHTML=`
+    <h2>${esc(dept)}</h2><div class="pm-org">${esc(i.name)} &middot; people, not totals</div>
+    <div class="pm-lede">${lede}</div>${capped}${offline}
+    <div class="pm-actions">
+      <button class="pm-btn" id="pmCopyMail"${emails.length?"":" disabled"}>Copy ${emails.length} email${emails.length!==1?"s":""}</button>
+      <button class="pm-btn" id="pmCSV"${(never.length+warm.length)?"":" disabled"}>Download this list</button>
+      <button class="pm-btn" id="pmBrief">Copy a short summary</button>
+    </div>
+    ${warm.length?`<div class="pm-h"><span class="v2-hi a">Easiest first call</span> &middot; they already have a BioRender figure, but did not make it</div>
+      <div class="pm-why">A co-author at another place made the figure. These people have seen it work in their own paper. They may have no account of their own.</div>
+      ${pplTable(warm,org,true)}`:""}
+    ${heads.length?`<div class="pm-h">Lab heads who have never credited BioRender</div>
+      <div class="pm-why">A lab head decides what the lab buys. Most papers first. &ldquo;Runs a lab&rdquo; means their name is last on the paper, which is where the boss goes.</div>
+      ${pplTable(heads,org,false)}`:""}
+    ${rest.length?`<details class="pm-more"><summary>${plw(rest.length,"more person","more people")} who publish a lot here but are not the lab head</summary>${pplTable(rest,org,false)}</details>`:""}
+    ${units}
+    ${champs.length?`<div class="pm-h"><span class="v2-hi g">Colleagues to mention</span> &middot; lab heads at this same place who used BioRender</div>
+      <div class="pm-why">&ldquo;Your colleague down the hall already uses it&rdquo; is the strongest thing you can say. These people led a paper that credits BioRender.</div>
+      ${champTable(champs.slice(0,8),org)}`:""}
+    ${C.due?`<div class="pm-h">Why call now</div><div class="pm-why">Dates when this department will need new figures.</div><div class="pm-embed">${C.due}</div>`:""}
+    ${(C.cs||C.peers)?`<div class="pm-h">Proof to show them</div><div class="pm-embed">${C.peers||""}${C.cs||""}</div>`:""}
+    <div class="pm-note">Where this comes from: every name, department line and paper is copied from the public record of the paper (OpenAlex, last 12 months). An email is shown only when the paper itself prints it and it matches the person&rsquo;s name (OpenAlex or PubMed). &ldquo;Never credited&rdquo; means no paper of theirs mentions BioRender. Some of them may still have an account &mdash; BioRender can check that; we cannot.</div>`;
+  const b1=document.getElementById("pmCopyMail"); if(b1) b1.onclick=()=>pplCopy(emails.join("; "),"Emails copied");
+  const b2=document.getElementById("pmCSV"); if(b2) b2.onclick=()=>pplCSV(org+"_"+dept,[["already has a figure",warm],["never credited",never],["colleague to mention",champs]]);
+  const b3=document.getElementById("pmBrief"); if(b3) b3.onclick=()=>pplCopy(brief,"Summary copied");
+}
+async function openChampPopup(dept){
+  const i=DORG; if(!i) return;
+  const box=document.getElementById("pplBody"), modal=document.getElementById("pplModal");
+  const org=(i.name||"").split(" (")[0];
+  modal.classList.add("open");
+  box.innerHTML=`<h2>${esc(dept)}</h2><div class="pm-org">${esc(i.name)}</div><div class="pm-none">Loading names&hellip;</div>`;
+  const F=await loadPeople(i);
+  const rows=(F&&F.champs&&F.champs[dept])||[];
+  const emails=rows.filter(p=>p.e).map(p=>p.e);
+  box.innerHTML=`<h2>${esc(dept)}</h2><div class="pm-org">${esc(i.name)} &middot; who already uses it</div>
+    <div class="pm-lede">These lab heads led a paper in the last 12 months that credits BioRender. They are your best references inside this account. Ask them for a quote, or just use their name when you call the lab next door.</div>
+    <div class="pm-actions"><button class="pm-btn" id="pmCopyMail"${emails.length?"":" disabled"}>Copy ${emails.length} email${emails.length!==1?"s":""}</button>
+      <button class="pm-btn" id="pmCSV"${rows.length?"":" disabled"}>Download this list</button></div>
+    ${rows.length?champTable(rows,org):`<div class="pm-none">${F?"No lab head here led a BioRender paper in this department in the last 12 months.":"The list of names loads from the online version of this page."}</div>`}
+    <div class="pm-note">From the public record of each paper (OpenAlex). &ldquo;Led&rdquo; means last or corresponding author. Emails only when printed on the paper.</div>`;
+  const b1=document.getElementById("pmCopyMail"); if(b1) b1.onclick=()=>pplCopy(emails.join("; "),"Emails copied");
+  const b2=document.getElementById("pmCSV"); if(b2) b2.onclick=()=>pplCSV(org+"_"+dept+"_users",[["uses BioRender",rows]]);
+}
+/* ---------- site-wide findings popup ---------- */
+function openFindings(){
+  const F=(SUM&&SUM.people_findings)||{}, box=document.getElementById("findBody");
+  const n=x=>(x||0).toLocaleString(), pc=(a,b)=>b>0?Math.round(100*a/b):0;
+  const list=(arr,k)=>(arr||[]).slice(0,k||8).map(x=>`<span class="pm-chip">${esc(x[0])} <b>${x[1]}</b></span>`).join("");
+  const coOut=(F.company_br_papers||0)-(F.company_led||0), acOut=(F.academic_br_papers||0)-(F.academic_led||0);
+  const card=(big,head,body,why)=>`<div class="fd-card"><div class="fd-big">${big}</div><div class="fd-main"><div class="fd-head">${head}</div><div class="fd-body">${body}</div>${why?`<div class="fd-why"><b>So what:</b> ${why}</div>`:""}</div></div>`;
+  box.innerHTML=`
+    <div class="pm-lede">BioRender already knows its own users, seats and prices. This page is for the things it <b>cannot</b> see from inside: the people who do not use it, and what the public record says about them. Click any account on the map to see names.</div>
+    ${(()=>{ let err=0,errA=0,tr=0,trA=0,pre=0,preA=0; INST.forEach(i=>{ const e=evOf(i); if(e.err){err+=e.err;errA++;} if(e.trial){tr+=e.trial;trA++;} const p=e.pre; if(p){pre+=p;preA++;} });
+      return card(n(err),"figure mistakes that got published",`A diagram corrected after printing, or a paper pulled over an image, at ${n(errA)} accounts in the last 3 years. Each has a date, a paper and a named author.`,"Nobody wants a second one. It is the one moment a lab is looking for a safer way to make figures.")
+        + card(n(tr),"trial results due soon",`At ${n(trA)} accounts, within 18 months. From the dates sponsors file on ClinicalTrials.gov.`,"Results mean a burst of new figures on a known date. Call a few months before, not after.")
+        + card(n(pre),"draft papers out right now",`Preprints from ${n(preA)} accounts in the last 6 months that are not in a journal yet.`,"The figures are not final. Journals often ask for them to be redrawn. This is the window."); })()}
+    ${F.accounts?card(n(F.heads),"lab heads who published last year and never credited BioRender",
+      `Across ${n(F.accounts)} accounts, in the departments that barely use it. We can name the top ones in each department, with their real department and newest paper. ${n(F.emails)} of the people we list have a public email printed on a paper.`,
+      "This is a call list. BioRender&rsquo;s own data shows who signed up. It cannot show who never did.") : ""}
+    ${F.academic_br_papers?card(pc(acOut,F.academic_br_papers)+"%","of a university&rsquo;s BioRender papers were led somewhere else",
+      `${n(acOut)} of ${n(F.academic_br_papers)} papers. A co-author at another place made the figure. The people here got the figure without making it. ${n(F.warm)} such people are listed as &ldquo;easiest first call&rdquo;.`,
+      "Counting &ldquo;papers that credit BioRender&rdquo; makes an account look more covered than it is. These co-authors have seen the product work and may have no seat of their own.") : ""}
+    ${F.company_br_papers?card(pc(coOut,F.company_br_papers)+"%","of pharma&rsquo;s BioRender papers were led by an outside lab",
+      `${n(coOut)} of ${n(F.company_br_papers)} papers from companies on this map. The figure usually came from a university partner. The labs that made the most:<div class="pm-chips">${list(F.pharma_feeders,10)}</div>`,
+      "The way into a pharma team may be the professor they already publish with. That professor is a BioRender user who can make the introduction.") : ""}
+    ${(F.pharma_partners||[]).length?card("&rarr;","Companies that publish with BioRender-using university labs",
+      `Counted from papers led by a university lab that credits BioRender and has a company co-author:<div class="pm-chips">${list(F.pharma_partners,12)}</div>`,
+      "Each one is a warm path. The company scientist was on a paper with a BioRender figure in it.") : ""}
+    ${(F.pharma_units||[]).length?card("?","Where pharma non-users really sit",
+      `The department names printed on papers by company people who never credited BioRender:<div class="pm-chips">${list(F.pharma_units,14)}</div>`,
+      "These are real team names, not our guesses. Medical affairs, value and evidence, and clinical teams show up a lot. They publish, and they do not credit BioRender.") : ""}
+    ${card("7%","of labs in a typical department led a BioRender paper",
+      "7,489 of 101,313 labs across 1,897 departments. About one BioRender paper per lab per year. Use is thin and wide, not a few power users.",
+      "Inside an account that already pays, most labs still do not use it. Growth is next door, not in a new logo.")}
+    ${card("~1 in 10","pharma users can be seen in papers",
+      "BioRender&rsquo;s own pages list users for 13 pharma companies. Pfizer: 1,600 by their count, 174 by papers. Most company users never publish.",
+      "For pharma, papers are a small window. Use this map for names and warm paths, not for counting seats.")}
+    ${card("$195&ndash;217","is what universities are seen paying per seat per year",
+      "From public purchase records at about 15 universities buying 20 to 100 seats. The list price is $420. At 200+ seats, three orders came in at $96&ndash;108.",
+      "Anyone can look this up, including the buyer across the table.")}
+    ${card("0.5% &rarr; 3.8%","of biology and medicine papers mention BioRender, 2020 to 2025",
+      "From a full-text count of open papers. In top lab-biology journals it is 6% to 29%. In clinical and public-health journals it is under 1%.",
+      "The big untouched groups are clinical and public health. They draw fewer pathway pictures, so the pitch there is charts, study designs and patient-flow diagrams.")}
+    <div class="pm-note">Numbers come from OpenAlex (papers, authors, last 12 months), BioRender&rsquo;s public company pages, public purchase records and PubMed Central. Full detail in Sources &amp; methodology.</div>`;
+  document.getElementById("findModal").classList.add("open");
+}
+
 function drawDrawer(i){
+  DORG=i; DCTX={};
   const nf=n=>Math.round(n||0).toLocaleString();
   const roi=i.roi||{};
   const win=(SUM.window&&SUM.window.months)||36;
@@ -2098,8 +2426,8 @@ function drawDrawer(i){
   const onBR=((i.roi&&i.roi.current_seats)||i.biorender_mentions||0)>0;
   // explicit BioRender status for EVERY account — ✓ customer or ✗ net-new.
   const brBadge=onBR
-    ? `<span class="brbadge on" title="Their papers credit BioRender in the acknowledgements — existing customer; this is expansion.">✓ On BioRender</span>`
-    : `<span class="brbadge off" title="No BioRender credit found in their public papers — net-new.">✗ Not on BioRender</span>`;
+    ? `<span class="brbadge on" title="Some of their papers say a figure was made with BioRender, so they already use it somewhere.">✓ Already uses BioRender</span>`
+    : `<span class="brbadge off" title="None of their public papers credit BioRender.">✗ No sign of BioRender</span>`;
   const flagChips=[
     i.rising_demand?`<span class="flagchip" style="background:rgba(124,58,237,.16);color:#a78bfa" title="A live complex-modality clinical pipeline, no published correction yet - the figure workload is coming">&#9670; PIPELINE BUILDING</span>`:"",
     i.recently_raised?`<span class="flagchip" style="background:rgba(180,83,9,.16);color:#f59e0b" title="Recently raised equity capital - budget now, about to spend">$ RAISED CAPITAL</span>`:""
@@ -2437,7 +2765,7 @@ function drawDrawer(i){
     const rest=L.slice(3);
     const moreRows=rest.length?`<details class="v2-more"><summary>+${rest.length} more</summary>${rest.map(row).join("")}</details>`:"";
     const exLine=extra?`<div class="v2-due soft"><span class="v2-when">next ~6 mo</span><span class="v2-what"><b>${nf(extra.n)}</b> more preprint${extra.n!==1?'s':''} posted since ${esc(my(extra.since))} <span class="v2-dim">(${esc(extra.cats.join(", "))})</span> &mdash; journal versions follow<sup>&dagger;</sup></span></div>`:"";
-    return `<div class="v2-sub hot">Coming due</div>${head}${moreRows}${exLine}`;
+    return `<div class="v2-sub hot">Dates coming up</div>${head}${moreRows}${exLine}`;
   };
   const winLine=w=>{
     const role=w.led===true?`<b style="color:#4ade80">Led here</b>${w.org_author?` (${esc(w.org_author)})`:""}`:(w.led===false?`<b style="color:#fbbf24">Co-author only</b>${w.org_authors&&w.n_authors?` &mdash; ${nf(w.org_authors)} of ${nf(w.n_authors)} authors are from here${w.org_author?` (${esc(w.org_author)})`:""}`:""}`:"");
@@ -2462,37 +2790,37 @@ function drawDrawer(i){
   if(pen&&dtx&&depts.length){
     const onRows=onDepts.map(d=>{
       const q=d.seats, ow=(d.s.own_wins||[]).slice(0,1);
-      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<span class="v2-hi g">${nf(q.have)}</span> of ${nf(q.reach)} researchers`:`<span class="v2-hi g">${nf(d.s.br)}</span> papers credit BioRender`}</span></div>${q?meter(q.have,q.reach):""}${labLine(d.s.labs)}${ow.map(winLine).join("")}`;
+      return `<div class="v2-row"><span class="v2-rname" title="${esc(d.s.name)}">${esc(d.s.name)}</span><span class="v2-rval">${q?`<span class="v2-hi g">${nf(q.have)}</span> of ${nf(q.reach)} researchers`:`<span class="v2-hi g">${nf(d.s.br)}</span> papers credit BioRender`}</span></div>${q?meter(q.have,q.reach):""}${labLine(d.s.labs)}${ow.map(winLine).join("")}${(()=>{ const ch=(((i.people||{}).champs||{})[d.s.name])||[]; return ch.length?`<div class="pp-p">Lab heads who used it: ${ch.map(p=>`<b>${esc(p.n)}</b>${p.v?` <small>(${esc(p.v)})</small>`:""}`).join(", ")}</div><button class="pp-btn ghost" data-champ="${esc(d.s.name)}">See who uses it here, with emails &rarr;</button>`:""; })()}`;
     }).join("");
     const anyOwn=onDepts.some(d=>(d.s.own_wins||[]).length);
     const onTile=onRows?`<div class="v2-tile on">
-        <div class="v2-tl"><i class="dot hv"></i>On BioRender today</div>
-        <div class="v2-wm" style="margin:-4px 0 4px">Researchers in each department who credited BioRender in a paper, out of all who published &middot; last 12 months.${anyOwn?` Below each: that department&rsquo;s most-cited BioRender paper (last 2 years).`:""} <b>Labs</b> = senior authors here, a stand-in for lab heads; shows whether BioRender use sits in a few labs or many.</div>
+        <div class="v2-tl"><i class="dot hv"></i>Departments that already use it</div>
+        <div class="v2-wm" style="margin:-4px 0 4px">How many people in each department put &ldquo;made with BioRender&rdquo; in a paper last year, out of everyone who published. These are your references inside the account.</div>
         ${onRows}
-        <div class="v2-line v2-dim">Same institution and licence as every open department below.</div>
+        <div class="v2-line v2-dim">Same place, same contract. The departments below just have not picked it up.</div>
       </div>`:"";
     const openCards=openDepts.map(d=>{
       const q=d.seats, n=d.s.name, e=sfIdx[n]||{}, g=isGraphing(n), lines=[];
       const stats=[];
-      if(q){ stats.push([nf(q.open),"researchers not yet on BioRender (open seats)"]); stats.push([`${pctOf(q.have,q.reach)}%`,`on BioRender: <b class="v2-in">${nf(q.have)} of ${nf(q.reach)}</b> researchers`]); }
+      if(q){ stats.push([nf(q.open),"people who have not credited it"]); stats.push([`${pctOf(q.have,q.reach)}%`,`have credited it: <b class="v2-in">${nf(q.have)} of ${nf(q.reach)}</b> people`]); }
       else { stats.push([nf(d.s.all),"papers, last 12 mo"]); stats.push([nf(d.s.br),"papers crediting BioRender"]); }
-      if(q&&q.preprints>0) stats.push([nf(q.preprints),"preprints posted, last 12 mo"]);
-      if(q&&q.reviews>0)   stats.push([nf(q.reviews),"review papers, last 12 mo"]);
+      if(q&&q.preprints>0) stats.push([nf(q.preprints),"draft papers (preprints) posted"]);
+      if(q&&q.reviews>0)   stats.push([nf(q.reviews),"review papers written"]);
       if(g){
-        lines.push(`Data-heavy field &mdash; charts and statistics plots dominate. BioRender Graphing covers these.`);
+        lines.push(`This field is mostly charts and numbers, not pathway drawings. Lead with BioRender Graphing.`);
       } else {
         const figs=Math.round((d.s.all||0)*schemRate);
-        if(figs>=5) lines.push(`~<b>${nf(figs)}</b> schematic figures / yr &asymp; <span class="v2-hi a">${nf(figs*HAND_HOURS)} h</span> by hand<sup>*</sup>`);
+        if(figs>=5) lines.push(`About <b>${nf(figs)}</b> diagrams a year here. Drawn by hand that is roughly <span class="v2-hi a">${nf(figs*HAND_HOURS)} hours</span><sup>*</sup>.`);
       }
       const logos=(e.logos||[]).filter(l=>(l.org||"").toLowerCase()!==selfName).slice(0,3);
-      const peers=logos.length?`<div class="v2-sub">Same department elsewhere, on BioRender</div><div class="v2-line">${logos.map(l=>`<b>${esc(l.org)}</b> <span class="v2-hi g">${nf(l.br)}</span>`).join(" &middot; ")}${e.n_orgs?` <span class="v2-dim">+${nf(Math.max(e.n_orgs-logos.length,0))} more orgs</span>`:""}<div class="v2-wm">Number = ${esc(n)} papers from that institution crediting BioRender, last 12 mo.</div></div>`:"";
+      const peers=logos.length?`<div class="v2-sub">Same department at other places that use it</div><div class="v2-line">${logos.map(l=>`<b>${esc(l.org)}</b> <span class="v2-hi g">${nf(l.br)}</span>`).join(" &middot; ")}${e.n_orgs?` <span class="v2-dim">+${nf(Math.max(e.n_orgs-logos.length,0))} more orgs</span>`:""}<div class="v2-wm">Number = ${esc(n)} papers from that institution crediting BioRender, last 12 mo.</div></div>`:"";
       const mw=d.s.win, w=mw||((e.wins||[])[0]);
       let cs="";
       if(w){
         const why=(mw&&mw.matched)?`Closest in topic to this department&rsquo;s own recent papers${mw.terms&&mw.terms.length?` (${mw.terms.slice(0,4).map(esc).join(", ")})`:""}.`:`Most-cited ${esc(n)} paper crediting BioRender, last 2 years.`;
         const who=[w.org?esc(w.org):"", w.lead?`lead: ${esc(w.lead)}`:""].filter(Boolean).join(" &middot; ");
         const out=[w.cites?`<span class="v2-hi g">${nf(w.cites)}</span> citations`:"", (w.funders&&w.funders.length)?`funded by ${w.funders.slice(0,2).map(esc).join(", ")}`:""].filter(Boolean).join(" &middot; ");
-        cs=`<div class="v2-sub">Case study</div><div class="v2-case">
+        cs=`<div class="v2-sub">A paper to show them</div><div class="v2-case">
           <div class="v2-ct"><b>${esc(w.venue||"Paper")}</b>${w.year?` ${w.year}`:""}${w.type==="review"?` <span class="v2-dim">review</span>`:""}${lnk(w.id)}</div>
           <div class="v2-wt" title="${esc(w.title||"")}">${esc(cut(w.title,130))}</div>
           ${who?`<div class="v2-wm"><span class="v2-k">Who</span>${who}</div>`:""}
@@ -2500,9 +2828,17 @@ function drawDrawer(i){
           <div class="v2-wm"><span class="v2-k">Why this one</span>${why}</div>
         </div>`;
       }
+      const PS=((i.people||{}).depts||{})[n];
+      DCTX[n]={due:dueBlock(n),peers,cs};
+      const ppl=PS?`<div class="pp-box">
+          <div class="pp-sum"><b>${nf(PS.never)}</b> people here published last year and never credited BioRender. <b>${nf(PS.heads)}</b> of them run a lab.${PS.warm?` <span class="v2-hi a">${nf(PS.warm)}</span> more already have a BioRender figure that someone else made.`:""}</div>
+          ${(PS.top||[]).map(p=>`<div class="pp-p"><b>${esc(p.n)}</b>${p.u?` <small>&middot; ${esc(p.u)}</small>`:""} <small>&middot; ${p.k||0} paper${p.k!==1?"s":""}${p.e?" &middot; email found":""}</small></div>`).join("")}
+          <button class="pp-btn" data-ppl="${esc(n)}">See names, emails and what to say &rarr;</button>
+        </div>`:"";
       return `<div class="v2-tile">
         <div class="v2-chead"><span class="v2-cname">${esc(n)}</span><span class="v2-fit ${g?'graphing':'figures'}" title="${g?'Data-heavy field: charts and stats plots (BioRender Graphing)':'Mechanism-heavy field: pathways, schematics and diagrams (BioRender figures)'}">${g?'Graphing':'Figures'}</span></div>
         ${q?meter(q.have,q.reach):""}
+        ${ppl}
         <div class="v2-grid">${stats.map(t=>`<div class="v2-stat"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>
         ${lines.map(l=>`<div class="v2-line">${l}</div>`).join("")}
         ${dueBlock(n)}
@@ -2515,14 +2851,14 @@ function drawDrawer(i){
         <span class="ihtxt">${esc(ih.team)}. Faculty here can draw on in-house art.
         <a href="${esc(ih.source)}" target="_blank" rel="noopener">source</a></span></div>` : "";
     const nErrD=(i.n_biorender_corrections||0)+(i.n_figure_retractions||0), nCoD=i.n_coauthored_errors||0;
-    const errTile=(nErrD+nCoD)>0?`<div class="v2-tile er"><div class="v2-tl">Figure errors on record &middot; 36 mo</div><div class="v2-line">${[i.n_biorender_corrections?`<span class="v2-hi r">${nf(i.n_biorender_corrections)}</span> schematic correction${i.n_biorender_corrections!==1?'s':''}`:"", i.n_figure_retractions?`<span class="v2-hi r">${nf(i.n_figure_retractions)}</span> image-duplication retraction${i.n_figure_retractions!==1?'s':''}`:"", nCoD?`<b>${nf(nCoD)}</b> corrected paper${nCoD!==1?'s':''} co-authored`:""].filter(Boolean).join(" &middot; ")} <span class="v2-dim">&mdash; institution-wide; records below.</span></div></div>`:"";
+    const errTile=(nErrD+nCoD)>0?`<div class="v2-tile er"><div class="v2-tl">Figure mistakes that got published &middot; last 3 years</div><div class="v2-line">${[i.n_biorender_corrections?`<span class="v2-hi r">${nf(i.n_biorender_corrections)}</span> schematic correction${i.n_biorender_corrections!==1?'s':''}`:"", i.n_figure_retractions?`<span class="v2-hi r">${nf(i.n_figure_retractions)}</span> image-duplication retraction${i.n_figure_retractions!==1?'s':''}`:"", nCoD?`<b>${nf(nCoD)}</b> corrected paper${nCoD!==1?'s':''} co-authored`:""].filter(Boolean).join(" &middot; ")} <span class="v2-dim">&mdash; institution-wide; records below.</span></div></div>`:"";
     const anyDue=openDepts.some(d=>(due.byDept[d.s.name]||[]).length||due.more[d.s.name]);
-    deptHtml=`<div class="sec v2" id="sec-depts"><h4>Departments</h4>
-      <div class="v2-wm" style="margin:-2px 0 8px"><span class="v2-hi a">Amber</span> = a pain signal (hard-to-draw science, a deadline, hours by hand). <span class="v2-hi r">Red</span> = a published figure error. <span class="v2-hi g">Green</span> = BioRender already delivering (users, peers, cited papers).</div>
+    deptHtml=`<div class="sec v2" id="sec-depts"><h4>Department by department</h4>
+      <div class="v2-wm" style="margin:-2px 0 8px"><span class="v2-hi a">Yellow</span> = a reason to call (a deadline, slow hand-drawn figures, an easy first call). <span class="v2-hi r">Red</span> = a figure mistake that got published. <span class="v2-hi g">Green</span> = BioRender already working (users, cited papers).</div>
       ${ihBanner}
+      ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Departments that barely use it &middot; biggest first</div>
+      <div class="v2-wm" style="margin:4px 0 2px">Everything is for the last 12 months. A <b>preprint</b> is a draft paper posted before a journal accepts it, so its figures can still change. A <b>review</b> is a paper that sums up a field. Reviews have the most diagrams.</div>${openCards}`:""}
       ${onTile}
-      ${openCards?`<div class="v2-tl solo"><i class="dot ex"></i>Open departments &middot; largest first</div>
-      <div class="v2-wm" style="margin:4px 0 2px">All counts are for the last 12 months. <b>Researchers</b> = distinct people who published in that department. <b>Preprints</b> = drafts posted before journal review, so final figures are still to be made. <b>Review papers</b> = summaries of a field, the most diagram-heavy kind of paper.</div>${openCards}`:""}
       ${errTile}
       <div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: ${allExact?`assigned to the one department they publish in most`:`where people publish in several fields, counts are scaled to the department&rsquo;s share of papers`}. &ldquo;On BioRender&rdquo; = authored a paper crediting BioRender in that window, so it undercounts quiet users. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.${anyDue?` <sup>&dagger;</sup>Trial dates are the primary-completion dates registered on ClinicalTrials.gov. Preprints that reach a journal do so a median of ~6 months after posting (Abdill &amp; Blekhman, eLife 2019); records are placed in a department by the preprint&rsquo;s own bioRxiv category or the trial&rsquo;s condition, else by modality.`:""} A &ldquo;lab&rdquo; is the institution&rsquo;s senior author on a paper (last author, else corresponding, else first), last 12 mo; a one-off senior author counts as a lab, so lab totals run high. Case studies are association, not proof BioRender caused the outcome.</div>
     </div>`;
@@ -2543,7 +2879,84 @@ function drawDrawer(i){
     md.length?det(md.length,`complex modalit${md.length!==1?'ies':'y'}`,"activity and figure errors",modRows):"",
     coErrs.length?det(coErrs.length,`corrected paper${coErrs.length!==1?'s':''} co-authored`,"filed under another org&rsquo;s lab",provRows):"",
   ].filter(Boolean).join("");
-  const evidHtml=(evid||emptyNote)?`<div class="sec v2" id="sec-evidence"><h4>All records</h4>${evid}${emptyNote}</div>`:"";
+  const evidHtml=(evid||emptyNote)?`<div class="sec v2" id="sec-evidence"><h4>Every record we found</h4>${evid}${emptyNote}</div>`:"";
+
+  /* ---------- 0a. REASONS TO CALL NOW: dated events with a named person ---------- */
+  const evs=[];
+  (i.triggers||[]).forEach(c=>{
+    const e=c.extra||{}, dt=pd(c.date);
+    const link=e.link||((c.ref&&c.ref_kind==="doi")?("https://doi.org/"+c.ref):"");
+    if(c.type==="correction"&&c.biorender_helpable)
+      evs.push({pri:0,k:dt?-dt.getTime():0,cls:"r",tag:"Figure had to be fixed",when:my(dt),title:c.title,why:"A diagram in this paper was corrected after it was printed. That is the kind of figure BioRender makes.",c,link});
+    else if(c.type==="retraction"&&c.figure_caused)
+      evs.push({pri:0,k:dt?-dt.getTime():0,cls:"r",tag:"Paper pulled over an image",when:my(dt),title:c.title,why:`The journal withdrew this paper${(c.reasons||[]).length?` (${esc(c.reasons[0].replace("/in",""))})`:""}. Painful and public.`,c,link});
+    else if(c.type==="preprint"&&!e.published_doi){
+      const v1=pd(e.v1_date||c.date), dueD=v1?new Date(v1.getFullYear(),v1.getMonth()+6,1):null, hard=(c.modalities||[]).length>0;
+      evs.push({pri:hard?1:3,k:v1?-v1.getTime():0,cls:"a",tag:hard?"Draft paper &middot; hard-to-draw science":"Draft paper out",when:`posted ${my(v1)}`,title:c.title,
+        why:`Not in a journal yet, so the figures can still change${dueD?`. Journal version usually lands around <b>${my(dueD)}</b>`:""}.${hard?` Topic: <span class="v2-mod">${esc(shortModality(c.modalities[0]))}</span>`:""}`,c,link});
+    }
+  });
+  (i.ct_trials_list||[]).forEach(t=>{
+    if(/withdrawn|terminated|suspended/i.test(t.status||"")) return;
+    const rd=pd(t.readout); if(!rd) return; const m=moTo(rd); if(m<-6||m>18) return;
+    evs.push({pri:2,k:Math.abs(m),cls:"a",tag:m<0?"Trial just finished":"Trial results due",when:`${my(rd)} &middot; ${m===0?"this month":(m>0?`in ${m} month${m!==1?"s":""}`:`${-m} month${m!==-1?"s":""} ago`)}`,
+      title:`${t.phase&&t.phase!=="Na"?t.phase:"Trial"}${t.condition?": "+cut(t.condition,70):""}`,
+      why:`Results mean new figures: for the paper, for the regulator and for investors.${(t.modalities||[]).length?` Topic: <span class="v2-mod">${esc(shortModality(t.modalities[0]))}</span>`:""}`,trial:t,link:t.link});
+  });
+  evs.sort((a,b)=>(a.pri-b.pri)||(a.k-b.k));
+  const evWho=x=>{
+    if(x.c) return contactBlock(x.c);
+    const tc=((x.trial&&x.trial.contacts)||[]).slice(0,2).map(c=>`<div class="rcp"><b>${esc(c.name)}</b>${c.role?` <span class="rcrole">${esc(c.role)}</span>`:""}${c.email?` &middot; <a class="dl" href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:""}</div>`).join("");
+    return tc?`<div class="rcwrap">${tc}</div>`:"";
+  };
+  const evRow=x=>`<div class="ev ${x.cls}"><div class="ev-top"><span class="ev-tag">${x.tag}</span><span class="ev-when">${x.when||""}</span>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">open &#8599;</a>`:""}</div>
+      <div class="ev-t" title="${esc(x.title||"")}">${esc(cut(x.title||"",120))}</div><div class="ev-why">${x.why}</div>${evWho(x)}</div>`;
+  const nEvErr=evs.filter(x=>x.pri===0).length, nEvTr=evs.filter(x=>x.pri===2).length, nEvPre=evs.filter(x=>x.pri===1||x.pri===3).length;
+  const totPre=(i.layers&&i.layers.preprints)||0;
+  const evHtml=evs.length?`<div class="sec v2" id="sec-now"><h4>Reasons to call now</h4>
+    <div class="ev-chips">${nEvErr?`<span class="ev-chip r">${nEvErr} figure mistake${nEvErr!==1?"s":""} published</span>`:""}${nEvTr?`<span class="ev-chip">${nEvTr} trial result${nEvTr!==1?"s":""} due</span>`:""}${nEvPre?`<span class="ev-chip">${nEvPre} draft paper${nEvPre!==1?"s":""} out</span>`:""}</div>
+    <div class="v2-wm" style="margin:0 0 4px">Each one is a dated, public event where someone here needs a figure made or fixed. The person named is on the record itself.</div>
+    ${evs.slice(0,4).map(evRow).join("")}
+    ${evs.length>4?`<details class="v2-more"><summary>+${evs.length-4} more</summary>${evs.slice(4).map(evRow).join("")}</details>`:""}
+    ${totPre>nEvPre?`<div class="v2-wm">Showing the newest ${nEvPre} of ${nf(totPre)} draft papers from here in the last 6 months.</div>`:""}
+  </div>`:"";
+
+  /* ---------- 0. THE SHORT VERSION: the most useful facts, first ---------- */
+  const PP=i.people||null, FL=(PP&&PP.flow)||{};
+  const tl=[], tlLast=[];
+  { const e0=evs.find(x=>x.pri===0); if(e0) tl.push({go:"sec-now",h:`<span class="v2-hi r">${nEvErr} figure mistake${nEvErr!==1?"s":""}</span> got published from here in the last 3 years. Newest: ${esc(cut(e0.title||"",70))} (${e0.when}). <span class="go">See them &darr;</span>`});
+    const e1=evs.find(x=>x.pri===2); if(e1) tl.push({go:"sec-now",h:`<span class="v2-hi a">${e1.tag}</span>: ${esc(e1.title)} &mdash; <b>${e1.when}</b>. New figures needed around then. <span class="go">See &darr;</span>`});
+    if(nEvPre) tl.push({go:"sec-now",h:`<span class="v2-hi a">${nf(Math.max(totPre,nEvPre))} draft paper${Math.max(totPre,nEvPre)!==1?"s":""}</span> from here ${Math.max(totPre,nEvPre)!==1?"are":"is"} not in a journal yet. Their figures can still change. <span class="go">See the newest &darr;</span>`}); }
+  if(addrSeats>0&&src==="authors") tlLast.push({h:`<b>${nf(curSeats)} of ${nf(addrSeats)}</b> people who published here last year credited BioRender in a paper (${pctOf(curSeats,addrSeats)}%).${roi.br_stated?` BioRender&rsquo;s own page says <b>${nf(roi.br_stated.users)} users</b>, so papers only show a slice.`:""}`});
+  if(FL.br) tlLast.push({h:`Of <b>${nf(FL.br)}</b> papers here with a BioRender figure, <b>${nf(FL.led||0)}</b> were led here. The other <b>${nf(FL.co||0)}</b> were led somewhere else &mdash; the people here got the figure from a co-author${(FL.sources||[]).length?` (most often at ${esc(FL.sources[0][0])})`:""}.`});
+  if(PP&&PP.depts){
+    const ds=Object.keys(PP.depts).map(k=>({k,d:PP.depts[k]})).sort((a,b)=>(b.d.heads||0)-(a.d.heads||0));
+    const top=ds[0];
+    if(top&&top.d.heads) tl.push({ppl:top.k,h:`Biggest gap: <b>${esc(top.k)}</b>. <b>${nf(top.d.heads)} lab heads</b> there have never credited it${(top.d.top||[]).length?`, starting with <b>${esc(top.d.top[0].n)}</b>`:""}. <span class="go">See names &rarr;</span>`});
+    const w=ds.slice().sort((a,b)=>(b.d.warm||0)-(a.d.warm||0))[0];
+    if(w&&w.d.warm) tl.push({ppl:w.k,h:`Easiest first calls: <b>${nf(PP.warm||w.d.warm)}</b> people in these departments already have a BioRender figure in their own paper, but someone else made it. <span class="go">See who &rarr;</span>`});
+  }
+  { let bw=null; onDepts.forEach(d=>(d.s.own_wins||[]).forEach(w=>{ if(w.led&&(!bw||(w.cites||0)>(bw.w.cites||0))) bw={n:d.s.name,w}; }));
+    if(bw) tl.push({champ:bw.n,h:`Name to mention: <b>${esc(bw.w.org_author||bw.w.lead||"a lab here")}</b> led a BioRender paper in <b>${esc(bw.w.venue||"a journal")}</b>${bw.w.cites?`, cited ${nf(bw.w.cites)} times`:""}. <span class="go">See users here &rarr;</span>`}); }
+  if((FL.exports_co||[]).length&&!/^Company/.test(i.segment||"")) tlLast.push({h:`Labs here that use BioRender publish with <b>${FL.exports_co.slice(0,3).map(x=>esc(x[0])).join(", ")}</b>. That is a way into those companies.`});
+  tlLast.forEach(t=>tl.push(t));
+  const tldrHtml=tl.length?`<div class="sec v2" id="sec-tldr"><h4>The short version</h4><ul class="tl">${tl.map((t,ix)=>`<li data-n="${ix+1}"${t.go?` data-go="${t.go}" style="cursor:pointer"`:""}${t.ppl?` data-ppl="${esc(t.ppl)}"`:""}${t.champ?` data-champ="${esc(t.champ)}"`:""}>${t.h}</li>`).join("")}</ul></div>`:"";
+  const flowHtml=(FL.br>=3)?`<div class="sec v2" id="sec-flow"><h4>Who really made the figures</h4>
+    <div class="v2-tile">
+      <div class="fl-bar" title="${nf(FL.led||0)} led here, ${nf(FL.co||0)} led elsewhere"><i class="l" style="width:${(100*(FL.led||0)/FL.br).toFixed(1)}%"></i><i class="c" style="width:${(100*(FL.co||0)/FL.br).toFixed(1)}%"></i></div>
+      <div class="v2-line"><span class="v2-hi g">${nf(FL.led||0)}</span> papers led here &middot; <span class="v2-hi a">${nf(FL.co||0)}</span> led somewhere else (${pctOf(FL.co||0,FL.br)}%)</div>
+      <div class="v2-wm">&ldquo;Led&rdquo; means the last or main-contact author works here, so the figure was very likely made here. On the other papers a co-author at another place made it.</div>
+      ${(FL.sources||[]).length?`<div class="v2-sub">Where the borrowed figures came from</div><div class="pm-chips">${FL.sources.map(x=>`<span class="pm-chip">${esc(x[0])} <b>${x[1]}</b></span>`).join("")}</div>`:""}
+      ${(FL.exports_co||[]).length?`<div class="v2-sub">Companies that publish with BioRender labs here</div><div class="pm-chips">${FL.exports_co.map(x=>`<span class="pm-chip">${esc(x[0])} <b>${x[1]}</b></span>`).join("")}</div><div class="v2-wm">Number = papers. A warm path into each company.</div>`:""}
+      <div class="v2-line"><b>${nf(FL.makers||0)}</b> people here are on a paper led here. <b>${nf(FL.borrowers||0)}</b> are only on papers led elsewhere &mdash; they have the figure but probably not the tool.</div>
+    </div></div>`:"";
+  const headStats=PP?`<div class="hs-row">
+      <div class="hs a"><b>${nf(Math.max(evs.length,evOf(i).n))}</b><span>reasons to call now (dates, figure mistakes)</span></div>
+      <div class="hs"><b>${nf(PP.heads||0)}</b><span>lab heads who never credited BioRender</span></div>
+      <div class="hs a"><b>${nf(PP.warm||0)}</b><span>easy first calls (have a figure, did not make it)</span></div>
+    </div><div class="hs-dim">People are counted in the ${Object.keys(PP.depts||{}).length} biggest departments here that barely use it &middot; last 12 months &middot; ${nf(PP.emails||0)} listed with a public email</div>`
+    :(evs.length?`<div class="hs-row" style="grid-template-columns:1fr"><div class="hs a"><b>${nf(Math.max(evs.length,evOf(i).n))}</b><span>reasons to call now (dates, figure mistakes)</span></div></div>`:`<div class="hs-dim">Nothing dated on record and no named list for this account yet.</div>`);
+  const sizeHtml=`<details class="v2-det" style="margin-top:14px"><summary><b>Size and price</b><span>$${shortUSD(i.opportunity_size_usd)} a year at public prices &middot; BioRender knows this part better than we do</span></summary><div class="v2-detb">${oppHtml}</div></details>`;
 
   /* ---------- assemble ---------- */
   const d=document.getElementById("drawerInner");
@@ -2552,14 +2965,20 @@ function drawDrawer(i){
       <div class="dw-seg">${esc(i.segment)} &middot; ${esc(i.region||i.country||"")}</div>
       <div class="dw-name">${esc(i.name)}</div>
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
-      ${scoreBig}
       <div class="badges">${brBadge}${flagChips}</div>
+      ${headStats}
     </div>
-    ${oppHtml}
+    ${tldrHtml}
+    ${evHtml}
     ${deptHtml}
+    ${flowHtml}
     ${needsHtml}
     ${evidHtml}
+    ${sizeHtml}
   `;
+  d.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ const t=document.getElementById(b.getAttribute("data-go")); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); });
+  d.querySelectorAll("[data-ppl]").forEach(b=>b.onclick=()=>openDeptPopup(b.getAttribute("data-ppl")));
+  d.querySelectorAll("[data-champ]").forEach(b=>b.onclick=()=>openChampPopup(b.getAttribute("data-champ")));
 }
 
 /* per-stat download: export one column for EVERY mapped org (like the reference tool) */
@@ -2982,7 +3401,7 @@ function initResizer(id,panel,side){
   // have "all" saved from the old chip UI) are migrated to it too; after that
   // their own filter/sort choices persist normally.
   if(LS.get("filtDefaults")!=="v2"){
-    selRegions.add("United States"); selBands.add("ENT"); railSort="opp";
+    selRegions.add("United States"); selBands.add("ENT");
     LS.set("regions",[...selRegions]); LS.set("bands",[...selBands]);
     LS.set("railSort",railSort); LS.set("filtDefaults","v2");
   } else {
@@ -3043,6 +3462,12 @@ function initResizer(id,panel,side){
     // sync the highlight to the actually-active sort on load (fixes opp/demand desync)
     document.querySelectorAll("#sortSeg button").forEach(b=>b.classList.toggle("on", b.dataset.sort===railSort));
     const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=openAllModal;
+    const rs=document.getElementById("rankSel"); if(rs){ rs.value=railSort; rs.onchange=()=>{ railSort=rs.value; LS.set("rankBy2",railSort); renderTop(); }; }
+    const fb=document.getElementById("findBtn"); if(fb) fb.onclick=openFindings;
+    ["pplModal","findModal"].forEach(id=>{ const m=document.getElementById(id); if(m) m.onclick=e=>{ if(e.target.id===id) m.classList.remove("open"); }; });
+    const pc=document.getElementById("pplClose"); if(pc) pc.onclick=()=>document.getElementById("pplModal").classList.remove("open");
+    const fc=document.getElementById("findClose"); if(fc) fc.onclick=()=>document.getElementById("findModal").classList.remove("open");
+    document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ document.getElementById("pplModal").classList.remove("open"); document.getElementById("findModal").classList.remove("open"); } });
     const rx=document.getElementById("railExport"); if(rx) rx.onclick=exportRail;
     const ac=document.getElementById("allClose"); if(ac) ac.onclick=()=>document.getElementById("allModal").classList.remove("open");
     const am=document.getElementById("allModal"); if(am) am.onclick=(e)=>{if(e.target.id==="allModal")am.classList.remove("open");};

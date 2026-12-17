@@ -1563,6 +1563,12 @@ def main():
     for rank, i in enumerate(institutions, 1):
         i["rank"] = rank
 
+    # ---- named people per department (full lists go to web/data/people/) ---
+    import people as _people
+    PEOPLE_FINDINGS = _people.attach(institutions)
+    if PEOPLE_FINDINGS:
+        print("  people: %(accounts)d accounts, %(named)d named, %(emails)d with a public email" % PEOPLE_FINDINGS)
+
     # ---- outputs ----------------------------------------------------------
     os.makedirs(C.DATA_DIR, exist_ok=True)
     with open(os.path.join(C.DATA_DIR, "institutions.json"), "w", encoding="utf-8") as f:
@@ -1755,6 +1761,7 @@ def main():
         "private_radar_ipo_net_new": ipo_net_new,
         "private_radar_ma_net_new": ma_net_new,
         "subfield_index": build_subfield_index(),
+        "people_findings": PEOPLE_FINDINGS,
         "weights": C.WEIGHTS, "segments": C.SEGMENTS, "economics": C.ECONOMICS,
         "supply": C.SUPPLY, "supply_demand": supply_demand,
         "grant_intel": load("grant_intel.json", required=False) or {},

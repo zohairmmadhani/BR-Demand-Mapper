@@ -221,3 +221,18 @@ Then serve the `web/` folder (`python3 -m http.server -d web`) or open
   diagnostics and surgical fields are not a tracked modality**, so a device-heavy
   org is scored only on its footprint in these modalities.
 - Economic figures are **editable** — swap in BioRender's real rate card.
+
+
+## Named people per department (added)
+
+What BioRender cannot see in its own data: who is next door and has never used it.
+
+- `pipeline/fetch_dept_people.py` reads the public author lists (OpenAlex, last 12 months) for each account's
+  low-use departments. It names the people who never credited BioRender, flags who runs a lab, and
+  separates papers led at the account from papers where a co-author elsewhere made the figure.
+- `pipeline/fetch_people_emails.py` adds an email only when PubMed prints it next to that author and it
+  matches their name.
+- `pipeline/people.py` runs inside `build.py`. It writes one small file per account to `web/data/people/`
+  (loaded when the account is opened) and the site-wide findings shown under "What's new here".
+
+Run order: `fetch_dept_people.py`, `fetch_people_emails.py`, `build.py`, `build_web.py`.

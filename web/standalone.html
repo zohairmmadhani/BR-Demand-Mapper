@@ -1775,6 +1775,31 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
 .ev-chip.r{background:rgba(248,113,113,.14);color:#f87171}
 .ftag.rs{background:rgba(248,113,113,.14);color:#f87171}
 .ftag.am{background:rgba(251,191,36,.14);color:#fbbf24}
+
+/* ===== phone fixes for the people-first layout ===== */
+#pplModal h2,#findModal h2{padding-right:50px}
+#findBtn{white-space:nowrap}
+#findBtn .m-txt{display:none}
+.m-only{display:none}
+@media (max-width:640px){
+  .ribbon .rb-grp,.ribbon .rb-sep,.ribbon .lg-size,.ribbon .lg-filters{display:none}
+  .ribbon .rb-search{flex:1 1 100%}
+  .ribbon .rb-search .railsearch{width:100%}
+  #findBtn .btn-txt{display:none}
+  #findBtn .m-txt{display:inline}
+  #findBtn,#exportBtn{padding:7px 9px;font-size:13px}
+  .hs-row{grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .hs{padding:8px 7px}.hs b{font-size:19px}.hs span{font-size:10.5px}
+  #pplModal .box,#findModal .box{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;padding:14px 13px}
+  #pplModal h2,#findModal h2{font-size:18px}
+  .pm-lede{font-size:13.5px}
+  .pm-t{font-size:12px}
+  .pm-t td{padding:7px 5px}
+  .pm-t td:first-child{width:34%}.pm-t td:nth-child(2){width:36%}.pm-t td:last-child{width:30%}
+  .m-only{display:block}
+  .fd-card{gap:4px;padding:12px 0}
+  .pp-btn{padding:11px 10px}
+}
 </style>
 </head>
 <body>
@@ -1787,7 +1812,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <h1>Demand Signal Mapper</h1>
     <div class="spacer"></div>
     <div class="count" id="countBtn" title="Counts follow the filters on the left. Reasons to call now = published figure mistakes (last 3 years), trial results due within 18 months, and draft papers (preprints) not yet in a journal. Lab heads = people whose name is last on their papers, in departments here that barely use BioRender, with no paper of theirs crediting it (last 12 months). Warm = people who have a BioRender figure in their paper that a co-author elsewhere made."><b id="shownCount">0</b> accounts &middot; <b id="evTotal">&mdash;</b> reasons to call now &middot; <b id="headsTotal">&mdash;</b> lab heads who never credited BioRender &middot; <b id="warmTotal">&mdash;</b> easy first calls<span id="oppTotal" style="display:none"></span></div>
-    <button class="iconbtn" id="findBtn" title="The things on this map that BioRender cannot see in its own data" style="border-color:var(--accent);color:var(--accent-2);font-weight:800">&#9733; What&rsquo;s new here</button>
+    <button class="iconbtn" id="findBtn" title="The things on this map that BioRender cannot see in its own data" style="border-color:var(--accent);color:var(--accent-2);font-weight:800">&#9733; <span class="btn-txt">What&rsquo;s new here</span><span class="m-txt">New</span></button>
     <button class="iconbtn" id="exportBtn" title="Every account as a spreadsheet">↓ CSV</button>
     <button class="iconbtn" id="srcBtn" title="Dated sources & how we score demand">ⓘ <span class="btn-txt">Where this comes from</span></button>
   </div>
@@ -1846,7 +1871,7 @@ html[data-theme="dark"] .udot.err.soft{color:#fdba74}
     <div class="filt" style="margin:4px 0 8px" title="How the list is ordered">
       <label>Put first the accounts with the most&hellip;</label>
       <select id="rankSel" class="sel">
-        <option value="ev">Reasons to call now (dates and figure mistakes)</option>
+        <option value="ev">Reasons to call now</option>
         <option value="heads">Lab heads who never credited BioRender</option>
         <option value="warm">Easy first calls (already have a figure)</option>
         <option value="emails">People with a public email</option>
@@ -18350,7 +18375,7 @@ function openCallList(){
     <div class="pm-actions"><button class="pm-btn" id="clCSV">Download all ${rows.length.toLocaleString()} rows</button><button class="pm-btn" id="clMail"${nM?"":" disabled"}>Copy ${nM.toLocaleString()} emails</button></div>
     <table class="pm-t"><thead><tr><th>What happened</th><th>Account</th><th>Paper or trial</th><th>Who</th></tr></thead><tbody>${
       rows.slice(0,SHOW).map((r,ix)=>`<tr><td><b style="color:${r.cls==="r"?"#f87171":"#fbbf24"}">${r.what}</b><div class="pm-unit">${esc(r.when||"")}</div></td>
-        <td><a href="#" data-cl="${ix}">${esc(r.i.name)}</a></td>
+        <td><a href="#" data-cl="${ix}">${esc(r.i.name)}</a><div class="pm-unit m-only">${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(cutT(r.title,70))}</a>`:esc(cutT(r.title,70))}</div></td>
         <td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(cutT(r.title,110))}</a>`:esc(cutT(r.title,110))}</td>
         <td>${r.w&&r.w.n?`<b>${esc(r.w.n)}</b>`:"&mdash;"}${r.w&&r.w.e?`<div><a class="pm-mail" href="mailto:${esc(r.w.e)}">${esc(r.w.e)}</a></div>`:""}</td></tr>`).join("")
     }</tbody></table>
@@ -19309,7 +19334,7 @@ function initMap(){
   const saved=LS.get("view",null);
   canvasRenderer=L.canvas({padding:.5});
   MAP=L.map("map",{preferCanvas:true,zoomControl:false,attributionControl:false,worldCopyJump:true})
-       .setView(saved?saved.c:[30,5], saved?saved.z:2);
+       .setView(saved?saved.c:(innerWidth<=640?[38,-96]:[30,5]), saved?saved.z:(innerWidth<=640?3:2));
   setTiles();
   markerLayer=L.layerGroup().addTo(MAP);
   netNewLayer=L.layerGroup().addTo(MAP);
@@ -19492,6 +19517,7 @@ function initResizer(id,panel,side){
    document, so it also covers the drawer's dynamically-rendered rows.
 =================================================================== */
 function initHoverTips(){
+  if(window.matchMedia&&matchMedia("(hover: none)").matches) return;
   const tip=document.createElement("div"); tip.id="htip"; document.body.appendChild(tip);
   let cur=null, x=0, y=0;
   function place(){

@@ -1095,6 +1095,11 @@ def main():
         _par_rors.add(p["ror_id"])
         for r in p["rors"]:
             _par_by_ror[r] = pinst
+    # Trial sponsors are only trusted when fetch_sources matched them with its
+    # strict name check ("match": "name"). Older cache entries came from a looser
+    # matcher that put trials on the wrong account (Beijing Biotech's trials on
+    # Song Biotechnologies), so those are left unattributed until re-fetched.
+    _sponsor_ok = {k for k, v in geo.items() if v and v.get("ror_id") and v.get("match") == "name"}
     for k, v in list(geo.items()):
         if v and v.get("ror_id") in _par_by_ror:
             geo[k] = _par_by_ror[v["ror_id"]]
@@ -1138,7 +1143,8 @@ def main():
     ct_unattributed = 0
     for r in ct_trials:
         key = r.get("org_key")
-        inst = (next((pi for rx, pi in _par_rx if rx.search(key)), None) or geo.get(key)) if key else None
+        inst = (next((pi for rx, pi in _par_rx if rx.search(key)), None)
+                or (geo.get(key) if key in _sponsor_ok else None)) if key else None
         if not (inst and inst.get("ror_id") and inst.get("lat") is not None):
             ct_unattributed += 1
             continue

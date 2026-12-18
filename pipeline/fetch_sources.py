@@ -1004,12 +1004,179 @@ def _name_overlap_ok(query, names):
     return False
 
 
-def _ror_match(aff):
+# --- strict NAME matching, used for clinical-trial sponsors ---------------
+# A sponsor is a short organisation NAME ("Beijing Biotech"), not a long
+# affiliation line, and for those the shared-word test above is far too loose:
+# ROR scores "Beijing Biotech" 0.91 against "Song Biotechnologies" and
+# "Mabwell (Shanghai) Bioscience" 0.95 against "SK bioscience", and one shared
+# word ("biotech", "bioscience", "Shanghai") let them through. For sponsors the
+# WHOLE name has to agree with one of the organisation's names.
+_NAME_DROP = {"inc", "incorporated", "corp", "corporation", "co", "company", "ltd", "limited",
+              "llc", "lp", "plc", "gmbh", "ag", "sa", "nv", "ab", "oyj", "spa", "bv", "as", "kk",
+              "srl", "sas", "sl", "pty", "pvt", "usa", "the", "of", "and", "for", "at", "in",
+              "with", "de", "des", "du", "la", "le", "der", "die", "und", "las", "los", "del",
+              "dei", "degli", "di"}
+# filler words companies add to / drop from their own name — never a reason to match
+_NAME_WEAK = {"bio", "biotech", "biotechnology", "biotechnologies", "pharma", "pharmaceutical",
+              "pharmaceuticals", "biopharma", "biopharmaceutical", "biopharmaceuticals",
+              "bioscience", "biosciences", "biologics", "biomedical", "biomed", "biomedicine",
+              "therapeutics", "biotherapeutics", "medicine", "medicines", "science", "sciences",
+              "technology", "technologies", "tech", "development", "group", "holding",
+              "holdings", "international", "global", "research", "r", "d", "rd"}
+_NAME_SPELL = {"centre": "center", "peoples": "people", "tumour": "tumor",
+               "organisation": "organization", "institut": "institute"}
+_NAME_SPLIT = re.compile(r"[,;/]| - | at | affiliated (?:to|with) | with |(?<=hospital) of ", re.I)
+# A country written as its own comma-part of the sponsor string ("National Cancer
+# Center, China") must be the organisation's country (not the one in South Korea).
+_COUNTRY_SAME = {"usa": "united states", "us": "united states", "uk": "united kingdom",
+                 "england": "united kingdom", "scotland": "united kingdom", "korea": "south korea",
+                 "republic of korea": "south korea", "netherlands": "the netherlands",
+                 "russian federation": "russia", "pr china": "china", "p.r. china": "china"}
+_COUNTRIES = set(_COUNTRY_SAME) | set(_COUNTRY_SAME.values()) | {
+    "argentina", "australia", "austria", "bangladesh", "belgium", "brazil", "bulgaria", "canada",
+    "chile", "china", "colombia", "croatia", "czech republic", "czechia", "denmark", "egypt",
+    "estonia", "finland", "france", "georgia", "germany", "greece", "hong kong", "hungary",
+    "india", "indonesia", "iran", "iraq", "ireland", "israel", "italy", "japan", "jordan",
+    "kazakhstan", "kenya", "latvia", "lebanon", "lithuania", "malaysia", "mexico", "morocco",
+    "new zealand", "nigeria", "norway", "pakistan", "peru", "philippines", "poland", "portugal",
+    "romania", "saudi arabia", "serbia", "singapore", "slovakia", "slovenia", "south africa",
+    "spain", "sweden", "switzerland", "taiwan", "thailand", "tunisia", "turkey", "uganda",
+    "ukraine", "united arab emirates", "vietnam"}
+
+
+def _name_seq(s, drop_weak=False):
+    """Organisation name -> ordered list of its meaningful words. Brackets go
+    ("Innovent Biologics (Suzhou) Co. Ltd." and ROR's "Innovent Biologics (China)"
+    are the same company), 'M.D.' becomes 'md', legal suffixes are dropped."""
+    s = _ascii_fold(s)
+    bare = re.sub(r"\([^)]*\)", " ", s)
+    s = bare if re.search(r"[a-z0-9]", bare) else s
+    s = re.sub(r"\b([a-z])\.(?=[a-z]\b)", r"\1", s)        # m.d. -> md.
+    s = re.sub(r"['’]s\b", "s", s).replace("&", " and ")
+    out = []
+    for t in re.sub(r"[^a-z0-9]+", " ", s).split():
+        t = _NAME_SPELL.get(t, t)
+        if t in _NAME_DROP or (drop_weak and t in _NAME_WEAK):
+            continue
+        out.append(t)
+    return out
+
+
+def _name_parts(s):
+    """The separate names inside an affiliation-style string: 'Union Hospital,
+    Tongji Medical College, Huazhong University of Science and Technology' ->
+    three parts. Only parts of two or more distinctive words are returned."""
+    parts = [_name_seq(p, True) for p in _NAME_SPLIT.split(s or "")]
+    return [p for p in parts if len(p) >= 2]
+
+
+def _name_countries(s):
+    """Countries the sponsor string states as a comma-part of their own."""
+    out = set()
+    for part in _ascii_fold(s).split(","):
+        part = re.sub(r"\s+", " ", part.strip(" ."))
+        if part in _COUNTRIES:
+            out.add(_COUNTRY_SAME.get(part, part))
+    return out
+
+
+def _is_prefix(short, long_):
+    return 2 <= len(short) < len(long_) and long_[:len(short)] == short
+
+
+def _name_agreement(query, name, city=(), country=()):
+    """How well a sponsor name and ONE organisation name agree. `city` / `country`
+    are the organisation's own location words.
+      4  the same name (legal suffixes, brackets, hyphens and spacing aside)
+      3  the same once filler words (biotech, pharma, group...) and the
+         organisation's own city / country are dropped from the sponsor:
+         "Shanghai Junshi Bioscience Co., Ltd." is ROR's "Junshi Biosciences",
+         which is in Shanghai
+      2  the same distinctive words but DIFFERENT filler ("Precision BioSciences"
+         / "Precision Biotech") — two companies can share one ordinary word, so
+         the caller only accepts this when ROR itself is confident
+      1  one name is a whole comma-separated part of the other ("Union Hospital,
+         Tongji Medical College, Huazhong University of Science and Technology"
+         names "Huazhong University of Science and Technology"), or the start of
+         it ("City of Hope Medical Center" / "City of Hope"). A name merely found
+         somewhere inside a longer one does not count: "Sichuan Cancer Hospital
+         and Research Institute" is not the "Cancer Hospital and Research
+         Institute" in Gwalior.
+      0  anything else — including sharing only a filler word or a city."""
+    q, n = _name_seq(query), _name_seq(name)
+    if not q or not n:
+        return 0
+    if q == n or "".join(q) == "".join(n):
+        return 4
+    qd, nd = _name_seq(query, True), _name_seq(name, True)
+    if not qd or not nd:
+        return 0          # nothing distinctive on one side ("Biotech Pharmaceutical Co.")
+    place = set(city) | set(country)
+    for q_try in (qd, [t for t in qd if t not in country], [t for t in qd if t not in place]):
+        if q_try and sorted(q_try) == sorted(nd):   # word order aside: "Institut Jules Bordet"
+            filler = lambda seq: sorted(t.rstrip("s") for t in seq if t in _NAME_WEAK)  # noqa: E731
+            return 3 if filler(q) == filler(n) or q_try != qd else 2
+    if nd in _name_parts(query) or qd in _name_parts(name):
+        return 1
+    if _is_prefix(nd, qd) or _is_prefix(qd, nd):
+        return 1
+    return 0
+
+
+def _ror_org_record(aff, item):
+    org = item["organization"]
+    names = ([n["value"] for n in org.get("names", []) if "ror_display" in n.get("types", [])]
+             or [n["value"] for n in org.get("names", [])])
+    geo = ((org.get("locations") or [{}])[0].get("geonames_details") or {})
+    return {"ror_id": org.get("id"), "name": names[0] if names else aff[:60],
+            "types": org.get("types") or ["other"], "lat": geo.get("lat"), "lng": geo.get("lng"),
+            "country": geo.get("country_name"), "country_code": geo.get("country_code"),
+            "city": geo.get("name"), "score": round(item.get("score", 0), 3)}
+
+
+def _pick_sponsor(aff, items):
+    """Strict pick among ROR candidates for a sponsor NAME. Best name agreement
+    wins; ties go to the organisation whose city/country is named in the sponsor
+    string ("Shanghai Zhongshan Hospital" -> the Zhongshan Hospital in Shanghai,
+    not the one in Guangzhou), then to ROR's own score. None when no candidate's
+    name agrees: an unattributed trial beats a trial on the wrong account."""
+    q_words, q_countries = set(_name_seq(aff)), _name_countries(aff)
+    best, best_key = None, None
+    for item in items or []:
+        score = item.get("score") or 0
+        if not (item.get("chosen") or score >= C.FETCH["ror_score_min"]):
+            continue
+        org = item.get("organization") or {}
+        geo = ((org.get("locations") or [{}])[0].get("geonames_details") or {})
+        country_name = _ascii_fold(geo.get("country_name") or "")
+        if q_countries and country_name and country_name not in q_countries:
+            continue      # the sponsor names a different country
+        city, country = set(_name_seq(geo.get("name") or "")), set(_name_seq(country_name))
+        agree = max((_name_agreement(aff, n.get("value") or "", city, country)
+                     for n in org.get("names") or []), default=0)
+        if agree == 2 and not (item.get("chosen") or score >= 0.95):
+            agree = 0
+        if not agree:
+            continue
+        key = (agree, 1 if ((city | country) & q_words) else 0, score)
+        if best_key is None or key > best_key:
+            best, best_key = item, key
+    return best
+
+
+def _ror_match(aff, strict=False):
     try:
         resp = _get(ROR, {"affiliation": aff}, "ror", tries=3, hard=25, sock=20)
     except Exception as e:  # noqa: BLE001
         print(f"      ! ROR error for {aff[:40]!r}: {e}")
         return None
+    if strict:
+        best = _pick_sponsor(aff, resp.get("items", []))
+        # "match": "name" marks the entry as strictly checked — also when nothing
+        # matched, so the sponsor is not asked again on the next run.
+        rec = _ror_org_record(aff, best) if best else {"ror_id": None}
+        rec["match"] = "name"
+        return rec
     best = None
     for item in resp.get("items", []):
         if not (item.get("chosen") or item.get("score", 0) >= C.FETCH["ror_score_min"]):
@@ -1021,30 +1188,27 @@ def _ror_match(aff):
             best = item
     if not best:
         return None
-    org = best["organization"]
-    names = ([n["value"] for n in org.get("names", []) if "ror_display" in n.get("types", [])]
-             or [n["value"] for n in org.get("names", [])])
-    geo = ((org.get("locations") or [{}])[0].get("geonames_details") or {})
-    return {"ror_id": org.get("id"), "name": names[0] if names else aff[:60],
-            "types": org.get("types") or ["other"], "lat": geo.get("lat"), "lng": geo.get("lng"),
-            "country": geo.get("country_name"), "country_code": geo.get("country_code"),
-            "city": geo.get("name"), "score": round(best.get("score", 0), 3)}
+    return _ror_org_record(aff, best)
 
 
 def geocode(all_triggers):
     cache = _load("geocode.json") or {}
     keys = [t["org_key"] for t in all_triggers if t.get("org_key")]
     distinct = list(dict.fromkeys(keys))
-    todo = [k for k in distinct if k not in cache]
+    # Trial sponsors are organisation NAMES and get the strict name check. Entries
+    # cached by the older, looser matcher carry no "match" mark and are redone.
+    sponsors = {t["org_key"] for t in all_triggers if t.get("type") == "ct_trial" and t.get("org_key")}
+    todo = [k for k in distinct
+            if k not in cache or (k in sponsors and (cache[k] or {}).get("match") != "name")]
     print(f"  geocoding {len(todo)} new org strings via ROR "
           f"({len(distinct) - len(todo)} cached, {len(distinct)} distinct)...")
     for i, aff in enumerate(todo, 1):
-        cache[aff] = _ror_match(aff)
+        cache[aff] = _ror_match(aff, strict=aff in sponsors)
         if i % 25 == 0:
             print(f"    ...{i}/{len(todo)}")
             _save("geocode.json", cache)
     _save("geocode.json", cache)
-    matched = sum(1 for v in cache.values() if v)
+    matched = sum(1 for v in cache.values() if v and v.get("ror_id"))
     print(f"    -> {matched}/{len(cache)} org strings matched")
     return cache
 

@@ -204,6 +204,13 @@ Then serve the `web/` folder (`python3 -m http.server -d web`) or open
   (never weighted above a trial already running). **Rising-demand** orgs
   (a live complex-modality pipeline but no publishing/patent trigger yet) are a
   forward-looking lead, not a measured visual bottleneck — they're flagged as such.
+  A sponsor is matched to an organisation by its **whole name**, not a shared
+  word: ROR will offer "Song Biotechnologies" for the sponsor "Beijing Biotech"
+  with a 0.91 score, so the name itself must agree (legal suffixes, brackets and
+  filler words like *biotech / pharma / group* aside). A trial whose sponsor has
+  no such match stays **unattributed** rather than landing on the wrong account —
+  so small companies ROR doesn't list simply don't appear. `test_sponsor_match.py`
+  holds the examples.
 - **Cross-customer grant intelligence** is title-matched NIH awards only (US,
   English title keywords per modality), deduped to one award per org — so it's a
   curated "what peers are winning" sample, not a complete funding ledger; non-NIH

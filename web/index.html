@@ -1488,8 +1488,9 @@ header h1{font-size:19px}
       <div class="how-mod"><b>Trial results due.</b> For the large pharma companies whose whole pipeline we read: every trial the company leads with a main results date in the next 12 months. For everyone else: complex-science trials with a result date from 6 months back to 18 ahead.</div>
       <div class="how-mod"><b>&ldquo;Uses BioRender&rdquo;.</b> A sign of use: a paper that credits it, or a BioRender public customer page. &ldquo;Pharma expansion&rdquo; = companies with a sign of use. &ldquo;Pharma new logos&rdquo; = companies with none. BioRender&rsquo;s own user counts come from those public pages and include free accounts.</div>
     </div>
-    <div class="how-h" style="margin-top:18px">Pharma: locations, trial pipeline, patent inventors</div>
+    <div class="how-h" style="margin-top:18px">Pharma: functions, locations, trial pipeline, patent inventors</div>
     <div class="how-body">
+      <div class="how-mod"><b>By function.</b> Each paper from the last 12 months is placed by the team named in its authors&rsquo; address lines at the company: discovery research, translational, clinical development, regulatory and safety, manufacturing, medical affairs, health economics. Matched by keyword, so it is approximate; a paper naming two functions counts in both, and most papers name no team (OpenAlex).</div>
       <div class="how-mod"><b>By location.</b> Each office or subsidiary of the 45 big pharma companies (ROR registry). Papers in the last 12 months per location, and how many mention BioRender in the full text (OpenAlex). A paper with authors at two locations counts at both. &ldquo;No sign of use&rdquo; = 20 or more papers and none crediting BioRender.</div>
       <div class="how-mod"><b>Trial pipeline.</b> Every active drug trial the company leads on ClinicalTrials.gov. We sort each into a disease area from its listed conditions (keyword match, so a few land in &ldquo;Other&rdquo;). &ldquo;Due&rdquo; = main results date in the next 12 months.</div>
       <div class="how-mod"><b>Patent inventors.</b> People named on the company&rsquo;s US patent applications filed in the last 3 years (USPTO Open Data Portal, up to 600 filings per name). We check a fixed random sample of 30 against OpenAlex to see who also publishes papers. The match is by first and last name, so it is a guide, not a count.</div>
@@ -3309,6 +3310,9 @@ function drawDrawer(i){
   if(G){
     const gb=[], inChat=`<span class="go">See in chat &#10022;</span>`;
     const PL=G.pipeline, IV=G.inventors;
+    if(G.functions&&(G.functions.list||[]).length){ const FD=G.functions.list.filter(chatFnDark);
+      more.push(["fn","By function",`${G.functions.list.filter(f=>!CHAT_FN_VAGUE.test(f.fn)).length} functions${FD.length?` · ${FD.length} with no sign of use`:""}`]);
+      if(FD.length&&onBR) gb.push({ask:"fn",h:`Functions with no sign of use: <b>${FD.slice().sort((a,b)=>b.papers-a.papers).slice(0,3).map(f=>`${esc(f.fn)}</b> (${nf(f.papers)} papers)`).join(", <b>")}. ${inChat}`}); }
     if(ST){
       more.push(["sites","By location",(onBR&&ST.busy)?`${nf(ST.n)} locations · ${nf(ST.dark)} with no sign of use`:`${nf(ST.n)} locations`]);
       if(ST.dark&&onBR) gb.push({ask:"sites",h:`Locations with no sign of use: <b>${ST.darkList.slice(0,3).map(x=>`${esc(siteNm(x))}</b> (${nf(x.works)} papers)`).join(", <b>")}${ST.dark>3?` and ${ST.dark-3} more`:""}. ${inChat}`});
@@ -4095,6 +4099,17 @@ const CHAT_TOOLS=[
    input_schema:{type:"object",properties:Object.assign({},CHAT_PEOPLE_PROPS,{
      file_name:{type:"string",description:"Short descriptive name without an extension."}
    }),required:["accounts","file_name"]}},
+  {name:"list_company_functions",
+   description:"Where in a pharma company BioRender is and is not credited, by function along the chain: discovery research, translational and preclinical, clinical development and biostatistics, regulatory and drug safety, manufacturing/formulation/CMC, medical affairs, health economics/outcomes/market access. For each company function: papers in the last 12 months, how many credit BioRender, authors, and the teams named on those papers with their own counts. Also returns totals by function across the companies read. Use it for \"where can BioRender expand inside X\", \"which departments / medical affairs groups / labs\", \"which functions never credit it\". Leave companies out for all large pharma.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:Object.assign({},CHAT_GROWTH_PROPS,{
+     function:{type:"string",description:"Part of a function name, e.g. \"medical affairs\", \"discovery\", \"clinical\", \"health economics\", \"manufacturing\", \"regulatory\", \"translational\"."},
+     only_no_sign_of_use:{type:"boolean",description:"Only company functions with 20 or more papers and none crediting BioRender."},
+     limit:{type:"integer",description:"Rows to return, 1 to 30. Default 20."}})}},
+  {name:"make_functions_file",
+   description:"Build a spreadsheet (CSV) of company functions and the teams named on their papers, with papers and BioRender credits, and attach it as a download button. Same filters as list_company_functions.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:Object.assign({},CHAT_GROWTH_PROPS,{function:{type:"string"},only_no_sign_of_use:{type:"boolean"},file_name:{type:"string",description:"Short descriptive name without an extension."}}),required:["file_name"]}},
   {name:"make_sites_file",
    description:"Build a spreadsheet (CSV) of company locations with their papers and BioRender credits, and attach it to your answer as a download button. Same filters as list_company_sites. You get back the row count and the first few rows.",
    eager_input_streaming:true,
@@ -4123,6 +4138,9 @@ Every number, name, date, email and link you give has to come from a lookup resu
 - The named-people lists hold the most active people in each department, so they are shorter than an account's headline counts (an account can show 125 lab heads and have 36 named). When you offer a list or a file of people, quote the number of names a lookup returned, never the headline count.
 - "Never credited BioRender in a paper" is weaker than "has no seat": most users never mention it in a paper. The first time in a conversation that you hand over names of people who have not credited it, add one short line saying BioRender should check them against its own customer records. Say it once, not every time.
 
+Only call someone a lab head when their role field says so. When a list mixes roles, say how many are lab heads.
+When asked how we know a named person uses, would use or needs BioRender: say in one line that public papers cannot show use or seats, then give the evidence of fit for each person from get_people: their role and paper count, whether they are on a co-author's BioRender paper, how many colleagues in their own department credit BioRender (name one), and what their latest paper is. Rank the people by that evidence. Close with one line: BioRender's customer records are the test.
+When asked where BioRender can expand inside a pharma company, or about its departments, labs, medical affairs groups or stages of the chain, call list_company_functions (and get_people for names). Lead with the functions that have many papers and no BioRender credit, name the teams, and say that team names come from affiliation lines.
 When asked why locations or accounts do not use BioRender, what they publish, which departments they have or what they have in common, do not stop at "I don't hold reasons". Call list_company_sites and answer from what it returns: what those locations publish (laboratory-science share, main fields and subfields), the teams named on their papers, their size, and pattern_across_all_locations, which compares locations with no sign of use against those that credit BioRender. Give the figures, say in one line that it is an association in public papers and not a known cause, and end with the locations where missing use is least explained (laboratory-science led, no sign of use).
 Say "location" for a company office or subsidiary, never "site", even where a lookup field is named site. Use the same words the site uses:
 - Reasons to call now: dated, public events. Three kinds: figure mistakes (a diagram corrected after publication, or a paper pulled over an image, last 3 years), trial results due (defined below), and draft papers (preprints not yet in a journal, where figures can still change).
@@ -4358,6 +4376,8 @@ function chatAccount(a){
           no_sign_of_use:(x.works>=20&&!x.br)||undefined, laboratory_science_share:chatPct(chatLabShare(x))||undefined,
           mostly_publishes:x.profile&&(x.profile.subfields||[]).length?x.profile.subfields.slice(0,3).map(f=>f[0]).join(", "):undefined,
           teams_named_on_papers:x.profile&&(x.profile.teams||[]).length?x.profile.teams.slice(0,3).map(f=>f[0]).join("; "):undefined}))},
+      functions:G.functions&&{note:CHAT_FN_NOTE, list:(G.functions.list||[]).map(f=>({function:f.fn, papers:f.papers, papers_crediting_biorender:f.br, authors:f.people,
+          no_sign_of_use:chatFnDark(f)||undefined, teams:(f.teams||[]).slice(0,3).map(t=>t[0]+" ("+t[1]+"/"+t[2]+")").join("; ")||undefined}))},
       pipeline:G.pipeline&&{active_trials:G.pipeline.n, results_due_within_12_months:G.pipeline.due12,
         by_area:(G.pipeline.areas||[]).map(x=>({area:x[0], trials:x[1], phase_2_or_3:x[2], due_within_12_months:x[3]})),
         next_results:(G.pipeline.next||[]).map(t=>({nct:t.nct, title:t.title, phase:t.phase, area:t.area, due:t.due,
@@ -4521,6 +4541,46 @@ async function chatSitesTable(a){
       x.laboratory_science_share||"",j(x.main_fields),j(x.top_subfields),j(x.teams_named_on_papers)]),
     info:{missing:r.missing, unclear:[]}};
 }
+// Company functions (the chain): papers and BioRender credits by the team named on each paper.
+const CHAT_FN_NOTE="A paper is placed by the team named in its authors' affiliation lines at this company, matched by keyword; a paper naming two functions counts in both. Papers that name no team sit under Team not stated. Counts are papers and authors in the last 12 months, not seats. A function has no sign of use when it has 20 or more papers and none credit BioRender. Source: OpenAlex.";
+const CHAT_FN_VAGUE=/not stated/i;
+function chatFnDark(f){ return f.papers>=20 && !f.br && !CHAT_FN_VAGUE.test(f.fn); }
+function chatFnRows(a){
+  const {orgs,missing}=chatGrowthOrgs(a), want=chatLc(a.function), rows=[];
+  const withFn=orgs.filter(i=>i.growth.functions);
+  withFn.forEach(i=>(i.growth.functions.list||[]).forEach(f=>{
+    if(want && !chatLc(f.fn).includes(want)) return;
+    if(a.only_no_sign_of_use && !chatFnDark(f)) return;
+    rows.push({company:i.name, function:f.fn, papers_last_12_months:f.papers, papers_crediting_biorender:f.br, authors:f.people,
+      authors_on_a_biorender_paper:f.br_people, no_sign_of_use:chatFnDark(f)||undefined, teams:f.teams||[]});
+  }));
+  rows.sort((x,y)=>y.papers_last_12_months-x.papers_last_12_months);
+  return {rows, missing, orgs:withFn};
+}
+function chatFnTotals(orgs){
+  const m=new Map();
+  orgs.forEach(i=>(i.growth.functions.list||[]).forEach(f=>{
+    const t=m.get(f.fn)||{function:f.fn, papers:0, papers_crediting_biorender:0, authors:0, companies_with_papers:0, companies_with_no_sign_of_use:0};
+    t.papers+=f.papers; t.papers_crediting_biorender+=f.br; t.authors+=f.people; t.companies_with_papers++; if(chatFnDark(f)) t.companies_with_no_sign_of_use++;
+    m.set(f.fn,t); }));
+  return [...m.values()].map(t=>Object.assign(t,{share_crediting_biorender:t.papers?(Math.round(1000*t.papers_crediting_biorender/t.papers)/10)+"%":null}));
+}
+function chatFunctions(a){
+  const r=chatFnRows(a), limit=Math.max(1,Math.min(30,a.limit||20));
+  const out={total_matching:r.rows.length, returned:Math.min(limit,r.rows.length), companies_read:r.orgs.length,
+    totals_by_function_across_these_companies:chatFnTotals(r.orgs), note:CHAT_FN_NOTE,
+    rows:r.rows.slice(0,limit).map(x=>Object.assign({},x,{teams:x.teams.slice(0,5).map(t=>t[0]+" ("+t[1]+" papers, "+t[2]+" crediting BioRender)")}))};
+  if(r.missing.length) out.no_function_detail_held_for=r.missing;
+  return out;
+}
+async function chatFunctionsTable(a){
+  const r=chatFnRows(a), body=[];
+  r.rows.forEach(x=>{ const use=x.no_sign_of_use?"No sign of use":(x.papers_crediting_biorender?"Credits BioRender":"Too few papers to judge");
+    body.push([x.company,x.function,"(whole function)",x.papers_last_12_months,x.papers_crediting_biorender,x.authors,x.authors_on_a_biorender_paper,use]);
+    x.teams.forEach(t=>body.push([x.company,x.function,t[0],t[1],t[2],"","",""])); });
+  return {head:["Company","Function","Team named on papers","Papers (last 12 months)","Papers crediting BioRender","Authors","Authors on a BioRender paper","Sign of use"],
+    body, info:{missing:r.missing, unclear:[], note:"One row per company function, then one row per team named on two or more papers. "+CHAT_FN_NOTE}};
+}
 async function chatTrialsTable(a){
   const r=chatTrialRows(a);
   return {head:["Company","Results due","Phase","Disease area","Condition","Trial","Link"],
@@ -4540,7 +4600,10 @@ async function chatPeopleRows(a){
     used.push(i.name);
     const push=(d,p,extra)=>rows.push(Object.assign({account:i.name, department:d, name:p.n, unit:p.u, email:p.e,
       orcid:p.o?"https://orcid.org/"+p.o:undefined, papers_last_12_months:p.k, papers_as_lab_head:p.s,
-      latest_paper:p.t, latest_paper_date:p.d, latest_paper_link:chatDoi(p.doi), journal:p.v},extra||{}));
+      role:(p.s||0)>0?"lab head (last author on "+p.s+" paper"+(p.s===1?"":"s")+" in the last 12 months)":"author, not a last author in the last 12 months",
+      latest_paper:p.t, latest_paper_date:p.d, latest_paper_link:chatDoi(p.doi), journal:p.v},
+      list==="already_credit_biorender"?{}:(c=>({colleagues_in_this_department_who_credit_biorender:c.length,
+        for_example:c.length?c.slice(0,2).map(x=>x.n).join(", "):undefined}))((pf.champs||{})[d]||[]), extra||{}));
     if(list==="already_credit_biorender"){
       Object.entries(pf.champs||{}).forEach(([d,arr])=>{ if(dep&&!chatLc(d).includes(dep)) return;
         (arr||[]).forEach(p=>push(d,p,{times_their_paper_was_cited:p.c})); });
@@ -4598,8 +4661,8 @@ async function chatPeopleTable(a){
   return {head, body, info:r};
 }
 const CHAT_FILE_BUILD={make_accounts_file:async a=>chatAccountsTable(a), make_people_file:chatPeopleTable,
-  make_sites_file:chatSitesTable, make_trials_file:chatTrialsTable};
-const CHAT_FILE_NAME={make_accounts_file:"accounts", make_people_file:"people", make_sites_file:"sites", make_trials_file:"trial-results"};
+  make_sites_file:chatSitesTable, make_trials_file:chatTrialsTable, make_functions_file:chatFunctionsTable};
+const CHAT_FILE_NAME={make_accounts_file:"accounts", make_people_file:"people", make_sites_file:"sites", make_trials_file:"trial-results", make_functions_file:"functions"};
 async function chatMakeFile(tool, a){
   const t=await CHAT_FILE_BUILD[tool](a), name=chatFileName(a.file_name, CHAT_FILE_NAME[tool]||"list");
   const out={file_attached:name, rows:t.body.length, columns:t.head,
@@ -4626,12 +4689,14 @@ function chatSaveBlob(text, name){
 const CHAT_RUN={search_accounts:chatSearch, count_accounts:chatCount, get_account:chatAccount, get_people:chatPeople,
   list_just_funded:chatFunded, get_dataset_overview:chatOverview, list_company_sites:chatSites, list_trial_results:chatTrials,
   make_accounts_file:a=>chatMakeFile("make_accounts_file",a), make_people_file:a=>chatMakeFile("make_people_file",a),
-  make_sites_file:a=>chatMakeFile("make_sites_file",a), make_trials_file:a=>chatMakeFile("make_trials_file",a)};
+  make_sites_file:a=>chatMakeFile("make_sites_file",a), make_trials_file:a=>chatMakeFile("make_trials_file",a),
+  make_functions_file:a=>chatMakeFile("make_functions_file",a), list_company_functions:chatFunctions};
 const CHAT_STEP_LABEL={search_accounts:"Searching accounts", count_accounts:"Counting accounts", get_account:"Opening an account",
   get_people:"Finding named people", list_just_funded:"Checking just-funded biotechs", get_dataset_overview:"Checking how the data is built",
   make_accounts_file:"Building a spreadsheet", make_people_file:"Building a contact list",
   list_company_sites:"Reading company locations", list_trial_results:"Reading trial pipelines",
-  make_sites_file:"Building a location list", make_trials_file:"Building a results calendar"};
+  make_sites_file:"Building a location list", make_trials_file:"Building a results calendar",
+  make_functions_file:"Building a function breakdown", list_company_functions:"Reading company functions"};
 
 // Runs one lookup the model asked for. Returns the tool_result block to send back.
 async function chatRunTool(block){
@@ -4898,6 +4963,18 @@ function chatMdPipeline(i){
   out.push("Source: ClinicalTrials.gov primary completion dates. Disease areas are keyword-matched.");
   return out.filter((l,k,a)=>!(l===""&&a[k-1]==="")).join("\n");
 }
+function chatMdFunctions(i){
+  const F=(i.growth||{}).functions; if(!F||!(F.list||[]).length) return "I hold no breakdown by function for "+i.name+".";
+  const dark=F.list.filter(chatFnDark);
+  return ["**"+i.name+": by function**","",
+    chatN(F.papers)+" papers in the last 12 months, "+chatN(F.br)+" crediting BioRender."+(dark.length?" **"+dark.length+" function"+(dark.length===1?"":"s")+"** with 20+ papers show no sign of use.":""),
+    "",
+    chatMdTable(["Function","Papers (12 mo)","Credit BioRender","Authors","Teams named most"],
+      F.list.map(f=>[f.fn, chatN(f.papers), f.br?chatN(f.br):(chatFnDark(f)?"**None**":"0"), chatN(f.people), (f.teams||[]).slice(0,3).map(t=>t[0]+" ("+t[1]+")").join("; ")||"—"])),
+    "",
+    "Placed by the team named in each author's affiliation line. A paper can count in two functions. Not a seat count: verify against customer records. Source: OpenAlex."
+  ].join("\n");
+}
 function chatMdInventors(i){
   const V=(i.growth||{}).inventors;
   if(!V||!V.n) return "I do not hold patent inventors for "+i.name+".";
@@ -4964,6 +5041,7 @@ const CHAT_INSTANT={
   sites:{q:n=>n+": by location", step:"From the location list", md:chatMdSites},
   pipe:{q:n=>n+": trial pipeline", step:"From the trial pipeline", md:chatMdPipeline},
   inv:{q:n=>n+": patent inventors", step:"From patent filings", md:chatMdInventors},
+  fn:{q:n=>n+": by function", step:"From teams named on papers", md:chatMdFunctions},
   records:{q:n=>n+": all records", step:"From the account's records", md:chatMdRecords},
   calendar:{q:()=>"Trial results due next, pharma accounts in my list", step:"From the trial pipelines", md:chatMdCalendar}
 };

@@ -249,3 +249,59 @@ Three ways to grow inside a pharma account that do not depend on its staff publi
   "Trial pipeline" and "Patent inventors".
 
 Run: `fetch_pharma_growth.py`, then `build.py`, `build_web.py`.
+
+## Ask the data — chat window (added)
+
+The **✦ Ask the data** button in the header opens a chat window for talking to
+the dataset in plain English ("who should I call this week?", "build a call
+plan for Pfizer", "make me a spreadsheet of lab heads with emails").
+
+- **No setup for visitors.** Questions go through the shared relay (see
+  below), so nobody enters a key and there is no settings button. If
+  `CHAT_RELAY_URL` in `web/app.html` is emptied, the chat falls back to asking
+  each person for their own Anthropic API key.
+- **The model never receives the whole dataset.** It gets a menu of lookups
+  that run in the page over the data already loaded (`CHAT_TOOLS` in
+  `web/app.html`: `search_accounts`, `count_accounts`, `get_account`,
+  `get_people`, `list_just_funded`, `get_dataset_overview`) and only the rows
+  it asks for are sent. Answers must come from those rows, and use the site's
+  own terms (reasons to call now, lab heads never credited, easy first calls,
+  dollars a year).
+- **Files.** `make_accounts_file` and `make_people_file` build a CSV in the
+  page and show it as a download button under the answer. Every table in an
+  answer also has a "Download table" button, and every answer a "Copy" button
+  (tables paste into a spreadsheet or an email as tables).
+- **Saved chats.** Conversations are kept in the browser's local storage (the
+  last 40) under the "Chats" button and the most recent one reopens on the
+  next visit. They are not synced between devices.
+- **Layout.** On a computer the chat is the standing right-hand panel, open
+  from the start. Clicking a target opens its account panel as an extension of
+  the target list on the left, against the list's right edge (it opens over
+  the chat when the window is too narrow for both). Drag the chat's left edge
+  to change its width; the arrow button switches to a large view. On a phone
+  the chat opens full screen from the header button.
+- **Model.** Claude Haiku 5.5 (the only one the relay allows).
+- **`web/vendor/anthropic-sdk.js`** is the official `@anthropic-ai/sdk`
+  (v1.22.0) bundled into one file with esbuild, loaded the first time a
+  question is sent. To rebuild it: `npm i @anthropic-ai/sdk esbuild`, write
+  `import Anthropic from "@anthropic-ai/sdk"; export default Anthropic;` to
+  `e.js`, then `npx esbuild e.js --bundle --minify --format=iife
+  --global-name=__AnthropicSDK --platform=browser --outfile=web/vendor/anthropic-sdk.js`.
+- **Sharing with people who have no key.** `relay/worker.js` is a Cloudflare
+  Worker that holds one Anthropic key (the `ANTHROPIC_API_KEY` secret) and
+  forwards chat questions to Anthropic. Its address is set in
+  `CHAT_RELAY_URL` in `web/app.html`, so anyone who opens the site can use the
+  chat with no setup. The relay only accepts requests from the site's origin
+  (`ALLOWED_ORIGINS`), only runs the models in `ALLOWED_MODELS` (Claude Haiku
+  5.5 by default), and never sends the key to the browser. It does not count
+  spending: cap that with a monthly spend limit on the key's workspace in the
+  Claude Console. Setting an `ACCESS_CODE` secret on the Worker makes the chat
+  ask each visitor for that code.
+- **Logging.** The chat labels each question with `CHAT_TOOL_NAME` and a
+  per-conversation id. The relay writes one usage line per request to the
+  Worker's logs (tool, tokens, estimated cost) and, when a D1 database is
+  bound to it as `CHAT_DB`, saves each question, the lookups asked for, and
+  the answer to a `chat_log` table. The chat window tells visitors that
+  questions are recorded. `relay/COWORK-HANDOFF.md` has the Cloudflare setup
+  steps and the queries for reading the logs. `<worker address>/health` shows
+  how the relay is set up without revealing any secret.

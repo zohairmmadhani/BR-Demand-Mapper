@@ -725,16 +725,17 @@ header .hrow{display:flex;align-items:center;gap:12px;padding:0 16px;height:52px
 .ribbon{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:8px 16px;
   border-top:1px solid var(--border);background:var(--panel-solid)}
 .rb-search{position:relative;flex:0 1 230px;min-width:150px;max-width:250px}
-.rb-grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rb-grp{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}
 .rb-ramp{width:84px;height:8px;border-radius:5px;background:linear-gradient(90deg,#2563eb,#807896,#dc2626);flex:none}
 .rb-lab{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-faint)}
-.ribbon .lg-shapes{display:flex;gap:4px 12px;margin:0}
+.ribbon .lg-shapes{display:flex;gap:4px 12px;margin:0;white-space:nowrap}
 .ribbon .lg-size{margin:0;font-size:11px;color:var(--ink-faint)}
 .ribbon .lg-filters{margin:0}
 .rb-sep{width:1px;align-self:stretch;min-height:20px;background:var(--border)}
 .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
   display:grid;place-items:center;color:#fff;font-weight:700;font-family:"Space Grotesk";box-shadow:0 2px 10px rgba(8,145,178,.5)}
-header h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.2px}
+header h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+@media (min-width:641px){header h1{flex:none}}
 header .tag{font-size:12.5px;color:var(--ink-faint);font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:1px}
 header .spacer{flex:1}
 .tabs{display:flex;gap:2px;margin-left:14px;background:var(--chip);border:1px solid var(--border);border-radius:9px;padding:2px}
@@ -802,7 +803,10 @@ body.datamode #legend,body.datamode #drawer{display:none!important}
 .dvpop .popn{color:var(--ink-faint);font-size:12px}
 .dv-tier{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .modterm{cursor:default;border-bottom:1px dotted currentColor}
-header .count{font-size:14px;color:var(--ink-soft);background:none;border:none;font-family:inherit;padding:6px 8px;border-radius:9px;white-space:nowrap}
+header .count{font-size:14px;color:var(--ink-soft);background:none;border:none;font-family:inherit;padding:6px 8px;border-radius:9px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+header .iconbtn,header .logo{flex:none;white-space:nowrap}
+@media (max-width:1180px){header .count .c-x{display:none}}
+@media (max-width:960px){header .count{display:none}}
 header .count:hover{background:var(--chip)}
 header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .count-i{color:var(--ink-faint);margin-left:3px}
@@ -1912,10 +1916,19 @@ body.chat-over #drawer{z-index:670}
 @keyframes chatPulse{50%{opacity:.25}}
 .chat-note{font-size:12.5px;color:var(--ink-soft);background:var(--chip);border-radius:10px;padding:8px 11px}
 .chat-note.err{color:var(--bad);border:1px solid var(--bad);background:none}
-.chat-welcome{margin:auto 0;padding:6px 2px 10px}
+.chat-welcome{margin:0;padding:4px 2px 10px}
 .chat-hello{font-family:Georgia,"Times New Roman",serif;font-size:25px;line-height:1.2;margin-bottom:6px;color:var(--ink)}
 .chat-sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:14px}
-.chat-starters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.chat-starters{display:flex;flex-direction:column;gap:8px}
+.chat-starters button{display:block;width:100%}
+.chat-grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-faint);margin:14px 0 7px}
+#chatCtx{display:none;flex:none;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 14px 0;font-size:12.5px;color:var(--ink-soft)}
+#chatCtx.on{display:flex}
+#chatCtx b{color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chatCtx button{border:1px solid var(--border);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+#chatCtx button:hover{border-color:var(--accent)}
+.dw-ask{margin-top:10px;width:100%;border:1px solid var(--accent);background:none;color:var(--accent-2);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.dw-ask:hover{background:var(--chip)}
 .chat-starters button{background:var(--chip);border:1px solid var(--border);color:var(--ink);border-radius:12px;
   padding:10px 12px;cursor:pointer;text-align:left;font:inherit}
 .chat-starters button b{display:block;font-size:13px;margin-bottom:2px}
@@ -1978,11 +1991,11 @@ body.chat-over #drawer{z-index:670}
     <div class="logo">◆</div>
     <h1>Demand Signal Mapper</h1>
     <div class="spacer"></div>
-    <div class="count" id="countBtn" title="Counts follow the filters on the left. Reasons to call now = published figure mistakes (last 3 years), trial results due within 18 months, and draft papers (preprints) not yet in a journal. Lab heads = people whose name is last on their papers, in departments here that barely use BioRender, with no paper of theirs crediting it (last 12 months). Warm = people who have a BioRender figure in their paper that a co-author elsewhere made."><b id="shownCount">0</b> accounts &middot; <b id="evTotal">&mdash;</b> reasons to call now &middot; <b id="headsTotal">&mdash;</b> lab heads who never credited BioRender &middot; <b id="warmTotal">&mdash;</b> easy first calls<span id="oppTotal" style="display:none"></span></div>
+    <div class="count" id="countBtn" title="Counts follow the filters on the left. Reasons to call now = published figure mistakes (last 3 years), trial results due within 18 months, and draft papers (preprints) not yet in a journal. Lab heads = people whose name is last on their papers, in departments here that barely use BioRender, with no paper of theirs crediting it (last 12 months). Warm = people who have a BioRender figure in their paper that a co-author elsewhere made."><b id="shownCount">0</b> accounts &middot; <b id="evTotal">&mdash;</b> reasons to call<span class="c-x"> &middot; <b id="headsTotal">&mdash;</b> lab heads to reach &middot; <b id="warmTotal">&mdash;</b> easy first calls</span><span id="oppTotal" style="display:none"></span></div>
     <button class="iconbtn" id="findBtn" title="The things on this map that BioRender cannot see in its own data" style="border-color:var(--accent);color:var(--accent-2);font-weight:800">&#9733; <span class="btn-txt">What&rsquo;s new here</span><span class="m-txt">New</span></button>
     <button class="iconbtn" id="chatBtn" title="Ask questions about the accounts in plain English" style="border-color:var(--accent);color:var(--accent-2);font-weight:800">&#10022; <span class="btn-txt">Ask the data</span><span class="m-txt">Ask</span></button>
     <button class="iconbtn" id="exportBtn" title="Every account as a spreadsheet">↓ CSV</button>
-    <button class="iconbtn" id="srcBtn" title="Dated sources & how we score demand">ⓘ <span class="btn-txt">Where this comes from</span></button>
+    <button class="iconbtn" id="srcBtn" title="Where every number comes from, with dates">ⓘ <span class="btn-txt">Sources</span></button>
   </div>
   <!-- TOP RIBBON: search · legend key · tier toggles (pulled out of the left rail) -->
   <div class="ribbon">
@@ -1991,7 +2004,7 @@ body.chat-over #drawer{z-index:670}
       <div class="searchres" id="railSearchWrap"><div class="sres" id="railSearchRes"></div></div>
     </div>
     <div class="rb-grp" title="Dot colour &amp; size run low → high with the seat-expansion $ opportunity">
-      <span class="rb-lab">fewer</span><div class="rb-ramp"></div><span class="rb-lab">more</span>
+      <span class="rb-lab">fewer</span><div class="rb-ramp"></div><span class="rb-lab">more people not on BioRender yet</span>
     </div>
     <div class="rb-sep"></div>
     <div class="lg-shapes" title="Click an entity type to hide or show it on the map">
@@ -2000,7 +2013,6 @@ body.chat-over #drawer{z-index:670}
       <span data-shape="triangle"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 11 L1 11 Z"/></svg>Hospital</span>
       <span data-shape="diamond"><svg width="13" height="13" viewBox="0 0 13 13" fill="var(--ink-soft)"><path d="M6.5 1 L12 6.5 L6.5 12 L1 6.5 Z"/></svg>Gov / Inst</span>
     </div>
-    <div class="lg-size">bigger, redder dot = more people there not using BioRender yet</div>
     <div class="rb-sep"></div>
     <div class="lg-filters">
       <label class="lg-toggle" title="Top third by expansion $ in view"><input type="checkbox" id="tgHot" checked> Big</label>
@@ -2071,8 +2083,8 @@ body.chat-over #drawer{z-index:670}
 <div id="srcModal">
   <div class="box card">
     <button class="dw-close" id="srcModalClose" style="position:sticky;float:right;top:0">✕</button>
-    <h2>Sources &amp; methodology</h2>
-    <div class="how-h" style="padding-top:2px">How we read demand signals <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint)">— context for the pitch, not a ranking score</span></div>
+    <h2>Where this comes from</h2>
+    <div class="how-h" style="padding-top:2px">What counts</div>
     <div class="how-body" id="howBody"></div>
     <div class="how-h" style="margin-top:18px">Names, emails and &ldquo;who made the figure&rdquo;</div>
     <div class="how-body">
@@ -2167,6 +2179,7 @@ body.chat-over #drawer{z-index:670}
     <div class="chat-small">The key is kept only in this browser on this device. It is sent to Anthropic with each question and nowhere else. Anyone who uses this browser profile can use it, so remove it on a shared computer.</div>
   </div>
   <div id="chatLog"></div>
+  <div id="chatCtx"></div>
   <form class="chat-form" id="chatForm">
     <textarea id="chatInput" rows="1" placeholder="Ask the data anything…"></textarea>
     <button type="submit" id="chatSend" title="Send">&uarr;</button>
@@ -19304,10 +19317,11 @@ function drawDrawer(i){
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
       <div class="badges">${brBadge}${flagChips}</div>
       ${headStats}
+      <button type="button" class="dw-ask" onclick="chatAskAbout()">&#10022; Ask the data about this account</button>
     </div>
     ${foldSec(tldrHtml,"the main points",true)}
-    ${foldSec(chartHtml,"which departments have it, which do not",true)}
-    ${foldSec(evHtml,evHint,false)}
+    ${foldSec(evHtml,evHint,true)}
+    ${foldSec(chartHtml,"which departments have it, which do not",false)}
     ${foldSec(deptHtml,deptHint,true)}
     ${foldSec(sitesHtml,sitesHint,false)}
     ${foldSec(pipeHtml,pipeHint,false)}
@@ -19632,7 +19646,7 @@ function fillHowCard(){
   const modNote=`<div class="how-mod"><b>Complex modalities</b> = hard-to-draw new drug classes: bispecifics, ADCs, CAR-T / cell therapies, CRISPR / gene editing, radiopharma / PROTAC degraders. <span class="how-modsrc">Pharma&rsquo;s standard &ldquo;new modalities&rdquo; list (BCG, IQVIA) &mdash; no stock art exists.</span></div>`;
   const strictNote=`<div class="how-mod how-strict"><b>Counted strictly.</b> A <b>figure correction</b> is only a BioRender-fixable schematic / diagram / pathway fix &mdash; blots, photos &amp; data-chart fixes don&rsquo;t count (they&rsquo;re &ldquo;other&rdquo;). A <b>retraction</b> counts only when it&rsquo;s an image-duplication / figure problem. Same definition everywhere in the panel.</div>`;
   document.getElementById("howBody").innerHTML=
-    `<ul class="how-list">${bullets}</ul>${modNote}${strictNote}`;
+    `${strictNote}${modNote}`;
 }
 
 /* ===================================================================
@@ -20503,18 +20517,39 @@ const CHAT_STARTERS=[
    "Give me the 10 accounts with the strongest reasons to call right now. For each one say what the reason is and when, and name one person to contact with their email where I have one."],
   ["Pharma with trial results coming","Companies with readouts due and no sign of BioRender use",
    "Which pharma and biotech companies have the most trial results due and show no sign of using BioRender? Show the next result date for each and who to contact."],
-  ["Build a call plan for one account","Why now, where to start, who to email",
-   "Build me a call plan for Pfizer: why now, which departments to start in, and five named people to contact with emails and their latest paper."],
+  ["Where is the most room to grow?","Accounts already on BioRender with the most people still not using it",
+   "Which accounts already use BioRender but have the most dollars a year still open? Show the top 10 with the departments to start in."],
   ["Contact list I can take away","A spreadsheet of lab heads with public emails",
    "Make me a spreadsheet of lab heads who have never credited BioRender and have a public email, across the 10 Enterprise accounts with the most lab heads."],
+  ["Easy first calls","People whose paper already has a BioRender figure a co-author made",
+   "Which 10 accounts have the most easy first calls? For the top one, list the people with their email where I have one."],
   ["Who just raised money?","Newly funded private biotechs, with the filing link",
    "Which private biotechs raised money most recently? List the newest 12 with the amount, the date and the filing link."]
 ];
+// Questions about whichever account is open in the panel on the left.
+const CHAT_ABOUT=[
+  ["Call plan","Build me a call plan for {n}: why now, which departments to start in, and five named people to contact with emails and their latest paper."],
+  ["Who to contact","Who should I contact at {n}? List the lab heads who have never credited BioRender and the easy first calls, with emails where I have them."],
+  ["Why now","What are the reasons to call {n} right now? Give each one with its date and source link."],
+  ["Contacts as a file","Make me a spreadsheet of everyone I can contact at {n}."]
+];
+function chatSelOrg(){ try{ return (typeof selected!=="undefined" && selected) ? INST.find(i=>i.ror_id===selected)||null : null; }catch(e){ return null; } }
+function chatPaintCtx(){
+  const el=document.getElementById("chatCtx"); if(!el) return;
+  const d=document.getElementById("drawer"), i=(d&&d.classList.contains("open"))?chatSelOrg():null;
+  const key=i?i.ror_id:""; if(el.dataset.k===key) return; el.dataset.k=key;
+  el.innerHTML=""; el.classList.toggle("on",!!i); if(!i) return;
+  const lab=document.createElement("span"); lab.innerHTML="About <b>"+esc(i.name)+"</b>:"; el.appendChild(lab);
+  CHAT_ABOUT.forEach(([t,q])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=t;
+    b.onclick=()=>chatAsk(q.replace("{n}",i.name)); el.appendChild(b); });
+}
+function chatAskAbout(){ chatOpen(); chatPaintCtx(); const t=document.getElementById("chatInput"); if(t && !chatPhone()) t.focus(); }
 function chatWelcome(){
   chatLogEl().innerHTML="";
   const d=chatAdd("chat-welcome",'<div class="chat-hello">What do you want to know?</div>'+
     '<div class="chat-sub">Ask in plain English. I answer from the data behind this map: '+INST.length.toLocaleString()+
-    ' organisations, the people in them, and the dated reasons to call.</div>');
+    ' organisations, the people in them, and the dated reasons to call. Open an account on the map to ask about it directly.</div>'+
+    '<div class="chat-grp">Good places to start</div>');
   const chips=document.createElement("div"); chips.className="chat-starters";
   CHAT_STARTERS.forEach(([title,sub,q])=>{
     const b=document.createElement("button"); b.type="button";
@@ -20522,7 +20557,7 @@ function chatWelcome(){
     b.onclick=()=>chatAsk(q); chips.appendChild(b);
   });
   d.appendChild(chips);
-  if(chatViaRelay()){ const s=document.createElement("div"); s.className="chat-small"; s.textContent="Questions and answers in this chat are recorded to help improve the tool."; d.appendChild(s); }
+  if(chatViaRelay()){ const s=document.createElement("div"); s.className="chat-small"; s.style.marginTop="12px"; s.textContent="Questions and answers in this chat are recorded to help improve the tool."; d.appendChild(s); }
 }
 
 /* ---------- saved conversations (kept in this browser) ---------- */
@@ -20780,7 +20815,9 @@ function initChat(){
   else $("chatGear").onclick=()=>$("chatPanel").classList.contains("setup")&&chatKey()?chatHideSetup():chatShowSetup();
   $("chatBtn").onclick=()=>$("chatPanel").classList.contains("open")?chatClose():chatOpen();
   $("chatClose").onclick=chatClose;
-  new MutationObserver(chatDock).observe($("drawer"),{attributes:true,attributeFilter:["class","style"]});
+  new MutationObserver(()=>{ chatDock(); chatPaintCtx(); }).observe($("drawer"),{attributes:true,attributeFilter:["class","style"]});
+  new MutationObserver(chatPaintCtx).observe($("drawerInner"),{childList:true});
+  chatPaintCtx();
   window.addEventListener("resize",()=>{ chatApplySize(); chatDock(); });
   if(window.ResizeObserver) new ResizeObserver(chatDock).observe($("rail"));
   chatDock();

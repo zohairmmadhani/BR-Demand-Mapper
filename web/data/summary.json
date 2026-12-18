@@ -6,7 +6,7 @@
     "months": 36
   },
   "totals": {
-    "institutions": 1189,
+    "institutions": 1150,
     "trigger_events": 19267,
     "attributed": 18329,
     "unattributed": 938,
@@ -18,29 +18,29 @@
       "in_press": 0,
       "patents": 0
     },
-    "opportunity_size_usd": 471548294
+    "opportunity_size_usd": 471359924
   },
   "tiers": [
     {
       "name": "Hot",
       "min_fit": 75,
       "blurb": "Act now — multiple fresh visual triggers, fundable.",
-      "count": 296,
-      "opportunity_size_usd": 218359525
+      "count": 288,
+      "opportunity_size_usd": 225402012
     },
     {
       "name": "Warm",
       "min_fit": 45,
       "blurb": "Solid lead — a real, recent reason to reach out.",
-      "count": 124,
-      "opportunity_size_usd": 40187764
+      "count": 74,
+      "opportunity_size_usd": 27830554
     },
     {
       "name": "Cold",
       "min_fit": 0,
       "blurb": "Low priority for Full-Serve right now.",
-      "count": 769,
-      "opportunity_size_usd": 213001005
+      "count": 788,
+      "opportunity_size_usd": 218127358
     }
   ],
   "segment_stats": {

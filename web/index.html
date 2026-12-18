@@ -4017,7 +4017,8 @@ const CHAT_GROWTH_PROPS={
 const CHAT_SITE_PROPS=Object.assign({},CHAT_GROWTH_PROPS,{
   countries:{type:"array",items:{type:"string"},description:"Country of the location, e.g. \"Germany\", \"United Kingdom\" or a two-letter code."},
   only_no_sign_of_use:{type:"boolean",description:"Only locations with 20 or more papers in the last 12 months and none crediting BioRender."},
-  min_papers:{type:"integer",description:"Smallest number of papers in the last 12 months."}
+  min_papers:{type:"integer",description:"Smallest number of papers in the last 12 months."},
+  laboratory_science_led:{type:"boolean",description:"Only locations where 40% or more of the papers are laboratory science. Combine with only_no_sign_of_use for the locations where missing use is least explained by what they publish."}
 });
 const CHAT_TRIAL_PROPS=Object.assign({},CHAT_GROWTH_PROPS,{
   area:{type:"string",description:"Disease-area keyword, e.g. \"oncology\", \"neuro\", \"vaccines\", \"metabolic\"."},
@@ -4058,9 +4059,9 @@ const CHAT_TOOLS=[
      limit:{type:"integer",description:"People to return, 1 to 40. Default 12."}
    }),required:["accounts"]}},
   {name:"list_company_sites",
-   description:"List the individual locations (country offices, subsidiaries) of the large pharma companies, each with its papers in the last 12 months and how many of them credit BioRender. This is how to answer \"which locations are not using it\", across companies or inside one. A location has no sign of use when it published 20 or more papers and none credit BioRender. Sorted by papers, most first. For more than about 20 rows use make_sites_file.",
+   description:"List the individual locations (country offices, subsidiaries) of the large pharma companies, each with its papers in the last 12 months and how many of them credit BioRender. This is how to answer \"which locations are not using it\", across companies or inside one. A location has no sign of use when it published 20 or more papers and none credit BioRender. Each location with 20 or more papers also carries what it publishes: the share of papers in laboratory science, its main fields and subfields, and the teams named on its papers. The result also carries pattern_across_all_locations, which compares locations with no sign of use against those that credit BioRender. Use it for \"why\", \"what do they publish\", \"which departments\" and \"what do they have in common\" questions about locations. Sorted by papers, most first. For more than about 20 rows use make_sites_file.",
    eager_input_streaming:true,
-   input_schema:{type:"object",properties:Object.assign({},CHAT_SITE_PROPS,{limit:{type:"integer",description:"Rows to return, 1 to 40. Default 15."}})}},
+   input_schema:{type:"object",properties:Object.assign({},CHAT_SITE_PROPS,{limit:{type:"integer",description:"Rows to return, 1 to 25. Default 15."}})}},
   {name:"list_trial_results",
    description:"List the next clinical trial results at the large pharma companies, soonest first: trial title, phase, disease area, the date main results are due and the ClinicalTrials.gov link, plus complete per-company totals. I hold every result due in the next 12 months for each company. Use it for \"whose results are due next\" and for a results calendar. For a long calendar use make_trials_file.",
    eager_input_streaming:true,
@@ -4117,6 +4118,7 @@ Every number, name, date, email and link you give has to come from a lookup resu
 - The named-people lists hold the most active people in each department, so they are shorter than an account's headline counts (an account can show 125 lab heads and have 36 named). When you offer a list or a file of people, quote the number of names a lookup returned, never the headline count.
 - "Never credited BioRender in a paper" is weaker than "has no seat": most users never mention it in a paper. The first time in a conversation that you hand over names of people who have not credited it, add one short line saying BioRender should check them against its own customer records. Say it once, not every time.
 
+When asked why locations or accounts do not use BioRender, what they publish, which departments they have or what they have in common, do not stop at "I don't hold reasons". Call list_company_sites and answer from what it returns: what those locations publish (laboratory-science share, main fields and subfields), the teams named on their papers, their size, and pattern_across_all_locations, which compares locations with no sign of use against those that credit BioRender. Give the figures, say in one line that it is an association in public papers and not a known cause, and end with the locations where missing use is least explained (laboratory-science led, no sign of use).
 Say "location" for a company office or subsidiary, never "site", even where a lookup field is named site. Use the same words the site uses:
 - Reasons to call now: dated, public events. Three kinds: figure mistakes (a diagram corrected after publication, or a paper pulled over an image, last 3 years), trial results due (defined below), and draft papers (preprints not yet in a journal, where figures can still change).
 - Lab heads never credited: people who sign papers as the senior author, in departments that barely use BioRender, with no paper of theirs crediting it in the last 12 months. They are the decision makers.
@@ -4348,7 +4350,9 @@ function chatAccount(a){
       sites:G.sites&&{count:G.sites.n, with_a_biorender_credit:G.sites.with_br,
         busy_sites:(G.sites.list||[]).filter(x=>x.works>=20).length, busy_sites_with_no_sign_of_use:(G.sites.list||[]).filter(x=>x.works>=20&&!x.br).length,
         list:(G.sites.list||[]).map(x=>({name:x.name, city:x.city, country:x.country, papers:x.works, papers_crediting_biorender:x.br||0,
-          no_sign_of_use:(x.works>=20&&!x.br)||undefined}))},
+          no_sign_of_use:(x.works>=20&&!x.br)||undefined, laboratory_science_share:chatPct(chatLabShare(x))||undefined,
+          mostly_publishes:x.profile&&(x.profile.subfields||[]).length?x.profile.subfields.slice(0,3).map(f=>f[0]).join(", "):undefined,
+          teams_named_on_papers:x.profile&&(x.profile.teams||[]).length?x.profile.teams.slice(0,3).map(f=>f[0]).join("; "):undefined}))},
       pipeline:G.pipeline&&{active_trials:G.pipeline.n, results_due_within_12_months:G.pipeline.due12,
         by_area:(G.pipeline.areas||[]).map(x=>({area:x[0], trials:x[1], phase_2_or_3:x[2], due_within_12_months:x[3]})),
         next_results:(G.pipeline.next||[]).map(t=>({nct:t.nct, title:t.title, phase:t.phase, area:t.area, due:t.due,
@@ -4428,6 +4432,28 @@ function chatGrowthOrgs(a){
   orgs.forEach(chatSeen);
   return {orgs, missing};
 }
+// What a location publishes (OpenAlex fields of its papers, last 12 months).
+function chatLabShare(x){ const p=x&&x.profile; return p&&p.topics_n ? p.lab/p.topics_n : null; }
+function chatPct(v){ return v==null?null:Math.round(v*100)+"%"; }
+function chatSiteMix(x){ const p=x.profile; if(!p) return {};
+  return {laboratory_science_share:chatPct(chatLabShare(x)),
+    main_fields:(p.fields||[]).slice(0,3).map(f=>f[0]+" ("+f[1]+")"), top_subfields:(p.subfields||[]).slice(0,4).map(f=>f[0]+" ("+f[1]+")"),
+    teams_named_on_papers:(p.teams||[]).slice(0,5).map(f=>f[0]+" ("+f[1]+")")}; }
+// The pattern across every profiled location, computed from the data each time.
+function chatSitePattern(){
+  const all=[]; INST.forEach(i=>(((i.growth||{}).sites||{}).list||[]).forEach(x=>{ if(x.works>=20&&chatLabShare(x)!=null) all.push({i,x,s:chatLabShare(x)}); }));
+  if(!all.length) return null;
+  const med=a=>{ a=a.slice().sort((x,y)=>x-y); const n=a.length; return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):null; };
+  const dark=all.filter(r=>!r.x.br), lit=all.filter(r=>r.x.br);
+  const band=(lo,hi)=>{ const g=all.filter(r=>r.s>=lo&&r.s<hi); return {locations:g.length, credit_biorender:g.filter(r=>r.x.br).length}; };
+  const targets=dark.filter(r=>r.s>=0.4).sort((a,b)=>b.x.works-a.x.works);
+  return {locations_profiled:all.length,
+    median_laboratory_science_share:{no_sign_of_use:chatPct(med(dark.map(r=>r.s))), credit_biorender:chatPct(med(lit.map(r=>r.s)))},
+    by_laboratory_science_share:{"under 20%":band(0,0.2), "20% to 40%":band(0.2,0.4), "40% or more":band(0.4,9)},
+    under_50_papers:{no_sign_of_use:dark.filter(r=>r.x.works<50).length+" of "+dark.length, credit_biorender:lit.filter(r=>r.x.works<50).length+" of "+lit.length},
+    no_sign_of_use_but_laboratory_science_led:{count:targets.length, largest:targets.slice(0,8).map(r=>r.i.name+": "+r.x.name+" ("+r.x.works+" papers, "+chatPct(r.s)+" laboratory science)")},
+    how_to_read:"Laboratory science = papers whose OpenAlex field is biochemistry/genetics/molecular biology, immunology and microbiology, neuroscience, pharmacology, agricultural and biological sciences, chemistry, chemical engineering or materials science: our grouping, the fields whose papers usually carry drawn figures. Everything else (mostly clinical medicine, epidemiology, health economics) counts as clinical and other. This is an association in public papers, not a known cause: I hold no procurement or policy data. The locations with no sign of use that are laboratory-science led are the ones where missing use is least explained by what they publish."};
+}
 function chatSiteRows(a){
   const {orgs,missing}=chatGrowthOrgs(a);
   const cc={uk:"united kingdom", usa:"united states"}; INST.forEach(i=>{ if(i.country_code) cc[chatLc(i.country_code)]=chatLc(i.country); });
@@ -4437,18 +4463,20 @@ function chatSiteRows(a){
     if(cs.length && !cs.includes(chatLc(x.country))) return;
     if(a.only_no_sign_of_use && !dark) return;
     if(a.min_papers!=null && (x.works||0)<a.min_papers) return;
-    rows.push({company:i.name, site:x.name, city:x.city, country:x.country, papers_last_12_months:x.works||0,
-      papers_crediting_biorender:x.br||0, no_sign_of_use:dark});
+    if(a.laboratory_science_led && !(chatLabShare(x)>=0.4)) return;
+    rows.push(Object.assign({company:i.name, site:x.name, city:x.city, country:x.country, papers_last_12_months:x.works||0,
+      papers_crediting_biorender:x.br||0, no_sign_of_use:dark}, chatSiteMix(x)));
   }));
   rows.sort((x,y)=>y.papers_last_12_months-x.papers_last_12_months);
   return {rows, missing, companies:orgs.length};
 }
 function chatSites(a){
-  const r=chatSiteRows(a), limit=Math.max(1,Math.min(40,a.limit||15));
+  const r=chatSiteRows(a), limit=Math.max(1,Math.min(25,a.limit||15));
   const out={total_matching:r.rows.length, returned:Math.min(limit,r.rows.length), companies_read:r.companies,
     of_which_no_sign_of_use:r.rows.filter(x=>x.no_sign_of_use).length,
     note:"No sign of use = 20 or more papers in the last 12 months and none crediting BioRender. Smaller locations are listed but not judged. A paper with authors at two locations counts at both. Sorted by papers, most first.",
-    sites:r.rows.slice(0,limit)};
+    sites:r.rows.slice(0,limit),
+    pattern_across_all_locations:chatSitePattern()};
   if(r.missing.length) out.no_site_detail_held_for=r.missing;
   return out;
 }
@@ -4481,9 +4509,11 @@ function chatTrials(a){
 }
 async function chatSitesTable(a){
   const r=chatSiteRows(a);
-  return {head:["Company","Location","City","Country","Papers (last 12 months)","Papers crediting BioRender","Sign of use"],
+  const j=v=>(v||[]).join("; ");
+  return {head:["Company","Location","City","Country","Papers (last 12 months)","Papers crediting BioRender","Sign of use","Laboratory-science share of papers","Main fields (papers)","Top subfields (papers)","Teams named on papers (papers)"],
     body:r.rows.map(x=>[x.company,x.site,x.city,x.country,x.papers_last_12_months,x.papers_crediting_biorender,
-      x.no_sign_of_use?"No sign of use":(x.papers_crediting_biorender?"Credits BioRender":"Too few papers to judge")]),
+      x.no_sign_of_use?"No sign of use":(x.papers_crediting_biorender?"Credits BioRender":"Too few papers to judge"),
+      x.laboratory_science_share||"",j(x.main_fields),j(x.top_subfields),j(x.teams_named_on_papers)]),
     info:{missing:r.missing, unclear:[]}};
 }
 async function chatTrialsTable(a){
@@ -4595,7 +4625,7 @@ const CHAT_RUN={search_accounts:chatSearch, count_accounts:chatCount, get_accoun
 const CHAT_STEP_LABEL={search_accounts:"Searching accounts", count_accounts:"Counting accounts", get_account:"Opening an account",
   get_people:"Finding named people", list_just_funded:"Checking just-funded biotechs", get_dataset_overview:"Checking how the data is built",
   make_accounts_file:"Building a spreadsheet", make_people_file:"Building a contact list",
-  list_company_sites:"Reading company sites", list_trial_results:"Reading trial pipelines",
+  list_company_sites:"Reading company locations", list_trial_results:"Reading trial pipelines",
   make_sites_file:"Building a location list", make_trials_file:"Building a results calendar"};
 
 // Runs one lookup the model asked for. Returns the tool_result block to send back.
@@ -4840,8 +4870,11 @@ function chatMdSites(i){
     S.busy ? "**"+S.dark+" of "+S.busy+" locations** with 20+ papers show no sign of BioRender use. "+S.n+" locations in all."
            : "None of the "+S.n+" locations published 20+ papers, so none is assessed.",
     "",
-    chatMdTable(["Location","Papers (12 mo)","Credit BioRender","Use"],
-      rows.map(x=>[chatSiteLabel(x,i), chatN(x.works), chatN(x.br), x.br?"Yes":(x.works>=20?"**None**":"—")])),
+    chatMdTable(["Location","Papers (12 mo)","Credit BioRender","Use","Mostly publishes","Lab science"],
+      rows.map(x=>[chatSiteLabel(x,i), chatN(x.works), chatN(x.br), x.br?"Yes":(x.works>=20?"**None**":"—"),
+        x.profile&&(x.profile.subfields||[]).length?x.profile.subfields.slice(0,2).map(f=>f[0]).join(", "):"—", chatPct(chatLabShare(x))||"—"])),
+    "",
+    "Lab science = share of papers in laboratory-science fields (OpenAlex), where drawn figures are most common.",
     "",
     "No paper credit is not proof of no seats: verify against customer records. Sources: ROR, OpenAlex."
   ].join("\n");

@@ -1187,17 +1187,22 @@ details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,
 /* ===================================================================
    Chat window ("Ask the data")
 =================================================================== */
-#chatPanel{position:fixed;right:14px;bottom:14px;width:460px;max-width:calc(100vw - 28px);
-  height:min(680px,calc(100vh - var(--hdrh,96px) - 28px));max-height:calc(100vh - var(--hdrh,96px) - 16px);z-index:660;display:none;flex-direction:column;
+/* The chat is the standing right-hand panel. The account panel (#drawer) opens as an
+   extension on its left edge; --chatw carries the chat's width to it. */
+#chatPanel{position:fixed;right:12px;top:calc(var(--hdrh,96px) + 10px);bottom:12px;width:440px;max-width:calc(100vw - 24px);
+  z-index:660;display:none;flex-direction:column;
   background:var(--panel-solid);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 #chatPanel.open{display:flex}
-#chatPanel.max{width:min(1040px,calc(100vw - 28px)) !important;height:calc(100vh - var(--hdrh,96px) - 28px) !important;right:14px !important}
+#chatPanel.max{width:min(1040px,calc(100vw - 24px)) !important}
+body.chat-docked #drawer{right:calc(12px + var(--chatw,440px));border-radius:16px 0 0 16px;border-right:none;
+  transition:transform .28s cubic-bezier(.4,0,.2,1),visibility .28s}
+body.chat-docked #drawer:not(.open){visibility:hidden}
+body.chat-docked.dw-open #chatPanel{border-radius:0 18px 18px 0}
+/* not enough room for both side by side: the account panel opens over the chat */
+body.chat-over #drawer{z-index:670}
 #chatBtn{white-space:nowrap}
-.chat-rz{position:absolute;z-index:3;touch-action:none}
-.chat-rz-l{left:0;top:14px;bottom:0;width:7px;cursor:ew-resize}
-.chat-rz-t{top:0;left:14px;right:0;height:7px;cursor:ns-resize}
-.chat-rz-tl{left:0;top:0;width:16px;height:16px;cursor:nwse-resize}
-.chat-rz-tl::after{content:"";position:absolute;left:5px;top:5px;width:7px;height:7px;border-left:2px solid var(--ink-faint);border-top:2px solid var(--ink-faint);border-radius:3px 0 0 0;opacity:.7}
+.chat-rz{position:absolute;z-index:3;touch-action:none;left:0;top:0;bottom:0;width:7px;cursor:ew-resize}
+.chat-rz:hover{background:linear-gradient(270deg,transparent,rgba(13,148,136,.25))}
 #chatPanel.max .chat-rz{display:none}
 .chat-head{display:flex;align-items:center;gap:6px;padding:10px 10px 9px 14px;border-bottom:1px solid var(--border)}
 .chat-head b{font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
@@ -1295,7 +1300,7 @@ details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,
 .chat-small{font-size:12px;color:var(--ink-faint);margin-top:10px}
 #chatSetupMsg{font-size:12.5px;margin-top:8px;color:var(--bad);min-height:1em}
 @media (max-width:640px){
-  #chatPanel,#chatPanel.max{inset:0 !important;width:auto !important;max-width:none;height:auto !important;max-height:none;border-radius:0;border:none;z-index:950}
+  #chatPanel,#chatPanel.max{inset:0 !important;width:auto !important;max-width:none;border-radius:0;border:none;z-index:950}
   .chat-rz,#chatMax{display:none}
   .chat-form textarea,#chatLog{font-size:16px}
 }
@@ -1456,9 +1461,7 @@ details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,
 
 <!-- CHAT WINDOW: ask questions about the data in plain English -->
 <div id="chatPanel" role="dialog" aria-label="Ask the data">
-  <div class="chat-rz chat-rz-l" data-rz="l" title="Drag to resize"></div>
-  <div class="chat-rz chat-rz-t" data-rz="t" title="Drag to resize"></div>
-  <div class="chat-rz chat-rz-tl" data-rz="tl" title="Drag to resize"></div>
+  <div class="chat-rz" title="Drag to make the chat wider or narrower"></div>
   <div class="chat-head">
     <button id="chatHistBtn" title="Your earlier conversations">&#9776; Chats</button>
     <b id="chatTitle">Ask the data</b>
@@ -4649,20 +4652,23 @@ function chatShowSetup(msg){
 }
 function chatHideSetup(){ document.getElementById("chatPanel").classList.remove("setup"); }
 function chatPhone(){ return window.matchMedia("(max-width:640px)").matches; }
-function chatOpen(){
-  const p=document.getElementById("chatPanel"); p.classList.add("open"); chatDock();
+function chatOpen(quiet){
+  const p=document.getElementById("chatPanel"); p.classList.add("open"); LS.set("chatOpen",true); chatDock();
   if(!chatConv){ const cur=LS.get("chatCur",""); if(!(cur && chatLoadConv(cur))){ chatNewConv(); chatWelcome(); chatPaintTitle(); } }
-  if(!chatKey() && !CHAT_RELAY_URL) chatShowSetup(); else { chatHideSetup(); if(!chatPhone()) document.getElementById("chatInput").focus(); }
+  if(!chatKey() && !CHAT_RELAY_URL) chatShowSetup(); else { chatHideSetup(); if(!quiet && !chatPhone()) document.getElementById("chatInput").focus(); }
 }
-// Sit beside the account panel when it is open and the screen is wide enough, so
-// an account opened from the chat is not hidden behind it.
+// The chat is the right-hand panel; an open account sits against its left edge as an
+// extension. When the window is too narrow for both, the account opens over the chat.
 function chatDock(){
-  const p=document.getElementById("chatPanel"), d=document.getElementById("drawer");
-  const w=(d&&d.classList.contains("open"))?d.offsetWidth:0;
-  const beside=w && !p.classList.contains("max") && window.innerWidth>=w+p.offsetWidth+420;
-  p.style.right=(beside && !chatPhone())?(w+24)+"px":"";
+  const p=document.getElementById("chatPanel"), d=document.getElementById("drawer"), B=document.body.classList;
+  const open=p.classList.contains("open") && !chatPhone();
+  const w=open?p.offsetWidth:0, dw=d?d.offsetWidth:412;
+  const fits=open && window.innerWidth>=w+dw+340;   // leave the target list on the left uncovered
+  document.documentElement.style.setProperty("--chatw",w+"px");
+  B.toggle("chat-docked",fits); B.toggle("chat-over",open&&!fits);
+  B.toggle("dw-open",!!(d&&d.classList.contains("open")));
 }
-function chatClose(){ document.getElementById("chatPanel").classList.remove("open"); }
+function chatClose(){ document.getElementById("chatPanel").classList.remove("open"); LS.set("chatOpen",false); chatDock(); }
 function chatReset(){
   if(chatStream){ try{ chatStream.abort(); }catch(e){} }
   chatNewConv(); try{ localStorage.removeItem("brdm:chatCur"); }catch(e){}
@@ -4794,34 +4800,25 @@ async function chatAsk(text){
   }
 }
 
-/* ---------- size: drag the top or left edge, or the corner ---------- */
+/* ---------- size: drag the left edge, or use the large view ---------- */
 function chatApplySize(){
   const p=document.getElementById("chatPanel"), s=LS.get("chatSize",null);
-  if(s && s.w && s.h && !chatPhone()){ p.style.width=s.w+"px"; p.style.height=s.h+"px"; }
-  else { p.style.width=""; p.style.height=""; }
+  p.style.height="";
+  p.style.width=(s && s.w && !chatPhone())?Math.min(s.w,window.innerWidth-24)+"px":"";
   p.classList.toggle("max",!!LS.get("chatMax",false));
   document.getElementById("chatMax").innerHTML=p.classList.contains("max")?"&#8690;":"&#8689;";
-  document.getElementById("chatMax").title=p.classList.contains("max")?"Shrink the chat window":"Make the chat window large";
+  document.getElementById("chatMax").title=p.classList.contains("max")?"Shrink the chat":"Make the chat large";
 }
 function initChatResize(){
-  const p=document.getElementById("chatPanel");
-  p.querySelectorAll(".chat-rz").forEach(h=>{
-    h.addEventListener("pointerdown",e=>{
-      if(chatPhone()||p.classList.contains("max")) return;
-      e.preventDefault(); h.setPointerCapture(e.pointerId);
-      const r=p.getBoundingClientRect(), x0=e.clientX, y0=e.clientY, mode=h.dataset.rz;
-      const hdr=(document.querySelector("header")||{}).offsetHeight||0;
-      const move=ev=>{
-        let w=r.width, hh=r.height;
-        if(mode!=="t") w=r.width+(x0-ev.clientX);
-        if(mode!=="l") hh=r.height+(y0-ev.clientY);
-        w=Math.max(340,Math.min(w,r.right-10)); hh=Math.max(360,Math.min(hh,r.bottom-hdr-8));
-        p.style.width=w+"px"; p.style.height=hh+"px";
-      };
-      const up=()=>{ h.removeEventListener("pointermove",move); h.removeEventListener("pointerup",up); h.removeEventListener("pointercancel",up);
-        LS.set("chatSize",{w:Math.round(p.offsetWidth),h:Math.round(p.offsetHeight)}); chatDock(); };
-      h.addEventListener("pointermove",move); h.addEventListener("pointerup",up); h.addEventListener("pointercancel",up);
-    });
+  const p=document.getElementById("chatPanel"), h=p.querySelector(".chat-rz");
+  h.addEventListener("pointerdown",e=>{
+    if(chatPhone()||p.classList.contains("max")) return;
+    e.preventDefault(); h.setPointerCapture(e.pointerId);
+    const r=p.getBoundingClientRect(), x0=e.clientX;
+    const move=ev=>{ p.style.width=Math.max(340,Math.min(r.width+(x0-ev.clientX),r.right-10))+"px"; chatDock(); };
+    const up=()=>{ h.removeEventListener("pointermove",move); h.removeEventListener("pointerup",up); h.removeEventListener("pointercancel",up);
+      LS.set("chatSize",{w:Math.round(p.offsetWidth)}); chatDock(); };
+    h.addEventListener("pointermove",move); h.addEventListener("pointerup",up); h.addEventListener("pointercancel",up);
   });
 }
 
@@ -4841,6 +4838,8 @@ function initChat(){
   $("chatHistClear").onclick=()=>{ chatHistWrite([]); try{ localStorage.removeItem("brdm:chatHist"); }catch(e){} if(!chatBusy){ chatNewConv(); chatWelcome(); chatPaintTitle(); } chatPaintHist(); };
   $("chatMax").onclick=()=>{ LS.set("chatMax",!$("chatPanel").classList.contains("max")); chatApplySize(); chatDock(); };
   chatApplySize(); initChatResize();
+  // On a computer the chat is open from the start, unless the person closed it last time.
+  if(!chatPhone() && window.innerWidth>=1100 && LS.get("chatOpen",true)) chatOpen(true);
   $("chatKeyCancel").onclick=chatHideSetup;
   $("chatKeySave").onclick=()=>{
     const k=$("chatKey").value.trim();
@@ -4864,7 +4863,7 @@ function initChat(){
     if(tb){ const w=tb.parentElement.previousElementSibling, t=w&&w.querySelector("table");
       if(t) chatSaveBlob(chatTableCsv(t),"table-"+new Date().toISOString().slice(0,10)+".csv"); return; }
     const o=e.target.closest(".chat-org"); if(!o) return;
-    if(chatPhone()) chatClose();   // the chat covers the map on a phone
+    if(chatPhone()) document.getElementById("chatPanel").classList.remove("open");   // the chat covers the map on a phone
     select(o.dataset.ror, true);
   });
 }

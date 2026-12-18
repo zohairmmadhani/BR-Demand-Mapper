@@ -4059,7 +4059,7 @@ How to answer. The person wants to leave with what they need without opening any
 - Write links as markdown links with a short label, e.g. [trial record](https://…). Write emails as plain addresses; the page turns them into links. For a ready-to-send note you may use [Email Dr Lee](mailto:lee@x.edu?subject=…).
 - If they ask for a file, spreadsheet, export, or more rows than fit, call make_accounts_file or make_people_file. The page then shows a download button under your answer. Say in one line what the file holds and how many rows. Never paste a file's contents into the chat and never claim a file exists unless that tool returned it. Do not write a link to the file yourself; the button is added for you.
 - When you show part of a longer list, say how many there are in total.
-- Write each organisation's name exactly as the data gives it, because the page turns those names into links that open the account on the map.
+- Write each organisation's name exactly as the data gives it, because the page turns those names into links that open the account on the map. Write the name as plain text and never wrap it in a link yourself.
 - End with one short line offering the most useful next step, only if there is an obvious one.
 - Keep the words outside tables short: a busy rep should be able to read the whole answer in under a minute. No headings for short answers, no filler, no closing summary, no restating what the tools are.`;
 }
@@ -4414,7 +4414,7 @@ function chatInline(s){
   t=t.replace(/`([^`]+)`/g,(m,c)=>hold("<code>"+c+"</code>"));
   t=t.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g,(m,a,u)=>hold(link(u,a)));
   // a link to anything else (the model sometimes writes one to a file it attached) shows as its label only
-  t=t.replace(/\[([^\]]+)\]\((?!https?:|mailto:)[^)\s]*\)/g,"$1");
+  t=t.replace(/\[([^\]]+)\]\((?!https?:\/\/[^\s)\/]+\.[^\s)]|mailto:[^\s)]+@)[^)\s]*\)/g,"$1");
   t=t.replace(/https?:\/\/[^\s<]*[^\s<).,;:!?*|]/g,u=>hold(link(u,u.replace(/^https?:\/\/(www\.)?/,"").slice(0,48))));
   t=t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g,e=>hold('<a href="mailto:'+e+'">'+e+"</a>"));
   t=t.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")

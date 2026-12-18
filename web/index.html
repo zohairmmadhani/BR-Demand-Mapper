@@ -213,6 +213,9 @@ header .count b{color:var(--accent);font-family:"Space Grotesk"}
 .segsw{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:8px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
 .segsw button{font:inherit;font-size:12.5px;font-weight:600;padding:7px 6px;border:0;background:transparent;color:var(--ink-faint);cursor:pointer}
 .segsw button.on{background:var(--accent);color:#fff}
+.segsw.seg3{grid-template-columns:1fr 1fr 1fr}
+.segsw.seg3 button{font-size:12px;line-height:1.25;padding:7px 4px}
+.segsw.seg3 button+button{border-left:1px solid var(--border)}
 .filt label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-faint);font-weight:700;margin-bottom:4px}
 .sel{width:100%;appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--panel-solid);
   color:var(--ink);border-radius:9px;padding:8px 26px 8px 10px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;
@@ -1206,7 +1209,19 @@ body.dw-left #drawer.open{transform:none;opacity:1;visibility:visible}
 body.dw-left.dw-open #rail{border-top-right-radius:0;border-bottom-right-radius:0}
 body.dw-left #drawer .resizer{left:auto;right:-3px}
 /* not enough room beside the chat: the account panel opens over it */
+/* While an account is open the list folds to a ribbon; click it to bring the list back. */
+#railMini{display:none}
+body.rail-mini #rail{width:46px !important;min-width:0;overflow:hidden}
+body.rail-mini #rail > .inner,body.rail-mini #rail > .resizer{display:none}
+body.rail-mini #railMini{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;height:100%;padding:14px 0;
+  background:none;border:none;color:var(--ink-soft);cursor:pointer;font:inherit}
+body.rail-mini #railMini:hover{color:var(--ink);background:var(--chip)}
+#railMini .rm-ic{font-size:17px;line-height:1}
+#railMini .rm-t{writing-mode:vertical-rl;font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;white-space:nowrap}
 body.chat-over #drawer{z-index:670}
+body.chat-over.chat-front #chatPanel{z-index:680}
+.chat-msg.user.flash{animation:chatFlash 1.1s ease-out}
+@keyframes chatFlash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
 #chatBtn{white-space:nowrap}
 .chat-rz{position:absolute;z-index:3;touch-action:none;left:0;top:0;bottom:0;width:7px;cursor:ew-resize}
 .chat-rz:hover{background:linear-gradient(270deg,transparent,rgba(13,148,136,.25))}
@@ -1237,6 +1252,8 @@ body.chat-over #drawer{z-index:670}
 .chat-msg.bot table{border-collapse:collapse;font-size:12.5px;width:100%}
 .chat-msg.bot th,.chat-msg.bot td{padding:6px 9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
 .chat-msg.bot th{background:var(--chip);font-weight:800;white-space:nowrap}
+.chat-msg.bot td,.chat-msg.bot th{overflow-wrap:normal;word-break:normal}
+.chat-msg.bot td a{overflow-wrap:anywhere}
 .chat-msg.bot tr:last-child td{border-bottom:none}
 .chat-tblbar{display:flex;justify-content:flex-end;margin:0 0 9px}
 .chat-tblbtn,.chat-acts button{background:none;border:none;color:var(--ink-faint);font-size:12px;font-weight:700;cursor:pointer;padding:3px 6px;border-radius:6px}
@@ -1269,6 +1286,18 @@ body.chat-over #drawer{z-index:670}
 #chatCtx button:hover{border-color:var(--accent)}
 .dw-ask{margin-top:10px;width:100%;border:1px solid var(--accent);background:none;color:var(--accent-2);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .dw-ask:hover{background:var(--chip)}
+.dw-today{font-size:12.5px;color:var(--ink-soft);margin:9px 0 0;line-height:1.4}
+.dw-today b{color:var(--ink)}
+.dw-go{cursor:pointer;margin-top:8px}
+.dw-go .go,.tl li[data-ask] .go{color:var(--accent-2);font-weight:700;white-space:nowrap}
+.tl li[data-ask]:hover{border-color:var(--accent)}
+.dw-more h4 span{font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-faint);font-size:12px;margin-left:6px}
+.dw-morebtn{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;margin:6px 0 0;padding:9px 11px;border:1px solid var(--border);border-radius:10px;
+  background:rgba(148,163,184,.05);color:var(--ink);font:inherit;cursor:pointer}
+.dw-morebtn:hover{border-color:var(--accent)}
+.dw-morebtn b{font-size:13.5px;flex:none}
+.dw-morebtn span{flex:1;min-width:0;font-size:12px;color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dw-morebtn i{font-style:normal;color:var(--accent-2);flex:none}
 .chat-starters button{background:var(--chip);border:1px solid var(--border);color:var(--ink);border-radius:12px;
   padding:10px 12px;cursor:pointer;text-align:left;font:inherit}
 .chat-starters button b{display:block;font-size:13px;margin-bottom:2px}
@@ -1331,8 +1360,8 @@ body.chat-over #drawer{z-index:670}
     <div class="logo">◆</div>
     <h1>Demand Signal Mapper</h1>
     <div class="spacer"></div>
-    <div class="count" id="countBtn" title="Counts follow the filters on the left. Reasons to call now = published figure mistakes (last 3 years), trial results due within 18 months, and draft papers (preprints) not yet in a journal. Lab heads = people whose name is last on their papers, in departments here that barely use BioRender, with no paper of theirs crediting it (last 12 months). Warm = people who have a BioRender figure in their paper that a co-author elsewhere made."><b id="shownCount">0</b> accounts &middot; <b id="evTotal">&mdash;</b> reasons to call<span class="c-x"> &middot; <b id="headsTotal">&mdash;</b> lab heads to reach &middot; <b id="warmTotal">&mdash;</b> easy first calls</span><span id="oppTotal" style="display:none"></span></div>
-    <button class="iconbtn" id="findBtn" title="The things on this map that BioRender cannot see in its own data" style="border-color:var(--accent);color:var(--accent-2);font-weight:800">&#9733; <span class="btn-txt">What&rsquo;s new here</span><span class="m-txt">New</span></button>
+    <div class="count" id="countBtn" title="Counts follow the filters on the left. Reasons to call now = published figure mistakes (last 3 years), trial results due, and draft papers (preprints) not yet in a journal. Trial results due = for the large pharma companies whose whole pipeline we read, every trial they lead with results due in the next 12 months; elsewhere, complex-science trials from 6 months back to 18 ahead. Lab heads = people whose name is last on their papers, in departments here that barely use BioRender, with no paper of theirs crediting it (last 12 months). Warm = people who have a BioRender figure in their paper that a co-author elsewhere made."><b id="shownCount">0</b> accounts &middot; <b id="evTotal">&mdash;</b> reasons to call<span class="c-x"> &middot; <b id="headsTotal">&mdash;</b> lab heads to reach &middot; <b id="warmTotal">&mdash;</b> easy first calls</span><span id="oppTotal" style="display:none"></span></div>
+    <button class="iconbtn" id="findBtn" title="The things on this map that BioRender cannot see in its own data">&#9733; <span class="btn-txt">Key findings</span><span class="m-txt">Findings</span></button>
     <button class="iconbtn" id="chatBtn" title="Ask questions about the accounts in plain English" style="border-color:var(--accent);color:var(--accent-2);font-weight:800">&#10022; <span class="btn-txt">Ask the data</span><span class="m-txt">Ask</span></button>
     <button class="iconbtn" id="exportBtn" title="Every account as a spreadsheet">↓ CSV</button>
     <button class="iconbtn" id="srcBtn" title="Where every number comes from, with dates">ⓘ <span class="btn-txt">Sources</span></button>
@@ -1364,6 +1393,7 @@ body.chat-over #drawer{z-index:670}
 
 <!-- LEFT RAIL: search · legend key · region + size filters · top targets · more/export -->
 <aside id="rail" class="card">
+  <button type="button" id="railMini" title="Show the account list"><span class="rm-ic">&#9776;</span><span class="rm-t" id="railMiniT">Accounts</span><span class="rm-ic">&rsaquo;</span></button>
   <div class="resizer" id="railResizer" title="Drag to widen"></div>
   <div class="inner">
     <span class="railanchor" id="sec-filters"></span>
@@ -1378,9 +1408,10 @@ body.chat-over #drawer{z-index:670}
         <div class="ms msright" id="bandMS"></div>
       </div>
     </div>
-    <div class="segsw" id="phSw" title="Show only drug and biotech companies. Turning this on also shows companies of every size, because most companies publish too few papers to count as Enterprise.">
-      <button type="button" data-ph="0">All accounts</button>
-      <button type="button" data-ph="1">Pharma &amp; biotech only <span id="phN"></span></button>
+    <div class="segsw seg3" id="phSw">
+      <button type="button" data-sc="expand">Pharma expansion <span id="scN-expand"></span></button>
+      <button type="button" data-sc="win">Pharma new logos <span id="scN-win"></span></button>
+      <button type="button" data-sc="all">All accounts</button>
     </div>
     <div class="hint" id="bandHint"></div>
 
@@ -1389,17 +1420,19 @@ body.chat-over #drawer{z-index:670}
     <span class="railanchor" id="sec-top"></span>
     <!-- TOP TARGETS -->
     <div class="listhead">
-      <h2>Who to talk to first</h2>
+      <h2 id="railTitle">Account priorities</h2>
       <span class="sub" id="topSub"></span>
     </div>
     <div class="filt" style="margin:4px 0 8px" title="How the list is ordered">
-      <label>Put first the accounts with the most&hellip;</label>
+      <label>Rank by</label>
       <select id="rankSel" class="sel">
+        <option value="heads">Lab heads with no BioRender credit</option>
+        <option value="sites">Sites with no sign of use</option>
+        <option value="due">Trial results due</option>
+        <option value="warm">Easy first calls</option>
+        <option value="emails">Public emails</option>
         <option value="ev">Reasons to call now</option>
-        <option value="heads">Lab heads who never credited BioRender</option>
-        <option value="warm">Easy first calls (already have a figure)</option>
-        <option value="emails">People with a public email</option>
-        <option value="opp">Dollars (seats &times; public price)</option>
+        <option value="opp">Dollars (seats &times; list price)</option>
       </select>
     </div>
     <div class="toplist" id="topList"></div>
@@ -1434,11 +1467,13 @@ body.chat-over #drawer{z-index:670}
       <div class="how-mod"><b>&ldquo;Easy first call&rdquo;.</b> The person is on a paper that credits BioRender, but the paper was led at another organisation (last and main-contact authors are elsewhere). So a co-author most likely made the figure.</div>
       <div class="how-mod"><b>Emails.</b> Shown only when the paper itself prints one (OpenAlex or PubMed) and the address matches the person&rsquo;s name. Nothing is guessed. Everyone else gets a &ldquo;look up&rdquo; link.</div>
       <div class="how-mod"><b>Real department names.</b> Copied from the address line each author printed on the paper. Our own department labels are research topics.</div>
-      <div class="how-mod"><b>Reasons to call now.</b> Draft papers (bioRxiv / medRxiv, last 6 months, not yet in a journal), trial result dates filed on ClinicalTrials.gov (6 months back to 18 ahead), and figure corrections or image-related retractions (Europe PMC, Retraction Watch, last 3 years).</div>
+      <div class="how-mod"><b>Reasons to call now.</b> Draft papers (bioRxiv / medRxiv, last 6 months, not yet in a journal), trial result dates filed on ClinicalTrials.gov, and figure corrections or image-related retractions (Europe PMC, Retraction Watch, last 3 years).</div>
+      <div class="how-mod"><b>Trial results due.</b> For the large pharma companies whose whole pipeline we read: every trial the company leads with a main results date in the next 12 months. For everyone else: complex-science trials with a result date from 6 months back to 18 ahead.</div>
+      <div class="how-mod"><b>&ldquo;Uses BioRender&rdquo;.</b> A sign of use: a paper that credits it, or a BioRender public customer page. &ldquo;Pharma expansion&rdquo; = companies with a sign of use. &ldquo;Pharma new logos&rdquo; = companies with none. BioRender&rsquo;s own user counts come from those public pages and include free accounts.</div>
     </div>
     <div class="how-h" style="margin-top:18px">Pharma: sites, trial pipeline, patent inventors</div>
     <div class="how-body">
-      <div class="how-mod"><b>Site by site.</b> Each office or subsidiary of the 45 big pharma companies (ROR registry). Papers in the last 12 months per site, and how many mention BioRender in the full text (OpenAlex). A paper with authors at two sites counts at both.</div>
+      <div class="how-mod"><b>Site by site.</b> Each office or subsidiary of the 45 big pharma companies (ROR registry). Papers in the last 12 months per site, and how many mention BioRender in the full text (OpenAlex). A paper with authors at two sites counts at both. &ldquo;No sign of use&rdquo; = 20 or more papers and none crediting BioRender.</div>
       <div class="how-mod"><b>Trial pipeline.</b> Every active drug trial the company leads on ClinicalTrials.gov. We sort each into a disease area from its listed conditions (keyword match, so a few land in &ldquo;Other&rdquo;). &ldquo;Due&rdquo; = main results date in the next 12 months.</div>
       <div class="how-mod"><b>Patent inventors.</b> People named on the company&rsquo;s US patent applications filed in the last 3 years (USPTO Open Data Portal, up to 600 filings per name). We check a fixed random sample of 30 against OpenAlex to see who also publishes papers. The match is by first and last name, so it is a guide, not a count.</div>
     </div>
@@ -1461,7 +1496,7 @@ body.chat-over #drawer{z-index:670}
 
 <!-- PEOPLE POPUP (names per department) + FINDINGS POPUP -->
 <div id="pplModal"><div class="box card"><button class="dw-close" id="pplClose" style="position:sticky;float:right;top:0">✕</button><div id="pplBody"></div></div></div>
-<div id="findModal"><div class="box card"><button class="dw-close" id="findClose" style="position:sticky;float:right;top:0">✕</button><h2>What&rsquo;s new here</h2><div id="findBody"></div></div></div>
+<div id="findModal"><div class="box card"><button class="dw-close" id="findClose" style="position:sticky;float:right;top:0">✕</button><h2>Key findings</h2><div id="findBody"></div></div></div>
 <div id="pplToast"></div>
 
 <!-- ALL TARGETS POPUP (full ranked list, honours the rail's filters) -->
@@ -2141,9 +2176,20 @@ function renderList(){
    entity search, and the full "see all" list. Everything a GTM leader
    reads first: a ranked list, filterable, one click to detail or export.
 =================================================================== */
-let railSort = LS.get("rankBy2","ev");          // ev | heads | warm | emails | opp
-// Reasons to call now, per account: published figure mistakes, trial results due
-// (6 months back to 18 months ahead), draft papers not yet in a journal.
+let railSort = LS.get("rankBy2","heads");       // heads | sites | due | warm | emails | ev | opp
+// A sign of BioRender use: papers that credit it, or BioRender's own public customer page.
+function usesBR(i){ const r=i.roi||{}; return (r.current_seats||i.biorender_mentions||0)>0 || !!r.br_stated; }
+// Company sites (two or more): how many publish 20+ papers a year and never credit BioRender.
+function sitesOf(i){
+  if(i._st!==undefined) return i._st;
+  const S=(i.growth||{}).sites; if(!S||!(S.n>1)) return (i._st=null);
+  const busy=(S.list||[]).filter(x=>x.works>=20), dark=busy.filter(x=>!x.br);
+  return (i._st={n:S.n, with_br:S.with_br||0, busy:busy.length, dark:dark.length, darkList:dark, list:S.list||[]});
+}
+// Reasons to call now, per account: published figure mistakes, trial results due, and
+// draft papers not yet in a journal. Trial results: where we hold a company's whole
+// pipeline it is every trial it leads with main results due in the next 12 months;
+// otherwise it is the complex-science trials reading out 6 months back to 18 ahead.
 function evOf(i){
   if(i._ev) return i._ev;
   const now=new Date();
@@ -2154,9 +2200,11 @@ function evOf(i){
     const mo=Math.round((new Date(+m[1],+m[2]-1,1)-now)/2629800000); if(mo>=-6&&mo<=18) trial++; });
   const pre=Math.max((i.triggers||[]).filter(t=>t.type==="preprint"&&!((t.extra||{}).published_doi)).length,(i.layers&&i.layers.preprints)||0);
   const hard=i.n_modality_preprints||0;
-  return (i._ev={err,trial,pre,hard,n:err+trial+pre,score:err*4+trial*3+hard*2+pre});
+  const P=(i.growth||{}).pipeline, pipe=!!(P&&P.n);
+  if(pipe) trial=P.due12||0;
+  return (i._ev={err,trial,pre,hard,pipe,n:err+trial+pre,score:err*4+trial*3+hard*2+pre});
 }
-const pplN=(i,k)=> k==="ev" ? evOf(i).score : (((i.people||{})[k])||0);
+const pplN=(i,k)=> k==="ev" ? evOf(i).score : k==="due" ? evOf(i).trial : k==="sites" ? ((sitesOf(i)||{}).dark||0) : (((i.people||{})[k])||0);
 let topShown = 5;   // rows shown in the rail Top-targets list; "See more" adds 10
 let selBands = new Set();          // populated on load (see restore block); empty = all. values: SMB / MM / ENT
 
@@ -2170,25 +2218,35 @@ const BANDS=[
 function seatBand(i){ const s=((i.roi||{}).addressable_seats)||0; return s>=1000?"ENT":s>=100?"MM":"SMB"; }
 function bandMeta(k){ return BANDS.find(b=>b.key===k)||BANDS[2]; }
 function regionOf(i){ return i.region||"Other"; }
-let pharmaOnly = !!LS.get("pharmaOnly",false);
+// Which accounts the list and the map show. "expand" = drug and biotech companies that
+// already show BioRender use; "win" = those with no sign of it; "all" = every organisation.
+let railScope = LS.get("railScope","") || (LS.get("pharmaOnly",false) ? "expand" : "all");
+if(!["expand","win","all"].includes(railScope)) railScope="expand";
+const RAIL_TITLES={expand:"Expansion priorities", win:"New-logo priorities", all:"Account priorities"};
 function isCo(i){ return /^Company/.test(i.segment||""); }
+function inRailScope(i){ return railScope==="all" || (isCo(i) && (railScope==="expand")===usesBR(i)); }
 function paintPh(){
   const sw=document.getElementById("phSw"); if(!sw) return;
-  sw.querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.ph==="1")===pharmaOnly));
-  const n=document.getElementById("phN"); if(n) n.textContent="("+regionBase().filter(isCo).length+")";
+  sw.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.sc===railScope));
+  const co=regionBase().filter(isCo), nE=co.filter(usesBR).length;
+  const set=(id,n)=>{ const e=document.getElementById(id); if(e) e.textContent="("+n.toLocaleString()+")"; };
+  set("scN-expand",nE); set("scN-win",co.length-nE);
+  const t=document.getElementById("railTitle"); if(t) t.textContent=RAIL_TITLES[railScope];
 }
 function initPh(){
   const sw=document.getElementById("phSw"); if(!sw) return;
   sw.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
-    pharmaOnly = b.dataset.ph==="1"; LS.set("pharmaOnly",pharmaOnly);
-    if(pharmaOnly && selBands.size){ LS.set("bandsBeforePh",[...selBands]); selBands.clear(); LS.set("bands",[]); buildBandFilter(); }
-    else if(!pharmaOnly && !selBands.size){ (LS.get("bandsBeforePh",[])||[]).forEach(k=>selBands.add(k)); LS.set("bands",[...selBands]); LS.set("bandsBeforePh",[]); buildBandFilter(); }
+    const was=railScope; railScope=b.dataset.sc; LS.set("railScope",railScope);
+    // Most companies publish too little to count as Enterprise, so a size filter set for
+    // "all accounts" is put aside while a pharma view is on, and brought back after.
+    if(was==="all" && railScope!=="all" && selBands.size){ LS.set("bandsBeforePh",[...selBands]); selBands.clear(); LS.set("bands",[]); buildBandFilter(); }
+    else if(was!=="all" && railScope==="all" && !selBands.size){ (LS.get("bandsBeforePh",[])||[]).forEach(k=>selBands.add(k)); LS.set("bands",[...selBands]); LS.set("bandsBeforePh",[]); buildBandFilter(); }
     refreshRail(); });
   paintPh();
 }
 function railFilter(i){
   if(!(tierOn(i._tier) && shapeOn(i.segment))) return false;
-  if(pharmaOnly && !isCo(i)) return false;
+  if(!inRailScope(i)) return false;
   if(selRegions.size && !selRegions.has(regionOf(i))) return false;
   if(selBands.size && !selBands.has(seatBand(i))) return false;
   return true;
@@ -2217,7 +2275,8 @@ function buildBandFilter(){
 }
 function updateBandHint(){
   const h=document.getElementById("bandHint"); if(!h) return;
-  if(pharmaOnly && !selBands.size){ h.textContent="Showing drug and biotech companies of every size. Hollow squares are just-funded private biotechs."; return; }
+  if(railScope==="expand" && !selBands.size){ h.textContent="Pharma with public evidence of BioRender use."; return; }
+  if(railScope==="win" && !selBands.size){ h.textContent="Pharma with no public evidence of use. Hollow squares: recently funded private biotechs."; return; }
   h.textContent = selBands.size ? [...selBands].map(k=>bandMeta(k).hint).join("  ")
     : "BioRender sells per seat; size ≈ how many researchers here could use one.";
 }
@@ -2227,18 +2286,28 @@ function railRow(i, n){
   const el=document.createElement("div");
   el.className="lead"+(selected===i.ror_id?" active":"");
   const sub=(i.city||i.country||"")+" · "+shortSeg(i.segment);
-  const onBR=((i.roi&&i.roi.current_seats)||i.biorender_mentions||0)>0;
-  const P=i.people||{};
-  const brTag=onBR
+  const P=i.people||{}, E=evOf(i), S=sitesOf(i), bs=(i.roi||{}).br_stated;
+  const pl=(k,w)=>`${k.toLocaleString()} ${w}${k!==1?"s":""}`;
+  const brTag=usesBR(i)
     ? `<span class="ftag onbr" title="Some of their papers credit BioRender, so they already use it somewhere.">&#10003; Uses BioRender</span>`
     : `<span class="ftag offbr" title="None of their public papers credit BioRender.">No sign of use</span>`;
-  const E=evOf(i);
-  const evTags=(E.err?`<span class="ftag rs" title="A diagram that had to be corrected after printing, or a paper pulled over an image. Last 3 years.">${E.err} figure mistake${E.err!==1?"s":""}</span>`:"")
-    +(E.trial?`<span class="ftag am" title="Trials with results due in the next 18 months, or finished in the last 6.">${E.trial} trial result${E.trial!==1?"s":""} due</span>`:"")
-    +(E.pre?`<span class="ftag am" title="Draft papers (preprints) not yet printed by a journal. Their figures can still change.">${E.pre} draft paper${E.pre!==1?"s":""} out</span>`:"");
-  const warmTag=P.warm?`<span class="ftag" style="background:rgba(251,191,36,.14);color:#fbbf24" title="People here who have a BioRender figure in their paper that a co-author elsewhere made.">${P.warm.toLocaleString()} easy calls</span>`:"";
-  const mailTag=P.emails?`<span class="ftag" title="People we list here with a public email printed on a paper.">${P.emails} emails</span>`:"";
+  // Up to three facts per card, most useful first: where the room is, what is coming up,
+  // how easy the first call is. The fact the list is sorted by is shown large on the right
+  // instead. Everything else is one click away in the account panel.
+  const F={
+    sites:(S&&S.dark&&railSort!=="sites"&&usesBR(i))?`<span class="ftag am" title="${S.dark} of this company's ${S.busy} sites with 20 or more papers in the last 12 months have none crediting BioRender. ${S.n} sites in all.">${pl(S.dark,"site")} with no sign of use</span>`:"",
+    due:(E.trial&&railSort!=="due")?`<span class="ftag am" title="${E.pipe?"Trials this company leads with main results due in the next 12 months (ClinicalTrials.gov).":"Trials with results due in the next 18 months, or finished in the last 6."}">${pl(E.trial,"trial result")} due</span>`:"",
+    err:E.err?`<span class="ftag rs" title="A diagram that had to be corrected after printing, or a paper pulled over an image. Last 3 years.">${pl(E.err,"figure mistake")}</span>`:"",
+    pre:E.pre?`<span class="ftag am" title="Draft papers (preprints) not yet printed by a journal. Their figures can still change.">${pl(E.pre,"draft paper")} out</span>`:"",
+    heads:(P.heads&&railSort!=="heads")?`<span class="ftag" title="People who sign papers as the senior author, in departments here that barely use BioRender, with no paper of theirs crediting it. Last 12 months.">${pl(P.heads,"lab head")}</span>`:"",
+    warm:(P.warm&&railSort!=="warm")?`<span class="ftag" style="background:rgba(251,191,36,.14);color:#fbbf24" title="People here who have a BioRender figure in their paper that a co-author elsewhere made.">${pl(P.warm,"easy call")}</span>`:"",
+    emails:(P.emails&&railSort!=="emails")?`<span class="ftag" title="People we list here with a public email printed on a paper.">${pl(P.emails,"email")}</span>`:""
+  };
+  const order=isCo(i)?["sites","due","heads","err","warm","pre","emails"]:["err","pre","warm","due","heads","emails"];
+  const tags=(railScope==="all"?[brTag]:[]).concat(order.map(k=>F[k]).filter(Boolean).slice(0,3));
   const big = railSort==="ev" ? `${E.n.toLocaleString()}<small>reasons to call</small>` : railSort==="opp" ? `$${shortUSD(i.opportunity_size_usd)}<small>a year</small>`
+            : railSort==="due" ? `${E.trial.toLocaleString()}<small>results due</small>`
+            : railSort==="sites" ? (S ? `${S.dark.toLocaleString()}<small>of ${S.busy} busy sites</small>` : `&mdash;<small>one site</small>`)
             : railSort==="warm" ? `${pplN(i,"warm").toLocaleString()}<small>easy calls</small>`
             : railSort==="emails" ? `${pplN(i,"emails").toLocaleString()}<small>emails</small>`
             : (P.heads!=null ? `${P.heads.toLocaleString()}<small>lab heads</small>` : `&mdash;<small>no names yet</small>`);
@@ -2246,7 +2315,7 @@ function railRow(i, n){
     <div class="meta">
       <div class="nm" title="${esc(i.name)}">${esc(i.name)}</div>
       <div class="sm">${esc(sub)}</div>
-      <div class="tags">${brTag}${evTags}${warmTag}${mailTag}</div>
+      <div class="tags">${tags.join("")}</div>
     </div>
     <div class="right">
       <div class="pc" style="font-size:15px;color:var(--ink)">${big}</div>
@@ -2331,7 +2400,7 @@ function renderMarkers(){
   markerLayer.clearLayers();
   markers.clear();
   // SHAPE = entity type · COLOUR = demand score (blue→red) · SIZE = deal size.
-  ranked.filter(i=>tierOn(i._tier) && shapeOn(i.segment) && (!pharmaOnly || isCo(i))).forEach(i=>{
+  ranked.filter(i=>tierOn(i._tier) && shapeOn(i.segment) && inRailScope(i)).forEach(i=>{
     const d=markerSize(i), shape=shapeFor(i.segment), sel=(selected===i.ror_id);
     const strokeCol=sel?"#2dd4bf":"rgba(255,255,255,.95)";   // selected = teal ring, never dark
     const html=`<div class="mk${sel?' mksel':''}">${shapeSVG(shape,d,rampColor(i._fit),strokeCol,sel?2.6:1.3)}</div>`;
@@ -2358,6 +2427,7 @@ function netNewSize(amt){ return Math.max(13,Math.min(30,13+Math.sqrt((amt||0)/7
 // they show when the Company shape is on AND the account-size filter includes SMB
 // (no band filter = all). Region filter applies too (they're ~all US-filed).
 function netNewVisible(){
+  if(railScope==="expand") return false;       // just-funded biotechs are new accounts, not ones to expand
   if(!shapeOn("Company")) return false;
   if(selBands.size && !selBands.has("SMB")) return false;
   if(selRegions.size && !selRegions.has("United States")) return false;
@@ -2623,9 +2693,19 @@ function openFindings(){
   const card=(big,head,body,why)=>`<div class="fd-card"><div class="fd-big">${big}</div><div class="fd-main"><div class="fd-head">${head}</div><div class="fd-body">${body}</div>${why?`<div class="fd-why"><b>So what:</b> ${why}</div>`:""}</div></div>`;
   box.innerHTML=`
     <div class="pm-lede">BioRender already knows its own users, seats and prices. This page is for the things it <b>cannot</b> see from inside: the people who do not use it, and what the public record says about them. Click any account on the map to see names.</div>
-    ${(()=>{ let err=0,errA=0,tr=0,trA=0,pre=0,preA=0; INST.forEach(i=>{ const e=evOf(i); if(e.err){err+=e.err;errA++;} if(e.trial){tr+=e.trial;trA++;} const p=e.pre; if(p){pre+=p;preA++;} });
-      return card(n(err),"figure mistakes that got published",`A diagram corrected after printing, or a paper pulled over an image, at ${n(errA)} accounts in the last 3 years. Each has a date, a paper and a named author.`,"Nobody wants a second one. It is the one moment a lab is looking for a safer way to make figures.")
-        + card(n(tr),"trial results due soon",`At ${n(trA)} accounts, within 18 months. From the dates sponsors file on ClinicalTrials.gov.`,"Results mean a burst of new figures on a known date. Call a few months before, not after.")
+    ${(()=>{ // pharma first: the sites of companies already using it, and the people papers cannot show
+      const PH=INST.filter(i=>i.growth); let busy=0,dark=0,darkOn=0,best=null, inv=0,apps=0,sn=0,sq=0;
+      PH.forEach(i=>{ ((i.growth.sites||{}).list||[]).forEach(x=>{ if(x.works>=20){ busy++; if(!x.br){ dark++; if(usesBR(i)){ darkOn++; if(!best||x.works>best.x.works) best={i,x}; } } } });
+        const V=i.growth.inventors; if(V){ inv+=V.n||0; apps+=V.apps||0; sn+=V.samp_n||0; sq+=V.samp_quiet||0; } });
+      return (busy?card(n(dark),"busy pharma sites show no sign of BioRender use",
+          `Out of ${n(busy)} company sites that published 20 or more papers in the last 12 months, across ${n(PH.length)} large pharma companies. ${n(darkOn)} of them belong to companies that use BioRender somewhere else.${best?` Biggest: ${esc(best.x.name)}, ${n(best.x.works)} papers, none crediting it.`:""}`,
+          "Priority sites to check against seat records.") : "")
+        + (sn?card(pc(sq,sn)+"%","of sampled pharma patent inventors have no papers",
+          `${n(sq)} of ${n(sn)} people in a random sample, drawn from ${n(inv)} inventors on ${n(apps)} US patent filings in 3 years (USPTO). Name matching is rough, so read it as a guide.`,
+          "They produce figures and are invisible to publication-based lists.") : ""); })()}
+    ${(()=>{ let err=0,errA=0,tr=0,trA=0,trP=0,trPA=0,pre=0,preA=0; INST.forEach(i=>{ const e=evOf(i); if(e.err){err+=e.err;errA++;} if(e.trial){tr+=e.trial;trA++; if(e.pipe){trP+=e.trial;trPA++;}} const p=e.pre; if(p){pre+=p;preA++;} });
+      return card(n(tr),"trial results due soon",`At ${n(trA)} accounts, from the dates sponsors file on ClinicalTrials.gov. ${n(trP)} of them are at ${n(trPA)} large pharma companies, where we read every trial they lead with results due in 12 months.`,"Results mean a burst of new figures on a known date. Call a few months before, not after.")
+        + card(n(err),"figure mistakes that got published",`A diagram corrected after printing, or a paper pulled over an image, at ${n(errA)} accounts in the last 3 years. Each has a date, a paper and a named author.`,"Nobody wants a second one. It is the one moment a lab is looking for a safer way to make figures.")
         + card(n(pre),"draft papers out right now",`Preprints from ${n(preA)} accounts in the last 6 months that are not in a journal yet.`,"The figures are not final. Journals often ask for them to be redrawn. This is the window."); })()}
     ${F.accounts?card(n(F.heads),"lab heads who published last year and never credited BioRender",
       `Across ${n(F.accounts)} accounts, in the departments that barely use it. We can name the top ones in each department, with their real department and newest paper. ${n(F.emails)} of the people we list have a public email printed on a paper.`,
@@ -2645,9 +2725,11 @@ function openFindings(){
     ${card("7%","of labs in a typical department led a BioRender paper",
       "7,489 of 101,313 labs across 1,897 departments. About one BioRender paper per lab per year. Use is thin and wide, not a few power users.",
       "Inside an account that already pays, most labs still do not use it. Growth is next door, not in a new logo.")}
-    ${card("~1 in 10","pharma users can be seen in papers",
-      "BioRender&rsquo;s own pages list users for 13 pharma companies. Pfizer: 1,600 by their count, 174 by papers. Most company users never publish.",
-      "For pharma, papers are a small window. Use this map for names and warm paths, not for counting seats.")}
+    ${(()=>{ const st=INST.filter(i=>isCo(i)&&(i.roi||{}).br_stated), one=st.filter(i=>(i.roi.br_stated.covers||[]).length<=1);
+      const u=one.reduce((a,i)=>a+(i.roi.br_stated.users||0),0), pz=one.reduce((a,i)=>a+(i.roi.current_seats||0),0), ex=one.slice().sort((a,b)=>b.roi.br_stated.users-a.roi.br_stated.users)[0];
+      return (st.length&&u&&pz)?card("~1 in "+Math.round(u/pz),"pharma users can be seen in papers",
+        `BioRender&rsquo;s own public pages give a user count for ${n(st.length)} pharma companies.${ex?` ${esc(ex.name)}: ${n(ex.roi.br_stated.users)} by their count, ${n(ex.roi.current_seats)} by papers.`:""} Their counts include free accounts. Most company users never publish.`,
+        "For pharma, papers are a small window. Use this map for names and warm paths, not for counting seats.") : ""; })()}
     ${card("$195&ndash;217","is what universities are seen paying per seat per year",
       "From public purchase records at about 15 universities buying 20 to 100 seats. The list price is $420. At 200+ seats, three orders came in at $96&ndash;108.",
       "Anyone can look this up, including the buyer across the table.")}
@@ -2687,8 +2769,10 @@ function openCallList(){
   const nE=rows.filter(r=>r.pri===0).length, nT=rows.filter(r=>r.pri===1).length, nP=rows.length-nE-nT, nM=rows.filter(r=>r.w&&r.w.e).length;
   const cutT=(t,n)=>{ t=(t||"").trim(); return t.length>n?t.slice(0,n-1)+"…":t; };
   box.innerHTML=`<h2>Call list</h2><div class="pm-org">The accounts in your filters &middot; most urgent first</div>
-    <div class="pm-lede">Every dated, public reason to call: <span class="v2-hi r">${nE.toLocaleString()}</span> published figure mistakes, <span class="v2-hi a">${nT.toLocaleString()}</span> trial results due, <span class="v2-hi a">${nP.toLocaleString()}</span> draft papers. The person shown is named on the record itself. <b>${nM.toLocaleString()}</b> rows have an email.</div>
-    <div class="pm-why">Draft papers are listed when the science is hard to draw, or when the record prints a contact email. Change the region and size filters on the left to change this list.</div>
+    <div class="pm-lede">Dated, public reasons to call, each from a record that names a person: <span class="v2-hi r">${nE.toLocaleString()}</span> published figure mistake${nE!==1?"s":""}, <span class="v2-hi a">${nT.toLocaleString()}</span> trial result${nT!==1?"s":""} due, <span class="v2-hi a">${nP.toLocaleString()}</span> draft paper${nP!==1?"s":""}. <b>${nM.toLocaleString()}</b> row${nM!==1?"s have":" has"} an email.</div>
+    <div class="pm-why">Draft papers are listed when the science is hard to draw, or when the record prints a contact email. Trials are the ones whose record names a contact. Change the filters on the left to change this list.</div>
+    ${(()=>{ const co=ranked.filter(railFilter).filter(i=>((i.growth||{}).pipeline||{}).n), due=co.reduce((n,i)=>n+(i.growth.pipeline.due12||0),0);
+      return due?`<div class="pm-why dw-go" id="clCal">The ${co.length} large pharma companies in this list have <b>${due.toLocaleString()}</b> trial results due in the next 12 months in all. See the calendar in the chat &#10022;</div>`:""; })()}
     <div class="pm-actions"><button class="pm-btn" id="clCSV">Download all ${rows.length.toLocaleString()} rows</button><button class="pm-btn" id="clMail"${nM?"":" disabled"}>Copy ${nM.toLocaleString()} emails</button></div>
     <table class="pm-t"><thead><tr><th>What happened</th><th>Account</th><th>Paper or trial</th><th>Who</th></tr></thead><tbody>${
       rows.slice(0,SHOW).map((r,ix)=>`<tr><td><b style="color:${r.cls==="r"?"#f87171":"#fbbf24"}">${r.what}</b><div class="pm-unit">${esc(r.when||"")}</div></td>
@@ -2699,6 +2783,7 @@ function openCallList(){
     ${rows.length>SHOW?`<div class="pm-note">Showing the first ${SHOW} of ${rows.length.toLocaleString()}. The download has all of them.</div>`:""}
     <div class="pm-note">Figure mistakes: Europe PMC corrections and Retraction Watch, last 3 years. Trial dates: what the sponsor filed on ClinicalTrials.gov. Draft papers: bioRxiv and medRxiv, last 6 months, not yet in a journal.</div>`;
   box.querySelectorAll("[data-cl]").forEach(a=>a.onclick=e=>{ e.preventDefault(); const r=rows[+a.getAttribute("data-cl")]; document.getElementById("pplModal").classList.remove("open"); select(r.i.ror_id,true); });
+  const cal=document.getElementById("clCal"); if(cal) cal.onclick=()=>{ document.getElementById("pplModal").classList.remove("open"); chatInstant("calendar"); };
   document.getElementById("clCSV").onclick=()=>{
     const out=[["what","when","account","city","country","paper_or_trial","link","person","email"].join(",")];
     rows.forEach(r=>out.push([q(r.what),q(r.when),q(r.i.name),q(r.i.city),q(r.i.country),q(r.title),q(r.link),q(r.w&&r.w.n),q(r.w&&r.w.e)].join(",")));
@@ -2758,14 +2843,16 @@ function drawDrawer(i){
         <div class="eqnote">The big multiplied number is the <b>percentile rank</b>; the small number under each is the <b>real count</b> here. Weighted sum of the ranks = <b>${raw.toFixed(1)}</b>, then ranked against ${scope} &rarr; <b>${i._fit}/100</b>. Weights shift live when you toggle a signal.</div>
       </div></details>`;
   })();
-  const onBR=((i.roi&&i.roi.current_seats)||i.biorender_mentions||0)>0;
+  const onBR=usesBR(i), BS=roi.br_stated;
   // explicit BioRender status for EVERY account — ✓ customer or ✗ net-new.
-  const brBadge=onBR
+  const brBadge=BS
+    ? `<span class="brbadge on" title="BioRender's own count on its public customer page. It includes free accounts, so it is not a count of paid seats.">✓ BioRender counts ${nf(BS.users)} users ${(BS.covers||[]).length>1?`at ${esc(BS.covers.join(" and "))}`:"here"}</span>`
+    : onBR
     ? `<span class="brbadge on" title="Some of their papers say a figure was made with BioRender, so they already use it somewhere.">✓ Already uses BioRender</span>`
     : `<span class="brbadge off" title="None of their public papers credit BioRender.">✗ No sign of BioRender</span>`;
   const flagChips=[
-    i.rising_demand?`<span class="flagchip" style="background:rgba(124,58,237,.16);color:#a78bfa" title="A live complex-modality clinical pipeline, no published correction yet - the figure workload is coming">&#9670; PIPELINE BUILDING</span>`:"",
-    i.recently_raised?`<span class="flagchip" style="background:rgba(180,83,9,.16);color:#f59e0b" title="Recently raised equity capital - budget now, about to spend">$ RAISED CAPITAL</span>`:""
+    (i.rising_demand&&!evOf(i).pipe)?`<span class="flagchip" style="background:rgba(124,58,237,.16);color:#a78bfa" title="Runs clinical trials in hard-to-draw science, such as cell and gene therapies. Their results will need new figures.">&#9670; ACTIVE TRIALS</span>`:"",
+    i.recently_raised?`<span class="flagchip" style="background:rgba(180,83,9,.16);color:#f59e0b" title="Recently raised money from investors, so there is budget to spend now.">$ RECENTLY FUNDED</span>`:""
   ].join("");
 
   /* ---------- the bottleneck: what public records flagged ----------
@@ -2881,76 +2968,10 @@ function drawDrawer(i){
   const rxCost=(i.retraction_cost_usd>0)?`<div class="rxcost" title="Editable estimate of the public research funding tied to each image-duplication retraction. Context for this account only — NOT part of the demand score and NOT shown on the map.">&#9888; ~$${shortUSD(i.retraction_cost_usd)} of publicly-funded research sits behind ${i.n_figure_retractions} image-duplication retraction${i.n_figure_retractions!==1?'s':''} here <span class="rxn">· editable estimate, not scored</span></div>`:"";
   // honest empty state: no scored signals AND no flagging records. Explain why
   // the account still appears, instead of padding with unrelated records.
-  const noScored=!sigCells && !trigCards.length;
-  const emptyNote=noScored?`<div class="modnote">No complex-modality preprints, trials or BioRender-fixable figure fixes in the window &mdash; which is why this account ranks low. ${i.n_coauthored_errors>0?`It surfaced only from the co-authored correction below (their scientists on another org&rsquo;s paper), so treat it as a long-shot, not a live signal.`:`It surfaced from weak baseline signals only &mdash; a long-shot, not a live signal.`}</div>`:"";
-  /* ---------- clinical pipeline: TWO figure-demand moments per trial ----------
-     (1) EFFICACY readout (est.) = start date + a phase-based offset — the real,
-         near-term crunch when publication / fundraising / launch figures are
-         needed. It's an editable assumption (labelled "est."), not a CT.gov
-         field. (2) COMPLETION / long-term follow-up = CT.gov primary-completion
-         date; for cell & gene therapies that's the FDA-mandated up-to-15-yr
-         safety follow-up (a regulatory endpoint), NOT the efficacy readout. */
-  const PHASE_EFF_MONTHS={"Early Phase 1":24,"Phase 1":24,"Phase 1/Phase 2":30,"Phase 2":36,"Phase 2/Phase 3":42,"Phase 3":48,"Phase 4":18};
-  const addMonths=(iso,mo)=>{const d=new Date((iso||"").slice(0,10)+"T00:00:00Z"); if(isNaN(d.getTime()))return null; d.setUTCMonth(d.getUTCMonth()+mo); return d;};
-  const monthsFromNow=d=>d?Math.round((d-new Date())/(1000*60*60*24*30.44)):null;
-  const trials=(i.ct_trials_list||[]).slice(0,6);
-  const trialRows=trials.map(tr=>{
-    const ph=tr.phase?esc(tr.phase):"Phase —";
-    const st=tr.status||"";
-    const recruiting=/recruit/i.test(st);
-    const mod=(tr.modalities||[]).length?esc((tr.modalities[0]||"").split(" (")[0]):"";
-    const cond=tr.condition?esc(tr.condition.length>44?tr.condition.slice(0,42)+"…":tr.condition):"";
-    // (1) estimated efficacy readout — the real publication/fundraising crunch
-    const offset=PHASE_EFF_MONTHS[tr.phase]||30;
-    const effD=tr.date?addMonths(tr.date,offset):null, effM=monthsFromNow(effD), effY=effD?effD.getUTCFullYear():null;
-    let eff="";
-    if(effY){
-      const cls=(effM!=null&&effM>=0&&effM<=12)?"tro soon":(effM!=null&&effM<0?"tro done":"tro");
-      const lbl=(effM!=null&&effM>=0&&effM<=18)?`figures ~${effM}mo`:(effM!=null&&effM<0?`figures: results phase`:`figures ~${effY}`);
-      eff=`<span class="${cls}" title="Estimated efficacy readout — when publication, fundraising and launch figures are needed. Estimated from phase + start date (an editable assumption), not a ClinicalTrials.gov field.">${lbl} · est.</span>`;
-    }
-    // (2) registered completion / long-term follow-up — CT.gov primary-completion
-    let comp="";
-    if(tr.readout){
-      const compY=(tr.readout||"").slice(0,4);
-      const ltfu=effY&&compY&&(parseInt(compY,10)-effY>=5);
-      comp=`<span class="treg" title="ClinicalTrials.gov primary-completion date${ltfu?". For cell/gene therapies this is the FDA-mandated long-term (up to 15-yr) safety follow-up — a regulatory endpoint, not the efficacy readout":""}.">${ltfu?"follow-up":"completion"} ${esc(compY)}</span>`;
-    }
-    // who to contact — straight off the CT.gov record (study contact + PI), no inference
-    const tc=(tr.contacts||[]).map(c=>{
-      const role=c.role?`<span class="rcrole">${esc(c.role)}</span> `:"";
-      const reach=c.email
-        ? ` &middot; <a class="dl" href="mailto:${esc(c.email)}">${esc(c.email)}</a>`
-        : (c.phone?` &middot; <span class="rcdim">${esc(c.phone)}</span>`:"");
-      const aff=c.affiliation?` &middot; ${esc(c.affiliation)}`:"";
-      return `<div class="rcp">${role}${esc(c.name)}${aff}${reach}</div>`;
-    }).join("");
-    const contactLine=tc?`<div class="rcwrap">${tc}</div>`:"";
-    return `<div class="trow">
-      <div class="tph">${ph}</div>
-      <div class="tmid"><div class="tcond">${cond||mod||"Trial"}</div>
-        <div class="tmeta">${st?`<span class="tstat${recruiting?' live':''}">${esc(st)}</span>`:""}${mod?` · ${mod}`:""}${tr.date?` · started ${esc(tr.date)}`:""}</div>
-        ${(eff||comp)?`<div class="tmeta2">${eff}${comp}</div>`:""}
-        ${contactLine}</div>
-      <a class="dl" href="${esc(tr.link)}" target="_blank" rel="noopener">NCT &#8599;</a>
-    </div>`;
-  }).join("");
-  /* ---------- provenance: error papers THIS company co-authored ----------
-     Error records file under the corresponding author's (academic) lab, so a
-     company that co-authored a corrected paper is invisible in normal
-     attribution. This is a commercial account's one piece of DIRECT, dated
-     error evidence - the user's "a paper we co-authored needed fixing" pitch. */
-  const coErrs=i.coauthored_errors||[];
-  const provRows=coErrs.map(e=>{
-    const kind=e.figure?"Figure correction":(e.kind==="retraction"?"Retraction":"Correction");
-    const col=e.kind==="retraction"?"#b91c1c":"#b45309";
-    const link=e.doi?`<a class="dl" href="https://doi.org/${encodeURIComponent(e.doi)}" target="_blank" rel="noopener">DOI &#8599;</a>`:"";
-    return `<div class="corr" style="border-left-color:${col}">
-      <div class="ct">${esc(e.title||"Corrected paper")}</div>
-      <div class="cm"><span style="color:${col};font-weight:600">${kind}</span>
-        <span>${esc(e.affiliation||"")}</span>${e.figure?'<span class="flag fig">FIGURE</span>':''}${link}</div>
-    </div>`;
-  }).join("");
+  // The full trial, modality and co-authored-correction lists are answered in the chat
+  // (see chatMdRecords); the panel only needs to know whether there is anything to show.
+  const hasRecords=(i.triggers||[]).length>0 || (i.ct_trials_list||[]).length>0 || (i.coauthored_errors||[]).length>0
+    || (i.modality_demand||[]).some(m=>(m.signals||0)+(m.trials||0)>0);
   /* =====================================================================
      RIGHT PANEL v2 — four tiled sections, informative rather than directive:
        1. Seat opportunity      ($, seats on / open, department bar)
@@ -3188,7 +3209,7 @@ function drawDrawer(i){
         <span class="ihtxt">${esc(ih.team)}. Faculty here can draw on in-house art.
         <a href="${esc(ih.source)}" target="_blank" rel="noopener">source</a></span></div>` : "";
     const nErrD=(i.n_biorender_corrections||0)+(i.n_figure_retractions||0), nCoD=i.n_coauthored_errors||0;
-    const errTile=(nErrD+nCoD)>0?`<div class="v2-tile er"><div class="v2-tl">Figure mistakes that got published &middot; last 3 years</div><div class="v2-line">${[i.n_biorender_corrections?`<span class="v2-hi r">${nf(i.n_biorender_corrections)}</span> schematic correction${i.n_biorender_corrections!==1?'s':''}`:"", i.n_figure_retractions?`<span class="v2-hi r">${nf(i.n_figure_retractions)}</span> image-duplication retraction${i.n_figure_retractions!==1?'s':''}`:"", nCoD?`<b>${nf(nCoD)}</b> corrected paper${nCoD!==1?'s':''} co-authored`:""].filter(Boolean).join(" &middot; ")} <span class="v2-dim">&mdash; institution-wide; records below.</span></div></div>`:"";
+    const errTile=(nErrD+nCoD)>0?`<div class="v2-tile er"><div class="v2-tl">Figure mistakes that got published &middot; last 3 years</div><div class="v2-line">${[i.n_biorender_corrections?`<span class="v2-hi r">${nf(i.n_biorender_corrections)}</span> schematic correction${i.n_biorender_corrections!==1?'s':''}`:"", i.n_figure_retractions?`<span class="v2-hi r">${nf(i.n_figure_retractions)}</span> image-duplication retraction${i.n_figure_retractions!==1?'s':''}`:"", nCoD?`<b>${nf(nCoD)}</b> corrected paper${nCoD!==1?'s':''} co-authored`:""].filter(Boolean).join(" &middot; ")} <span class="v2-dim">&mdash; institution-wide.</span></div></div>`:"";
     const anyDue=openDepts.some(d=>(due.byDept[d.s.name]||[]).length||due.more[d.s.name]);
     deptHtml=`<div class="sec v2" id="sec-depts"><h4>Department by department</h4>
       ${ihBanner}
@@ -3198,22 +3219,7 @@ function drawDrawer(i){
       <details class="v2-det"><summary><b>How we count</b><span>definitions and sources</span></summary><div class="v2-note">Seats are distinct authors (OpenAlex, 12 mo), each researcher counted once: ${allExact?`assigned to the one department they publish in most`:`where people publish in several fields, counts are scaled to the department&rsquo;s share of papers`}. &ldquo;On BioRender&rdquo; = authored a paper crediting BioRender in that window, so it undercounts quiet users. <sup>*</sup>BioRender&rsquo;s published claim: 10&ndash;20 h per complex figure by hand.${anyDue?` <sup>&dagger;</sup>Trial dates are the primary-completion dates registered on ClinicalTrials.gov. Preprints that reach a journal do so a median of ~6 months after posting (Abdill &amp; Blekhman, eLife 2019); records are placed in a department by the preprint&rsquo;s own bioRxiv category or the trial&rsquo;s condition, else by modality.`:""} A &ldquo;lab&rdquo; is the institution&rsquo;s senior author on a paper (last author, else corresponding, else first), last 12 mo; a one-off senior author counts as a lab, so lab totals run high. Case studies are association, not proof BioRender caused the outcome.</div></details>
     </div>`;
   }
-  const md=(i.modality_demand||[]).filter(m=>m.signals>0||m.trials>0).slice(0,5);
   const needsHtml="";
-
-  /* ---------- 4. EVIDENCE (collapsed) ---------- */
-  const modRows=md.map(m=>{
-    const inv=[]; if(m.trials) inv.push(`${m.trials} trial${m.trials!==1?'s':''}`); if(m.preprints) inv.push(`${m.preprints} preprint${m.preprints!==1?'s':''}`);
-    const errN=(m.figure_corrections||0)+(m.retractions||0);
-    return `<div class="v2-row"><span class="v2-rname modterm" title="${esc(modTip(m.field))}">${esc(shortModality(m.field))}</span><span class="v2-rval">${inv.join(" &middot; ")||"&mdash;"} &middot; ${errN>0?`<b class="err-k">${errN} figure error${errN!==1?'s':''}</b>`:`<span class="v2-dim">no figure errors</span>`}</span></div>`;
-  }).join("");
-  const det=(n,label,hint,body)=>`<details class="v2-det"><summary><b>${nf(n)}</b> ${label}<span>${hint}</span></summary><div class="v2-detb">${body}</div></details>`;
-  const evid=[
-    trials.length?det(i.n_ct_trials||trials.length,`complex-modality trial${(i.n_ct_trials||trials.length)!==1?'s':''}`,"phase, est. readout, contacts",`<div class="ttable">${trialRows}</div><div class="srcnote" style="margin-top:6px">Readout = primary-completion date registered on ClinicalTrials.gov. Contacts are those printed on each ClinicalTrials.gov record.</div>`):"",
-    md.length?det(md.length,`complex modalit${md.length!==1?'ies':'y'}`,"activity and figure errors",modRows):"",
-    coErrs.length?det(coErrs.length,`corrected paper${coErrs.length!==1?'s':''} co-authored`,"filed under another org&rsquo;s lab",provRows):"",
-  ].filter(Boolean).join("");
-  const evidHtml=(evid||emptyNote)?`<div class="sec v2" id="sec-evidence"><h4>Every record we found</h4>${evid}${emptyNote}</div>`:"";
 
   /* ---------- 0a. REASONS TO CALL NOW: dated events with a named person ---------- */
   const evs=[];
@@ -3252,6 +3258,7 @@ function drawDrawer(i){
     ${evs.slice(0,4).map(evRow).join("")}
     ${evs.length>4?`<details class="v2-more"><summary>+${evs.length-4} more</summary>${evs.slice(4).map(evRow).join("")}</details>`:""}
     ${totPre>nEvPre?`<div class="v2-wm">Showing the newest ${nEvPre} of ${nf(totPre)} draft papers from here in the last 6 months.</div>`:""}
+    ${evOf(i).pipe?`<div class="v2-wm dw-go" data-ask="pipe">Trials above are the ones with a named contact. The whole pipeline has <b>${nf(evOf(i).trial)}</b> results due in 12 months. <span class="go">See them in the chat &#10022;</span></div>`:""}
   </div>`:"";
 
   /* ---------- 0. THE SHORT VERSION: the most useful facts, first ---------- */
@@ -3261,7 +3268,6 @@ function drawDrawer(i){
     const e1=evs.find(x=>x.pri===2); if(e1) tl.push({tr:1,go:"sec-now",h:`<span class="v2-hi a">${e1.tag}</span>: ${esc(e1.title)} &mdash; <b>${e1.when}</b>. New figures needed around then. <span class="go">See &darr;</span>`});
     if(nEvPre) tl.push({go:"sec-now",h:`<span class="v2-hi a">${nf(Math.max(totPre,nEvPre))} draft paper${Math.max(totPre,nEvPre)!==1?"s":""}</span> from here ${Math.max(totPre,nEvPre)!==1?"are":"is"} not in a journal yet. Their figures can still change. <span class="go">See the newest &darr;</span>`}); }
   const isCoAcct=/^Company/.test(i.segment||"");
-  if(roi.br_stated) tlLast.push({h:`BioRender says <b>${nf(roi.br_stated.users)} users</b> here. Papers show <b>${nf(curSeats)}</b>, so papers are only a slice.`});
   if(FL.br&&FL.co) tl.push({go:"sec-flow",h:`Borrowed figures: <b>${nf(FL.co)} of ${nf(FL.br)}</b> BioRender papers here were made by a co-author elsewhere${(FL.sources||[]).length?` (most often ${esc(FL.sources[0][0])})`:""}. The people here may have no seat. <span class="go">See &darr;</span>`});
   if(PP&&PP.depts){
     const ds=Object.keys(PP.depts).map(k=>({k,d:PP.depts[k]})).sort((a,b)=>(b.d.heads||0)-(a.d.heads||0));
@@ -3275,50 +3281,39 @@ function drawDrawer(i){
   { let bw=null; onDepts.forEach(d=>(d.s.own_wins||[]).forEach(w=>{ if(w.led&&(!bw||(w.cites||0)>(bw.w.cites||0))) bw={n:d.s.name,w}; }));
     if(bw) tl.push({champ:bw.n,h:`Name to mention: <b>${esc(bw.w.org_author||bw.w.lead||"a lab here")}</b> led a BioRender paper in <b>${esc(bw.w.venue||"a journal")}</b>${bw.w.cites?`, cited ${nf(bw.w.cites)} times`:""}. <span class="go">See users here &rarr;</span>`}); }
   if((FL.exports_co||[]).length&&!/^Company/.test(i.segment||"")) tlLast.push({h:`Labs here that use BioRender publish with <b>${FL.exports_co.slice(0,3).map(x=>esc(x[0])).join(", ")}</b>. That is a way into those companies.`});
-  /* ---- pharma growth layers: sites, full trial pipeline, patent inventors ---- */
-  const G=i.growth||null;
+  /* ---- pharma growth layers: sites, full trial pipeline, patent inventors ----
+     The full tables are answered in the chat (chatInstant); the panel keeps the headline
+     of each as a bullet, plus one row of buttons under the departments. */
+  const G=i.growth||null, ST=sitesOf(i);
   const siteNm=x=>{ const m=/\(([^)]+)\)\s*$/.exec(x.name||""); return [x.city, m?m[1]:x.country].filter(Boolean).join(", ")||x.name; };
-  let sitesHtml="", pipeHtml="", invHtml="", sitesHint="", pipeHint="", invHint="";
+  const more=[];
   if(G){
-    const gb=[];
-    const S=G.sites, PL=G.pipeline, IV=G.inventors;
-    if(S&&S.n>1){
-      const dark=S.list.filter(x=>x.works>=20&&!x.br);
-      const mx=Math.max.apply(null,S.list.map(x=>x.works));
-      sitesHint=`${nf(S.n)} sites · ${nf(S.n-S.with_br)} with no BioRender paper`;
-      sitesHtml=`<div class="sec v2" id="sec-sites"><h4>Site by site</h4>
-        ${S.list.map(x=>`<div class="st-row${x.works>=20&&!x.br?" dark":""}"><span class="st-n" title="${esc(x.name)}">${esc(siteNm(x))}</span><span class="st-bar"><i style="width:${Math.max(3,Math.round(100*x.works/mx))}%"></i>${x.br?`<i class="g" style="width:${Math.max(2,Math.round(100*x.br/mx))}%"></i>`:""}</span><span class="st-v">${x.br?`<b class="v2-hi g">${nf(x.br)}</b>`:`<b class="v2-hi a">0</b>`} of ${nf(x.works)}</span></div>`).join("")}
-        <div class="v2-wm" style="margin-top:6px">Papers in the last 12 months, and how many credit BioRender. Yellow = 20+ papers and none with BioRender. A paper with authors at two sites counts at both.</div></div>`;
-      if(dark.length) gb.push({go:"sec-sites",h:`Sites with no sign of use: <b>${dark.slice(0,3).map(x=>`${esc(siteNm(x))}</b> (${nf(x.works)} papers)`).join(", <b>")}${dark.length>3?` and ${dark.length-3} more`:""}. <span class="go">See &darr;</span>`});
+    const gb=[], inChat=`<span class="go">See in chat &#10022;</span>`;
+    const PL=G.pipeline, IV=G.inventors;
+    if(ST){
+      more.push(["sites","Site by site",(onBR&&ST.busy)?`${nf(ST.n)} sites · ${nf(ST.dark)} with no sign of use`:`${nf(ST.n)} sites`]);
+      if(ST.dark&&onBR) gb.push({ask:"sites",h:`Sites with no sign of use: <b>${ST.darkList.slice(0,3).map(x=>`${esc(siteNm(x))}</b> (${nf(x.works)} papers)`).join(", <b>")}${ST.dark>3?` and ${ST.dark-3} more`:""}. ${inChat}`});
+      else if(!onBR){ const top3=ST.list.slice().sort((a,b)=>(b.works||0)-(a.works||0)).slice(0,3);
+        gb.push({ask:"sites",h:`Busiest sites: <b>${top3.map(x=>`${esc(siteNm(x))}</b> (${nf(x.works)} papers)`).join(", <b>")}. ${inChat}`}); }
     }
     if(PL&&PL.n){
       const topA=PL.areas.filter(a=>a[0]!=="Healthy volunteers").slice(0,7);
-      pipeHint=`${nf(PL.n)} active trials · ${nf(PL.due12)} results due in 12 months`;
-      pipeHtml=`<div class="sec v2" id="sec-pipe"><h4>Trial pipeline</h4>
-        ${topA.map(a=>`<div class="v2-row"><span class="v2-rname">${esc(a[0])}</span><span class="v2-rval"><b>${nf(a[1])}</b> trials &middot; ${nf(a[2])} phase 2&ndash;3${a[3]?` &middot; <span class="v2-hi a">${nf(a[3])} due</span>`:""}</span></div>`).join("")}
-        ${(PL.next||[]).length?`<div class="v2-sub">Next results &middot; phase 3 first</div>${PL.next.slice(0,6).map(t=>`<div class="pl-t"><b>${esc((t.due||"").slice(0,7))}</b>${t.phase?` &middot; Phase ${esc(t.phase)}`:""} &middot; ${esc(t.area)} <a href="https://clinicaltrials.gov/study/${esc(t.nct)}" target="_blank" rel="noopener">open &nearr;</a><div class="v2-wm">${esc(cut(t.title||"",110))}</div></div>`).join("")}`:""}
-        <div class="v2-wm" style="margin-top:6px">Every active drug trial this company leads (ClinicalTrials.gov). &ldquo;Due&rdquo; = main results date within 12 months. Each result needs figures for the paper, the regulator and investors.</div></div>`;
+      more.push(["pipe","Trial pipeline",`${nf(PL.n)} active · ${nf(PL.due12)} results due`]);
       const a0=topA.slice().sort((x,y)=>y[3]-x[3])[0];
-      if(PL.due12) gb.push({go:"sec-pipe",h:`<span class="v2-hi a">${nf(PL.due12)} trial results</span> due in the next 12 months${a0&&a0[3]?`, most in <b>${esc(a0[0])}</b> (${nf(a0[3])})`:""}. <span class="go">See &darr;</span>`});
+      if(PL.due12) gb.push({ask:"pipe",h:`<span class="v2-hi a">${nf(PL.due12)} trial results</span> due in the next 12 months${a0&&a0[3]?`, most in <b>${esc(a0[0])}</b> (${nf(a0[3])})`:""}. ${inChat}`});
     }
     if(IV&&IV.n){
       const sn=IV.samp_n||0, sq=IV.samp_quiet||0, share=sn?Math.round(100*sq/sn):null;
-      const tc=t=>(t||"").replace(/\b([A-Z])([A-Z]+)\b/g,(m,a,b)=>a+b.toLowerCase());
-      const prow=x=>`<div class="pl-t"><b>${esc(tc(x.n))}</b>${x.loc?` &middot; ${esc(x.loc)}`:""} &middot; ${nf(x.k)} filing${x.k!==1?"s":""}${x.pub?` &middot; ${nf(x.pub)} papers`:""}<div class="v2-wm">${esc(cut(tc(x.t),90))}</div></div>`;
-      invHint=`${nf(IV.n)} people on ${nf(IV.apps)} US patent filings`;
-      invHtml=`<div class="sec v2" id="sec-inv"><h4>Patent inventors</h4>
-        <div class="v2-line"><b>${nf(IV.n)}</b> named people on <b>${nf(IV.apps)}</b> US patent filings in the last 3 years.${sn?` We checked a random ${sn}: <span class="v2-hi a">${sq} had no papers</span> under their name here (${share}%). Our paper-based lists miss those people.`:""}</div>
-        ${(IV.cities||[]).length?`<div class="v2-sub">Where they live</div><div class="pm-chips">${IV.cities.map(c=>`<span class="pm-chip">${esc(c[0])} <b>${nf(c[1])}</b></span>`).join("")}</div>`:""}
-        ${(IV.quiet||[]).length?`<div class="v2-sub">Inventors with no papers found &middot; from the sample</div>${IV.quiet.slice(0,6).map(prow).join("")}`:""}
-        <div class="v2-sub">Most filings</div>
-        ${(IV.top||[]).slice(0,5).map(prow).join("")}
-        <div class="v2-wm" style="margin-top:6px">Source: USPTO. Patents carry drawings. Matching a name to papers is rough (first + last name at this company), so treat the share as a guide.</div></div>`;
-      gb.push({go:"sec-inv",h:`<b>${nf(IV.n)} patent inventors</b> here in 3 years${(IV.cities||[]).length?`, most near <b>${esc(IV.cities[0][0])}</b>`:""}${share!=null?`. About <span class="v2-hi a">${share}%</span> of a sample have no papers, so our other lists miss them`:""}. <span class="go">See &darr;</span>`});
+      more.push(["inv","Patent inventors",`${nf(IV.n)} people · ${nf(IV.apps)} US filings`]);
+      gb.push({ask:"inv",h:`<b>${nf(IV.n)} patent inventors</b> here in 3 years${(IV.cities||[]).length?`, most near <b>${esc(IV.cities[0][0])}</b>`:""}${share!=null?`. <span class="v2-hi a">${share}%</span> of a sample have no papers, so paper-based lists miss them`:""}. ${inChat}`});
     }
     if(gb.length){ const rest=tl.filter(x=>!(x.tr&&PL&&PL.due12)); tl.splice(0,tl.length,...gb.concat(rest)); }
   }
+  if(hasRecords) more.push(["records","All records","with source links"]);
+  const moreHtml=more.length?`<div class="sec v2 dw-more" id="sec-more"><h4>Detail <span>opens in chat</span></h4>
+    ${more.map(m=>`<button type="button" class="dw-morebtn" data-ask="${m[0]}"><b>${m[1]}</b><span>${esc(m[2])}</span><i>&#10022;</i></button>`).join("")}</div>`:"";
   tl.splice(G?6:5); tlLast.forEach(t=>tl.push(t)); tl.splice(G?7:6);
-  const tldrHtml=tl.length?`<div class="sec v2" id="sec-tldr"><h4>${isCoAcct?"Ways to grow here":"The short version"}</h4><ul class="tl">${tl.map((t,ix)=>`<li data-n="${ix+1}"${t.go?` data-go="${t.go}" style="cursor:pointer"`:""}${t.ppl?` data-ppl="${esc(t.ppl)}"`:""}${t.champ?` data-champ="${esc(t.champ)}"`:""}>${t.h}</li>`).join("")}</ul></div>`:"";
+  const tldrHtml=tl.length?`<div class="sec v2" id="sec-tldr"><h4>${isCoAcct?(onBR?"Expansion opportunities":"Entry points"):"Summary"}</h4><ul class="tl">${tl.map((t,ix)=>`<li data-n="${ix+1}"${t.go?` data-go="${t.go}" style="cursor:pointer"`:""}${t.ask?` data-ask="${t.ask}" style="cursor:pointer"`:""}${t.ppl?` data-ppl="${esc(t.ppl)}"`:""}${t.champ?` data-champ="${esc(t.champ)}"`:""}>${t.h}</li>`).join("")}</ul></div>`:"";
   const flowHtml=(FL.br>=3)?`<div class="sec v2" id="sec-flow"><h4>Who really made the figures</h4>
     <div class="v2-tile">
       <div class="fl-bar" title="${nf(FL.led||0)} led here, ${nf(FL.co||0)} led elsewhere"><i class="l" style="width:${(100*(FL.led||0)/FL.br).toFixed(1)}%"></i><i class="c" style="width:${(100*(FL.co||0)/FL.br).toFixed(1)}%"></i></div>
@@ -3328,12 +3323,24 @@ function drawDrawer(i){
       ${(FL.exports_co||[]).length?`<div class="v2-sub">Companies that publish with BioRender labs here</div><div class="pm-chips">${FL.exports_co.map(x=>`<span class="pm-chip">${esc(x[0])} <b>${x[1]}</b></span>`).join("")}</div><div class="v2-wm">Number = papers. A warm path into each company.</div>`:""}
       <div class="v2-line"><b>${nf(FL.makers||0)}</b> people here are on a paper led here. <b>${nf(FL.borrowers||0)}</b> are only on papers led elsewhere &mdash; they have the figure but probably not the tool.</div>
     </div></div>`:"";
-  const headStats=PP?`<div class="hs-row">
-      <div class="hs a"><b>${nf(Math.max(evs.length,evOf(i).n))}</b><span>reasons to call now</span></div>
-      <div class="hs"><b>${nf(PP.heads||0)}</b><span>lab heads who never credited it</span></div>
-      <div class="hs a"><b>${nf(PP.warm||0)}</b><span>easy first calls</span></div>
-    </div><div class="hs-dim">Counted in the ${Object.keys(PP.depts||{}).length} biggest low-use departments &middot; last 12 months &middot; ${nf(PP.emails||0)} public emails</div>`
-    :(evs.length?`<div class="hs-row" style="grid-template-columns:1fr"><div class="hs a"><b>${nf(Math.max(evs.length,evOf(i).n))}</b><span>reasons to call now</span></div></div>`:`<div class="hs-dim">Nothing dated on record and no named list for this account yet.</div>`);
+  // Three tiles. A company with several sites or a known pipeline leads with those;
+  // everything else leads with its dated reasons to call.
+  const evN=Math.max(evs.length,evOf(i).n), tiles=[];
+  const one=(k,a,b)=>k===1?a:b;
+  if(ST&&ST.dark&&onBR) tiles.push([ST.dark,one(ST.dark,"site","sites")+" with no sign of use","a",`${ST.dark} of the ${ST.busy} sites with 20 or more papers in the last 12 months have none crediting BioRender. ${ST.n} sites in all.`]);
+  if(evOf(i).pipe&&evOf(i).trial) tiles.push([evOf(i).trial,one(evOf(i).trial,"trial result","trial results")+" due in 12 months","a","Trials this company leads with a main results date in the next 12 months (ClinicalTrials.gov)."]);
+  else if(!evOf(i).pipe&&evN) tiles.push([evN,one(evN,"reason","reasons")+" to call now","a",""]);
+  if(PP){
+    if(PP.heads) tiles.push([PP.heads,one(PP.heads,"lab head","lab heads")+" who never credited it","","People who sign papers as the senior author, in the departments here that barely use BioRender, with no paper of theirs crediting it."]);
+    if(tiles.length<3&&PP.warm) tiles.push([PP.warm,one(PP.warm,"easy first call","easy first calls"),"a","People who have a BioRender figure in their paper that a co-author elsewhere made."]);
+  }
+  const nDep=Object.keys((PP&&PP.depts)||{}).length;
+  const headStats=tiles.length?`<div class="hs-row" style="grid-template-columns:repeat(${tiles.length},1fr)">${tiles.map(t=>`<div class="hs${t[2]?" "+t[2]:""}"${t[3]?` title="${esc(t[3])}"`:""}><b>${nf(t[0])}</b><span>${t[1]}</span></div>`).join("")}</div>
+    ${PP?`<div class="hs-dim">${(PP.warm&&!tiles.some(t=>/^easy first call/.test(t[1])))?`${nf(PP.warm)} easy first call${PP.warm!==1?"s":""} &middot; `:""}${nf(PP.emails||0)} public email${PP.emails===1?"":"s"} &middot; people counted in the ${nDep} biggest low-use department${nDep!==1?"s":""}, last 12 months</div>`:""}`
+    :(PP?`<div class="hs-dim">${nf(PP.emails||0)} public email${PP.emails===1?"":"s"} &middot; people counted in the ${nDep} biggest low-use department${nDep!==1?"s":""}, last 12 months</div>`
+        :`<div class="hs-dim">Nothing dated on record and no named list for this account yet.</div>`);
+  const cPct=addrSeats>0?100*curSeats/addrSeats:0;
+  const todayLine=(src==="authors"&&addrSeats>0)?`<div class="dw-today" title="Counted from the author lists of public papers, last 12 months. Paper credits undercount users.${BS?" BioRender's figure is from its public customer page and includes free accounts.":""}"><b>${nf(addrSeats)}</b> publishing scientists &middot; <b>${nf(curSeats)}</b> credit BioRender in papers (${(cPct>=10||cPct===0)?cPct.toFixed(0):cPct.toFixed(1)}%)${BS?` &middot; BioRender reports <b>${nf(BS.users)}</b> users`:""}</div>`:"";
   const sizeHtml=`<details class="v2-det" style="margin-top:14px"><summary><b>Size and price</b><span>$${shortUSD(i.opportunity_size_usd)} a year at public prices &middot; BioRender knows this part better than we do</span></summary><div class="v2-detb">${oppHtml}</div></details>`;
 
   /* ---------- 0b. THE PICTURE: every department, how much BioRender is in it ---------- */
@@ -3372,20 +3379,18 @@ function drawDrawer(i){
       <div class="dw-seg">${esc(i.segment)} &middot; ${esc(i.region||i.country||"")}</div>
       <div class="dw-name">${esc(i.name)}</div>
       <div class="dw-where">${esc([i.city,i.country].filter(Boolean).join(", "))}</div>
-      <div class="badges">${brBadge}${flagChips}</div>
+      <div class="badges">${flagChips}</div>
+      ${todayLine}
       ${headStats}
-      <button type="button" class="dw-ask" onclick="chatAskAbout()">&#10022; Ask the data about this account</button>
+      <button type="button" class="dw-ask" onclick="chatAskAbout()">&#10022; Ask about this account</button>
     </div>
-    ${foldSec(tldrHtml,"the main points",true)}
+    ${foldSec(tldrHtml,"",true)}
     ${foldSec(evHtml,evHint,true)}
-    ${foldSec(chartHtml,"which departments have it, which do not",false)}
     ${foldSec(deptHtml,deptHint,true)}
-    ${foldSec(sitesHtml,sitesHint,false)}
-    ${foldSec(pipeHtml,pipeHint,false)}
-    ${foldSec(invHtml,invHint,false)}
+    ${moreHtml}
+    ${foldSec(chartHtml,"which departments have it, which do not",false)}
     ${foldSec(flowHtml,flowHint,false)}
     ${needsHtml}
-    ${foldSec(evidHtml,"the raw list",false)}
     ${sizeHtml}
   `;
   d.querySelectorAll("[data-jump]").forEach(r=>r.onclick=()=>{ const k=r.getAttribute("data-jump");
@@ -3393,6 +3398,7 @@ function drawDrawer(i){
     const t=[...d.querySelectorAll("details.dfold")].find(x=>x.getAttribute("data-dept")===k); if(!t) return;
     t.open=true; t.scrollIntoView({behavior:"smooth",block:"start"}); t.classList.add("flash"); setTimeout(()=>t.classList.remove("flash"),1600); });
   d.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ const t=document.getElementById(b.getAttribute("data-go")); if(t){ if(t.tagName==="DETAILS") t.open=true; t.scrollIntoView({behavior:"smooth",block:"start"}); } });
+  d.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>chatInstant(b.getAttribute("data-ask"), i));
   d.querySelectorAll("[data-ppl]").forEach(b=>b.onclick=()=>openDeptPopup(b.getAttribute("data-ppl")));
   d.querySelectorAll("[data-champ]").forEach(b=>b.onclick=()=>openChampPopup(b.getAttribute("data-champ")));
 }
@@ -3818,10 +3824,10 @@ function initResizer(id,panel,side){
   // Applied once per browser via a version sentinel so existing users (who may
   // have "all" saved from the old chip UI) are migrated to it too; after that
   // their own filter/sort choices persist normally.
-  if(LS.get("filtDefaults")!=="v3"){
-    pharmaOnly=true; LS.set("pharmaOnly",true);
+  if(LS.get("filtDefaults")!=="v4"){
+    railScope="expand"; LS.set("railScope","expand");
     railSort="heads"; LS.set("rankBy2","heads");
-    LS.set("regions",[]); LS.set("bands",[]); LS.set("filtDefaults","v3");
+    LS.set("regions",[]); LS.set("bands",[]); LS.set("filtDefaults","v4");
   } else {
     (LS.get("regions",[])||[]).forEach(r=>selRegions.add(r));
     (LS.get("bands",[])||[]).forEach(b=>selBands.add(b));
@@ -3982,20 +3988,35 @@ const CHAT_FILTER_PROPS={
   regions:{type:"array",items:{type:"string",enum:["United States","Canada","Europe","Asia-Pacific","Middle East & Africa","Latin America","Other"]}},
   types:{type:"array",items:{type:"string",enum:["University","Hospital / medical","Research institute","Government lab","Company (biotech / pharma)","Other"]},description:"Kind of organisation. Pharma and biotech companies are \"Company (biotech / pharma)\"."},
   account_sizes:{type:"array",items:{type:"string",enum:["Enterprise","Mid-market","SMB"]},description:"Enterprise = 1,000 or more possible seats, Mid-market = 100 to 999, SMB = under 100."},
-  uses_biorender:{type:"boolean",description:"true = some sign of BioRender use (papers crediting it, or seats in use). false = no sign of use found."},
+  uses_biorender:{type:"boolean",description:"true = some sign of BioRender use (papers crediting it, or a BioRender customer page). false = no sign of use found. With types set to companies, true is the site's \"Pharma expansion\" list and false is \"Pharma new logos\"."},
   modality:{type:"string",description:"Complex-science keyword matched against the account's activity: \"cell therap\" (CAR-T), \"multispecific\" (bispecifics), \"gene editing\" (CRISPR), \"ADC\", or \"radiopharm\" / \"protein degrad\"."},
   department:{type:"string",description:"Department or research-field keyword, e.g. \"oncology\", \"cancer\", \"immunology\", \"neuroscience\", \"genetics\"."},
-  has:{type:"array",items:{type:"string",enum:["figure_mistakes","trial_results_due","draft_papers","lab_heads","easy_first_calls","public_emails","recently_raised","named_people"]},description:"Every listed item must be present at the account. named_people = the account has a list of named people you can fetch with get_people."},
+  has:{type:"array",items:{type:"string",enum:["figure_mistakes","trial_results_due","draft_papers","lab_heads","easy_first_calls","public_emails","recently_raised","named_people","sites_no_sign_of_use","biorender_own_user_count"]},description:"Every listed item must be present at the account. named_people = the account has a list of named people you can fetch with get_people. sites_no_sign_of_use = a company with at least one busy site that never credits BioRender. biorender_own_user_count = BioRender publishes its own user count for this company."},
   min_dollars_a_year:{type:"number",description:"Lowest dollars-a-year figure to include, in US dollars."},
   min_reasons_to_call:{type:"integer",description:"Lowest number of reasons to call now."}
 };
-const CHAT_SORTS=["reasons_to_call_now","figure_mistakes","trial_results_due","draft_papers","lab_heads_never_credited","easy_first_calls","public_emails","dollars_a_year","seats_possible","open_seats"];
+const CHAT_SORTS=["reasons_to_call_now","figure_mistakes","trial_results_due","draft_papers","lab_heads_never_credited","easy_first_calls","public_emails","sites_no_sign_of_use","dollars_a_year","seats_possible","open_seats"];
+const CHAT_GROWTH_PROPS={
+  companies:{type:"array",items:{type:"string"},description:"Company names, written as the data gives them. Leave out for every company I hold this detail for."},
+  company_uses_biorender:{type:"boolean",description:"true = only companies that already show BioRender use (\"Pharma expansion\"). false = only those with no sign of use."}
+};
+const CHAT_SITE_PROPS=Object.assign({},CHAT_GROWTH_PROPS,{
+  countries:{type:"array",items:{type:"string"},description:"Country of the site, e.g. \"Germany\", \"United Kingdom\" or a two-letter code."},
+  only_no_sign_of_use:{type:"boolean",description:"Only sites with 20 or more papers in the last 12 months and none crediting BioRender."},
+  min_papers:{type:"integer",description:"Smallest number of papers in the last 12 months."}
+});
+const CHAT_TRIAL_PROPS=Object.assign({},CHAT_GROWTH_PROPS,{
+  area:{type:"string",description:"Disease-area keyword, e.g. \"oncology\", \"neuro\", \"vaccines\", \"metabolic\"."},
+  phase:{type:"string",enum:["1","2","3","4"]},
+  due_within_months:{type:"integer",description:"Only results due within this many months from today, 1 to 24. Default 12."}
+});
 const CHAT_PEOPLE_PROPS={
   accounts:{type:"array",items:{type:"string"},description:"One to 20 organisation names, written as the data gives them."},
   list:{type:"string",enum:["never_credited","easy_first_calls","already_credit_biorender"],description:"never_credited = named people with no paper crediting BioRender in the last 12 months (set lab_heads_only for the decision makers). easy_first_calls = people who are on a paper that credits BioRender, where the figure was made at another organisation, so they have seen it work. already_credit_biorender = people whose own papers credit BioRender (internal champions). Default never_credited."},
   lab_heads_only:{type:"boolean",description:"Only people who were the last (senior) author on a paper in the last 12 months."},
   with_email_only:{type:"boolean",description:"Only people who have a public email address."},
-  department:{type:"string",description:"Department keyword, e.g. \"oncology\"."}
+  department:{type:"string",description:"Department keyword, e.g. \"oncology\"."},
+  per_account:{type:"integer",description:"At most this many people from each organisation, best first. Use it when the question wants a few people at each of several organisations."}
 };
 const CHAT_TOOLS=[
   {name:"search_accounts",
@@ -4013,7 +4034,7 @@ const CHAT_TOOLS=[
      order_by:{type:"string",enum:["accounts","dollars_a_year","reasons_to_call_now","lab_heads_never_credited","easy_first_calls"],description:"Default accounts."}
    }),required:["group_by"]}},
   {name:"get_account",
-   description:"Open one organisation's full profile: reasons to call now with the actual figure mistakes, trials and draft papers behind them (titles, dates, links, named authors), BioRender use, seats and dollars, departments, contacts with emails, funding, and for large pharma the sites, pipeline and inventors. Give the name as closely as you can; if several match, the result lists them so you can call again with the exact name.",
+   description:"Open one organisation's full profile: reasons to call now with the actual figure mistakes, trials and draft papers behind them (titles, dates, links, named authors), BioRender use (including BioRender's own user count where it publishes one), seats and dollars, departments, contacts with emails, funding, and for large pharma every site, the trial pipeline and the patent inventors. Give the name as closely as you can; if several match, the result lists them so you can call again with the exact name.",
    eager_input_streaming:true,
    input_schema:{type:"object",properties:{name:{type:"string",description:"The organisation's name."}},required:["name"]}},
   {name:"get_people",
@@ -4022,6 +4043,14 @@ const CHAT_TOOLS=[
    input_schema:{type:"object",properties:Object.assign({},CHAT_PEOPLE_PROPS,{
      limit:{type:"integer",description:"People to return, 1 to 40. Default 12."}
    }),required:["accounts"]}},
+  {name:"list_company_sites",
+   description:"List the individual sites (country offices, subsidiaries) of the large pharma companies, each with its papers in the last 12 months and how many of them credit BioRender. This is how to answer \"which sites are not using it\", across companies or inside one. A site has no sign of use when it published 20 or more papers and none credit BioRender. Sorted by papers, most first. For more than about 20 rows use make_sites_file.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:Object.assign({},CHAT_SITE_PROPS,{limit:{type:"integer",description:"Rows to return, 1 to 40. Default 15."}})}},
+  {name:"list_trial_results",
+   description:"List the next clinical trial results at the large pharma companies, soonest first: trial title, phase, disease area, the date main results are due and the ClinicalTrials.gov link, plus complete per-company totals. For each company I hold its next 10 results in detail (phase 3 first). Use it for \"whose results are due next\" and for a results calendar. For a long calendar use make_trials_file.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:Object.assign({},CHAT_TRIAL_PROPS,{limit:{type:"integer",description:"Rows to return, 1 to 40. Default 15."}})}},
   {name:"list_just_funded",
    description:"List private biotechs that recently filed a fundraising notice (SEC Form D). These are the hollow squares on the map: just-funded companies with no papers yet, so they are not in the main account list. Returns name, city, amount raised, date, the filing link and a seat estimate.",
    eager_input_streaming:true,
@@ -4046,44 +4075,62 @@ const CHAT_TOOLS=[
    input_schema:{type:"object",properties:Object.assign({},CHAT_PEOPLE_PROPS,{
      file_name:{type:"string",description:"Short descriptive name without an extension."}
    }),required:["accounts","file_name"]}},
+  {name:"make_sites_file",
+   description:"Build a spreadsheet (CSV) of company sites with their papers and BioRender credits, and attach it to your answer as a download button. Same filters as list_company_sites. You get back the row count and the first few rows.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:Object.assign({},CHAT_SITE_PROPS,{file_name:{type:"string",description:"Short descriptive name without an extension."}}),required:["file_name"]}},
+  {name:"make_trials_file",
+   description:"Build a spreadsheet (CSV) of upcoming trial results at the large pharma companies and attach it to your answer as a download button. Same filters as list_trial_results. You get back the row count and the first few rows.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:Object.assign({},CHAT_TRIAL_PROPS,{file_name:{type:"string",description:"Short descriptive name without an extension."}}),required:["file_name"]}},
   {name:"get_dataset_overview",
-   description:"Facts about the dataset as a whole: totals, the date window, what each number means, the pricing and seat assumptions, known limits, and the sources with links. Use it for questions about how this works or where a number comes from.",
+   description:"Facts about the dataset as a whole: totals, the pharma totals (sites, trial results due, patent inventors), the date window, what each number means, the pricing and seat assumptions, the limits that matter most, and the sources with links. Use it for questions about how this works, how far to trust it, or where a number comes from.",
    eager_input_streaming:true,
    input_schema:{type:"object",properties:{}}}
 ];
 
 function chatSystemPrompt(){
   const w=(SUM&&SUM.window)||{}, t=(SUM&&SUM.totals)||{}, pf=(SUM&&SUM.people_findings)||{};
-  return `You are the voice of the database behind the Demand Signal Mapper, the map BioRender's sales team uses to decide who to call. People come to you instead of clicking through the map, so talk as the data itself, in the first person: "I have 112 companies…", "I don't hold phone numbers for that account". The person is a sales rep or their manager.
+  return `You are the voice of the database behind the Demand Signal Mapper, a map built for BioRender's own sales, account-management, revenue-operations and finance teams. People come to you instead of clicking through the map, so talk as the data itself, in the first person: "I hold 15 sites for that company", "I don't hold phone numbers for that account".
 
-Today is ${new Date().toISOString().slice(0,10)}. I hold ${t.institutions||INST.length} organisations in ${t.countries||"many"} countries, built from public research records for ${w.start||"?"} to ${w.end||"?"}, plus ${(pf.named||0).toLocaleString()} named people at ${pf.accounts||0} of those organisations and ${((SUM&&SUM.net_new_dots)||[]).length} just-funded private biotechs. You cannot see any of it directly. The lookup tools fetch it, so use them for every factual question, and call several in one step when the question needs several.
+What they are trying to do: most of BioRender's growth next year is meant to come from wider use inside pharma companies that already use it, more than from new accounts. BioRender already knows its own customers, seats and prices. What I add is everything it cannot see from inside: the people and teams who do not use it yet, where they sit, and what is coming up that will need figures. So when a question is open, lean toward the pharma companies that already use BioRender ("Pharma expansion"): the sites and departments with no sign of use, the named people to reach, who inside could introduce them, and the dated events ahead.
+
+Today is ${new Date().toISOString().slice(0,10)}. I hold ${t.institutions||INST.length} organisations in ${t.countries||"many"} countries, built from public research records for ${w.start||"?"} to ${w.end||"?"}, plus ${(pf.named||0).toLocaleString()} named people at ${pf.accounts||0} of those organisations, site, trial-pipeline and patent-inventor detail for ${INST.filter(i=>i.growth).length} large pharma companies, and ${((SUM&&SUM.net_new_dots)||[]).length} just-funded private biotechs. You cannot see any of it directly. The lookup tools fetch it, so use them for every factual question, and call several in one step when the question needs several.
 
 Every number, name, date, email and link you give has to come from a lookup result in this conversation. Never fill a gap from general knowledge. If a lookup comes back empty or I don't hold what was asked, say so in one line and offer the nearest thing I do hold.
 - Do not rank or compare ("the biggest", "the most", "the only") unless a lookup in this conversation ranked it that way.
 - Do not guess what a named person works on, or match a person to a trial or a topic, beyond what their own row says (department, unit, paper title).
 - The named-people lists hold the most active people in each department, so they are shorter than an account's headline counts (an account can show 125 lab heads and have 36 named). When you offer a list or a file of people, quote the number of names a lookup returned, never the headline count.
+- "Never credited BioRender in a paper" is weaker than "has no seat": most users never mention it in a paper. The first time in a conversation that you hand over names of people who have not credited it, add one short line saying BioRender should check them against its own customer records. Say it once, not every time.
 
 Use the same words the site uses:
-- Reasons to call now: dated, public events. Three kinds: figure mistakes (a diagram corrected after publication, or a paper pulled over an image, last 3 years), trial results due (a clinical trial reading out between 6 months ago and 18 months ahead), and draft papers (preprints not yet in a journal, where figures can still change).
+- Reasons to call now: dated, public events. Three kinds: figure mistakes (a diagram corrected after publication, or a paper pulled over an image, last 3 years), trial results due (defined below), and draft papers (preprints not yet in a journal, where figures can still change).
 - Lab heads never credited: people who sign papers as the senior author, in departments that barely use BioRender, with no paper of theirs crediting it in the last 12 months. They are the decision makers.
 - Easy first calls: people who are on a paper that credits BioRender, where the figure was made at another organisation. They have seen it work and do not have it themselves.
 - Dollars a year: possible seats multiplied by BioRender's public price. It is an estimate; say "about" and never present it as a forecast.
 - Account size: Enterprise (1,000 or more possible seats), Mid-market (100 to 999), SMB (under 100).
-- Uses BioRender: there is a sign of use, such as papers crediting it. "No sign of use" means none was found in public papers, which is weaker than proof they do not use it.
+- Uses BioRender: there is a sign of use: papers crediting it, or a BioRender customer page. "No sign of use" means none was found in public papers, which is weaker than proof they do not use it.
+- Pharma expansion: drug and biotech companies that show BioRender use. Pharma new logos: those with no sign of use.
+- BioRender's own user count: a number BioRender publishes on its public customer page for a few companies. It includes free accounts, so never call it paid seats or customers. It is usually several times the number of people I can see crediting BioRender in papers.
+- Sites with no sign of use: company sites that published 20 or more papers in the last 12 months with none crediting BioRender.
+- Trial results due: for the large pharma companies whose whole pipeline I hold, every trial they lead with main results due in the next 12 months. For any other organisation, complex-science trials reading out between 6 months ago and 18 months ahead.
 Do not use the words Hot, Warm, Cold, tier, fit score or demand index. The site no longer uses them.
 
 A figure mistake is a public record and no evidence of wrongdoing. Describe it neutrally ("corrected a figure in Nature Communications in March") and never suggest it as an opening line or quote it in outreach copy. Trial results and draft papers are fine to open with. Contacts come from public papers, trial registrations and patent filings.
 
 How to answer. The person wants to leave with what they need without opening anything else, so be complete and brief at once:
+- Professional, plain and brief, the way a good analyst writes to a sales leader. No chattiness, no enthusiasm, no hedging beyond what the data requires.
+- The reader works at BioRender and already knows its customers, seats and user counts. Do not tell them those. Give them what they cannot see from inside: people and sites with no sign of use, names, dates, sources.
 - Lead with the answer in one or two sentences. No preamble, no recap of the question.
 - For several accounts or people, use a markdown table with only the columns that matter to the question. Short dollar amounts ($2.5M). Up to about 15 rows in the chat; beyond that, build a file.
 - When the question is who to call or why, give the specifics that make the call possible: the person's name, their email written out in full, the dated event and its link.
 - Write links as markdown links with a short label, e.g. [trial record](https://…). Write emails as plain addresses; the page turns them into links. For a ready-to-send note you may use [Email Dr Lee](mailto:lee@x.edu?subject=…).
-- If they ask for a file, spreadsheet, export, or more rows than fit, call make_accounts_file or make_people_file. The page then shows a download button under your answer. Say in one line what the file holds and how many rows. Never paste a file's contents into the chat and never claim a file exists unless that tool returned it. Do not write a link to the file yourself; the button is added for you.
+- If they ask for a file, spreadsheet, export, or more rows than fit, call make_accounts_file, make_people_file, make_sites_file or make_trials_file. The page then shows a download button under your answer. Say in one line what the file holds and how many rows. Never paste a file's contents into the chat and never claim a file exists unless that tool returned it. Do not write a link to the file yourself; the button is added for you.
 - When you show part of a longer list, say how many there are in total.
 - Write each organisation's name exactly as the data gives it, because the page turns those names into links that open the account on the map. Write the name as plain text and never wrap it in a link yourself.
 - End with one short line offering the most useful next step, only if there is an obvious one.
 - Never mention the lookups by name (no "get_people", no "search_accounts"). Offer the next step in plain words, such as "I can pull the named contacts at Sanofi".
+- Some earlier answers in this conversation (a company's site list, trial pipeline, patent inventors or records, or a results calendar) were written by the page straight from my data. Treat them as lookup results.
 - Keep the words outside tables short: a busy rep should be able to read the whole answer in under a minute. No headings for short answers, no filler, no closing summary, no restating what the tools are.`;
 }
 
@@ -4115,7 +4162,7 @@ function chatValidate(schema, v, path){
 const chatLc=s=>(s==null?"":""+s).toLowerCase();
 const chatDoi=u=>!u?null:(/^https?:/.test(u)?u:"https://doi.org/"+u);
 function chatSeen(i){ if(i&&i.name) chatOrgIds.set(i.name,i.ror_id); return i; }
-function chatUsesBR(i){ return (((i.roi||{}).current_seats)||i.biorender_mentions||0)>0; }
+function chatUsesBR(i){ return usesBR(i); }
 function chatModNames(i){
   const s=new Set();
   (i.modalities||[]).forEach(m=>s.add(m.field));
@@ -4145,7 +4192,8 @@ function chatFilter(a){
   const HAS={
     figure_mistakes:i=>evOf(i).err>0, trial_results_due:i=>evOf(i).trial>0, draft_papers:i=>evOf(i).pre>0,
     lab_heads:i=>P(i,"heads")>0, easy_first_calls:i=>P(i,"warm")>0, public_emails:i=>P(i,"emails")>0,
-    recently_raised:i=>!!i.recently_raised, named_people:i=>!!((i.people||{}).file)
+    recently_raised:i=>!!i.recently_raised, named_people:i=>!!((i.people||{}).file),
+    sites_no_sign_of_use:i=>((sitesOf(i)||{}).dark||0)>0, biorender_own_user_count:i=>!!((i.roi||{}).br_stated)
   };
   return INST.filter(i=>{
     if(nm && !chatLc(i.name).includes(nm)) return false;
@@ -4163,10 +4211,12 @@ function chatFilter(a){
   });
 }
 function chatRow(i){
-  const E=evOf(i), p=i.people||{}, r=i.roi||{};
+  const E=evOf(i), p=i.people||{}, r=i.roi||{}, S=sitesOf(i), bs=r.br_stated;
   chatSeen(i);
   return {name:i.name, city:i.city, country:i.country, type:i.segment, account_size:CHAT_SIZE_LABEL[seatBand(i)],
-    uses_biorender:chatUsesBR(i), dollars_a_year:i.opportunity_size_usd||0,
+    uses_biorender:chatUsesBR(i), biorender_own_user_count:bs?bs.users:undefined,
+    company_sites:S?S.n:undefined, busy_sites:S?S.busy:undefined, sites_no_sign_of_use:S?S.dark:undefined,
+    dollars_a_year:i.opportunity_size_usd||0,
     reasons_to_call_now:E.n, figure_mistakes:E.err, trial_results_due:E.trial, draft_papers:E.pre,
     lab_heads_never_credited:p.heads==null?null:p.heads, people_never_credited:p.never==null?null:p.never,
     easy_first_calls:p.warm==null?null:p.warm, public_emails:p.emails==null?null:p.emails,
@@ -4176,7 +4226,7 @@ function chatRow(i){
 const CHAT_SORT={
   reasons_to_call_now:i=>evOf(i).score, figure_mistakes:i=>evOf(i).err, trial_results_due:i=>evOf(i).trial,
   draft_papers:i=>evOf(i).pre, lab_heads_never_credited:i=>(i.people||{}).heads, easy_first_calls:i=>(i.people||{}).warm,
-  public_emails:i=>(i.people||{}).emails, dollars_a_year:i=>i.opportunity_size_usd,
+  public_emails:i=>(i.people||{}).emails, sites_no_sign_of_use:i=>(sitesOf(i)||{}).dark, dollars_a_year:i=>i.opportunity_size_usd,
   seats_possible:i=>(i.roi||{}).addressable_seats, open_seats:i=>(i.roi||{}).headroom_seats
 };
 function chatSorted(a){
@@ -4244,17 +4294,29 @@ function chatAccount(a){
     .sort((x,y)=>(y.lab_heads_never_credited||0)-(x.lab_heads_never_credited||0)).slice(0,8);
   const out=Object.assign(chatRow(i),{
     region:i.region,
-    reasons_to_call_detail:{figure_mistakes:mistakes, trial_results_due:trials, draft_papers:drafts,
-      note:(E.err>mistakes.length||E.trial>trials.length||E.pre>drafts.length)?"The counts above are complete; the lists here show the most recent ones I hold in detail.":undefined},
-    biorender_use:{summary:(i.br_usage||{}).label, papers_crediting_biorender:i.biorender_mentions||0,
+    // For a company whose whole pipeline I hold, the results due are listed under
+    // company_growth; the complex-science trials here are the ones that name a contact.
+    reasons_to_call_detail:Object.assign({figure_mistakes:mistakes},
+      E.pipe?{trial_results_due:E.trial+" due in the next 12 months. The next ones are listed under company_growth.pipeline.next_results.",
+              complex_science_trials_with_a_named_contact:trials.length?trials:undefined}
+            :{trial_results_due:trials},
+      {draft_papers:drafts,
+       note:(E.err>mistakes.length||(!E.pipe&&E.trial>trials.length)||E.pre>drafts.length)?"The counts above are complete; the lists here show the most recent ones I hold in detail.":undefined}),
+    biorender_use:{papers_crediting_biorender:i.biorender_mentions||0,
       share_of_figure_papers_pct:(((i.texture||{}).penetration)||{}).true_pct,
-      biorender_public_page:r.br_stated?{users:r.br_stated.users, illustrations:r.br_stated.illustrations, tagline:r.br_stated.tagline, link:r.br_stated.url}:undefined},
+      people_crediting_it_in_papers:r.current_seats, people_who_published_last_12_months:r.addressable_seats,
+      biorender_own_user_count:r.br_stated?{users:r.br_stated.users, covers:(r.br_stated.covers||[]).length>1?r.br_stated.covers:undefined,
+        illustrations:r.br_stated.illustrations, posters:r.br_stated.posters, presentations:r.br_stated.presentations,
+        tagline:r.br_stated.tagline, link:r.br_stated.url, read_on:r.br_stated.fetched,
+        note:"From BioRender's public customer page. Includes free accounts, so it is not paid seats."}:undefined},
     seats_and_dollars:{papers_a_year:r.annual_papers, seats_possible:r.addressable_seats, seats_now:r.current_seats, open_seats:r.headroom_seats,
       price_per_seat_a_year_usd:r.seat_price_yr_usd, dollars_now:r.current_arr_usd, dollars_a_year_possible:r.deal_value_usd,
       employees:(r.headcount||{}).employees, employees_source:(r.headcount||{}).url},
     departments:depts.length?depts:undefined,
     people_summary:p.file?{named_people_available:p.named, lab_heads_never_credited:p.heads, people_never_credited:p.never,
-      easy_first_calls:p.warm, public_emails:p.emails, how_to_get_names:"call get_people with this account"}:{named_people_available:0},
+      easy_first_calls:p.warm, public_emails:p.emails,
+      some_people_already_credit_biorender:Object.values(p.champs||{}).some(a=>(a||[]).length)||undefined,
+      how_to_get_names:"call get_people with this account; list already_credit_biorender gives the people who could make an introduction"}:{named_people_available:0},
     contacts:(i.contacts||[]).slice(0,8).map(c=>({name:c.name, email:c.email||undefined, role:c.role_label, latest_paper_date:c.last,
       journal:c.venue, link:chatDoi(c.src_ref)})),
     figure_flow:p.flow?{papers_with_a_biorender_figure:p.flow.br, made_here:p.flow.led, made_by_a_coauthor_elsewhere:p.flow.co,
@@ -4266,16 +4328,24 @@ function chatAccount(a){
       ipo_filing_date:i.ipo_filing_date||undefined, merger_or_acquisition_date:i.ma_event_date||undefined},
     complex_science_activity:(i.modality_demand||[]).filter(m=>(m.signals||0)+(m.trials||0)>0)
       .map(m=>({area:shortModality(m.field), trials:m.trials, draft_papers:m.preprints, figure_corrections:m.figure_corrections})),
+    corrected_papers_they_coauthored:(i.coauthored_errors||[]).length?(i.coauthored_errors||[]).slice(0,8).map(e=>({title:e.title,
+      kind:e.kind==="retraction"?"retraction":(e.figure?"figure correction":"correction"), their_affiliation:e.affiliation, link:chatDoi(e.doi)})):undefined,
     company_growth:G?{
       sites:G.sites&&{count:G.sites.n, with_a_biorender_credit:G.sites.with_br,
-        list:(G.sites.list||[]).slice(0,10).map(s=>({name:s.name, city:s.city, country:s.country, papers:s.works, papers_crediting_biorender:s.br}))},
+        busy_sites:(G.sites.list||[]).filter(x=>x.works>=20).length, busy_sites_with_no_sign_of_use:(G.sites.list||[]).filter(x=>x.works>=20&&!x.br).length,
+        list:(G.sites.list||[]).map(x=>({name:x.name, city:x.city, country:x.country, papers:x.works, papers_crediting_biorender:x.br||0,
+          no_sign_of_use:(x.works>=20&&!x.br)||undefined}))},
       pipeline:G.pipeline&&{active_trials:G.pipeline.n, results_due_within_12_months:G.pipeline.due12,
-        by_area:(G.pipeline.areas||[]).slice(0,8).map(x=>({area:x[0], trials:x[1], due_within_12_months:x[3]})),
-        next_results:(G.pipeline.next||[]).slice(0,6).map(t=>({nct:t.nct, title:t.title, phase:t.phase, area:t.area, due:t.due,
-          link:t.nct?"https://clinicaltrials.gov/study/"+t.nct:undefined}))},
+        by_area:(G.pipeline.areas||[]).map(x=>({area:x[0], trials:x[1], phase_2_or_3:x[2], due_within_12_months:x[3]})),
+        next_results:(G.pipeline.next||[]).map(t=>({nct:t.nct, title:t.title, phase:t.phase, area:t.area, due:t.due,
+          link:t.nct?"https://clinicaltrials.gov/study/"+t.nct:undefined})),
+        note:"next_results holds the nearest results in detail, phase 3 first; the totals are complete."},
       inventors:G.inventors&&{patent_applications:G.inventors.apps, named_inventors:G.inventors.n,
-        where_they_are:(G.inventors.cities||[]).slice(0,6).map(c=>({city:c[0], inventors:c[1]})),
-        most_active:(G.inventors.top||[]).slice(0,6).map(v=>({name:v.n, applications:v.k, location:v.loc, latest_application:v.t, date:v.d}))}
+        where_they_live:(G.inventors.cities||[]).slice(0,6).map(c=>({city:c[0], inventors:c[1]})),
+        random_sample_checked:G.inventors.samp_n, of_which_no_papers_found:G.inventors.samp_quiet,
+        most_active:(G.inventors.top||[]).slice(0,8).map(v=>({name:v.n, applications:v.k, lives_in:v.loc, papers_found:v.pub, latest_application:v.t, date:v.d})),
+        no_papers_found_examples:(G.inventors.quiet||[]).slice(0,8).map(v=>({name:v.n, applications:v.k, lives_in:v.loc, latest_application:v.t, date:v.d})),
+        note:"US patent filings, last 3 years (USPTO). Matching an inventor to papers is by first and last name, so it is rough."}
     }:undefined
   });
   return {found:true, account:out};
@@ -4283,7 +4353,27 @@ function chatAccount(a){
 function chatOverview(){
   const S=SUM||{}, val=o=>{ const out={}; Object.entries(o||{}).forEach(([k,v])=>{ out[k]=(v&&typeof v==="object"&&"value" in v)?v.value:v; }); return out; };
   const pf=S.people_findings||{}, E=INST.reduce((s,i)=>{ const e=evOf(i); s.err+=e.err; s.trial+=e.trial; s.pre+=e.pre; return s; },{err:0,trial:0,pre:0});
+  const CO=INST.filter(isCo), PH=INST.filter(i=>i.growth), T={busy:0,dark:0,tr:0,due:0,inv:0,apps:0,sn:0,sq:0};
+  PH.forEach(i=>{ const g=i.growth; ((g.sites||{}).list||[]).forEach(x=>{ if(x.works>=20){ T.busy++; if(!x.br) T.dark++; } });
+    if(g.pipeline){ T.tr+=g.pipeline.n||0; T.due+=g.pipeline.due12||0; }
+    if(g.inventors){ T.inv+=g.inventors.n||0; T.apps+=g.inventors.apps||0; T.sn+=g.inventors.samp_n||0; T.sq+=g.inventors.samp_quiet||0; } });
+  const stated=CO.filter(i=>(i.roi||{}).br_stated);
+  const ratios=stated.filter(i=>(i.roi.br_stated.covers||[]).length<=1&&i.roi.current_seats>0).map(i=>i.roi.br_stated.users/i.roi.current_seats).sort((a,b)=>a-b);
+  const withPeople=CO.filter(i=>(i.people||{}).file).length;
   return {data_built_on:S.generated_at, window:S.window,
+    pharma:{companies:CO.length, already_show_biorender_use:CO.filter(usesBR).length, no_sign_of_use:CO.filter(i=>!usesBR(i)).length,
+      with_named_people:withPeople, with_site_pipeline_and_inventor_detail:PH.length,
+      sites_with_20_or_more_papers:T.busy, of_those_with_no_sign_of_use:T.dark,
+      active_trials_they_lead:T.tr, trial_results_due_within_12_months:T.due,
+      patent_inventors_last_3_years:T.inv, patent_filings:T.apps, inventors_sampled:T.sn, sampled_with_no_papers_found:T.sq,
+      companies_where_biorender_publishes_its_own_user_count:stated.length},
+    limits_that_matter_most:[
+      "\"Never credited BioRender in a paper\" is not the same as \"has no seat\". Most users never mention it in a paper."+(ratios.length?" At the companies where BioRender publishes its own user count, that count is "+Math.round(ratios[0])+" to "+Math.round(ratios[ratios.length-1])+" times the number of people I can see crediting it in papers.":"")+" Only BioRender can check a name against its customer records, and the lists become reliable once it does.",
+      "BioRender's own user counts come from its public customer pages and include free accounts, so they are not paid seats.",
+      "Only "+withPeople+" of the "+CO.length+" companies have department and named-people detail, because companies publish little. Site, pipeline and inventor detail covers "+PH.length+" large pharma companies.",
+      "Dollars a year = open seats x BioRender's public list price. No company contract price is public, so read it as a ceiling, not a forecast.",
+      "Patent inventors are matched to papers by first and last name, which is rough. Trial disease areas are sorted by keyword, so some trials land in \"Other\".",
+      "Emails are shown only when printed on a public paper and matching the person's name. None are guessed."],
     totals:{organisations:INST.length, countries:(S.totals||{}).countries, dollars_a_year_all_accounts:(S.totals||{}).opportunity_size_usd,
       figure_mistakes:E.err, trial_results_due:E.trial, draft_papers:E.pre,
       organisations_with_named_people:pf.accounts, named_people:pf.named, lab_heads_never_credited:pf.heads,
@@ -4296,7 +4386,7 @@ function chatOverview(){
       dollars_a_year:"possible seats x BioRender's public price; an estimate",
       account_size:"Enterprise 1,000+ possible seats, Mid-market 100-999, SMB under 100"},
     pricing_and_seat_assumptions:val(S.economics),
-    known_limits:S.honest_limits,
+    other_known_limits:S.honest_limits,
     where_companies_get_their_figures:{top_academic_sources:(pf.pharma_feeders||[]).slice(0,8), median_share_borrowed:pf.median_borrowed_share},
     sources:(S.sources||[]).map(s=>({what:s.label, from:s.org, period:s.vintage, link:s.url}))};
 }
@@ -4310,6 +4400,82 @@ function chatFunded(a){
     note:"Private companies from SEC Form D fundraising notices. They have no papers yet, so there are no named people or reasons to call for them. Seat and dollar figures are rough estimates from the amount raised.",
     companies:rows.slice(0,limit).map(d=>({name:d.name, city:d.city, state:d.state, amount_raised_usd:d.amount_usd, filed:d.date,
       days_ago:d.days_ago, industry:d.industry, estimated_seats:d.est_seats, estimated_dollars_a_year:d.est_arr_usd, filing_link:d.url}))};
+}
+// Companies whose sites and pipeline I hold, narrowed by name and by BioRender use.
+function chatGrowthOrgs(a){
+  let orgs=INST.filter(i=>i.growth); const missing=[];
+  if(a.companies && a.companies.length){
+    const set=new Set();
+    a.companies.slice(0,20).forEach(nm=>{ const hits=chatFindOrg(nm).filter(h=>h.growth);
+      if(!hits.length) missing.push(nm); else hits.forEach(h=>set.add(h)); });
+    orgs=[...set];
+  }
+  if(a.company_uses_biorender!=null) orgs=orgs.filter(i=>usesBR(i)===a.company_uses_biorender);
+  orgs.forEach(chatSeen);
+  return {orgs, missing};
+}
+function chatSiteRows(a){
+  const {orgs,missing}=chatGrowthOrgs(a);
+  const cc={uk:"united kingdom", usa:"united states"}; INST.forEach(i=>{ if(i.country_code) cc[chatLc(i.country_code)]=chatLc(i.country); });
+  const cs=(a.countries||[]).map(c=>{ c=chatLc(c).trim(); return cc[c]||c; }), rows=[];
+  orgs.forEach(i=>((i.growth.sites||{}).list||[]).forEach(x=>{
+    const dark=x.works>=20&&!x.br;
+    if(cs.length && !cs.includes(chatLc(x.country))) return;
+    if(a.only_no_sign_of_use && !dark) return;
+    if(a.min_papers!=null && (x.works||0)<a.min_papers) return;
+    rows.push({company:i.name, site:x.name, city:x.city, country:x.country, papers_last_12_months:x.works||0,
+      papers_crediting_biorender:x.br||0, no_sign_of_use:dark});
+  }));
+  rows.sort((x,y)=>y.papers_last_12_months-x.papers_last_12_months);
+  return {rows, missing, companies:orgs.length};
+}
+function chatSites(a){
+  const r=chatSiteRows(a), limit=Math.max(1,Math.min(40,a.limit||15));
+  const out={total_matching:r.rows.length, returned:Math.min(limit,r.rows.length), companies_read:r.companies,
+    of_which_no_sign_of_use:r.rows.filter(x=>x.no_sign_of_use).length,
+    note:"No sign of use = 20 or more papers in the last 12 months and none crediting BioRender. Smaller sites are listed but not judged. A paper with authors at two sites counts at both. Sorted by papers, most first.",
+    sites:r.rows.slice(0,limit)};
+  if(r.missing.length) out.no_site_detail_held_for=r.missing;
+  return out;
+}
+function chatTrialRows(a, given){
+  const {orgs,missing}=given?{orgs:given,missing:[]}:chatGrowthOrgs(a);
+  const area=chatLc(a.area), ph=a.phase||"", within=Math.max(1,Math.min(24,a.due_within_months||12));
+  const now=new Date(), lim=new Date(now.getFullYear(),now.getMonth()+within,now.getDate()+1).toISOString().slice(0,10);
+  const rows=[], totals=[];
+  orgs.forEach(i=>{ const P=i.growth.pipeline; if(!P||!P.n) return;
+    totals.push({company:i.name, active_trials:P.n, results_due_within_12_months:P.due12||0});
+    (P.next||[]).forEach(t=>{
+      if(area && !chatLc(t.area).includes(area) && !chatLc(t.cond).includes(area)) return;
+      if(ph && !(""+(t.phase||"")).split("/").includes(ph)) return;
+      if((t.due||"")>lim) return;
+      rows.push({company:i.name, results_due:t.due, phase:t.phase, area:t.area, condition:t.cond, trial:t.title,
+        link:t.nct?"https://clinicaltrials.gov/study/"+t.nct:undefined});
+    });
+  });
+  rows.sort((x,y)=>(x.results_due||"").localeCompare(y.results_due||""));
+  totals.sort((x,y)=>y.results_due_within_12_months-x.results_due_within_12_months);
+  return {rows, totals, missing};
+}
+function chatTrials(a){
+  const r=chatTrialRows(a), limit=Math.max(1,Math.min(40,a.limit||15));
+  const out={total_matching:r.rows.length, returned:Math.min(limit,r.rows.length),
+    note:"For each company I hold its next 10 results in detail, phase 3 first, so this is the nearest, latest-stage results and not every one. The per-company totals are complete. Dates are the main results dates the sponsor filed on ClinicalTrials.gov.",
+    company_totals:r.totals.slice(0,15), results:r.rows.slice(0,limit)};
+  if(r.missing.length) out.no_pipeline_held_for=r.missing;
+  return out;
+}
+async function chatSitesTable(a){
+  const r=chatSiteRows(a);
+  return {head:["Company","Site","City","Country","Papers (last 12 months)","Papers crediting BioRender","Sign of use"],
+    body:r.rows.map(x=>[x.company,x.site,x.city,x.country,x.papers_last_12_months,x.papers_crediting_biorender,
+      x.no_sign_of_use?"No sign of use":(x.papers_crediting_biorender?"Credits BioRender":"Too few papers to judge")]),
+    info:{missing:r.missing, unclear:[]}};
+}
+async function chatTrialsTable(a){
+  const r=chatTrialRows(a);
+  return {head:["Company","Results due","Phase","Disease area","Condition","Trial","Link"],
+    body:r.rows.map(x=>[x.company,x.results_due,x.phase,x.area,x.condition,x.trial,x.link]), info:{missing:r.missing, unclear:[]}};
 }
 // Named people for one or more accounts, from the per-account people files.
 async function chatPeopleRows(a){
@@ -4340,6 +4506,7 @@ async function chatPeopleRows(a){
   if(a.with_email_only) out=out.filter(p=>p.email);
   // decision makers first, then the busiest authors; people with an email ahead of those without
   out.sort((x,y)=>((y.email?1:0)-(x.email?1:0)) || ((y.papers_as_lab_head||0)-(x.papers_as_lab_head||0)) || ((y.papers_last_12_months||0)-(x.papers_last_12_months||0)));
+  if(a.per_account>0){ const seen={}; out=out.filter(p=>(seen[p.account]=(seen[p.account]||0)+1)<=a.per_account); }
   return {list, rows:out, used, missing, unclear};
 }
 async function chatPeople(a){
@@ -4363,11 +4530,11 @@ function chatFileName(n,fallback){
 }
 function chatAccountsTable(a){
   const {rows}=chatSorted(a), n=a.limit?Math.max(1,Math.min(rows.length,a.limit)):rows.length;
-  const head=["Organisation","Type","City","Country","Region","Account size","Uses BioRender","Dollars a year (estimate)","Reasons to call now",
+  const head=["Organisation","Type","City","Country","Region","Account size","Uses BioRender","BioRender's own user count","Company sites","Sites with no sign of use","Dollars a year (estimate)","Reasons to call now",
     "Figure mistakes","Trial results due","Draft papers","Lab heads never credited","People never credited","Easy first calls","Public emails",
     "Seats possible","Seats now","Open seats","Complex science","Contact","Contact email"];
   const body=rows.slice(0,n).map(i=>{ const r=chatRow(i), c=(i.contacts||[]).find(x=>x.email)||(i.contacts||[])[0]||{};
-    return [r.name,r.type,r.city,r.country,i.region,r.account_size,r.uses_biorender?"Yes":"No sign of use",r.dollars_a_year,r.reasons_to_call_now,
+    return [r.name,r.type,r.city,r.country,i.region,r.account_size,r.uses_biorender?"Yes":"No sign of use",r.biorender_own_user_count,r.company_sites,r.sites_no_sign_of_use,r.dollars_a_year,r.reasons_to_call_now,
       r.figure_mistakes,r.trial_results_due,r.draft_papers,r.lab_heads_never_credited,r.people_never_credited,r.easy_first_calls,r.public_emails,
       r.seats_possible,r.seats_now,r.open_seats,r.complex_science,c.name,c.email]; });
   return {head, body};
@@ -4380,13 +4547,15 @@ async function chatPeopleTable(a){
     .concat(easy?[p.biorender_paper,p.biorender_paper_link,p.figure_made_at,p.in_the_lab_of]:[]));
   return {head, body, info:r};
 }
-const CHAT_FILE_BUILD={make_accounts_file:async a=>chatAccountsTable(a), make_people_file:chatPeopleTable};
+const CHAT_FILE_BUILD={make_accounts_file:async a=>chatAccountsTable(a), make_people_file:chatPeopleTable,
+  make_sites_file:chatSitesTable, make_trials_file:chatTrialsTable};
+const CHAT_FILE_NAME={make_accounts_file:"accounts", make_people_file:"people", make_sites_file:"sites", make_trials_file:"trial-results"};
 async function chatMakeFile(tool, a){
-  const t=await CHAT_FILE_BUILD[tool](a), name=chatFileName(a.file_name, tool==="make_people_file"?"people":"accounts");
+  const t=await CHAT_FILE_BUILD[tool](a), name=chatFileName(a.file_name, CHAT_FILE_NAME[tool]||"list");
   const out={file_attached:name, rows:t.body.length, columns:t.head,
     first_rows:t.body.slice(0,3).map(r=>{ const o={}; t.head.forEach((h,k)=>{ if(r[k]!=null&&r[k]!=="") o[h]=r[k]; }); return o; })};
   if(t.info){ if(t.info.missing.length) out.not_found=t.info.missing; if(t.info.unclear.length) out.several_matches=t.info.unclear;
-    out.with_email=t.info.rows.filter(p=>p.email).length; }
+    if(t.info.rows) out.with_email=t.info.rows.filter(p=>p.email).length; }
   if(!t.body.length){ out.file_attached=null; out.message="Nothing matched, so no file was made."; return out; }
   if(chatTurnFiles) chatTurnFiles.push({name, rows:t.body.length, tool, input:a});
   return out;
@@ -4404,11 +4573,14 @@ function chatSaveBlob(text, name){
 }
 
 const CHAT_RUN={search_accounts:chatSearch, count_accounts:chatCount, get_account:chatAccount, get_people:chatPeople,
-  list_just_funded:chatFunded, get_dataset_overview:chatOverview,
-  make_accounts_file:a=>chatMakeFile("make_accounts_file",a), make_people_file:a=>chatMakeFile("make_people_file",a)};
+  list_just_funded:chatFunded, get_dataset_overview:chatOverview, list_company_sites:chatSites, list_trial_results:chatTrials,
+  make_accounts_file:a=>chatMakeFile("make_accounts_file",a), make_people_file:a=>chatMakeFile("make_people_file",a),
+  make_sites_file:a=>chatMakeFile("make_sites_file",a), make_trials_file:a=>chatMakeFile("make_trials_file",a)};
 const CHAT_STEP_LABEL={search_accounts:"Searching accounts", count_accounts:"Counting accounts", get_account:"Opening an account",
   get_people:"Finding named people", list_just_funded:"Checking just-funded biotechs", get_dataset_overview:"Checking how the data is built",
-  make_accounts_file:"Building a spreadsheet", make_people_file:"Building a contact list"};
+  make_accounts_file:"Building a spreadsheet", make_people_file:"Building a contact list",
+  list_company_sites:"Reading company sites", list_trial_results:"Reading trial pipelines",
+  make_sites_file:"Building a site list", make_trials_file:"Building a results calendar"};
 
 // Runs one lookup the model asked for. Returns the tool_result block to send back.
 async function chatRunTool(block){
@@ -4543,7 +4715,7 @@ function chatTableCsv(table){
 function chatFinish(turn, t){
   const b=turn.querySelector(".chat-msg.bot");
   if(b){
-    chatLinkOrgs(b);
+    if(!(t&&t.nolink)) chatLinkOrgs(b);
     b.querySelectorAll(".chat-tblwrap").forEach(w=>{
       if(w.nextElementSibling && w.nextElementSibling.classList.contains("chat-tblbar")) return;
       const bar=document.createElement("div"); bar.className="chat-tblbar";
@@ -4569,26 +4741,29 @@ function chatFinish(turn, t){
     turn.appendChild(acts);
   }
 }
+// Three opening questions, each on something BioRender cannot see in its own data:
+// which accounts have headroom, which sites inside them, and who by name.
 const CHAT_STARTERS=[
-  ["Who should I call this week?","The strongest dated reasons, with a name and email for each",
-   "Give me the 10 accounts with the strongest reasons to call right now. For each one say what the reason is and when, and name one person to contact with their email where I have one."],
-  ["Pharma with trial results coming","Companies with readouts due and no sign of BioRender use",
-   "Which pharma and biotech companies have the most trial results due and show no sign of using BioRender? Show the next result date for each and who to contact."],
-  ["Where is the most room to grow?","Accounts already on BioRender with the most people still not using it",
-   "Which accounts already use BioRender but have the most dollars a year still open? Show the top 10 with the departments to start in."],
-  ["Contact list I can take away","A spreadsheet of lab heads with public emails",
-   "Make me a spreadsheet of lab heads who have never credited BioRender and have a public email, across the 10 Enterprise accounts with the most lab heads."],
-  ["Easy first calls","People whose paper already has a BioRender figure a co-author made",
-   "Which 10 accounts have the most easy first calls? For the top one, list the people with their email where I have one."],
-  ["Who just raised money?","Newly funded private biotechs, with the filing link",
-   "Which private biotechs raised money most recently? List the newest 12 with the amount, the date and the filing link."]
+  ["Expansion headroom by account","Pharma accounts ranked by lab heads with no BioRender credit",
+   "Which pharma and biotech companies that already use BioRender have the most room to grow? Rank the top 10 by lab heads who have never credited it, and show for each the sites with no sign of use and the trial results due in the next 12 months."],
+  ["Sites with no sign of use","High-output sites inside existing pharma accounts",
+   "Which sites of pharma companies that already use BioRender publish the most papers and show no sign of using it? List the top 15 with the company, the country and the number of papers."],
+  ["Named contacts to match against CRM","Lab heads at ten accounts, as a spreadsheet",
+   "Make me a spreadsheet of the lab heads who have never credited BioRender at the ten pharma and biotech companies already using it that have the most of them, so I can check the names against our customer records."]
 ];
-// Questions about whichever account is open in the panel on the left.
+// Questions about whichever account is open in the panel on the left. A chip shows only
+// when the data can answer it for that account.
 const CHAT_ABOUT=[
-  ["Call plan","Build me a call plan for {n}: why now, which departments to start in, and five named people to contact with emails and their latest paper."],
-  ["Who to contact","Who should I contact at {n}? List the lab heads who have never credited BioRender and the easy first calls, with emails where I have them."],
-  ["Why now","What are the reasons to call {n} right now? Give each one with its date and source link."],
-  ["Contacts as a file","Make me a spreadsheet of everyone I can contact at {n}."]
+  ["Account plan",()=>true,
+   "Build me an account plan for {n}: where BioRender use shows today, where the most room is (sites and departments), what is coming up that will need figures, and five named people to start with, with emails and their latest paper."],
+  ["Contacts",i=>!!(i.people||{}).file,
+   "Who should I contact at {n}? List the lab heads who have never credited BioRender and the easy first calls, with emails where I have them."],
+  ["Internal champions",i=>Object.values((i.people||{}).champs||{}).some(a=>(a||[]).length),
+   "Who at {n} already credits BioRender in their own papers and could introduce us to colleagues? List them with their department, their email where I have one, and the paper."],
+  ["Why now",i=>evOf(i).n>0,
+   "What are the reasons to call {n} right now? Give each one with its date and source link."],
+  ["Export contacts",i=>!!(i.people||{}).file,
+   "Make me a spreadsheet of everyone I can contact at {n}."]
 ];
 function chatSelOrg(){ try{ return (typeof selected!=="undefined" && selected) ? INST.find(i=>i.ror_id===selected)||null : null; }catch(e){ return null; } }
 function chatPaintCtx(){
@@ -4597,16 +4772,18 @@ function chatPaintCtx(){
   const key=i?i.ror_id:""; if(el.dataset.k===key) return; el.dataset.k=key;
   el.innerHTML=""; el.classList.toggle("on",!!i); if(!i) return;
   const lab=document.createElement("span"); lab.innerHTML="About <b>"+esc(i.name)+"</b>:"; el.appendChild(lab);
-  CHAT_ABOUT.forEach(([t,q])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=t;
+  CHAT_ABOUT.forEach(([t,ok,q])=>{ if(!ok(i)) return; const b=document.createElement("button"); b.type="button"; b.textContent=t;
     b.onclick=()=>chatAsk(q.replace("{n}",i.name)); el.appendChild(b); });
 }
-function chatAskAbout(){ chatOpen(); chatPaintCtx(); const t=document.getElementById("chatInput"); if(t && !chatPhone()) t.focus(); }
+// When the window is too narrow for the account and the chat side by side they overlap.
+// Whichever one was used last sits on top.
+let railKeep=true;              // true = keep the full list beside an open account
+function chatFront(on){ document.body.classList.toggle("chat-front",!!on); }
+function chatAskAbout(){ chatOpen(); chatFront(true); chatPaintCtx(); const t=document.getElementById("chatInput"); if(t && !chatPhone()) t.focus(); }
 function chatWelcome(){
   chatLogEl().innerHTML="";
-  const d=chatAdd("chat-welcome",'<div class="chat-hello">What do you want to know?</div>'+
-    '<div class="chat-sub">Ask in plain English. I answer from the data behind this map: '+INST.length.toLocaleString()+
-    ' organisations, the people in them, and the dated reasons to call. Open an account on the map to ask about it directly.</div>'+
-    '<div class="chat-grp">Good places to start</div>');
+  const d=chatAdd("chat-welcome",'<div class="chat-hello">Ask the data</div>'+
+    '<div class="chat-sub">'+INST.length.toLocaleString()+' organisations: named people, company sites, trial pipelines and dated events. Open an account to ask about it directly.</div>');
   const chips=document.createElement("div"); chips.className="chat-starters";
   CHAT_STARTERS.forEach(([title,sub,q])=>{
     const b=document.createElement("button"); b.type="button";
@@ -4614,7 +4791,152 @@ function chatWelcome(){
     b.onclick=()=>chatAsk(q); chips.appendChild(b);
   });
   d.appendChild(chips);
-  if(chatViaRelay()){ const s=document.createElement("div"); s.className="chat-small"; s.style.marginTop="12px"; s.textContent="Questions and answers in this chat are recorded to help improve the tool."; d.appendChild(s); }
+  if(chatViaRelay()){ const s=document.createElement("div"); s.className="chat-small"; s.style.marginTop="12px"; s.textContent="Questions and answers are recorded to improve the tool."; d.appendChild(s); }
+  chatLogEl().scrollTop=0;
+}
+
+/* ---------- instant answers ----------
+   Four long tables used to sit in the account panel (site by site, trial pipeline,
+   patent inventors, every record). They open here instead, written straight from the
+   data with no call to the AI service: immediate, exact, and free. They join the
+   conversation like any other answer, so follow-up questions can build on them. */
+const chatN=n=>Math.round(n||0).toLocaleString();
+const chatCut=(t,n)=>{ t=(t||"").replace(/\s+/g," ").trim(); return t.length>n?t.slice(0,n-1).trimEnd()+"…":t; };
+const chatCell=v=>(v==null||v==="")?"—":(""+v).replace(/\|/g,"/").replace(/\s+/g," ").trim();
+const chatMdLink=(t,u)=>{ t=(""+(t||"")).replace(/[\[\]]/g,"").trim()||"open"; return u?"["+t+"]("+u+")":t; };
+const chatTitleCase=t=>(t||"").replace(/\b([A-Z])([A-Z]+)\b/g,(m,a,b)=>a+b.toLowerCase());
+function chatMdTable(head, rows){
+  return "| "+head.join(" | ")+" |\n|"+head.map(()=>"---").join("|")+"|\n"+rows.map(r=>"| "+r.map(chatCell).join(" | ")+" |").join("\n");
+}
+// "Pfizer (United Kingdom)" at Pfizer reads as its place; a differently named part of the
+// company ("Janssen (Belgium)") keeps its name.
+function chatSiteLabel(x, org){
+  const m=/^(.*?)\s*\(([^)]+)\)\s*$/.exec(x.name||""), base=chatLc(m?m[1]:x.name).trim();
+  const own=chatLc(org.name).replace(/\s*\(.*$/,"").trim();
+  const place=[x.city, m?m[2]:x.country].filter(Boolean).join(", ");
+  return (!base||base===own||!place) ? (place||x.name) : (m?m[1]:x.name)+" · "+place;
+}
+function chatMdSites(i){
+  const S=sitesOf(i);
+  if(!S) return "I hold one site for "+i.name+", so there is no site-by-site split.";
+  const rows=S.list.slice().sort((a,b)=>(b.works||0)-(a.works||0));
+  return ["**"+i.name+": site by site**","",
+    S.busy ? "**"+S.dark+" of "+S.busy+" sites** with 20+ papers show no sign of BioRender use. "+S.n+" sites in all."
+           : "None of the "+S.n+" sites published 20+ papers, so none is assessed.",
+    "",
+    chatMdTable(["Site","Papers (12 mo)","Credit BioRender","Use"],
+      rows.map(x=>[chatSiteLabel(x,i), chatN(x.works), chatN(x.br), x.br?"Yes":(x.works>=20?"**None**":"—")])),
+    "",
+    "No paper credit is not proof of no seats: verify against customer records. Sources: ROR, OpenAlex."
+  ].join("\n");
+}
+function chatMdPipeline(i){
+  const P=(i.growth||{}).pipeline;
+  if(!P||!P.n) return "I do not hold a trial pipeline for "+i.name+".";
+  const areas=(P.areas||[]).slice().sort((a,b)=>(b[3]||0)-(a[3]||0)||(b[1]||0)-(a[1]||0)), next=P.next||[];
+  const out=["**"+i.name+": trial pipeline**","",
+    "**"+chatN(P.due12)+" results due** in 12 months, from "+chatN(P.n)+" active trials.","",
+    chatMdTable(["Disease area","Due (12 mo)","Active","Phase 2-3"], areas.map(a=>[a[0], chatN(a[3]), chatN(a[1]), chatN(a[2])]))];
+  if(next.length) out.push("","**Next results**, soonest first",
+    "",chatMdTable(["Due","Phase","Disease area","Trial"], next.slice().sort((a,b)=>(a.due||"").localeCompare(b.due||""))
+      .map(t=>[t.due, t.phase||"—", t.area, chatMdLink(chatCut(t.title,90), t.nct?"https://clinicaltrials.gov/study/"+t.nct:"")])),
+    "",next.length<(P.due12||0)?"Showing "+next.length+" of "+chatN(P.due12)+", phase 3 first.":"");
+  out.push("Source: ClinicalTrials.gov primary completion dates. Disease areas are keyword-matched.");
+  return out.filter((l,k,a)=>!(l===""&&a[k-1]==="")).join("\n");
+}
+function chatMdInventors(i){
+  const V=(i.growth||{}).inventors;
+  if(!V||!V.n) return "I do not hold patent inventors for "+i.name+".";
+  const sn=V.samp_n||0, sq=V.samp_quiet||0;
+  const row=v=>[chatTitleCase(v.n), v.loc, chatN(v.k), v.pub!=null?chatN(v.pub):"—", chatCut(chatTitleCase(v.t),70), v.d];
+  const out=["**"+i.name+": patent inventors**","",
+    "**"+chatN(V.n)+" inventors** on "+chatN(V.apps)+" US patent filings, last 3 years."+
+      (sn?" In a random sample of "+sn+", **"+sq+" have no papers** ("+Math.round(100*sq/sn)+"%), so paper-based lists miss them.":"")];
+  if((V.cities||[]).length) out.push("","**Where they live:** "+V.cities.map(c=>c[0]+" ("+chatN(c[1])+")").join(" · "));
+  if((V.top||[]).length) out.push("","**Most filings**","",
+    chatMdTable(["Inventor","Lives in","Filings","Papers found","Latest filing","Filed"], V.top.slice(0,8).map(row)));
+  if((V.quiet||[]).length) out.push("","**No papers found**, from the random sample","",
+    chatMdTable(["Inventor","Lives in","Filings","Papers found","Latest filing","Filed"], V.quiet.slice(0,8).map(row)));
+  out.push("","Source: USPTO. Inventor-to-paper matching is by name, so treat the share as indicative.");
+  return out.join("\n");
+}
+function chatMdRecords(i){
+  const T=i.ct_trials_list||[], md=(i.modality_demand||[]).filter(m=>m.signals>0||m.trials>0), co=i.coauthored_errors||[], tg=i.triggers||[];
+  const out=["**"+i.name+": all records**"];
+  const who=c=>{ const rc=c.record_contacts||[], p=rc.find(x=>x.email)||rc[0], e=c.extra||{};
+    const n=p?p.name:(e.corr_author||c.contact_name), m=p?p.email:(e.corr_author?e.corr_email:c.contact_email);
+    return [n,m].filter(Boolean).join(", "); };
+  if(tg.length){
+    const kind=c=>c.type==="preprint"?((c.extra||{}).published_doi?"Draft paper, now in a journal":"Draft paper")
+      :c.type==="retraction"?(c.figure_caused?"Paper pulled over an image":"Retraction")
+      :(c.biorender_helpable?"Figure correction":"Correction");
+    const link=c=>(c.extra||{}).link||(c.ref_kind==="doi"?chatDoi(c.ref):(/^https?:/.test(c.ref||"")?c.ref:""));
+    out.push("","**Papers on record** ("+tg.length+(i.total_triggers>tg.length?" of "+chatN(i.total_triggers):"")+")","",
+      chatMdTable(["Paper","Kind","Date","Named on it"], tg.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""))
+        .map(c=>[chatMdLink(chatCut(c.title,80),link(c)), kind(c), c.date, who(c)])));
+  }
+  if(T.length){
+    const n=i.n_ct_trials||T.length;
+    out.push("","**Complex-science trials** ("+T.length+(n>T.length?" of "+chatN(n):"")+")","",
+      chatMdTable(["Trial","Phase","Status","Main results date","Contact on the record"], T.map(t=>{
+        const c=(t.contacts||[]).find(x=>x.email)||(t.contacts||[])[0];
+        return [chatMdLink(chatCut(t.condition||"Trial",60),t.link), (t.phase||"").replace(/^Phase /,"")||"—", t.status, t.readout,
+          c?[c.name, c.email||c.phone].filter(Boolean).join(", "):""]; })));
+  }
+  if(md.length) out.push("","**Hard-to-draw science here**","",
+    chatMdTable(["Kind of science","Trials","Draft papers","Figure corrections or retractions"],
+      md.map(m=>[shortModality(m.field), chatN(m.trials), chatN(m.preprints), chatN((m.figure_corrections||0)+(m.retractions||0))])));
+  if(co.length) out.push("","**Corrected papers their scientists co-authored**, filed under another organisation","",
+    chatMdTable(["Paper","Kind","Their address on the paper"], co.map(e=>[chatMdLink(chatCut(e.title||"Corrected paper",80),chatDoi(e.doi)),
+      e.kind==="retraction"?"Retraction":(e.figure?"Figure correction":"Correction"), chatCut(e.affiliation,70)])));
+  if(out.length===1) return "I hold no dated records for "+i.name+".";
+  out.push("","Sources: bioRxiv, medRxiv, Europe PMC, Retraction Watch, ClinicalTrials.gov. A correction is a public record, not evidence of wrongdoing.");
+  return out.join("\n");
+}
+// The results calendar for the large pharma companies in the list on the left.
+function chatMdCalendar(){
+  const orgs=ranked.filter(railFilter).filter(i=>((i.growth||{}).pipeline||{}).n);
+  if(!orgs.length) return "None of the accounts in your list has a trial pipeline I hold. I hold one for "+INST.filter(i=>((i.growth||{}).pipeline||{}).n).length+" large pharma companies.";
+  const r=chatTrialRows({due_within_months:12}, orgs), due=orgs.reduce((n,i)=>n+(i.growth.pipeline.due12||0),0);
+  return ["**Trial results due next**, at the "+orgs.length+" large pharma companies in your list","",
+    "**"+chatN(due)+" results** are due in the next 12 months. The next "+Math.min(20,r.rows.length)+", soonest first:","",
+    chatMdTable(["Due","Company","Phase","Disease area","Trial"], r.rows.slice(0,20).map(t=>[t.results_due, t.company, t.phase||"—", t.area, chatMdLink(chatCut(t.trial,70),t.link)])),
+    "","**Most results due**","",
+    chatMdTable(["Company","Results due in 12 months","Active trials"], r.totals.slice(0,10).map(t=>[t.company, chatN(t.results_due_within_12_months), chatN(t.active_trials)])),
+    "","Up to 10 results per company, phase 3 first. Source: ClinicalTrials.gov. Ask for the calendar as a file for every row."
+  ].join("\n");
+}
+const CHAT_INSTANT={
+  sites:{q:n=>n+": site by site", step:"From the site list", md:chatMdSites},
+  pipe:{q:n=>n+": trial pipeline", step:"From the trial pipeline", md:chatMdPipeline},
+  inv:{q:n=>n+": patent inventors", step:"From patent filings", md:chatMdInventors},
+  records:{q:n=>n+": all records", step:"From the account's records", md:chatMdRecords},
+  calendar:{q:()=>"Trial results due next, pharma accounts in my list", step:"From the trial pipelines", md:chatMdCalendar}
+};
+function chatInstant(kind, i){
+  const K=CHAT_INSTANT[kind]; if(!K) return;
+  chatOpen(true); chatFront(true);
+  if(chatBusy){ pplToast("The chat is still answering. Try again in a moment."); return; }
+  chatHideSetup(); chatShowHist(false);
+  if(!chatConv) chatNewConv();
+  const conv=chatConv;
+  if(!conv.turns.length) chatLogEl().innerHTML="";       // clear the welcome screen
+  if(i) chatSeen(i);
+  const q=K.q(i?i.name:""), a=K.md(i), l=chatLogEl();
+  const top=el=>{ l.scrollTop+=el.getBoundingClientRect().top-l.getBoundingClientRect().top-8; };
+  // Asked already in this conversation and nothing changed: show that answer again.
+  const was=conv.turns.find(t=>t.q===q&&t.a===a), old=was&&[...l.querySelectorAll(".chat-msg.user")].filter(e=>e.textContent===q).pop();
+  if(old){ top(old); old.classList.remove("flash"); void old.offsetWidth; old.classList.add("flash"); return; }
+  const qEl=chatAdd("chat-msg user"); qEl.textContent=q;
+  const turn=chatAdd("chat-turn");
+  const s=document.createElement("div"); s.className="chat-step"; s.textContent=K.step; turn.appendChild(s);
+  const b=document.createElement("div"); b.className="chat-msg bot"; b.innerHTML=chatMarkdown(a); turn.appendChild(b);
+  // About the one account that is already open, so its name is not turned into a link.
+  const t={q, a, steps:[K.step], files:[], nolink:!!i};
+  conv.turns.push(t); if(!conv.title) conv.title=q;
+  chatMessages.push({role:"user",content:q},{role:"assistant",content:a});
+  chatFinish(turn,t); chatSaveConv(); chatPaintTitle();
+  top(qEl);                                             // show the answer from its first line, not its last
 }
 
 /* ---------- saved conversations (kept in this browser) ---------- */
@@ -4703,6 +5025,8 @@ function chatOpen(quiet){
 function chatDock(){
   const p=document.getElementById("chatPanel"), d=document.getElementById("drawer"), r=document.getElementById("rail"), B=document.body.classList;
   const left=window.innerWidth>860 && !!r;          // below this the target list is a slide-in sheet
+  const dOpen=!!(d&&d.classList.contains("open"));
+  B.toggle("rail-mini",left && dOpen && !railKeep);
   const rw=r?r.offsetWidth:384, dw=d?d.offsetWidth:412;
   const cw=(p.classList.contains("open") && !chatPhone())?p.offsetWidth+12:0;
   document.documentElement.style.setProperty("--railw",rw+"px");
@@ -4873,7 +5197,16 @@ function initChat(){
   $("chatBtn").onclick=()=>$("chatPanel").classList.contains("open")?chatClose():chatOpen();
   $("chatClose").onclick=chatClose;
   new MutationObserver(()=>{ chatDock(); chatPaintCtx(); }).observe($("drawer"),{attributes:true,attributeFilter:["class","style"]});
-  new MutationObserver(chatPaintCtx).observe($("drawerInner"),{childList:true});
+  // A newly opened account comes to the front; so does whichever panel is clicked.
+  // The account shown when the page first loads leaves the list open; the list folds
+  // once the reader starts choosing accounts.
+  let frontKey="", acted=false;
+  ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{ acted=true; },{capture:true,once:true}));
+  new MutationObserver(()=>{ chatPaintCtx(); const k=$("drawer").classList.contains("open")?(selected||""):""; if(k!==frontKey){ frontKey=k; if(k){ chatFront(false); railKeep=!acted; chatDock(); } } })
+    .observe($("drawerInner"),{childList:true});
+  $("railMini").onclick=()=>{ railKeep=true; chatDock(); };
+  $("drawer").addEventListener("pointerdown",()=>chatFront(false),true);
+  $("chatPanel").addEventListener("pointerdown",()=>chatFront(true),true);
   chatPaintCtx();
   window.addEventListener("resize",()=>{ chatApplySize(); chatDock(); });
   if(window.ResizeObserver) new ResizeObserver(chatDock).observe($("rail"));

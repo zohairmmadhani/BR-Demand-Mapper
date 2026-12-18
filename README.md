@@ -312,3 +312,6 @@ plan for Pfizer", "make me a spreadsheet of lab heads with emails").
   questions are recorded. `relay/COWORK-HANDOFF.md` has the Cloudflare setup
   steps and the queries for reading the logs. `<worker address>/health` shows
   how the relay is set up without revealing any secret.
+
+- **Views and detail (Dec 2026).** The list opens on **Pharma expansion** (companies with public evidence of BioRender use); **Pharma new logos** and **All accounts** are the other two views. While an account is open the list folds to a ribbon on the left; click it to bring the list back. The account panel keeps the headline facts; **Site by site**, **Trial pipeline**, **Patent inventors** and **All records** open in the chat as instant answers written straight from the data (no AI call, so they are free and are not in the relay log). The chat opens with three questions and has two extra lookups: company sites and trial results, each with a spreadsheet export.
+- **Trial results due.** For the companies whose whole pipeline is held, this is every trial they lead with main results due in 12 months. Elsewhere it is complex-science trials from 6 months back to 18 ahead.

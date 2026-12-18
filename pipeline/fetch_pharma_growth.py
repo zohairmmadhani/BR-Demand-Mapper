@@ -149,6 +149,102 @@ def site_profile(short_ror):
 teams_name = {}
 
 
+# ---------------------------------------------------- 1b. functions (the chain)
+# Where in the company a paper comes from, read from the team named in each
+# author's affiliation line. First match wins, so the order matters: the more
+# specific downstream functions are tested before the broad word "research".
+FUNCTIONS = [
+    ("Health economics, outcomes & market access", r"health economics|outcomes research|\bheor\b|real[- ]world|\brwe\b|epidemiolog|market access|value (and|&) access|value evidence|evidence generation|pricing|reimbursement|patient[- ]centered outcomes"),
+    ("Medical affairs", r"medical affairs|global medical|medical department|medical (and|&) scientific affairs|scientific affairs|medical science liaison|medical information|medical strategy|\bmedical\b(?! (chemistry|device))"),
+    ("Regulatory & drug safety", r"regulatory|pharmacovigilance|drug safety|patient safety|safety (surveillance|science|risk)|benefit[- ]risk|quality assurance"),
+    ("Manufacturing, formulation & CMC", r"\bcmc\b|manufactur|process (development|chemistry|engineering|science|research)|formulation|analytical (development|science|research|chemistry)|pharmaceutical (science|development|technolog|r&d)|drug product|drug substance|technical operations|supply|bioprocess|device|material science|materials science|quality control"),
+    ("Clinical development & biostatistics", r"\bclinical (development|research|science|operations|pharmacology|trial)|biostatistic|statistic|biometric|data science|data management|late[- ]stage|global development|product development|development sciences|\bclinical"),
+    ("Translational & preclinical", r"translational|preclinical|nonclinical|non-clinical|toxicolog|dmpk|pharmacokinetic|drug metabolism|safety assessment|biomarker|bioanalytic|pharmacometric|quantitative pharmacology|modeling (and|&) simulation|model-informed|investigative|pathology|precision medicine|early development|experimental medicine"),
+    ("Research & development (stage not stated)", r"^(\w+ )?(worldwide |global )?(research (and|&) (early )?development|r ?& ?d)( center| centre)?$"),
+    ("Discovery research", r"discovery|research|biolog|chemistry|immunolog|neurosci|genetic|genomic|proteomic|protein|antibod|cell|molecular|structural|computational|bioinformatic|pharmacolog|virolog|microbiolog|laborator|\br&d\b|scienc|technolog"),
+    ("Therapy-area or business unit (function not stated)", r"vaccin|oncolog|hematolog|rare disease|internal medicine|inflammation|specialty care|biopharma|therapeutic|infectious|cardiovascular|metabol|respiratory|neurolog|ophthalm|dermatolog|animal health|crop|consumer"),
+]
+FUNCTIONS = [(n, re.compile(p, re.I)) for n, p in FUNCTIONS]
+FN_ORDER = ["Discovery research", "Translational & preclinical", "Clinical development & biostatistics",
+            "Regulatory & drug safety", "Manufacturing, formulation & CMC", "Medical affairs",
+            "Health economics, outcomes & market access", "Research & development (stage not stated)",
+            "Therapy-area or business unit (function not stated)", "Team not stated"]
+
+
+def function_of(seg):
+    for n, rx in FUNCTIONS:
+        if rx.search(seg):
+            return n
+    return None
+
+
+def functions(short_rors):
+    """Papers, people and BioRender credits by company function, last 12 months.
+    short_rors = the company's locations (ROR ids without the URL)."""
+    full = "|".join("https://ror.org/" + r for r in short_rors)
+    base = f"authorships.institutions.ror:{full},from_publication_date:{Y1},type:article|review|preprint"
+
+    def pages(flt, select):
+        for page in range(1, 51):          # page paging reaches 10,000 papers, more than any company has
+            r = F._get(f"{OA}/works", {"filter": flt, "per-page": 200, "page": page, "select": select}, "openalex")
+            res = r.get("results") or []
+            for w in res:
+                yield w
+            if len(res) < 200:
+                break
+    br_ids = {w["id"] for w in pages(base + ",fulltext.search:biorender", "id")}
+    fn = defaultdict(lambda: {"papers": 0, "br": 0, "people": set(), "br_people": set(), "teams": Counter(), "team_br": Counter()})
+    names, total = {}, 0
+    mine = set(short_rors)
+    for w in pages(base, "id,authorships"):
+        total += 1
+        is_br = w["id"] in br_ids
+        here = defaultdict(set)            # function -> teams named on this paper
+        who, anyone = defaultdict(set), set()
+        for a in w.get("authorships") or []:
+            if not any(_short(i.get("ror")) in mine for i in a.get("institutions") or []):
+                continue
+            aid = (a.get("author") or {}).get("id")
+            # only the affiliation lines that belong to this company, not the author's other employers
+            ids = {i.get("id") for i in a.get("institutions") or [] if _short(i.get("ror")) in mine}
+            for aff in a.get("affiliations") or []:
+                if not (ids & set(aff.get("institution_ids") or [])):
+                    continue
+                for seg in re.split(r"[,;]", aff.get("raw_affiliation_string") or ""):
+                    seg = re.sub(r"\s+", " ", seg).strip(" .")
+                    if not (6 <= len(seg) <= 70) or ADDR_RX.search(seg) or re.match(r"(and|&) ", seg, re.I):
+                        continue
+                    f = function_of(seg)
+                    if f:
+                        here[f].add(seg.lower())
+                        names.setdefault(seg.lower(), seg)
+                        who[f].add(aid)
+            anyone.add(aid)
+        if not here:
+            here["Team not stated"]
+            who["Team not stated"] = set(anyone)
+        for f, teams in here.items():
+            d = fn[f]
+            d["papers"] += 1
+            d["people"] |= who[f]
+            if is_br:
+                d["br"] += 1
+                d["br_people"] |= who[f]
+            for t in teams:
+                d["teams"][t] += 1
+                if is_br:
+                    d["team_br"][t] += 1
+    out = []
+    for f in FN_ORDER:
+        if f not in fn:
+            continue
+        d = fn[f]
+        out.append({"fn": f, "papers": d["papers"], "br": d["br"], "people": len(d["people"] - {None}),
+                    "br_people": len(d["br_people"] - {None}),
+                    "teams": [[names[t], c, d["team_br"].get(t, 0)] for t, c in d["teams"].most_common(8) if c >= 2]})
+    return {"papers": total, "br": len(br_ids), "list": out}
+
+
 # --------------------------------------------------------------- 2. pipeline
 def _lead_terms(p):
     """Search words for ClinicalTrials.gov, taken from the parent's own match rule."""

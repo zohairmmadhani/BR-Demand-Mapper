@@ -275,11 +275,11 @@ plan for Pfizer", "make me a spreadsheet of lab heads with emails").
   last 40) under the "Chats" button and the most recent one reopens on the
   next visit. They are not synced between devices.
 - **Layout.** On a computer the chat is the standing right-hand panel, open
-  from the start. Clicking a target opens its account panel as an extension on
-  the chat's left edge (or over the chat when the window is too narrow for
-  both). Drag the chat's left edge to change its width; the arrow button
-  switches to a large view. On a phone the chat opens full screen from the
-  header button.
+  from the start. Clicking a target opens its account panel as an extension of
+  the target list on the left, against the list's right edge (it opens over
+  the chat when the window is too narrow for both). Drag the chat's left edge
+  to change its width; the arrow button switches to a large view. On a phone
+  the chat opens full screen from the header button.
 - **Model.** Claude Haiku 5.5 (the only one the relay allows).
 - **`web/vendor/anthropic-sdk.js`** is the official `@anthropic-ai/sdk`
   (v1.22.0) bundled into one file with esbuild, loaded the first time a

@@ -1187,18 +1187,21 @@ details.dfold.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,
 /* ===================================================================
    Chat window ("Ask the data")
 =================================================================== */
-/* The chat is the standing right-hand panel. The account panel (#drawer) opens as an
-   extension on its left edge; --chatw carries the chat's width to it. */
-#chatPanel{position:fixed;right:12px;top:calc(var(--hdrh,96px) + 10px);bottom:12px;width:440px;max-width:calc(100vw - 24px);
+/* The chat is the standing right-hand panel. */
+#chatPanel{position:fixed;right:14px;top:calc(var(--hdrh,96px) + 10px);bottom:14px;width:440px;max-width:calc(100vw - 24px);
   z-index:660;display:none;flex-direction:column;
   background:var(--panel-solid);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 #chatPanel.open{display:flex}
 #chatPanel.max{width:min(1040px,calc(100vw - 24px)) !important}
-body.chat-docked #drawer{right:calc(12px + var(--chatw,440px));border-radius:16px 0 0 16px;border-right:none;
-  transition:transform .28s cubic-bezier(.4,0,.2,1),visibility .28s}
-body.chat-docked #drawer:not(.open){visibility:hidden}
-body.chat-docked.dw-open #chatPanel{border-radius:0 18px 18px 0}
-/* not enough room for both side by side: the account panel opens over the chat */
+/* On a computer the account panel (#drawer) opens as an extension of the target list
+   on the left: it sits against the list's right edge. --railw carries the list's width. */
+body.dw-left #drawer{left:calc(14px + var(--railw,384px));right:auto;bottom:14px;border-radius:0 16px 16px 0;border-left:none;
+  transform:translateX(-28px);opacity:0;visibility:hidden;
+  transition:transform .24s cubic-bezier(.4,0,.2,1),opacity .2s,visibility .24s}
+body.dw-left #drawer.open{transform:none;opacity:1;visibility:visible}
+body.dw-left.dw-open #rail{border-top-right-radius:0;border-bottom-right-radius:0}
+body.dw-left #drawer .resizer{left:auto;right:-3px}
+/* not enough room beside the chat: the account panel opens over it */
 body.chat-over #drawer{z-index:670}
 #chatBtn{white-space:nowrap}
 .chat-rz{position:absolute;z-index:3;touch-action:none;left:0;top:0;bottom:0;width:7px;cursor:ew-resize}
@@ -3769,7 +3772,9 @@ function initResizer(id,panel,side){
       hgt=Math.max(200,Math.min(window.innerHeight*0.9,hgt));
       p.style.height=hgt+"px";
     }else{
-      let w = side==="left" ? (e.clientX-r.left) : (r.right-e.clientX);
+      // the account panel is dragged by its right edge when it sits beside the target list
+      const sd=(panel==="drawer" && document.body.classList.contains("dw-left"))?"left":side;
+      let w = sd==="left" ? (e.clientX-r.left) : (r.right-e.clientX);
       w=Math.max(300,Math.min(640,w));p.style.width=w+"px";
     }
   });
@@ -4657,15 +4662,17 @@ function chatOpen(quiet){
   if(!chatConv){ const cur=LS.get("chatCur",""); if(!(cur && chatLoadConv(cur))){ chatNewConv(); chatWelcome(); chatPaintTitle(); } }
   if(!chatKey() && !CHAT_RELAY_URL) chatShowSetup(); else { chatHideSetup(); if(!quiet && !chatPhone()) document.getElementById("chatInput").focus(); }
 }
-// The chat is the right-hand panel; an open account sits against its left edge as an
-// extension. When the window is too narrow for both, the account opens over the chat.
+// Lays the panels out: the target list on the left with an open account attached to
+// its right edge, and the chat on the right. If the window is too narrow for the
+// account and the chat side by side, the account opens over the chat.
 function chatDock(){
-  const p=document.getElementById("chatPanel"), d=document.getElementById("drawer"), B=document.body.classList;
-  const open=p.classList.contains("open") && !chatPhone();
-  const w=open?p.offsetWidth:0, dw=d?d.offsetWidth:412;
-  const fits=open && window.innerWidth>=w+dw+340;   // leave the target list on the left uncovered
-  document.documentElement.style.setProperty("--chatw",w+"px");
-  B.toggle("chat-docked",fits); B.toggle("chat-over",open&&!fits);
+  const p=document.getElementById("chatPanel"), d=document.getElementById("drawer"), r=document.getElementById("rail"), B=document.body.classList;
+  const left=window.innerWidth>860 && !!r;          // below this the target list is a slide-in sheet
+  const rw=r?r.offsetWidth:384, dw=d?d.offsetWidth:412;
+  const cw=(p.classList.contains("open") && !chatPhone())?p.offsetWidth+12:0;
+  document.documentElement.style.setProperty("--railw",rw+"px");
+  B.toggle("dw-left",left);
+  B.toggle("chat-over",cw>0 && (!left || 14+rw+dw+cw+8>window.innerWidth));
   B.toggle("dw-open",!!(d&&d.classList.contains("open")));
 }
 function chatClose(){ document.getElementById("chatPanel").classList.remove("open"); LS.set("chatOpen",false); chatDock(); }
@@ -4832,6 +4839,8 @@ function initChat(){
   $("chatClose").onclick=chatClose;
   new MutationObserver(chatDock).observe($("drawer"),{attributes:true,attributeFilter:["class","style"]});
   window.addEventListener("resize",()=>{ chatApplySize(); chatDock(); });
+  if(window.ResizeObserver) new ResizeObserver(chatDock).observe($("rail"));
+  chatDock();
   $("chatNew").onclick=chatReset;
   $("chatHistBtn").onclick=()=>{ chatHideSetup(); chatShowHist(); };
   $("chatHistBack").onclick=()=>chatShowHist(false);

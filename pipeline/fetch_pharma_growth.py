@@ -88,7 +88,65 @@ def sites(p):
         out.append({"ror": _short(m), "name": nm or _short(m), "city": city, "country": country,
                     "works": n, "br": brc.get(m, 0)})
     out.sort(key=lambda s: -s["works"])
+    for x in out[:25]:
+        if x["works"] >= 20:
+            try:
+                x["profile"] = site_profile(x["ror"])
+            except Exception:  # noqa: BLE001
+                pass
     return {"n": len(out), "with_br": sum(1 for s in out if s["br"]), "list": out[:25]}
+
+
+# What a location publishes: fields, subfields, and the teams named on its papers.
+# "Laboratory science" is our own grouping of OpenAlex fields, the ones whose
+# papers usually carry drawn scientific figures; everything else (medicine,
+# health economics, statistics…) is counted as clinical and other.
+LAB_FIELDS = {"Biochemistry, Genetics and Molecular Biology", "Immunology and Microbiology", "Neuroscience",
+              "Pharmacology, Toxicology and Pharmaceutics", "Agricultural and Biological Sciences",
+              "Chemistry", "Chemical Engineering", "Materials Science"}
+TEAM_RX = re.compile(r"department|division|unit\b|research|development|r&d|medical|affairs|oncolog|scienc|biolog|safety|"
+                     r"statistic|epidemiolog|outcomes|vaccin|clinical|pharmacolog|discovery|regulatory|evidence|"
+                     r"immunolog|neurosci|genetic|genomic|chemistry|laborator|institute|cent(er|re)\b|access|economics", re.I)
+ADDR_RX = re.compile(r"\d|\b(ltd|inc|llc|gmbh|plc|s\.a|co\.|corp|limited|road|street|avenue|park|campus)\b", re.I)
+
+
+def site_profile(short_ror):
+    """Fields, subfields and named teams for one location's papers in the last 12 months."""
+    full = "https://ror.org/" + short_ror
+    base = f"authorships.institutions.ror:{full},from_publication_date:{Y1},type:article|review|preprint"
+
+    def grp(key):
+        r = F._get(f"{OA}/works", {"filter": base, "group_by": key, "per-page": 200}, "openalex")
+        return [(g.get("key_display_name"), g["count"]) for g in (r.get("group_by") or [])
+                if g.get("key_display_name") and g["count"]]
+    fields, subs = grp("primary_topic.field.id"), grp("primary_topic.subfield.id")
+    tot = sum(c for _, c in fields)
+    lab = sum(c for n, c in fields if n in LAB_FIELDS)
+    teams, sampled, named = Counter(), 0, 0
+    r = F._get(f"{OA}/works", {"filter": base, "per-page": 200, "select": "id,authorships"}, "openalex")
+    for w in r.get("results") or []:
+        sampled += 1
+        here = set()
+        for a in w.get("authorships") or []:
+            if not any((i.get("ror") or "").endswith(short_ror) for i in a.get("institutions") or []):
+                continue
+            for raw in a.get("raw_affiliation_strings") or []:
+                for seg in re.split(r"[,;]", raw):
+                    seg = re.sub(r"\s+", " ", seg).strip(" .")
+                    if 6 <= len(seg) <= 70 and TEAM_RX.search(seg) and not ADDR_RX.search(seg):
+                        here.add(seg)
+        if here:
+            named += 1
+        for t in here:
+            teams[t.lower()] += 1
+            teams_name.setdefault(t.lower(), t)
+    top = [[teams_name[k], c] for k, c in teams.most_common(6) if c >= 2]
+    return {"topics_n": tot, "lab": lab, "fields": [[n, c] for n, c in fields[:5]],
+            "subfields": [[n, c] for n, c in subs[:6]], "teams": top,
+            "teams_sampled": sampled, "teams_named": named}
+
+
+teams_name = {}
 
 
 # --------------------------------------------------------------- 2. pipeline

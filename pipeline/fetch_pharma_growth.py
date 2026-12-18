@@ -161,7 +161,9 @@ def pipeline(p):
     due = sorted((t for t in trials if t["due"] and today <= t["due"] <= soon_hi),
                  key=lambda t: (t["due"], t["phase"] or ""))
     late_first = sorted(due, key=lambda t: (0 if (t["phase"] and "3" in t["phase"]) else 1, t["due"]))
-    return {"n": len(trials), "due12": len(due), "areas": areas, "next": late_first[:10]}
+    # "next" is the short list shown on the page; "all_due" is every result due in
+    # the next 12 months, soonest first, for the chat's export.
+    return {"n": len(trials), "due12": len(due), "areas": areas, "next": late_first[:10], "all_due": due}
 
 
 # -------------------------------------------------------------- 3. inventors

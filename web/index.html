@@ -4019,7 +4019,7 @@ const CHAT_SITE_PROPS=Object.assign({},CHAT_GROWTH_PROPS,{
 const CHAT_TRIAL_PROPS=Object.assign({},CHAT_GROWTH_PROPS,{
   area:{type:"string",description:"Disease-area keyword, e.g. \"oncology\", \"neuro\", \"vaccines\", \"metabolic\"."},
   phase:{type:"string",enum:["1","2","3","4"]},
-  due_within_months:{type:"integer",description:"Only results due within this many months from today, 1 to 24. Default 12."}
+  due_within_months:{type:"integer",description:"Only results due within this many months from today, 1 to 12. Default 12."}
 });
 const CHAT_PEOPLE_PROPS={
   accounts:{type:"array",items:{type:"string"},description:"One to 20 organisation names, written as the data gives them."},
@@ -4059,7 +4059,7 @@ const CHAT_TOOLS=[
    eager_input_streaming:true,
    input_schema:{type:"object",properties:Object.assign({},CHAT_SITE_PROPS,{limit:{type:"integer",description:"Rows to return, 1 to 40. Default 15."}})}},
   {name:"list_trial_results",
-   description:"List the next clinical trial results at the large pharma companies, soonest first: trial title, phase, disease area, the date main results are due and the ClinicalTrials.gov link, plus complete per-company totals. For each company I hold its next 10 results in detail (phase 3 first). Use it for \"whose results are due next\" and for a results calendar. For a long calendar use make_trials_file.",
+   description:"List the next clinical trial results at the large pharma companies, soonest first: trial title, phase, disease area, the date main results are due and the ClinicalTrials.gov link, plus complete per-company totals. I hold every result due in the next 12 months for each company. Use it for \"whose results are due next\" and for a results calendar. For a long calendar use make_trials_file.",
    eager_input_streaming:true,
    input_schema:{type:"object",properties:Object.assign({},CHAT_TRIAL_PROPS,{limit:{type:"integer",description:"Rows to return, 1 to 40. Default 15."}})}},
   {name:"list_just_funded",
@@ -4451,12 +4451,12 @@ function chatSites(a){
 }
 function chatTrialRows(a, given){
   const {orgs,missing}=given?{orgs:given,missing:[]}:chatGrowthOrgs(a);
-  const area=chatLc(a.area), ph=a.phase||"", within=Math.max(1,Math.min(24,a.due_within_months||12));
+  const area=chatLc(a.area), ph=a.phase||"", within=Math.max(1,Math.min(12,a.due_within_months||12));
   const now=new Date(), lim=new Date(now.getFullYear(),now.getMonth()+within,now.getDate()+1).toISOString().slice(0,10);
   const rows=[], totals=[];
   orgs.forEach(i=>{ const P=i.growth.pipeline; if(!P||!P.n) return;
     totals.push({company:i.name, active_trials:P.n, results_due_within_12_months:P.due12||0});
-    (P.next||[]).forEach(t=>{
+    (P.all_due||P.next||[]).forEach(t=>{
       if(area && !chatLc(t.area).includes(area) && !chatLc(t.cond).includes(area)) return;
       if(ph && !(""+(t.phase||"")).split("/").includes(ph)) return;
       if((t.due||"")>lim) return;
@@ -4471,7 +4471,7 @@ function chatTrialRows(a, given){
 function chatTrials(a){
   const r=chatTrialRows(a), limit=Math.max(1,Math.min(40,a.limit||15));
   const out={total_matching:r.rows.length, returned:Math.min(limit,r.rows.length),
-    note:"For each company I hold its next 10 results in detail, phase 3 first, so this is the nearest, latest-stage results and not every one. The per-company totals are complete. Dates are the main results dates the sponsor filed on ClinicalTrials.gov.",
+    note:"total_matching counts every result due in the window; results shows the soonest. Dates are the main results dates the sponsor filed on ClinicalTrials.gov. I hold nothing beyond 12 months. Offer make_trials_file for the full list.",
     company_totals:r.totals.slice(0,15), results:r.rows.slice(0,limit)};
   if(r.missing.length) out.no_pipeline_held_for=r.missing;
   return out;
@@ -4487,7 +4487,7 @@ async function chatTrialsTable(a){
   const r=chatTrialRows(a);
   return {head:["Company","Results due","Phase","Disease area","Condition","Trial","Link"],
     body:r.rows.map(x=>[x.company,x.results_due,x.phase,x.area,x.condition,x.trial,x.link]), info:{missing:r.missing, unclear:[], totals:r.totals.slice(0,20),
-      note:"The file holds the next 10 results I hold for each company, phase 3 first. It is not every result due. Give the per-company totals when you describe the file and say the file covers the nearest results only."}};
+      note:"The file holds every result due in the window for the companies and filters asked for, soonest first. Dates are the main results dates the sponsor filed on ClinicalTrials.gov."}};
 }
 // Named people for one or more accounts, from the per-account people files.
 async function chatPeopleRows(a){
@@ -4916,7 +4916,7 @@ function chatMdCalendar(){
     chatMdTable(["Due","Company","Phase","Disease area","Trial"], r.rows.slice(0,20).map(t=>[t.results_due, t.company, t.phase||"—", t.area, chatMdLink(chatCut(t.trial,70),t.link)])),
     "","**Most results due**","",
     chatMdTable(["Company","Results due in 12 months","Active trials"], r.totals.slice(0,10).map(t=>[t.company, chatN(t.results_due_within_12_months), chatN(t.active_trials)])),
-    "","Up to 10 results per company, phase 3 first. Source: ClinicalTrials.gov. Ask for the calendar as a file for every row."
+    "","Source: ClinicalTrials.gov. Ask for the calendar as a file for every row."
   ].join("\n");
 }
 const CHAT_INSTANT={

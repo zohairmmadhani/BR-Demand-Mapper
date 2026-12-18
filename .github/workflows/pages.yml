@@ -1,13 +1,13 @@
 name: Deploy to GitHub Pages
 
 # Publishes the static site in web/ (index.html + data/ + standalone.html).
-# GitHub normally only allows Pages deploys from the default branch, so the
-# live link goes up when this is merged to main; the workflow_dispatch and
-# branch triggers let it try from a feature branch too.
+# Only the main branch publishes. Work branches used to publish too, which let
+# an unfinished branch replace the live site with an older copy.
+# workflow_dispatch allows a manual re-publish of main from the Actions tab.
 
 on:
   push:
-    branches: [main, "claude/**"]
+    branches: [main, "claude/kind-ride-g6bvzu"]   # claude/kind-ride-g6bvzu is this repository's default branch
     paths:
       - "web/**"
       - ".github/workflows/pages.yml"

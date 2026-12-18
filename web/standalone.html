@@ -2014,6 +2014,12 @@ body.chat-over.chat-front #chatPanel{z-index:680}
   .chat-rz,#chatMax{display:none}
   .chat-form textarea,#chatLog{font-size:16px}
 }
+/* Headings share one serif face with the chat's welcome heading */
+header h1,.dw-name,.listhead h2,.sec h4,#allModal h2,#modal h2,#srcModal h2,#pplModal h2,#findModal h2{font-family:Georgia,"Times New Roman",serif !important;font-weight:400;letter-spacing:0 !important;text-transform:none !important}
+header h1{font-size:19px}
+.dw-name{font-size:25px}
+.listhead h2{font-size:18px;color:var(--ink)}
+.sec h4,#drawerInner .sec h4{font-size:18px}
 </style>
 </head>
 <body>
@@ -19796,7 +19802,7 @@ function initResizer(id,panel,side){
   // (no map pan, so the full map stays in view behind the panel). On phones
   // the panel is a full sheet that would hide the map, so there we start on
   // the map and let a tap on a dot open the sheet.
-  { const top0=railRanked()[0]||ranked[0]; if(top0 && window.innerWidth>640){ select(top0.ror_id,false); } }
+  // The page opens on the full list with no account selected.
 
   // wiring — the method lives in the always-open legend section; the header
   // "Sources" button opens one compact popup: the dated source table + links.
@@ -20423,7 +20429,8 @@ async function chatSitesTable(a){
 async function chatTrialsTable(a){
   const r=chatTrialRows(a);
   return {head:["Company","Results due","Phase","Disease area","Condition","Trial","Link"],
-    body:r.rows.map(x=>[x.company,x.results_due,x.phase,x.area,x.condition,x.trial,x.link]), info:{missing:r.missing, unclear:[]}};
+    body:r.rows.map(x=>[x.company,x.results_due,x.phase,x.area,x.condition,x.trial,x.link]), info:{missing:r.missing, unclear:[], totals:r.totals.slice(0,20),
+      note:"The file holds the next 10 results I hold for each company, phase 3 first. It is not every result due. Give the per-company totals when you describe the file and say the file covers the nearest results only."}};
 }
 // Named people for one or more accounts, from the per-account people files.
 async function chatPeopleRows(a){
@@ -20503,7 +20510,8 @@ async function chatMakeFile(tool, a){
   const out={file_attached:name, rows:t.body.length, columns:t.head,
     first_rows:t.body.slice(0,3).map(r=>{ const o={}; t.head.forEach((h,k)=>{ if(r[k]!=null&&r[k]!=="") o[h]=r[k]; }); return o; })};
   if(t.info){ if(t.info.missing.length) out.not_found=t.info.missing; if(t.info.unclear.length) out.several_matches=t.info.unclear;
-    if(t.info.rows) out.with_email=t.info.rows.filter(p=>p.email).length; }
+    if(t.info.rows) out.with_email=t.info.rows.filter(p=>p.email).length;
+    if(t.info.note) out.note=t.info.note; if(t.info.totals) out.company_totals=t.info.totals; }
   if(!t.body.length){ out.file_attached=null; out.message="Nothing matched, so no file was made."; return out; }
   if(chatTurnFiles) chatTurnFiles.push({name, rows:t.body.length, tool, input:a});
   return out;
@@ -20725,7 +20733,7 @@ function chatPaintCtx(){
 }
 // When the window is too narrow for the account and the chat side by side they overlap.
 // Whichever one was used last sits on top.
-let railKeep=true;              // true = keep the full list beside an open account
+let railKeep=false;             // true = keep the full list beside an open account
 function chatFront(on){ document.body.classList.toggle("chat-front",!!on); }
 function chatAskAbout(){ chatOpen(); chatFront(true); chatPaintCtx(); const t=document.getElementById("chatInput"); if(t && !chatPhone()) t.focus(); }
 function chatWelcome(){
@@ -21146,11 +21154,9 @@ function initChat(){
   $("chatClose").onclick=chatClose;
   new MutationObserver(()=>{ chatDock(); chatPaintCtx(); }).observe($("drawer"),{attributes:true,attributeFilter:["class","style"]});
   // A newly opened account comes to the front; so does whichever panel is clicked.
-  // The account shown when the page first loads leaves the list open; the list folds
-  // once the reader starts choosing accounts.
-  let frontKey="", acted=false;
-  ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{ acted=true; },{capture:true,once:true}));
-  new MutationObserver(()=>{ chatPaintCtx(); const k=$("drawer").classList.contains("open")?(selected||""):""; if(k!==frontKey){ frontKey=k; if(k){ chatFront(false); railKeep=!acted; chatDock(); } } })
+  // The list folds to a ribbon whenever an account is open, including on first load.
+  let frontKey="";
+  new MutationObserver(()=>{ chatPaintCtx(); const k=$("drawer").classList.contains("open")?(selected||""):""; if(k!==frontKey){ frontKey=k; if(k){ chatFront(false); railKeep=false; chatDock(); } } })
     .observe($("drawerInner"),{childList:true});
   $("railMini").onclick=()=>{ railKeep=true; chatDock(); };
   $("drawer").addEventListener("pointerdown",()=>chatFront(false),true);

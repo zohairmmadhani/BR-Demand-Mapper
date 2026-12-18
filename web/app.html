@@ -1235,6 +1235,9 @@ body.chat-over.chat-front #chatPanel{z-index:680}
 .chat-head button{background:none;border:1px solid transparent;color:var(--ink-soft);border-radius:8px;
   height:30px;min-width:30px;padding:0 8px;cursor:pointer;font-size:12.5px;font-weight:700;white-space:nowrap;flex:none}
 .chat-head button:hover{color:var(--ink);background:var(--chip)}
+.chat-head button:disabled{opacity:.35;cursor:default}
+#chatTxtDn{font-size:11.5px}
+#chatTxtUp{font-size:15px}
 #chatLog{flex:1;overflow-y:auto;padding:16px 16px 10px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.55;
   user-select:text;-webkit-user-select:text}
 #chatPanel.max #chatLog{padding-left:max(16px,calc(50% - 400px));padding-right:max(16px,calc(50% - 400px))}
@@ -1530,6 +1533,8 @@ header h1{font-size:19px}
     <button id="chatHistBtn" title="Your earlier conversations">&#9776; Chats</button>
     <b id="chatTitle">Ask the data</b>
     <button id="chatNew" title="Start a new conversation. This one stays saved under Chats.">+ New</button>
+    <button id="chatTxtDn" title="Smaller text in the chat" aria-label="Smaller text">A&minus;</button>
+    <button id="chatTxtUp" title="Larger text in the chat" aria-label="Larger text">A+</button>
     <button id="chatMax" title="Make the chat window large">&#8689;</button>
     <button id="chatGear" title="API key and model settings">&#9881;</button>
     <button id="chatClose" title="Close the chat window">&times;</button>
@@ -5259,6 +5264,14 @@ function initChat(){
   if(window.ResizeObserver) new ResizeObserver(chatDock).observe($("rail"));
   chatDock();
   $("chatNew").onclick=chatReset;
+  // Text size for the chat only, remembered on this device.
+  const TXT=[0.85,0.92,1,1.1,1.2,1.32,1.45]; let txt=TXT.indexOf(+LS.get("chatTxt",1)); if(txt<0) txt=2;
+  const txtPaint=()=>{ ["chatLog","chatCtx"].forEach(id=>{ const e=$(id); if(e) e.style.zoom=TXT[txt]; });
+    const f=document.querySelector("#chatPanel .chat-form"); if(f) f.style.zoom=TXT[txt];
+    $("chatTxtDn").disabled=txt===0; $("chatTxtUp").disabled=txt===TXT.length-1; };
+  $("chatTxtDn").onclick=()=>{ if(txt>0){ txt--; LS.set("chatTxt",TXT[txt]); txtPaint(); } };
+  $("chatTxtUp").onclick=()=>{ if(txt<TXT.length-1){ txt++; LS.set("chatTxt",TXT[txt]); txtPaint(); } };
+  txtPaint();
   $("chatHistBtn").onclick=()=>{ chatHideSetup(); chatShowHist(); };
   $("chatHistBack").onclick=()=>chatShowHist(false);
   $("chatHistClear").onclick=()=>{ chatHistWrite([]); try{ localStorage.removeItem("brdm:chatHist"); }catch(e){} if(!chatBusy){ chatNewConv(); chatWelcome(); chatPaintTitle(); } chatPaintHist(); };

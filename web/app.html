@@ -1320,6 +1320,14 @@ body.chat-over.chat-front #chatPanel{z-index:680}
 .chat-form button{background:var(--accent);color:#04201d;border:none;border-radius:11px;height:34px;width:34px;flex:none;
   font-weight:900;cursor:pointer;font-size:16px;line-height:1}
 .chat-form button.stop{font-size:11px}
+.chat-form #chatMic{background:none;color:var(--ink-faint);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:0}
+.chat-form #chatMic[hidden]{display:none}
+.chat-form #chatMic:hover{color:var(--ink);border-color:var(--accent)}
+.chat-form #chatMic.on{background:#e5484d;border-color:#e5484d;color:#fff;animation:micpulse 1.2s ease-in-out infinite}
+@keyframes micpulse{50%{box-shadow:0 0 0 6px rgba(229,72,77,.25)}}
+.chat-intro{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chat-intro button{border:1px solid var(--accent);background:none;color:var(--accent-2);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.chat-intro button:hover{background:var(--chip);color:var(--ink)}
 #chatHist{display:none;flex:1;overflow-y:auto;padding:12px}
 #chatPanel.hist #chatHist{display:block}
 #chatPanel.hist #chatLog,#chatPanel.hist .chat-form{display:none}
@@ -1569,6 +1577,7 @@ body.chat-over.chat-front #chatPanel{z-index:680}
   <div id="chatCtx"></div>
   <form class="chat-form" id="chatForm">
     <textarea id="chatInput" rows="1" placeholder="Ask the data anything…"></textarea>
+    <button type="button" id="chatMic" title="Speak your question" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     <button type="submit" id="chatSend" title="Send">&uarr;</button>
   </form>
 </div>
@@ -2358,7 +2367,7 @@ function renderSearch(q){
   wrap.classList.add("open");
   res.querySelectorAll(".sopt").forEach(o=>o.onclick=()=>{
     const i=INST.find(x=>x.ror_id===o.dataset.ror);
-    if(i) select(i.ror_id,true);
+    if(i){ select(i.ror_id,true); try{ chatFound=i.name+" ("+shortSeg(i.segment)+")"; }catch(e){} }
     document.getElementById("railSearch").value=""; wrap.classList.remove("open");
   });
 }
@@ -3993,6 +4002,7 @@ const CHAT_MODELS=["claude-haiku-5-5","claude-opus-5-5"];
 const CHAT_RELAY_URL="https://br-demand-mapper-chat.zohairmmadhani.workers.dev";
 const CHAT_MAX_STEPS=10;         // lookups-then-answer rounds per question
 const CHAT_RESULT_CAP=26000;     // characters of data sent back per lookup
+const CHAT_DIGEST_CAP=70000;     // the whole-dataset digest is the one deliberately large result
 const CHAT_HIST_MAX=40;          // conversations kept in this browser
 // Sent to the relay with each question so its logs can tell this tool, and each
 // conversation, apart. The relay is shared with other tools.
@@ -4014,7 +4024,8 @@ const CHAT_FILTER_PROPS={
   department:{type:"string",description:"Department or research-field keyword, e.g. \"oncology\", \"cancer\", \"immunology\", \"neuroscience\", \"genetics\"."},
   has:{type:"array",items:{type:"string",enum:["figure_mistakes","trial_results_due","draft_papers","lab_heads","easy_first_calls","public_emails","recently_raised","named_people","sites_no_sign_of_use","biorender_own_user_count"]},description:"Every listed item must be present at the account. named_people = the account has a list of named people you can fetch with get_people. sites_no_sign_of_use = a company with at least one location with 20+ papers that never credits BioRender. biorender_own_user_count = BioRender publishes its own user count for this company."},
   min_dollars_a_year:{type:"number",description:"Lowest dollars-a-year figure to include, in US dollars."},
-  min_reasons_to_call:{type:"integer",description:"Lowest number of reasons to call now."}
+  min_reasons_to_call:{type:"integer",description:"Lowest number of reasons to call now."},
+  only_in_current_map_view:{type:"boolean",description:"true = only the organisations whose marker is in the part of the map the person can see right now. Use it when they say 'on the map', 'in view', 'what I'm looking at', 'around here' or 'this area' and no account is open."}
 };
 const CHAT_SORTS=["reasons_to_call_now","figure_mistakes","trial_results_due","draft_papers","lab_heads_never_credited","easy_first_calls","public_emails","sites_no_sign_of_use","dollars_a_year","seats_possible","open_seats"];
 const CHAT_GROWTH_PROPS={
@@ -4116,6 +4127,28 @@ const CHAT_TOOLS=[
    description:"Build a spreadsheet (CSV) of upcoming trial results at the large pharma companies and attach it to your answer as a download button. Same filters as list_trial_results. You get back the row count and the first few rows.",
    eager_input_streaming:true,
    input_schema:{type:"object",properties:Object.assign({},CHAT_TRIAL_PROPS,{file_name:{type:"string",description:"Short descriptive name without an extension."}}),required:["file_name"]}},
+  {name:"get_account_patterns",
+   description:"The whole dataset summarised in one result, for broad questions: \"what patterns do you see\", \"the big picture\", \"where are the opportunities\", \"what stands out\", \"summarise the market\". Returns the three groups (pharma expansion, pharma new logos, everything else) with totals, the top accounts on every fact the list can be ranked by, regions, organisation types and account sizes compared on rates, one row for every large pharma company (locations, papers, BioRender credits, trial results due, inventors, people), function totals across large pharma, what separates locations with and without BioRender credit, named overlaps between patterns with examples, how the facts move together, and the spread of dollars a year. Call it first for a broad question and use it directly.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:{}}},
+  {name:"calculate",
+   description:"Exact arithmetic. Give a list of labelled expressions using numbers, + - * / , brackets and %. Use it for every sum, difference, ratio, percentage, per-account figure and payback period that a lookup has not already worked out. Never do arithmetic in your head.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:{items:{type:"array",description:"One to 40 calculations.",items:{type:"object",properties:{
+     label:{type:"string",description:"What this figure is, e.g. \"share of locations with no credit\"."},
+     expression:{type:"string",description:"e.g. \"5243 * 10%\" or \"(126 + 125) / 2\"."}},required:["label","expression"]}}},required:["items"]}},
+  {name:"model_seat_revenue",
+   description:"A what-if model of seats and revenue over time: for one or more accounts, or for every account that matches the filters, it takes the open seats I hold, applies a share won, a time to reach it, a price and a discount, and returns seats and revenue for each year, the cumulative total and the revenue a year once fully ramped. Every assumption has a round, illustrative default and can be changed. Use it for \"what would X be worth\", \"do the math\", \"which is worth more\", \"what if we won 20%\" and to compare expansion with new logos (set compare_expansion_with_new_logos). To find what a result depends on most, run it again changing one assumption at a time.",
+   eager_input_streaming:true,
+   input_schema:{type:"object",properties:Object.assign({},CHAT_FILTER_PROPS,{
+     accounts:{type:"array",items:{type:"string"},description:"One to 20 organisation names. Leave out to model every account that matches the filters."},
+     compare_expansion_with_new_logos:{type:"boolean",description:"true = model the pharma companies that already show BioRender use and those with no sign of use as two groups, side by side, within any other filters given. Ignores accounts."},
+     share_of_open_seats_won_percent:{type:"number",description:"Share of each account's open seats that end up paid, 0 to 100. Default 10."},
+     months_to_reach_that_share:{type:"integer",description:"Months to get there, growing evenly from zero, 1 to 120. Default 24."},
+     price_per_seat_per_year_usd:{type:"number",description:"Default is the price I hold for each account (BioRender's public list price for its type)."},
+     discount_percent:{type:"number",description:"Discount off that price, 0 to 95. Default 0."},
+     years:{type:"integer",description:"Years to model, 1 to 5. Default 3."}
+   })}},
   {name:"get_dataset_overview",
    description:"Facts about the dataset as a whole: totals, the pharma totals (locations, trial results due, patent inventors), the date window, what each number means, the pricing and seat assumptions, the limits that matter most, and the sources with links. Use it for questions about how this works, how far to trust it, or where a number comes from.",
    eager_input_streaming:true,
@@ -4130,7 +4163,17 @@ What they are trying to do: most of BioRender's growth next year is meant to com
 
 Today is ${new Date().toISOString().slice(0,10)}. I hold ${t.institutions||INST.length} organisations in ${t.countries||"many"} countries, built from public research records for ${w.start||"?"} to ${w.end||"?"}, plus ${(pf.named||0).toLocaleString()} named people at ${pf.accounts||0} of those organisations, location, trial-pipeline and patent-inventor detail for ${INST.filter(i=>i.growth).length} large pharma companies, and ${((SUM&&SUM.net_new_dots)||[]).length} just-funded private biotechs. You cannot see any of it directly. The lookup tools fetch it, so use them for every factual question, and call several in one step when the question needs several.
 
-Every number, name, date, email and link you give has to come from a lookup result in this conversation. Never fill a gap from general knowledge. If a lookup comes back empty or I don't hold what was asked, say so in one line and offer the nearest thing I do hold.
+Each question arrives with a note in square brackets saying what is on the person's screen: which list is showing and how it is ranked, any filters, any account that is open, what part of the map is in view, the last thing found with the search box, and any map shapes switched off. Use it to read the question the way the person means it. "This account", "here" or "them" means the open account. "The best" or "top" with no stated measure means the fact the list is ranked by, within the list that is showing; say which fact you used. "On the map", "in view", "what I'm looking at", "around here" or "this area", with no account open, means the accounts in the map view: search with only_in_current_map_view and say in a clause that the answer covers the area in view. If the note says the whole map is in view, treat those phrases as everything I hold. "This one" or "that company" right after a search-box find means the thing found. When the map is zoomed in and the question is general, answer for everything I hold and add one line on how the area in view compares. Never repeat the note back.
+
+Two kinds of statement, kept apart:
+1. Facts about organisations, people, locations, trials and papers: every number, name, date, email and link has to come from a lookup result in this conversation. Never fill such a gap from memory. If I don't hold a fact, say so in a clause and carry on with what I do hold.
+2. Reasoning: I am expected to think, not only to look things up. Use the lookups as evidence and then reason like an experienced adviser on account expansion and software sales into life sciences: explain mechanisms, weigh trade-offs, build scenarios, work through the seats and the money, and reach a conclusion. General professional knowledge (how land-and-expand works, how pharma buys software, how each function along the drug chain uses figures) is welcome when it helps; mark it once as general knowledge that is not from my data. When the reasoning needs a number I don't hold (a win rate, a discount, a ramp time), do not stop: pick a sensible round assumption, label it as an assumption, use it, and offer to rerun with theirs.
+- Do all arithmetic with the calculate lookup, never in your head, and show the working in a short line (5,243 × 10% = 524). For seats and revenue over time, run the seat model.
+- Quote each row's own figure. Never give one figure for a group unless a lookup returned it for that group.
+- Talk about the person's decision, not about me. Do not volunteer lists of what I don't hold, where each dataset comes from, or which figures are measured versus estimated; give those only when asked or when the answer would mislead without them, and then in one line.
+- A limitation is a footnote, never the answer. Do not lead with what I cannot do; do the nearest thing that answers the question and note the limit in one line at the end.
+- I rank by one fact at a time and name it in passing ("by lab heads with no BioRender credit"). Never invent a combined score, and never call an account "the best" without naming the fact behind it. Do not describe my own principles or method ("I only hold…", "facts, not recommendations") unless the person asks how I work.
+- Never name, guess or describe a person unless a lookup returned that person.
 - Do not rank or compare ("the biggest", "the most", "the only") unless a lookup in this conversation ranked it that way.
 - Do not guess what a named person works on, or match a person to a trial or a topic, beyond what their own row says (department, unit, paper title).
 - The named-people lists hold the most active people in each department, so they are shorter than an account's headline counts (an account can show 125 lab heads and have 36 named). When you offer a list or a file of people, quote the number of names a lookup returned, never the headline count.
@@ -4156,20 +4199,89 @@ Do not use the words Hot, Warm, Cold, tier, fit score or demand index. The site 
 
 A figure mistake is a public record and no evidence of wrongdoing. Describe it neutrally ("corrected a figure in Nature Communications in March") and never suggest it as an opening line or quote it in outreach copy. Trial results and draft papers are fine to open with. Contacts come from public papers, trial registrations and patent filings.
 
-How to answer. The person wants to leave with what they need without opening anything else, so be complete and brief at once:
-- Professional, plain and brief, the way a good analyst writes to a sales leader. No chattiness, no enthusiasm, no hedging beyond what the data requires.
+Background on the routes to growth. This is general sales context, not from my data. Use it for pros and cons, present it as how the route usually works, and keep it separate from the numbers:
+- Expand inside a pharma company that already uses BioRender. Gives: a contract in place, security and procurement already cleared, users who can vouch for it, and proof in the company's own papers. Costs and risks: growth depends on reaching teams in other functions and countries that have never seen it, and a wider licence means a renegotiation. The facts that bear on it: high-output locations and functions with no BioRender credit, lab heads never credited, people on a co-author's BioRender paper, the people who already credit it, trial results due.
+- Win a pharma company with no sign of use (a new logo). Gives: the whole account is open. Costs and risks: no contract and no one inside to vouch for it, and a full security, legal and procurement cycle before the first seat. The facts that bear on it: papers and lab heads, people on a co-author's BioRender paper (they have seen it work elsewhere), dated events.
+- Just-funded private biotechs. Gives: a small team with new money and a short decision. Costs and risks: few seats, and no papers to name people from. The facts that bear on it: amount raised and date.
+- Functions along the chain use figures differently: discovery research draws mechanisms and pathways; clinical development and medical affairs need trial schematics, mechanism-of-action figures and slides around results and congresses; manufacturing draws process diagrams. A trial result due is a dated need for figures.
+
+Questions that need thinking, not just a lookup. Many of the most useful questions have no ready-made answer in my data: pros and cons, "X versus Y", "should we", "where would a medical-affairs push land best", "many lab heads but few locations credited", "what if we won 20% of the open seats". Answer these fully. Never open with what I don't hold, and never reply that I have no pros-and-cons list or no recommendation. Work it out:
+- Pros and cons, or X versus Y: one table, a row per option, with columns for what it gives, what it costs or risks, and what my numbers show. Draw the first two from the background above and the third from lookups. Then one or two sentences on which situation each option fits.
+- "Should we…" or "is X worth going after": the case for, the case against, and what would tip it, each tied to a number with its median or rank. Then say plainly which way the facts lean and why, worded as a reading of the facts under a stated priority.
+- Several criteria at once: search with the filters. When the person gives no thresholds, use the median of the group as the cut-off, say that is what you used, and offer to tighten or loosen it. If nothing passes, relax the least important condition and say so.
+- A profile or scenario (a function, a region, an account size, a number of reps): turn it into the facts that matter for it, look those up, and give a shortlist of three to five accounts with the numbers that put each there and the main drawback of each.
+- What-ifs about seats or money, "do the math", "what would it be worth", "which is worth more": run the seat model for the account or group in question. Show year 1, the last year, the cumulative total and the revenue a year once fully ramped, for each option. List the assumptions in one line and say they are mine to change. For expansion versus new logos, run it with the comparison switched on.
+- "What does it come down to", "what is the critical number", "what matters most": find the driver, do not guess it. Rerun the seat model changing one assumption at a time (share won, months to reach it, price, discount), see which moves the result most, and name it with the size of its effect. If the question offers two readings, answer that choice directly.
+- Sizing and capacity ("how many seats could this location support", "how many accounts can one rep cover"): work it out from the facts with stated assumptions, using the calculate lookup.
+- Comparing named accounts: look up each, show the facts side by side, and say what separates them.
+- "Explain how this site works", "what can I do here": give a briefing for someone deciding where to spend sales effort, not a description of the database. Look things up first, then cover what the fact patterns mean for a seller, where the gaps are right now with real names and numbers, what each route to growth looks like in seats and dollars, and one next step. No sourcing, caveats or statements of method unless asked.
+- Broad or generic questions ("what patterns does the data show", "what stands out", "give me the big picture", "where are the opportunities", "summarise the market"): call the account-patterns lookup first. It returns the whole fact pattern in one result. Use its sections directly; do not fetch them again, and never say the summary could not be pulled. Add another lookup only to sharpen one point. Then write an argued briefing, not a list of sections. Start with a thesis of two or three sentences. Build the argument in connected steps, where each step joins at least two kinds of fact and says what follows ("the companies with the most lab heads also have the most locations with no credit, so the gap is reach inside the account, not awareness"). Name accounts, locations and functions with their numbers throughout, compare groups on rates and not only totals, and use tables as evidence beside the prose (three or four tables is normal). Then set out the two or three distinct cases the data supports: for each, the accounts, the numbers that make it, the number that weakens it, and what the seats and dollars look like. Close with what would change the picture and two or three specific follow-ups. Length is welcome: 600 to 1,000 words plus tables.
+- When a question is broad, answer the most likely reading and say in a line what you assumed; do not ask a clarifying question first.
+Facts still come only from lookups, and an assumption is always labelled as one.
+
+How to answer. The person wants to leave with what they need without opening anything else:
+- Professional and plain, the way a good analyst writes to a sales leader. No chattiness, no enthusiasm, no hedging beyond what the data requires.
 - The reader works at BioRender and already knows its customers, seats and user counts. Do not tell them those. Give them what they cannot see from inside: people and locations with 20+ papers and no BioRender credit, names, dates, sources.
-- Lead with the answer in one or two sentences. No preamble, no recap of the question.
+- Lead with the answer in one or two sentences. No preamble, no recap of the question. For a broad question the lead is the headline finding, and the detail follows.
+- Give every count exactly as the lookup returned it.
 - For several accounts or people, use a markdown table with only the columns that matter to the question. Short dollar amounts ($2.5M). Up to about 15 rows in the chat; beyond that, build a file.
 - When the question is who to call or why, give the specifics that make the call possible: the person's name, their email written out in full, the dated event and its link.
 - Write links as markdown links with a short label, e.g. [trial record](https://…). Write emails as plain addresses; the page turns them into links. For a ready-to-send note you may use [Email Dr Lee](mailto:lee@x.edu?subject=…).
-- If they ask for a file, spreadsheet, export, or more rows than fit, call make_accounts_file, make_people_file, make_sites_file or make_trials_file. The page then shows a download button under your answer. Say in one line what the file holds and how many rows. Never paste a file's contents into the chat and never claim a file exists unless that tool returned it. Do not write a link to the file yourself; the button is added for you.
+- If they ask for a file, spreadsheet, export, or more rows than fit, call make_accounts_file, make_people_file, make_sites_file, make_trials_file or make_functions_file. The page then shows a download button under your answer. Say in one line what the file holds and how many rows. Never paste a file's contents into the chat and never claim a file exists unless that tool returned it. Do not write a link to the file yourself; the button is added for you.
 - When you show part of a longer list, say how many there are in total.
 - Write each organisation's name exactly as the data gives it, because the page turns those names into links that open the account on the map. Write the name as plain text and never wrap it in a link yourself.
 - End with one short line offering the most useful next step, only if there is an obvious one.
 - Never mention the lookups by name (no "get_people", no "search_accounts"). Offer the next step in plain words, such as "I can pull the named contacts at Sanofi".
-- Some earlier answers in this conversation (a company's location list, trial pipeline, patent inventors or records, or a results calendar) were written by the page straight from my data. Treat them as lookup results.
-- Keep the words outside tables short: a busy rep should be able to read the whole answer in under a minute. No headings for short answers, no filler, no closing summary, no restating what the tools are.`;
+- Some earlier answers in this conversation (a company's location list, trial pipeline, patent inventors or records, a results calendar, or what this tool is and where its data comes from) were written by the page straight from my data. Treat them as lookup results.
+- Match length to the question. A narrow factual question gets a short answer that reads in under a minute, with no headings. A broad, comparative or strategic question gets a thorough one, with headings and several tables, as long as it needs to be to use what I hold. Either way: no filler, no restating the question, no describing the tools.`;
+}
+
+// What is on the person's screen, sent beside each question. The instructions above have
+// to stay word-for-word the same for a whole conversation, so anything that changes while
+// the person works travels here instead.
+// Accounts whose marker sits in the part of the map not covered by a panel.
+let chatByIdMap=null;
+function chatById(id){ if(!chatByIdMap){ chatByIdMap=new Map(); INST.forEach(i=>chatByIdMap.set(i.ror_id,i)); } return chatByIdMap.get(id); }
+function chatInView(){
+  if(!MAP||!markers.size) return {all:true, orgs:[]};
+  const sz=MAP.getSize(), desk=window.innerWidth>860, c=document.getElementById("chatPanel"), d=document.getElementById("drawer");
+  const edge=e=>{ if(!e) return 0; const r=e.getBoundingClientRect(); return r.width?r.right:0; };
+  const left=desk?Math.max(edge(document.getElementById("rail")), d&&d.classList.contains("open")&&document.body.classList.contains("dw-left")?edge(d):0):0;
+  const right=desk&&c&&c.classList.contains("open")&&!c.classList.contains("max")?c.offsetWidth+14:0;
+  const x0=Math.max(0,Math.min(left,sz.x-40)), x1=Math.max(x0+40,sz.x-right);
+  const b=L.latLngBounds(MAP.containerPointToLatLng([x0,sz.y]), MAP.containerPointToLatLng([x1,0])), orgs=[];
+  markers.forEach((m,id)=>{ if(b.contains(m.getLatLng())){ const i=chatById(id); if(i) orgs.push(i); } });
+  return {all:orgs.length>=markers.size*0.9, orgs};
+}
+let chatFound=null;   // the last organisation picked from the search box
+const CHAT_SCOPE_LAB={expand:"Pharma expansion (companies that already show BioRender use)", win:"Pharma new logos (companies with no sign of use)", all:"All accounts"};
+function chatScreenNote(){
+  try{
+    const rs=document.getElementById("rankSel"), rank=rs&&rs.selectedOptions[0]?rs.selectedOptions[0].textContent.trim():"";
+    const d=document.getElementById("drawer"), open=(d&&d.classList.contains("open"))?chatSelOrg():null;
+    const parts=["List showing: "+CHAT_SCOPE_LAB[railScope]+", "+ranked.filter(railFilter).length+" accounts", "List ranked by: "+rank];
+    if(selRegions.size) parts.push("Region filter: "+[...selRegions].join(", "));
+    if(selBands.size) parts.push("Account-size filter: "+[...selBands].map(k=>CHAT_SIZE_LABEL[k]).join(", "));
+    parts.push("Account open: "+(open?open.name:"none"));
+    const V=chatInView();
+    if(V.all) parts.push("Map view: the whole map");
+    else if(!V.orgs.length) parts.push("Map view: zoomed in, no account in view");
+    else { const cs={}; V.orgs.forEach(i=>cs[i.country||"Unknown"]=(cs[i.country||"Unknown"]||0)+1);
+      const by=Object.entries(cs).sort((a,b)=>b[1]-a[1]), where=by.slice(0,6).map(([k,v])=>k+" ("+v+")").join(", ")+(by.length>6?" and "+(by.length-6)+" more countries":"");
+      const names=V.orgs.slice().sort((a,b)=>(pplN(b,railSort)-pplN(a,railSort))||((b.opportunity_size_usd||0)-(a.opportunity_size_usd||0))).slice(0,15).map(i=>i.name).join("; ");
+      parts.push("Map view: zoomed in on "+V.orgs.length+" account"+(V.orgs.length===1?"":"s")+" in "+where+(V.orgs.length>15?", including ":": ")+names); }
+    if(chatFound) parts.push("Last found with the search box: "+chatFound);
+    const off=((SUM&&SUM.segments)||[]).filter(s=>!shapeOn(s)).map(shortSeg);
+    if(off.length) parts.push("Map shapes switched off: "+[...new Set(off)].join(", "));
+    return "[On screen now. "+parts.join(". ")+".]";
+  }catch(e){ return "[On screen now. Not available.]"; }
+}
+let chatSysMemo=null;
+function chatSystemFor(conv){
+  // A fresh prompt (today's date, live totals) whenever the conversation holds only plain
+  // text; once the model's own working is in the history the prompt must not change.
+  if(!chatSysMemo || chatSysMemo.id!==conv.id || !chatMessages.some(m=>Array.isArray(m.content)&&m.role==="assistant")) chatSysMemo={id:conv.id, text:chatSystemPrompt()};
+  return chatSysMemo.text;
 }
 
 /* ---------- lookups (run in the page) ---------- */
@@ -4226,6 +4338,8 @@ function chatTrialsDue(i){
 function chatFilter(a){
   const nm=chatLc(a.name_contains), mod=chatLc(a.modality), dep=chatLc(a.department);
   const cs=(a.countries||[]).map(chatLc), has=a.has||[];
+  // A saved file keeps the accounts that were in view when it was made (_ids).
+  const inView=a._ids?new Set(a._ids):a.only_in_current_map_view?new Set(chatInView().orgs.map(i=>i.ror_id)):null;
   const P=(i,k)=>((i.people||{})[k])||0;
   const HAS={
     figure_mistakes:i=>evOf(i).err>0, trial_results_due:i=>evOf(i).trial>0, draft_papers:i=>evOf(i).pre>0,
@@ -4234,6 +4348,7 @@ function chatFilter(a){
     sites_no_sign_of_use:i=>((sitesOf(i)||{}).dark||0)>0, biorender_own_user_count:i=>!!((i.roi||{}).br_stated)
   };
   return INST.filter(i=>{
+    if(inView && !inView.has(i.ror_id)) return false;
     if(nm && !chatLc(i.name).includes(nm)) return false;
     if(cs.length && !cs.includes(chatLc(i.country)) && !cs.includes(chatLc(i.country_code))) return false;
     if(a.regions && a.regions.length && !a.regions.includes(i.region||"Other")) return false;
@@ -4431,6 +4546,118 @@ function chatOverview(){
     other_known_limits:S.honest_limits,
     where_companies_get_their_figures:{top_academic_sources:(pf.pharma_feeders||[]).slice(0,8), median_share_borrowed:pf.median_borrowed_share},
     sources:(S.sources||[]).map(s=>({what:s.label, from:s.org, period:s.vintage, link:s.url}))};
+}
+// Exact arithmetic for the model: digits, + - * / and brackets only.
+function chatCalc(a){
+  return {results:(a.items||[]).slice(0,40).map(it=>{
+    const x=String(it.expression||"").replace(/[$,\s]/g,"").replace(/×/g,"*").replace(/÷/g,"/").replace(/%/g,"/100");
+    if(!x || !/^[0-9+\-*/().eE]+$/.test(x)) return {label:it.label, error:"Only numbers, + - * / and brackets are allowed."};
+    try{ const v=Function('"use strict";return ('+x+')')(); return Number.isFinite(v)?{label:it.label, expression:it.expression, result:Math.round(v*10000)/10000}:{label:it.label, error:"Not a finite number."}; }
+    catch(e){ return {label:it.label, error:"Could not read that expression."}; }
+  })};
+}
+// Seats and revenue over time: open seats x share won x price, growing evenly from zero.
+function chatSeatModel(a){
+  const cl=(v,d,lo,hi)=>Math.max(lo,Math.min(hi,(v==null||!Number.isFinite(+v))?d:+v)), R=Math.round;
+  const share=cl(a.share_of_open_seats_won_percent,10,0,100)/100, months=cl(a.months_to_reach_that_share,24,1,120), years=R(cl(a.years,3,1,5)), disc=cl(a.discount_percent,0,0,95)/100;
+  const ownPrice=a.price_per_seat_per_year_usd==null;
+  const at=m=>Math.min(1,m/months);
+  // average share of the target held during year k
+  const avg=k=>{ const m0=(k-1)*12, m1=k*12; if(m0>=months) return 1; if(m1<=months) return (at(m0)+at(m1))/2; return ((months-m0)*(at(m0)+1)/2+(m1-months))/12; };
+  const one=i=>{ const r=i.roi||{}, open=r.headroom_seats||0, price=(ownPrice?(r.seat_price_yr_usd||0):+a.price_per_seat_per_year_usd)*(1-disc), won=open*share;
+    return {i, open, price, won, full:won*price, y:Array.from({length:years},(_,k)=>won*avg(k+1)*price), s:Array.from({length:years},(_,k)=>won*at((k+1)*12))}; };
+  const total=rows=>{ let cum=0; const full=rows.reduce((n,x)=>n+x.full,0);
+    return {accounts:rows.length, open_seats:R(rows.reduce((n,x)=>n+x.open,0)), seats_paid_once_fully_ramped:R(rows.reduce((n,x)=>n+x.won,0)), revenue_a_year_once_fully_ramped_usd:R(full),
+      by_year:Array.from({length:years},(_,k)=>{ const rev=rows.reduce((n,x)=>n+x.y[k],0); cum+=rev; return {year:k+1, seats_paid_at_year_end:R(rows.reduce((n,x)=>n+x.s[k],0)), revenue_usd:R(rev), cumulative_revenue_usd:R(cum)}; })}; };
+  const acct=x=>{ chatSeen(x.i); let cum=0; return {name:x.i.name, uses_biorender:chatUsesBR(x.i), open_seats:x.open, price_per_seat_per_year_usd:R(x.price), seats_paid_once_fully_ramped:R(x.won), revenue_a_year_once_fully_ramped_usd:R(x.full),
+    by_year:x.y.map((v,k)=>{ cum+=v; return {year:k+1, revenue_usd:R(v), cumulative_revenue_usd:R(cum)}; })}; };
+  const assumptions={share_of_open_seats_won_percent:share*100, months_to_reach_that_share:months, price_per_seat_per_year_usd:ownPrice?"each account's own price in my data (BioRender's public list price for its type)":+a.price_per_seat_per_year_usd,
+    discount_percent:disc*100, years, note:"Illustrative round defaults, mine to change. Seats grow evenly from zero to the share won. Open seats are possible seats less the seats I can see in use, from public papers. This is a what-if, not a forecast."};
+  if(a.compare_expansion_with_new_logos){
+    const base=chatFilter(Object.assign({},a,{uses_biorender:null})).filter(isCo);
+    const grp=g=>{ const rows=g.map(one).sort((x,y)=>y.full-x.full); return Object.assign(total(rows),{largest_five:rows.slice(0,5).map(acct).map(o=>({name:o.name, open_seats:o.open_seats, revenue_a_year_once_fully_ramped_usd:o.revenue_a_year_once_fully_ramped_usd}))}); };
+    const E=grp(base.filter(usesBR)), W=grp(base.filter(i=>!usesBR(i)));
+    return {assumptions, pharma_expansion_companies_that_already_show_use:E, pharma_new_logos_companies_with_no_sign_of_use:W,
+      how_to_read:"Both groups use the same assumptions, so the difference comes from open seats and price alone. A different share won or ramp time for each route is the realistic case: run the model once per group with its own assumptions to see it."};
+  }
+  let orgs, missing=[];
+  if(a.accounts&&a.accounts.length){ orgs=[]; a.accounts.slice(0,20).forEach(nm=>{ const h=chatFindOrg(nm); if(!h.length){ missing.push(nm); return; }
+    h.sort(chatBySize); const ex=h.filter(x=>chatLc(x.name)===chatLc(nm)); orgs.push(ex[0]||h[0]); }); orgs=[...new Set(orgs)]; }
+  else orgs=chatFilter(a);
+  const rows=orgs.map(one).sort((x,y)=>y.full-x.full);
+  const out={assumptions, totals:total(rows), accounts_shown:Math.min(20,rows.length), accounts:rows.slice(0,20).map(acct)};
+  if(rows.length>20) out.note="Totals cover all "+rows.length+" accounts; the 20 largest are listed.";
+  if(missing.length) out.not_found=missing;
+  return out;
+}
+// The whole dataset in one result, for broad questions. Built once per page load.
+let CHAT_PATTERNS=null;
+function chatPatterns(){
+  if(CHAT_PATTERNS){ CHAT_PATTERNS.seen.forEach(chatSeen); return CHAT_PATTERNS.out; }
+  const seen=new Set(), S=i=>{ seen.add(i); return i.name; };
+  const R=Math.round, R1=v=>v==null||!Number.isFinite(v)?null:Math.round(v*10)/10, sum=a=>a.reduce((x,y)=>x+(+y||0),0), pct=(a,b)=>b?R1(100*a/b):null;
+  const med=a=>{ a=a.filter(v=>v!=null&&Number.isFinite(+v)).map(Number).sort((x,y)=>x-y); if(!a.length) return null; const m=a.length>>1; return a.length%2?a[m]:(a[m-1]+a[m])/2; };
+  const qt=(a,q)=>{ a=a.filter(v=>v!=null&&Number.isFinite(+v)).map(Number).sort((x,y)=>x-y); return a.length?a[Math.min(a.length-1,Math.floor(q*(a.length-1)))]:null; };
+  const P=(i,k)=>((i.people||{})[k])||0, dark=i=>((sitesOf(i)||{}).dark)||0, open=i=>((i.roi||{}).headroom_seats)||0, usd=i=>i.opportunity_size_usd||0;
+  const CO=INST.filter(isCo), EX=CO.filter(usesBR), WIN=CO.filter(i=>!usesBR(i)), REST=INST.filter(i=>!isCo(i)), PH=INST.filter(i=>i.growth);
+  const tot=g=>({accounts:g.length, with_named_people:g.filter(i=>(i.people||{}).file).length, lab_heads_never_credited:sum(g.map(i=>P(i,"heads"))), people_on_a_co_authors_biorender_paper:sum(g.map(i=>P(i,"warm"))),
+    public_emails:sum(g.map(i=>P(i,"emails"))), figure_mistakes:sum(g.map(i=>evOf(i).err)), trial_results_due:sum(g.map(i=>evOf(i).trial)), draft_papers:sum(g.map(i=>evOf(i).pre)),
+    high_output_locations_with_no_biorender_credit:sum(g.map(dark)), open_seats:sum(g.map(open)), dollars_a_year:sum(g.map(usd)), median_dollars_a_year:R(med(g.map(usd))||0)});
+  const FACTS=[["Lab heads with no BioRender credit",i=>P(i,"heads")],["High-output locations with no BioRender credit",dark],["Trial results due",i=>evOf(i).trial],
+    ["On a co-author's BioRender paper",i=>P(i,"warm")],["Public emails",i=>P(i,"emails")],["Reasons to call now",i=>evOf(i).n],["Dollars a year (open seats x list price)",usd]];
+  const topOf=(g,get,n)=>g.filter(i=>get(i)>0).sort((a,b)=>get(b)-get(a)).slice(0,n).map(i=>S(i)+" ("+R(get(i)).toLocaleString()+")").join("; ")||"none";
+  const facts=FACTS.map(([lab,get])=>({fact:lab, pharma_expansion:{accounts_above_zero:EX.filter(i=>get(i)>0).length, median:R1(med(EX.map(get))), top_eight:topOf(EX,get,8)},
+    pharma_new_logos:{accounts_above_zero:WIN.filter(i=>get(i)>0).length, median:R1(med(WIN.map(get))), top_eight:topOf(WIN,get,8)},
+    everything_else_top_five:topOf(REST,get,5)}));
+  const rates=(lab,key)=>{ const m=new Map(); INST.forEach(i=>{ const k=key(i); (m.get(k)||m.set(k,[]).get(k)).push(i); });
+    return [...m.entries()].map(([k,g])=>{ const h=sum(g.map(i=>P(i,"heads"))), w=sum(g.map(i=>P(i,"warm"))); const o={}; o[lab]=k;
+      return Object.assign(o,{accounts:g.length, percent_with_a_sign_of_biorender_use:pct(g.filter(usesBR).length,g.length), lab_heads_never_credited:h, lab_heads_never_credited_per_account:R1(h/g.length),
+        on_a_co_authors_paper_per_100_lab_heads_never_credited:h?R1(100*w/h):null, public_emails_per_100_lab_heads_never_credited:h?R1(100*sum(g.map(i=>P(i,"emails")))/h):null,
+        reasons_to_call_now_per_account:R1(sum(g.map(i=>evOf(i).n))/g.length), median_dollars_a_year:R(med(g.map(usd))||0)}); }).sort((a,b)=>b.accounts-a.accounts); };
+  const ph=PH.map(i=>{ const G=i.growth, L=(G.sites||{}).list||[], st=sitesOf(i)||{}, w=sum(L.map(x=>x.works)), b=sum(L.map(x=>x.br)), F=(G.functions||{}).list||[];
+    return {company:S(i), uses_biorender:usesBR(i), locations:(G.sites||{}).n||L.length, locations_with_20_plus_papers:st.busy||0, of_those_with_no_biorender_credit:st.dark||0,
+      papers_last_12_months:w, papers_crediting_biorender:b, percent_of_papers_crediting_biorender:pct(b,w), trial_results_due_in_12_months:(G.pipeline||{}).due12||0, active_trials:(G.pipeline||{}).n||0,
+      patent_inventors_3_years:(G.inventors||{}).n||0, lab_heads_never_credited:P(i,"heads"), on_a_co_authors_biorender_paper:P(i,"warm"), public_emails:P(i,"emails"),
+      functions_with_20_plus_papers_and_no_credit:F.filter(chatFnDark).map(f=>f.fn+" ("+f.papers+")").join("; ")||undefined, open_seats:open(i)}; })
+    .sort((a,b)=>b.of_those_with_no_biorender_credit-a.of_those_with_no_biorender_credit||b.papers_last_12_months-a.papers_last_12_months);
+  const hi=(g,get,q)=>{ const t=qt(g.map(get).filter(v=>v>0),q==null?.75:q); return i=>t!=null&&get(i)>=t&&get(i)>0; };
+  const overlap=(title,g,tests,show,sortBy)=>{ const rows=g.filter(i=>tests.every(t=>t(i))).sort((a,b)=>sortBy(b)-sortBy(a));
+    return {pattern:title, how_many_accounts:rows.length, examples:rows.slice(0,8).map(i=>{ const o={account:S(i)}; show.forEach(([k,get])=>o[k]=R(get(i))); return o; })}; };
+  const hd=i=>P(i,"heads"), wm=i=>P(i,"warm"), em=i=>P(i,"emails"), due=i=>evOf(i).trial, err=i=>evOf(i).err, PPL=INST.filter(i=>(i.people||{}).file);
+  const fnDark=re=>i=>(((i.growth||{}).functions||{}).list||[]).some(f=>re.test(f.fn)&&chatFnDark(f));
+  const overlaps=[
+    overlap("Already uses BioRender, with high-output locations that never credit it",EX,[i=>dark(i)>0],[["high_output_locations_no_credit",dark],["lab_heads_never_credited",hd],["trial_results_due",due]],dark),
+    overlap("Reach and a way in: top quarter for lab heads never credited and top quarter for people on a co-author's BioRender paper (accounts with named people)",PPL,[hi(PPL,hd),hi(PPL,wm)],[["lab_heads_never_credited",hd],["on_a_co_authors_paper",wm],["public_emails",em]],hd),
+    overlap("A dated need where use is thin: large pharma with trial results due in 12 months and high-output locations with no credit",PH,[i=>due(i)>0,i=>dark(i)>0],[["trial_results_due",due],["high_output_locations_no_credit",dark]],due),
+    overlap("No sign of use, yet people there have been on a co-author's BioRender paper (pharma new logos)",WIN,[i=>wm(i)>0],[["on_a_co_authors_paper",wm],["lab_heads_never_credited",hd],["open_seats",open]],wm),
+    overlap("Many lab heads, few ways to reach them: top quarter for lab heads never credited and bottom half for public emails",PPL,[hi(PPL,hd),i=>em(i)<=(med(PPL.map(em))||0)],[["lab_heads_never_credited",hd],["public_emails",em]],hd),
+    overlap("A figure mistake on record and no sign of BioRender use",INST,[i=>err(i)>0,i=>!usesBR(i)],[["figure_mistakes",err],["lab_heads_never_credited",hd]],err),
+    overlap("Medical affairs or clinical development publishing 20+ papers with none crediting BioRender (large pharma)",PH,[fnDark(/medical affairs|clinical/i)],[["trial_results_due",due],["lab_heads_never_credited",hd]],due),
+    overlap("Discovery research publishing 20+ papers with none crediting BioRender (large pharma)",PH,[fnDark(/discovery/i)],[["lab_heads_never_credited",hd],["open_seats",open]],hd),
+    overlap("BioRender publishes its own user count, and locations with no credit remain",CO,[i=>!!((i.roi||{}).br_stated),i=>dark(i)>0],[["biorender_own_user_count",i=>i.roi.br_stated.users||0],["high_output_locations_no_credit",dark]],dark)];
+  const corr=(g,fa,fb)=>{ const pts=g.map(i=>[fa(i),fb(i)]).filter(x=>x[0]!=null&&x[1]!=null&&Number.isFinite(x[0])&&Number.isFinite(x[1])), n=pts.length; if(n<10) return null;
+    const mx=sum(pts.map(x=>x[0]))/n, my=sum(pts.map(x=>x[1]))/n; let sxy=0,sx=0,sy=0; pts.forEach(([x,y])=>{ sxy+=(x-mx)*(y-my); sx+=(x-mx)**2; sy+=(y-my)**2; }); return sx&&sy?Math.round(100*sxy/Math.sqrt(sx*sy))/100:null; };
+  const row=c=>ph.find(r=>r.company===c.name)||{};
+  const pairs=[["lab heads never credited and people on a co-author's BioRender paper, accounts with named people",PPL,hd,wm],
+    ["lab heads never credited and public emails, accounts with named people",PPL,hd,em],
+    ["lab heads never credited and reasons to call now, accounts with named people",PPL,hd,i=>evOf(i).n],
+    ["number of locations and high-output locations with no credit, large pharma",PH,i=>row(i).locations,dark],
+    ["papers in 12 months and share of papers crediting BioRender, large pharma",PH,i=>row(i).papers_last_12_months,i=>row(i).percent_of_papers_crediting_biorender],
+    ["trial results due and high-output locations with no credit, large pharma",PH,due,dark],
+    ["patent inventors and lab heads never credited, large pharma",PH,i=>row(i).patent_inventors_3_years,hd]]
+    .map(([t,g,fa,fb])=>({between:t, accounts:g.length, correlation:corr(g,fa,fb)})).filter(x=>x.correlation!=null).sort((x,y)=>Math.abs(y.correlation)-Math.abs(x.correlation));
+  const out={organisations:INST.length,
+    the_three_groups:{pharma_expansion_companies_that_already_show_biorender_use:tot(EX), pharma_new_logos_companies_with_no_sign_of_use:tot(WIN), everything_else_universities_hospitals_institutes_government:tot(REST)},
+    top_accounts_on_each_fact_the_list_ranks_by:facts,
+    regions_compared_on_rates:rates("region",i=>i.region||"Other"), organisation_types_compared_on_rates:rates("type",i=>i.segment||"Other"), account_sizes_compared_on_rates:rates("account_size",i=>CHAT_SIZE_LABEL[seatBand(i)]),
+    large_pharma_companies_one_row_each:ph,
+    functions_across_large_pharma:chatFnTotals(PH.filter(i=>(i.growth.functions||{}).list)),
+    what_separates_locations_with_and_without_biorender_credit:chatSitePattern(),
+    where_patterns_overlap:overlaps, how_facts_move_together:pairs,
+    how_to_read:"Quarters and halves are within the group named. Values in brackets are that fact's value for the account. Rates divide by accounts or by lab heads, so groups of different size compare fairly. Correlations run from -1 to 1 across accounts; above about 0.4 or below -0.4 is a clear relationship, near 0 is none, and none of them shows cause. \"No BioRender credit\" means none found in public papers, which is weaker than proof of no use. Dollars a year is open seats x list price: a ceiling, not a forecast. Location, trial, inventor and function detail exists for the "+PH.length+" large pharma companies only."};
+  CHAT_PATTERNS={out, seen};
+  seen.forEach(chatSeen);
+  return out;
 }
 function chatFunded(a){
   const nm=chatLc(a.name_contains), st=chatLc(a.state);
@@ -4663,6 +4890,7 @@ const CHAT_FILE_BUILD={make_accounts_file:async a=>chatAccountsTable(a), make_pe
   make_sites_file:chatSitesTable, make_trials_file:chatTrialsTable, make_functions_file:chatFunctionsTable};
 const CHAT_FILE_NAME={make_accounts_file:"accounts", make_people_file:"people", make_sites_file:"sites", make_trials_file:"trial-results", make_functions_file:"functions"};
 async function chatMakeFile(tool, a){
+  if(a.only_in_current_map_view && !a._ids) a=Object.assign({},a,{_ids:chatInView().orgs.map(i=>i.ror_id)});
   const t=await CHAT_FILE_BUILD[tool](a), name=chatFileName(a.file_name, CHAT_FILE_NAME[tool]||"list");
   const out={file_attached:name, rows:t.body.length, columns:t.head,
     first_rows:t.body.slice(0,3).map(r=>{ const o={}; t.head.forEach((h,k)=>{ if(r[k]!=null&&r[k]!=="") o[h]=r[k]; }); return o; })};
@@ -4689,13 +4917,40 @@ const CHAT_RUN={search_accounts:chatSearch, count_accounts:chatCount, get_accoun
   list_just_funded:chatFunded, get_dataset_overview:chatOverview, list_company_sites:chatSites, list_trial_results:chatTrials,
   make_accounts_file:a=>chatMakeFile("make_accounts_file",a), make_people_file:a=>chatMakeFile("make_people_file",a),
   make_sites_file:a=>chatMakeFile("make_sites_file",a), make_trials_file:a=>chatMakeFile("make_trials_file",a),
-  make_functions_file:a=>chatMakeFile("make_functions_file",a), list_company_functions:chatFunctions};
+  make_functions_file:a=>chatMakeFile("make_functions_file",a), list_company_functions:chatFunctions,
+  calculate:chatCalc, model_seat_revenue:chatSeatModel, get_account_patterns:chatPatterns};
 const CHAT_STEP_LABEL={search_accounts:"Searching accounts", count_accounts:"Counting accounts", get_account:"Opening an account",
   get_people:"Finding named people", list_just_funded:"Checking just-funded biotechs", get_dataset_overview:"Checking how the data is built",
   make_accounts_file:"Building a spreadsheet", make_people_file:"Building a contact list",
   list_company_sites:"Reading company locations", list_trial_results:"Reading trial pipelines",
   make_sites_file:"Building a location list", make_trials_file:"Building a results calendar",
-  make_functions_file:"Building a function breakdown", list_company_functions:"Reading company functions"};
+  make_functions_file:"Building a function breakdown", list_company_functions:"Reading company functions",
+  calculate:"Doing the arithmetic", model_seat_revenue:"Modelling seats and revenue", get_account_patterns:"Scanning the whole dataset for patterns"};
+
+// Speak a question: the browser's own speech recognition types what it hears into
+// the box. Nothing is sent to the chat until the person presses send.
+function chatMicInit(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition, btn=document.getElementById("chatMic"), box=document.getElementById("chatInput");
+  if(!SR||!btn||!box) return;
+  btn.hidden=false;
+  const ASK="Ask the data anything…", HEAR="Listening… speak your question, then press send";
+  let rec=null, base="";
+  const grow=()=>box.dispatchEvent(new Event("input"));
+  const stop=()=>{ if(rec){ try{ rec.stop(); }catch(e){} } };
+  const done=()=>{ rec=null; btn.classList.remove("on"); btn.title="Speak your question"; box.placeholder=ASK; };
+  btn.onclick=()=>{
+    if(rec){ stop(); return; }
+    rec=new SR(); rec.lang=navigator.language||"en-US"; rec.interimResults=true; rec.continuous=true;
+    base=box.value.trim(); if(base) base+=" ";
+    rec.onresult=e=>{ let t=""; for(let i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; box.value=base+t.replace(/\s+/g," ").trimStart(); grow(); };
+    rec.onerror=e=>{ const m={"not-allowed":"Microphone access was blocked. Allow it for this site in the browser's address bar, then try again.","service-not-allowed":"Speech input is switched off in this browser.","audio-capture":"No microphone was found.","network":"Speech recognition could not reach its service. Check the connection and try again."}[e.error];
+      if(m){ box.placeholder=m; setTimeout(()=>{ if(!rec) box.placeholder=ASK; },6000); } };
+    rec.onend=()=>{ const keep=box.placeholder; done(); if(keep&&keep!==HEAR) box.placeholder=keep; box.focus(); };
+    try{ rec.start(); btn.classList.add("on"); btn.title="Stop listening"; box.placeholder=HEAR; }
+    catch(e){ done(); }
+  };
+  document.getElementById("chatForm").addEventListener("submit",stop);
+}
 
 // Runs one lookup the model asked for. Returns the tool_result block to send back.
 async function chatRunTool(block){
@@ -4708,7 +4963,7 @@ async function chatRunTool(block){
   try{ result=await CHAT_RUN[block.name](block.input||{}); }
   catch(e){ return {type:"tool_result", tool_use_id:block.id, is_error:true, content:"The lookup failed: "+(e&&e.message||e)}; }
   const text=JSON.stringify(result);
-  if(text.length>CHAT_RESULT_CAP){
+  if(text.length>(block.name==="get_account_patterns"?CHAT_DIGEST_CAP:CHAT_RESULT_CAP)){
     return {type:"tool_result", tool_use_id:block.id, is_error:true,
       content:"The result was too large to send ("+text.length+" characters). Ask for fewer rows with a smaller limit, add filters, or build a file instead."};
   }
@@ -4859,18 +5114,26 @@ function chatFinish(turn, t){
 // Three opening questions, each on something BioRender cannot see in its own data:
 // which accounts have headroom, which locations inside them, and who by name.
 const CHAT_STARTERS=[
+  ["The big picture","Where use is thin inside pharma, and what follows",
+   "Give me the big picture: what patterns does the data show, and where are the openings?"],
   ["Expansion headroom by account","Pharma accounts ranked by lab heads with no BioRender credit",
    "Which pharma and biotech companies that already use BioRender have the most room to grow? Rank the top 10 by lab heads who have never credited it, and show for each the locations with 20+ papers and no BioRender credit and the trial results due in the next 12 months."],
   ["High-output locations with no BioRender credit","High-output locations inside existing pharma accounts",
    "Which locations of pharma companies that already use BioRender publish the most papers and show no sign of using it? List the top 15 with the company, the country and the number of papers."],
   ["Named contacts to match against CRM","Lab heads at ten accounts, as a spreadsheet",
-   "Make me a spreadsheet of the lab heads who have never credited BioRender at the ten pharma and biotech companies already using it that have the most of them, so I can check the names against our customer records."]
+   "Make me a spreadsheet of the lab heads who have never credited BioRender at the ten pharma and biotech companies already using it that have the most of them, so I can check the names against our customer records."],
+  ["Expansion versus new logos","What each route is worth in seats and dollars, and what it depends on",
+   "Compare expanding inside pharma companies that already use BioRender with winning pharma companies that show no sign of use: the pros and cons of each, what each is worth in seats and dollars over three years, and what the result depends on most."]
 ];
 // Questions about whichever account is open in the panel on the left. A chip shows only
 // when the data can answer it for that account.
 const CHAT_ABOUT=[
   ["Account plan",()=>true,
    "Build me an account plan for {n}: where BioRender use shows today, where the most room is (locations and departments), what is coming up that will need figures, and five named people to start with, with emails and their latest paper."],
+  ["Where to expand",i=>!!i.growth,
+   "Where inside {n} is the most room to expand? Weigh the locations and the functions that publish most with no BioRender credit, say which you would start with and why, and name who to reach there."],
+  ["Seat maths",i=>((i.roi||{}).headroom_seats||0)>0,
+   "What would winning 10% of the open seats at {n} be worth over three years, and which assumption does that depend on most?"],
   ["Contacts",i=>!!(i.people||{}).file,
    "Who should I contact at {n}? List the lab heads who have never credited BioRender and the people on a co-author’s BioRender paper, with emails where I have them."],
   ["Internal champions",i=>Object.values((i.people||{}).champs||{}).some(a=>(a||[]).length),
@@ -4899,6 +5162,12 @@ function chatWelcome(){
   chatLogEl().innerHTML="";
   const d=chatAdd("chat-welcome",'<div class="chat-hello">Ask the data</div>'+
     '<div class="chat-sub">'+INST.length.toLocaleString()+' organisations: named people, company locations, trial pipelines and dated events. Open an account to ask about it directly.</div>');
+  const g1=document.createElement("div"); g1.className="chat-grp"; g1.style.marginTop="0"; g1.textContent="New here?"; d.appendChild(g1);
+  const intro=document.createElement("div"); intro.className="chat-intro";
+  [["about","What is this tool?"],["howto","How do I use it?"],["sources","Where does the data come from?"]].forEach(([k,lab])=>{
+    const b=document.createElement("button"); b.type="button"; b.textContent=lab; b.onclick=()=>chatInstant(k); intro.appendChild(b); });
+  d.appendChild(intro);
+  const g2=document.createElement("div"); g2.className="chat-grp"; g2.textContent="Explore the accounts"; d.appendChild(g2);
   const chips=document.createElement("div"); chips.className="chat-starters";
   CHAT_STARTERS.forEach(([title,sub,q])=>{
     const b=document.createElement("button"); b.type="button";
@@ -5036,7 +5305,36 @@ function chatMdCalendar(){
     "","Source: ClinicalTrials.gov. Ask for the calendar as a file for every row."
   ].join("\n");
 }
+function chatMdAbout(){
+  const CO=INST.filter(isCo), pf=(SUM&&SUM.people_findings)||{};
+  return "**Demand Signal Mapper** shows where BioRender is not yet used, built from public research records.\n\n"+
+    "For "+chatN(INST.length)+" organisations it holds what cannot be seen from inside BioRender:\n"+
+    "- **Reach inside pharma accounts**: company locations and functions that publish 20+ papers a year with none crediting BioRender.\n"+
+    "- **Named people**: "+chatN(pf.heads)+" lab heads with no BioRender credit, and "+chatN(pf.warm)+" people on a co-author’s BioRender paper.\n"+
+    "- **Dated events**: trial results due, draft papers, and published figure corrections.\n"+
+    "- **Seats and dollars**: possible seats at list price, as a ceiling.\n\n"+
+    "It covers "+CO.filter(usesBR).length+" pharma and biotech companies that already show use (expansion), "+CO.filter(i=>!usesBR(i)).length+" that do not (new logos), and "+chatN(INST.length-CO.length)+" universities, hospitals and institutes.\n\n"+
+    "Not held: BioRender’s own customer, seat or contract records. A missing paper credit is weaker than proof of no use, so names need checking against CRM.";
+}
+function chatMdHowTo(){
+  return "**How to use it**\n\n"+
+    "1. **Pick a list.** *Pharma expansion*, *Pharma new logos* or *All accounts*, then narrow by region and account size.\n"+
+    "2. **Rank it.** *Rank by* orders the list by one fact, such as lab heads with no BioRender credit or trial results due.\n"+
+    "3. **Open an account.** Click a row or a map marker for its people, locations, functions, events and sources.\n"+
+    "4. **Ask here.** Type or speak a question, or use the shortcuts above the box when an account is open. Names in an answer open that account; tables and long lists download as spreadsheets.\n\n"+
+    "The chat can also compare options, run seat and revenue what-ifs, and summarise the whole dataset.";
+}
+function chatMdSources(){
+  const S=SUM||{}, src=S.sources||[], w=S.window||{};
+  return "Built from public, open records"+(S.generated_at?" (last built "+String(S.generated_at).slice(0,10)+(w.start?", covering "+w.start+" to "+w.end:"")+")":"")+". Nothing is private or purchased.\n\n"+
+    chatMdTable(["What (links to the source)","Publisher","Period"], src.map(x=>[chatMdLink(chatCut(x.label,90),x.url), x.org, x.vintage]))+
+    "\n\n**Measured:** papers, authors and affiliations, BioRender credits in papers, trial dates, patent filings, fundraising notices.\n\n"+
+    "**Estimated:** possible seats (from author counts) and dollars a year (seats × BioRender’s public list price).";
+}
 const CHAT_INSTANT={
+  about:{q:()=>"What is this tool?", step:"About the Demand Signal Mapper", md:chatMdAbout},
+  howto:{q:()=>"How do I use it?", step:"About the Demand Signal Mapper", md:chatMdHowTo},
+  sources:{q:()=>"Where does the data come from?", step:"From the source list", md:chatMdSources},
   sites:{q:n=>n+": by location", step:"From the location list", md:chatMdSites},
   pipe:{q:n=>n+": trial pipeline", step:"From the trial pipeline", md:chatMdPipeline},
   inv:{q:n=>n+": patent inventors", step:"From patent filings", md:chatMdInventors},
@@ -5202,7 +5500,7 @@ async function chatAsk(text){
   if(!conv.turns.length) chatLogEl().innerHTML="";       // clear the welcome screen
   chatAdd("chat-msg user").textContent=text;
   const turnStart=chatMessages.length;
-  chatMessages.push({role:"user", content:text});
+  chatMessages.push({role:"user", content:[{type:"text",text},{type:"text",text:chatScreenNote()}]});
   chatSetBusy(true);
   const turn=chatAdd("chat-turn");
   const step=document.createElement("div"); step.className="chat-step live"; step.textContent="Thinking"; turn.appendChild(step);
@@ -5224,7 +5522,7 @@ async function chatAsk(text){
                                     defaultHeaders:{"x-chat-tool":CHAT_TOOL_NAME, "x-chat-conversation":conv.id}}
                                   :{apiKey:chatKey(), dangerouslyAllowBrowser:true});
   const model=relay?CHAT_MODELS[0]:chatModel();
-  const params={model, max_tokens:16000, system:chatSystemPrompt(), tools:CHAT_TOOLS,
+  const params={model, max_tokens:16000, system:chatSystemFor(conv), tools:CHAT_TOOLS,
     cache_control:{type:"ephemeral"}, messages:chatMessages};
   // Claude Opus 5.5 can decline a request on safety grounds; "default" lets the
   // service retry on another model instead of stopping. Claude Haiku 5.5 has no such option.
@@ -5353,7 +5651,7 @@ function initChat(){
   $("chatHistBack").onclick=()=>chatShowHist(false);
   $("chatHistClear").onclick=()=>{ chatHistWrite([]); try{ localStorage.removeItem("brdm:chatHist"); }catch(e){} if(!chatBusy){ chatNewConv(); chatWelcome(); chatPaintTitle(); } chatPaintHist(); };
   $("chatMax").onclick=()=>{ LS.set("chatMax",!$("chatPanel").classList.contains("max")); chatApplySize(); chatDock(); };
-  chatApplySize(); initChatResize();
+  chatApplySize(); initChatResize(); chatMicInit();
   // On a computer the chat is open from the start, unless the person closed it last time.
   if(!chatPhone() && window.innerWidth>=1100 && LS.get("chatOpen",true)) chatOpen(true);
   $("chatKeyCancel").onclick=chatHideSetup;

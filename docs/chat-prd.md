@@ -1,5 +1,7 @@
 # PRD: Ask the data chat
 
+> **Version note.** This file describes the first version of the chat. The chat in `web/app.html` now also includes the version 2.2 additions: reasoning rules (facts versus reasoning), the `calculate`, `model_seat_revenue` and `get_account_patterns` lookups, the on-screen note sent with each question, the map-view filter, the "New here?" instant answers, five starters and voice input. Group links and the group card from version 2.2 are not built here.
+
 Last updated 18 December 2026.
 
 ## How to use this doc

@@ -280,9 +280,9 @@ The design reference is a small version of Claude’s own chat: quiet, text-led,
 
 **Type**
 
-- One serif face across the whole page: Georgia, then Times New Roman.
+- Sans-serif throughout: Inter for text, Space Grotesk for numbers, small labels and the welcome title. A tool with its own typeface keeps it.
 - Conversation text 14px, line height 1.55. Table text 12.5px. Step lines and small notes 12px.
-- Welcome title 25px, regular weight.
+- Welcome title 24px, bold.
 
 **Colour**
 
